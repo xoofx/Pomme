@@ -26,6 +26,14 @@ public class GeneratorApp
     private readonly string _usrPath;
     private readonly string _clangInclude;
 
+    private static readonly HashSet<string> PointedOpaqueTypeToRemove =
+    [
+        "objc_method",
+        "objc_ivar",
+        "objc_category",
+        "objc_property",
+    ];
+
     public GeneratorApp()
     {
         RepositoryRootFolder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, $@"..", "..", "..", "..", "..", ".."));
@@ -43,7 +51,7 @@ public class GeneratorApp
         _sdkRootPath = @"C:\code\MacOSX15.4.sdk";
         _frameworkPath = Path.Combine(_sdkRootPath, "System", "Library", "Frameworks");
         _usrPath = Path.Combine(_sdkRootPath, "usr", "include");
-        _clangInclude = @"C:\code\Pomme\tmp\clang_includes";
+        _clangInclude = @"C:\code\StackRift\Pomme\tmp\clang_includes";
         
         if (!Directory.Exists(LibraryFolder))
         {
@@ -97,7 +105,7 @@ public class GeneratorApp
             TargetSystem = "darwin",
             ParseMacros = false,
             ParseSystemIncludes = true,
-            
+
             Defines =
             {
                 "TARGET_OS_OSX"
@@ -126,10 +134,40 @@ public class GeneratorApp
             AllowMarshalForString = false,
             MappingRules =
             {
+                e => e.Map<CppClass>("ParamBlockRec").Discard(),
+                e => e.Map<CppFunction>("_objc_flush_caches").Discard(),
+
+                // ObjCRuntime Cleanup
+                e => e.Map<CppTypedef>("Method").Name("ObjCMethod"),
+                e => e.Map<CppClass>("objc_method_description").Name("ObjCMethodDescription"),
+                e => e.Map<CppTypedef>("Ivar").Name("ObjCIvar"),
+                e => e.Map<CppTypedef>("Category").Name("ObjCCategory"),
+                e => e.Map<CppTypedef>("IMP").Name("ObjCMethodImp"),
+                e => e.Map<CppTypedef>("objc_property_t").Name("ObjCProperty"),
+                e => e.Map<CppClass>("objc_property_attribute_t").Name("ObjCPropertyAttribute"),
+                
+                e => e.Map<CppTypedef>("objc_zone_t").Discard(),
+                e => e.Map<CppClass>("objc_class").Discard(),
+                e => e.Map<CppClass>("objc_selector").Discard(),
+                e => e.Map<CppClass>("objc_object").Discard(),
+
+                e => e.Map<CppClass>("objc_method_list").Discard(),
+                e => e.Map<CppTypedef>("Class").Discard(),
+                e => e.Map<CppTypedef>("SEL").Discard(),
+                e => e.Map<CppTypedef>("id").Discard(),
+                e => e.Map<CppTypedef>("_objc_swiftMetadataInitializer").Discard(),
             },
 
             MapCLongFunc = kind => kind == CppPrimitiveKind.Long ? CSharpPrimitiveType.Long() : CSharpPrimitiveType.ULong()
         };
+
+
+        foreach (var opaqueStruct in PointedOpaqueTypeToRemove)
+        {
+            cppOptions.MappingRules.Add(e => e.Map<CppClass>(opaqueStruct).Discard());
+        }
+        
+        cppOptions.Plugins.Add(new PommeFunctionRemover());
 
         cppOptions.Plugins.RemoveAt(cppOptions.Plugins.FindIndex(x => x is DefaultGetCSharpNamePlugin));
         cppOptions.Plugins.Add(new PommeGetCSharpNamePlugin());
@@ -149,9 +187,38 @@ public class GeneratorApp
         typedefConverter.StandardCTypes.Add("NSUInteger", CSharpPrimitiveType.ULong);
         typedefConverter.StandardCTypes.Add("CGFloat", CSharpPrimitiveType.Double);
 
+        var boolAsByte = new CSharpTypeWithAttributes(CSharpPrimitiveType.Bool());
+        boolAsByte.Attributes.Add(cppOptions.DefaultMarshalForBool!);
+
+        typedefConverter.StandardCTypes.Add("BOOL", () => boolAsByte);
+        typedefConverter.StandardCTypes.Add("Boolean", () => boolAsByte);
+        typedefConverter.StandardCTypes.Add("SInt32", CSharpPrimitiveType.Int);
+        typedefConverter.StandardCTypes.Add("SInt8", CSharpPrimitiveType.SByte);
+        typedefConverter.StandardCTypes.Add("SInt16", CSharpPrimitiveType.Short);
+        typedefConverter.StandardCTypes.Add("UInt16", CSharpPrimitiveType.UShort);
+        typedefConverter.StandardCTypes.Add("UniChar", CSharpPrimitiveType.Char);
+        typedefConverter.StandardCTypes.Add("UInt8", CSharpPrimitiveType.Byte);
+        typedefConverter.StandardCTypes.Add("UInt32", CSharpPrimitiveType.UInt);
+        typedefConverter.StandardCTypes.Add("UTF32Char", CSharpPrimitiveType.Rune);
+        typedefConverter.StandardCTypes.Add("Ptr", CSharpPrimitiveType.IntPtr);
+        typedefConverter.StandardCTypes.Add("Float32", CSharpPrimitiveType.Float);
+        typedefConverter.StandardCTypes.Add("double_t", CSharpPrimitiveType.Double);
+        typedefConverter.StandardCTypes.Add("u_int16_t", CSharpPrimitiveType.UShort);
+        typedefConverter.StandardCTypes.Add("u_int32_t", CSharpPrimitiveType.UInt);
+
+        typedefConverter.StandardCTypes.Add("sint8", CSharpPrimitiveType.SByte);
+        typedefConverter.StandardCTypes.Add("uint8", CSharpPrimitiveType.Byte);
+        typedefConverter.StandardCTypes.Add("sint16", CSharpPrimitiveType.Short);
+        typedefConverter.StandardCTypes.Add("uint16", CSharpPrimitiveType.UShort);
+        typedefConverter.StandardCTypes.Add("sint32", CSharpPrimitiveType.Int);
+        typedefConverter.StandardCTypes.Add("uint32", CSharpPrimitiveType.UInt);
+        typedefConverter.StandardCTypes.Add("sint64", CSharpPrimitiveType.Long);
+        typedefConverter.StandardCTypes.Add("uint64", CSharpPrimitiveType.ULong);
+        
         cppOptions.Plugins.Add(new PommeDefaultDllImportNameConverter(this));
 
         var cppText = """
+                   #import <objc/runtime.h>
                    #import <AppKit/AppKit.h>
                    """;
         
@@ -484,7 +551,7 @@ public class GeneratorApp
 
         protected override bool ShouldVisitChildren(CSharpConverter converter, CppElement element, CSharpElement? context)
         {
-            if (element is CppParameter) return true;
+            if (element is CppParameter || element is CppField) return true;
             if (string.IsNullOrEmpty(element.SourceFile)) return false;
             var sourceFile = _app.GetSourceFileFromPath(element.SourceFile);
             if (sourceFile.Kind == SourceKind.Clang || sourceFile.Kind == SourceKind.Darwin) return false; // Skip clang includes by default
@@ -528,13 +595,56 @@ public class GeneratorApp
         }
     }
 
+    class PommeFunctionRemover : ICSharpConverterPlugin
+    {
+        public void Register(CSharpConverter converter, CSharpConverterPipeline pipeline)
+        {
+            pipeline.Converting.Add(Impl);
+        }
+
+        private void Impl(CSharpConverter converter, CppElement element, CSharpElement context)
+        {
+            // Visit only functions defined in interface categories
+            if (element is not CppFunction cppFunction || cppFunction.Parent is not CppClass cppClass || !cppClass.IsObjCType || cppClass.ObjCCategoryTargetClass == null) return;
+
+            var cppTarget = cppClass.ObjCCategoryTargetClass!;
+
+            var otherFunctionWithSameName = cppTarget.Functions.FirstOrDefault(x => x.Name == cppFunction.Name);
+            if (otherFunctionWithSameName is null) return;
+
+            if (otherFunctionWithSameName.StorageQualifier != cppFunction.StorageQualifier || otherFunctionWithSameName.Flags != cppFunction.Flags) return;
+
+            Console.WriteLine($"Duplicated function {cppFunction}");
+
+            converter.Discard(cppFunction);
+        }
+    }
+
     class PommeTypedefConverter : DefaultTypedefConverter
     {
         protected override CppType GetElementType(CSharpConverter converter, CppTypedef cppTypedef, CSharpElement context)
         {
-            while (cppTypedef.ElementType is CppTypedef subTypeDef && subTypeDef.Name.StartsWith('_'))
+            var elementType = cppTypedef.ElementType;
+
+            if (elementType is CppPointerType pointerType)
             {
-                cppTypedef = subTypeDef;
+                elementType = pointerType.ElementType;
+                if (elementType is CppQualifiedType qualifiedType)
+                {
+                    elementType = qualifiedType.ElementType;
+                }
+                
+                if (elementType is CppClass cppClass && !cppClass.IsDefinition && (cppClass.Name.StartsWith("_") || PointedOpaqueTypeToRemove.Contains(cppClass.Name)))
+                {
+                    return CppPrimitiveType.IntPtr;
+                }
+            }
+            else
+            {
+                while (cppTypedef.ElementType is CppTypedef subTypeDef && subTypeDef.Name.StartsWith('_'))
+                {
+                    cppTypedef = subTypeDef;
+                }
             }
 
             return cppTypedef.ElementType;

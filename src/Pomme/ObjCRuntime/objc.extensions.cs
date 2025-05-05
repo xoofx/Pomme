@@ -31,15 +31,6 @@ public static unsafe partial class ObjCRuntime
         }
     }
 
-
-    public partial record struct ObjCObject<T>(nint Handle) : IObjCObject
-    {
-        public override string ToString()
-        {
-            return $"ObjCObject(0x{Handle:X16})";
-        }
-    }
-
     public partial record struct ObjCClass(nint Handle) : IObjCObject
     {
         public override string ToString()
