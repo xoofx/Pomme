@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Pomme.AppKit/Pomme.AppKit.csproj" />
+    <EmbeddedResource Include="Landscape.metal" LogicalName="Landscape.metal" />
+  </ItemGroup>
+</Project>

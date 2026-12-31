@@ -14,5 +14,5 @@ Separate interactive requirements from automated checks, and iOS feasibility fro
 
 ## Phases
 - [x] 1. Exercise Foundation, blocks, JavaScriptCore and Metal with real data.
-- [ ] 2. Build an interactive AppKit application with Metal rendering and native controls.
+- [x] 2. Build an interactive AppKit application with Metal rendering and native controls.
 - [ ] 3. Verify both runtimes, document results, readiness and iOS requirements.
