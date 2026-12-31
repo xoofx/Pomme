@@ -1,27 +1,35 @@
-# Pomme [![ci](https://github.com/xoofx/Pomme/actions/workflows/ci.yml/badge.svg)](https://github.com/xoofx/Pomme/actions/workflows/ci.yml) [![NuGet](https://img.shields.io/nuget/v/Pomme.svg)](https://www.nuget.org/packages/Pomme/)
+# Pomme [![ci](https://github.com/xoofx/Pomme/actions/workflows/ci.yml/badge.svg)](https://github.com/xoofx/Pomme/actions/workflows/ci.yml)
 
-<img align="right" width="160px" height="160px" src="https://raw.githubusercontent.com/xoofx/Pomme/main/img/Pomme.png">
+<img align="right" width="144" height="144" alt="Pomme" src="https://raw.githubusercontent.com/xoofx/Pomme/main/img/Pomme.png">
 
-This is a default project description.
+Pomme is an **experimental .NET 11 binding for macOS 26+ on Apple silicon**. It calls system frameworks directly from C#, without a Pomme native binary or an Apple workload. Bindings are generated from the macOS 26.5 SDK. You do not need Xcode to use the compiled libraries.
 
-## ✨ Features
+```csharp
+using Pomme;
 
-- TODO
+if (!OperatingSystem.IsMacOSVersionAtLeast(26)) return;
+using var pool = new AutoreleasePool();
+var fruit = Foundation.NSString.FromUtf8("Pomme 🍏"u8);
+Console.WriteLine(fruit.Length()); // 8 UTF-16 code units
+Console.WriteLine(fruit.ToString());
+```
 
-## 📖 User Guide
+## Choose a library
 
-For more details on how to use Pomme, please visit the [user guide](https://github.com/xoofx/Pomme/blob/main/doc/readme.md).
+| Project | Contains |
+| --- | --- |
+| `Pomme` | Objective-C runtime, Foundation, Core Foundation, Core Services and Security |
+| `Pomme.Metal` | Metal, Core Graphics, shader compilation and compute helpers |
+| `Pomme.AppKit` | AppKit, Quartz Core and related media frameworks |
+| `Pomme.Frameworks` | Additional frameworks including WebKit and JavaScriptCore |
+| `Pomme.Matter` | Matter, independently of the UI and graphics packages |
 
-## 🪪 License
+Reference the project you need from `src/`. The [minimal consumer](samples/HelloPomme) references only Pomme. The [Metal tests](src/Pomme.Tests/MetalTests.cs) compile Metal Shading Language source, dispatch a kernel, check the results and exercise shader diagnostics.
 
-This software is released under the [BSD-2-Clause license](https://opensource.org/licenses/BSD-2-Clause). 
+**These are low-level bindings, not a complete or memory-safe wrapper.** Value handles do not retain on copy. Invalid selectors, incorrect ownership and invalid native arguments can terminate your process. A generated declaration is not proof of runtime availability or ABI correctness. Intel, Swift-only APIs and general Objective-C exception translation are not supported.
 
-## 🤗 Author
+See the [user guide](doc/readme.md) for ownership, optional protocols, blocks, NativeAOT checks, SDK coverage and regeneration.
 
-Alexandre Mutel aka [xoofx](https://xoofx.github.io).
+## License
 
-
-## Notes
-
-- [The Objective-C Runtime in Practice](https://ko9.org/posts/runtime-intro/)
-- [Let's Build objc_msgSend](https://www.mikeash.com/pyblog/friday-qa-2012-11-16-lets-build-objc_msgsend.html)
+[BSD-2-Clause](license.txt) · Alexandre Mutel (xoofx)
