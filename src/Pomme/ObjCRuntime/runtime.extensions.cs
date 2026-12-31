@@ -36,7 +36,11 @@ public ref struct AutoreleasePool
     private nint _token;
 
     /// <summary>Push a pool on the current thread.</summary>
-    public AutoreleasePool() => _token = ObjCRuntime.objc_autoreleasePoolPush();
+    public AutoreleasePool()
+    {
+        ObjCRuntime.RequireSupportedPlatform();
+        _token = ObjCRuntime.objc_autoreleasePoolPush();
+    }
 
     /// <summary>Drain the pool on its creating thread, releasing autoreleased objects.</summary>
     public void Dispose()

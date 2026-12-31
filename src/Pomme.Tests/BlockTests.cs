@@ -4,14 +4,12 @@
 
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Pomme.Tests;
 
 // These tests use Apple's actual Blocks runtime and libdispatch, not a compiled test shim.
 [TestClass]
-[SupportedOSPlatform("macos")]
 public sealed unsafe class BlockTests
 {
     private const string SystemLibrary = "/usr/lib/libSystem.B.dylib";
@@ -19,10 +17,8 @@ public sealed unsafe class BlockTests
     [TestInitialize]
     public void RequireMacOS()
     {
-        if (!OperatingSystem.IsMacOS())
-        {
-            Assert.Inconclusive("Native Blocks tests require macOS.");
-        }
+        if (!OperatingSystem.IsMacOSVersionAtLeast(26) || RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
+            Assert.Inconclusive("Native Blocks tests require macOS 26 arm64.");
     }
 
     [TestMethod]
@@ -301,11 +297,6 @@ public sealed unsafe class BlockTests
     [TestMethod]
     public void GeneratedFoundationOperationOwnsCopiedBlock()
     {
-        if (!OperatingSystem.IsMacOSVersionAtLeast(26) || RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
-        {
-            Assert.Inconclusive("Generated Foundation bindings target macOS 26 arm64.");
-        }
-
         var calls = new StrongBox<int>();
         var (block, capture) = CreateTrackedBlock(calls);
         try

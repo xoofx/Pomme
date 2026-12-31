@@ -4,4 +4,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Pomme.CodeGen'">
+    <AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute">
+      <_Parameter1>macos26.0</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
 </Project>

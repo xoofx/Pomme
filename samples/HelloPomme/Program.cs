@@ -4,6 +4,7 @@
 
 using Pomme;
 
+if (!System.OperatingSystem.IsMacOSVersionAtLeast(26)) return 1;
 using var pool = new AutoreleasePool();
 var text = Foundation.NSString.FromUtf8("Pomme 🍏"u8);
 System.Console.WriteLine(text.ToString());

@@ -4,13 +4,12 @@
 
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
 
 namespace Pomme;
 
 /// <summary>Owns a native Objective-C block with signature <c>void (^)(void)</c>.</summary>
 /// <remarks>
-/// Use <see cref="WithHandle"/> for synchronous calls or APIs that copy escaping blocks.
+/// Use <see cref="WithHandle(Action{nint})"/> for synchronous calls or APIs that copy escaping blocks.
 /// Disposal releases only this owner's reference; native copies keep the callback alive until
 /// their final release. Always dispose deterministically, especially if the callback captures
 /// this owner: a native root cannot break such a reference cycle.
@@ -19,10 +18,9 @@ namespace Pomme;
 /// errors and broken lifetime invariants terminate the process rather than unwind into native code.
 /// Callbacks must be synchronous: async-void callbacks are unsupported, and exceptions after
 /// their first suspension cannot be intercepted.
-/// Only macOS arm64/x64 and non-collectible assemblies are supported; arbitrary signatures,
+/// Only macOS arm64 and non-collectible assemblies are supported; arbitrary signatures,
 /// Objective-C exception handling, and arm64e pointer authentication are not implemented.
 /// </remarks>
-[SupportedOSPlatform("macos")]
 public sealed unsafe partial class ObjCBlock : IDisposable
 {
     private const string SystemLibrary = "/usr/lib/libSystem.B.dylib";
@@ -33,11 +31,7 @@ public sealed unsafe partial class ObjCBlock : IDisposable
     public ObjCBlock(Action callback)
     {
         ArgumentNullException.ThrowIfNull(callback);
-        if (!OperatingSystem.IsMacOS() ||
-            RuntimeInformation.ProcessArchitecture is not (Architecture.Arm64 or Architecture.X64))
-        {
-            throw new PlatformNotSupportedException("Blocks require macOS arm64 or x64.");
-        }
+        ObjCRuntime.RequireSupportedPlatform();
 
         if (typeof(ObjCBlock).Assembly.IsCollectible)
         {

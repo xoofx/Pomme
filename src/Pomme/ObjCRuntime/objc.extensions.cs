@@ -29,10 +29,15 @@ public static unsafe partial class ObjCRuntime
         nint Handle { get; }
     }
 
-    internal static nint LoadLibrary(string path)
+    internal static void RequireSupportedPlatform()
     {
         if (!OperatingSystem.IsMacOSVersionAtLeast(26) || RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
             throw new PlatformNotSupportedException("These bindings target the macOS 26 arm64 ABI.");
+    }
+
+    internal static nint LoadLibrary(string path)
+    {
+        RequireSupportedPlatform();
         // Objective-C classes and cached function pointers must remain valid for the process lifetime.
         return NativeLibrary.Load(path);
     }
