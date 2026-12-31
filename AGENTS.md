@@ -5,7 +5,8 @@ Low-level macOS bindings for .NET 11. The first target is the public macOS 26.5 
 ## Orientation
 
 - `src/Pomme/`: runtime and Foundation. `src/Pomme.Metal/`, `src/Pomme.AppKit/`, `src/Pomme.Frameworks/` and `src/Pomme.Matter/` add separate packages. The runtime must not require Xcode or the generator.
-- `src/Pomme.CodeGen/`: command-line SDK importer using CppAst and CppAst.CodeGen. `src/generated/` is its output, not a place to fix bugs.
+- `src/Pomme.CodeGen/`: command-line SDK importer using CppAst and CppAst.CodeGen. `src/generated/` contains its managed and native output, not a place to fix bugs.
+- `src/native/`: the Objective-C exception boundary. Apple Clang builds it from source; the runtime package carries the dylib and NativeAOT archive.
 - `src/Pomme.Tests/`: MSTest integration and regression tests on macOS.
 - `readme.md` goes into the package. Keep it and `doc/readme.md` in sync with what works, not what the SDK declares.
 
@@ -17,6 +18,8 @@ dotnet build -c Release
 dotnet test -c Release
 dotnet pack -c Release --no-build
 sh ../eng/check-aot.sh
+sh ../eng/check-exceptions.sh
+sh ../eng/check-package.sh
 ```
 
 Run native tests on a Mac. Report the architecture, SDK version, skipped tests and unavailable hardware. A skipped GPU test is not a successful Metal run. Test changes to interop on CoreCLR and in a published NativeAOT consumer.
@@ -51,6 +54,7 @@ Run native tests on a Mac. Report the architecture, SDK version, skipped tests a
 ## API Design / Objective-C ABI
 
 - Prefer small, unmanaged, pointer-sized handles and explicit views for protocol and class conversions. Copying a handle does not retain it. Document who balances every retain, copy and allocation.
+- Never fall back to unprotected dispatch. Test intentional native failures in isolated processes, not the shared test host. Keep managed and native ABI changes in sync; version incompatible bridge exports.
 - Use the exact native prototype for each message and reverse call. Verify widths, alignment, offsets, aggregate returns and calling conventions on each supported architecture. Never guess a by-value type, vector or variadic signature.
 - Check nil behavior, optional selectors, errors and callback lifetimes (synchronous, copied, disposed and invoked from native threads). Never unwind managed exceptions through native frames. Isolate native exceptions before crossing into managed code.
 - Prefer overloads over optional parameters for binary compatibility. Mark stable APIs obsolete before removal. Keep ergonomic wrappers separate from raw bindings.

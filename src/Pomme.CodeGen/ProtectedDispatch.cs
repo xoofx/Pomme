@@ -15,6 +15,7 @@ internal sealed partial class GeneratorApp
     private readonly SortedDictionary<string, string> _nativeCalls = new(StringComparer.Ordinal);
     private readonly Dictionary<string, SortedDictionary<string, string>> _managedCalls = new();
     private readonly HashSet<string> _nativeRecords = [];
+    private readonly Dictionary<string, string[]> _prototypes = new(StringComparer.Ordinal);
     private readonly StringBuilder _records = new();
 
     private static readonly Dictionary<string, string> NativeScalars = new()
@@ -29,10 +30,15 @@ internal sealed partial class GeneratorApp
     {
         if (type.EndsWith('*')) return "void*";
         if (NativeScalars.ContainsKey(type)) return type;
-        if (_declarations.GetValueOrDefault(type) is CppEnum e) return Integer(e.IntegerType)!;
-        if (_declarations.GetValueOrDefault(type) is CppClass { ClassKind: CppClassKind.Struct }) return type;
-        // ObjC handles (including the local instancetype spelling) occupy one pointer.
-        return "nint";
+        if (type is "ObjCRuntime.ObjCObject" or "ObjCRuntime.ObjCClass" or "ObjCRuntime.ObjCProtocol" or "ObjCRuntime.ObjCSelector")
+            return "nint";
+        return _declarations.GetValueOrDefault(type) switch
+        {
+            CppEnum e => Integer(e.IntegerType)!,
+            CppClass { ClassKind: CppClassKind.Struct } => type,
+            CppClass { IsObjCType: true } => "nint",
+            _ => throw new InvalidOperationException($"Unknown native ABI type: {type}")
+        };
     }
 
     private static string Token(string type) => type == "void*" ? "ptr" : type.Replace('.', '_');
@@ -77,13 +83,19 @@ internal sealed partial class GeneratorApp
 
     private static string CallContainer(string partition) => partition.Replace(".", "") + "Dispatch";
 
-    private string Dispatch(string partition, string operation, string? target, List<string> signature, List<string> args)
+    private string Dispatch(string partition, string operation, string? target, List<string> signature, List<string> args, bool instanceResult)
     {
         var message = target == null;
         var result = signature[^1];
+        // instancetype is an object pointer even when its managed spelling is a local class name.
+        if (instanceResult) signature[^1] = "ObjCRuntime.ObjCObject";
         var canonical = signature.Select(Canonical).ToArray();
         var returnType = canonical[^1];
         var method = (message ? "msg_" : "call_") + string.Join("_", canonical.Select(Token));
+        // Reject symbol collisions even across different assemblies. A mismatched native
+        // prototype is memory corruption, not an ordinary managed overload resolution error.
+        if (!_prototypes.TryAdd(method, canonical) && !_prototypes[method].SequenceEqual(canonical))
+            throw new InvalidOperationException($"Conflicting native prototypes for {method}.");
         if (!_managedCalls.TryGetValue(partition, out var methods))
             _managedCalls.Add(partition, methods = new(StringComparer.Ordinal));
 
@@ -165,10 +177,9 @@ internal sealed partial class GeneratorApp
         return $$"""
             POMME_EXPORT PommeError *pomme_v1_{{method}}({{string.Join(", ", prototype)}})
             {
-                @try {
+                POMME_PROTECT(
                     {{call}}
-                    return NULL;
-                } POMME_CATCH
+                );
             }
             """;
     }

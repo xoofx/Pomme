@@ -19,7 +19,7 @@ namespace Pomme;
 /// Callbacks must be synchronous: async-void callbacks are unsupported, and exceptions after
 /// their first suspension cannot be intercepted.
 /// Only macOS arm64 and non-collectible assemblies are supported; arbitrary signatures,
-/// Objective-C exception handling, and arm64e pointer authentication are not implemented.
+/// raw native exceptions outside a protected call and arm64e pointer authentication are not supported.
 /// </remarks>
 public sealed unsafe partial class ObjCBlock : IDisposable
 {

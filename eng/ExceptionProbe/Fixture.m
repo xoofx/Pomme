@@ -14,11 +14,14 @@ static void fail(SEL selector)
                                  userInfo:nil];
 }
 
+extern void fixture_throw_foreign(void) __attribute__((noreturn));
+
 @interface PommeExceptionFixture : NSObject
 @end
 
 @implementation PommeExceptionFixture
 - (double)doubleValue { fail(_cmd); }
+- (int)intValue { fixture_throw_foreign(); }
 - (float)floatValue { fail(_cmd); }
 - (NSRect)rectValue { fail(_cmd); }
 - (NSOperatingSystemVersion)operatingSystemVersion { fail(_cmd); }

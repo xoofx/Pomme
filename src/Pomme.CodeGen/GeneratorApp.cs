@@ -277,7 +277,8 @@ internal sealed partial class GeneratorApp(CppCompilation compilation)
             "AppKit.NSImage" when owner?.Name == "NSUserNotification" => "ObjCRuntime.ObjCObject",
             var mapped => mapped
         };
-        var result = f.ReturnType is CppTypedef { Name: "instancetype" } && owner != null ? name : MapArgument(f.ReturnType);
+        var instanceResult = f.ReturnType is CppTypedef { Name: "instancetype" } && owner != null;
+        var result = instanceResult ? name : MapArgument(f.ReturnType);
         var types = f.Parameters.Select(p => MapArgument(p.Type)).ToArray();
         if (result == null || types.Any(t => t is null or "void"))
         {
@@ -336,7 +337,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation)
             _writer.WriteLine($"    new ObjCRuntime.NSObjectProtocol({args[0]}).RespondsToSelector(new({args[1]}));");
         }
         _writer.WriteLine($"public {modifier}{result} {CSharpHelper.EscapeName(managed)}({string.Join(", ", parameters)}) =>");
-        var call = Dispatch(Partition(Framework(f)!), f.Name, target, signature, args);
+        var call = Dispatch(Partition(Framework(f)!), f.Name, target, signature, args, instanceResult);
         _writer.WriteLine($"    {call};");
     }
 }

@@ -27,7 +27,8 @@ echo "Only run against a build with protected Objective-C dispatch. Each mode is
 # Do not leave core dumps behind after a failed containment test.
 ulimit -c 0
 xcrun --sdk macosx clang -target arm64-apple-macos26.0 -fobjc-exceptions -fno-objc-arc \
-    -Wall -Werror -O2 -dynamiclib eng/ExceptionProbe/Fixture.m -framework Foundation -o "$output/libPommeFixture.dylib"
+    -Wall -Werror -O2 -dynamiclib eng/ExceptionProbe/Fixture.m eng/ExceptionProbe/Foreign.cpp \
+    -lc++ -framework Foundation -o "$output/libPommeFixture.dylib"
 xcrun --sdk macosx clang -target arm64-apple-macos26.0 -fobjc-exceptions -fno-objc-arc \
     -Wall -Werror -O2 src/native/PommeException.m eng/exception-snapshot.m -framework Foundation -o "$output/snapshot"
 "$output/snapshot"

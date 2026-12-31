@@ -16,10 +16,32 @@ static int destroyed;
 - (void)dealloc { ++destroyed; [super dealloc]; }
 @end
 
+// Give the caller no remaining reference by the time diagnostics are read.
+@interface PommeCleanupException : NSException
+@end
+
+static int cleanupCount;
+@implementation PommeCleanupException
+- (void)dealloc
+{
+    ++cleanupCount;
+    [super dealloc];
+    @throw [NSException exceptionWithName:@"DuringCleanup" reason:@"cleanup" userInfo:nil];
+}
+@end
+
+static PommeError *raise_last_reference(void)
+{
+    POMME_PROTECT(
+        id exception = [[PommeCleanupException alloc] initWithName:@"First" reason:@"original" userInfo:nil];
+        @try { @throw exception; }
+        @finally { [exception release]; }
+    );
+}
+
 static PommeError *raise_object(id exception)
 {
-    @try { @throw exception; }
-    POMME_CATCH
+    POMME_PROTECT(@throw exception;);
 }
 
 int main(void)
@@ -33,6 +55,11 @@ int main(void)
         pomme_v1_free(error);
     }
     assert(destroyed == 1000);
+    @autoreleasepool {
+        PommeError *cleanup = raise_last_reference();
+        assert(cleanupCount == 1 && cleanup->name.length == 5 && cleanup->reason.length == 8);
+        pomme_v1_free(cleanup);
+    }
 
     PommeError *error;
     @autoreleasepool {

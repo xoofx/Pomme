@@ -98,6 +98,7 @@ internal static unsafe class Program
             const string name = "PommeFixtureException";
             Expect(name, "doubleValue", () => new NSNumber(fixture).DoubleValue());
             Expect(name, "floatValue", () => new NSNumber(fixture).FloatValue());
+            Expect("ForeignException", "intValue", () => new NSNumber(fixture).IntValue());
             // Four doubles use the FP registers; three NSInteger fields use indirect return.
             Expect(name, "rectValue", () => new NSValue(fixture).RectValue());
             Expect(name, "operatingSystemVersion", () => new NSProcessInfo(fixture).OperatingSystemVersion());

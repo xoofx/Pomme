@@ -7,7 +7,29 @@ Pomme targets plain `net11.0` with disabled runtime marshalling. Frameworks are 
 - **Raw objects are borrowed pointer values.** A zero handle is nil. A struct copy, protocol view or superclass view neither retains nor releases. Check a handle before use: nil is not a general substitute for a valid receiver, especially for aggregate returns.
 - Follow the native API's ownership rules. Normally, `alloc`, `new`, `copy` and `mutableCopy` transfer a reference. Use the result of `init`, which can replace the receiver. Balance ownership with `ObjCRuntime.objc_release`. Retain borrowed objects before escaping their owner's lifetime. Explicit ownership annotations in Apple's API take precedence.
 - Use `using var pool = new AutoreleasePool();` on each calling thread. Never copy a pool, dispose pools out of order or carry one across an `await`. `NSString.FromUtf8` copies the input and returns an autoreleased object, or nil for invalid UTF-8. `ToString` copies UTF-16 to a managed string, mapping nil to the empty string.
-- The raw layer does not schedule work on the main thread. Respect AppKit's main-thread contract. An NSError out pointer and a thrown NSException are different: no catch boundary for NSException is provided. Validate arguments and state **before** calling native code.
+- The raw layer does not schedule work on the main thread. Respect AppKit's main-thread contract. Validate arguments and state **before** calling native code.
+
+## Native exceptions
+
+Generated Objective-C messages and C function calls pass through the packaged native boundary. An ordinary failure reported through an `NSError**` remains an ordinary return value and out parameter. If a call raises an Objective-C exception instead, Pomme throws a managed `ObjCException` after the native catch has completed:
+
+```csharp
+try
+{
+    var character = text.CharacterAtIndex(index);
+    Console.WriteLine((char)character);
+}
+catch (ObjCException ex)
+{
+    Console.Error.WriteLine($"{ex.Operation} raised {ex.Name}: {ex.Reason}");
+    Console.Error.WriteLine(ex.NativeStackTrace);
+    throw;
+}
+```
+
+The diagnostic strings remain valid after the autorelease pool drains. `Operation` identifies the entry selector or C export, not necessarily the nested operation that failed. The native stack is optional. Do not rely on exact reason text or assume different implementations raise the same exception name.
+
+**Containment protects the managed stack, not native state.** Do not reuse a failed receiver or assume output buffers were untouched. Native code can abort, access invalid memory or raise on another thread outside the call. A managed exception must never leave a reverse callback; `ObjCBlock` records it, including a translated exception from a nested call. See [runtime design](runtime.md) for limits.
 
 ## Protocols, categories and callbacks
 
@@ -26,7 +48,7 @@ if (receiver.CanInvoke_DebugDescription())
 
 Check optional selectors with their generated `CanInvoke_` methods. Use `RespondsToSelector` and `ConformsToProtocol` for dynamic checks. A class can adopt multiple protocols. [FrameworkTests](../src/Pomme.Tests/FrameworkTests.cs) registers a native subclass with a managed `UnmanagedCallersOnly` implementation. Its native type encoding and function pointer signature must agree. Managed exceptions must never escape a native callback.
 
-`ObjCBlock` owns one copied native block for **void (^)(void)** only. Use `WithHandle` for the duration of a call; the receiver must copy the block if it escapes. Dispose the managed owner even if the native receiver took a copy. Inspect `Exception` after completion. Do not pass an async lambda. Creating a block allocates managed and native state; reusing one with a static delegate and explicit state avoids a closure per call. For Metal scheduling and completion, create a reusable `Metal.MTLCommandBufferHandler` and register it with `AddScheduledHandler` or `AddCompletedHandler` before committing. Its argument is a borrowed command buffer protocol view. Inspect the handler's `Exception` after completion. Other block signatures remain raw pointers; never pass a parameterless block where an argument is required.
+`ObjCBlock` owns one copied native block for **void (^)(void)** only. Use `WithHandle` for the duration of a call; the receiver must copy the block if it escapes. Dispose the managed owner even if the native receiver took a copy. Inspect `Exception` after completion. Do not pass an async lambda. Creating a block allocates managed and native state; reuse a previously constructed delegate to avoid a closure per call. For Metal scheduling and completion, create a reusable `Metal.MTLCommandBufferHandler` and register it with `AddScheduledHandler` or `AddCompletedHandler` before committing. Its argument is a borrowed command buffer protocol view. Inspect the handler's `Exception` after completion. Other block signatures remain raw pointers; never pass a parameterless block where an argument is required.
 
 ## Metal compute
 
@@ -66,15 +88,20 @@ Owned compute wrappers implement `IDisposable`. Dispose exactly once, not once p
 
 ## Build and verify
 
+Building from source requires Apple Clang and the macOS SDK (Command Line Tools or Xcode). NuGet includes `libPommeNative.dylib` for CoreCLR and links a static archive for `dotnet publish -r osx-arm64 -p:PublishAot=true`. No runtime compilation or fallback to raw dispatch occurs. Keep all Pomme packages at the same version. Direct project references copy the dylib; to statically link a source checkout, explicitly import [Pomme.targets](../src/native/Pomme.targets) as in [HelloPomme](../samples/HelloPomme/HelloPomme.csproj).
+
 From the repository root on Apple silicon:
 
 ```sh
 (cd src && dotnet build -c Release && dotnet test -c Release --no-build && dotnet pack -c Release --no-build)
 xcrun --sdk macosx clang -target arm64-apple-macos26.0 -fblocks -fsyntax-only eng/abi.m
 sh eng/check-aot.sh
+sh eng/check-exceptions.sh
+sh eng/check-package.sh
+sh eng/measure-dispatch.sh
 ```
 
-The ABI file is a compile-only reference, not a runtime dependency. The NativeAOT check executes a Foundation-only consumer and inspects its compiler map and strings for unrelated bindings. It is not a guarantee about every possible consumer. Tests measure **managed allocations on the calling thread after warm-up**, not native allocations, initial framework loading, block creation, exceptions or explicit string conversions. Metal integration tests require a GPU; an inconclusive test does not verify that path.
+The ABI file is a compile-only reference, not a runtime dependency. [Exception probes](../eng/ExceptionProbe/README.md) run intentionally failing operations in child processes. The package probe consumes local packages on both runtimes and checks that a missing bridge fails closed. The NativeAOT check executes a Foundation-only consumer and inspects its compiler map and strings for unrelated bindings. It is not a guarantee about every possible consumer. Tests measure **managed allocations on the calling thread after warm-up**, not native allocations, initial framework loading, block creation, exceptions or explicit string conversions. Metal integration tests require a GPU; an inconclusive test does not verify that path.
 
 ## Generation and coverage
 

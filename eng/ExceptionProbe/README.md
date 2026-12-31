@@ -24,7 +24,7 @@ requirements beyond an Apple-silicon Mac and no optional/skipped test cases.
 
 | Modes | Boundary exercised |
 | --- | --- |
-| `abi-returns` | Native throwing overrides and ordinary FP, homogeneous aggregate, indirect and nil returns |
+| `abi-returns` | Native throwing overrides, a foreign C++ throw and ordinary FP, homogeneous aggregate, indirect and nil returns |
 | `stack-arguments` | Aggregate and out pointer beyond the arm64 argument register limit |
 | `runtime-ownership` | Throwing overrides of retain, release and autorelease |
 | `character-index` | Native string bounds failures, scalar return, end/max index |
@@ -53,8 +53,8 @@ parameters, and allocation/retain/release/autorelease/pool lifetime paths.
 
 ## Limits
 
-The test-only Fixture.m provides throwing overrides. The runner also compiles
-a separate native test for snapshot lifetime, secondary exceptions, embedded NUL
+The test-only Fixture.m and Foreign.cpp provide throwing overrides. The runner also compiles
+a separate native test for snapshot lifetime, throwing accessors and dealloc, embedded NUL
 characters and non-NSException objects. No fixture is part of the packages.
 The probes exercise successful pool and allocation calls; they do not force
 failures from alloc or pool pop, or prove every generated ABI shape.

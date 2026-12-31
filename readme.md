@@ -2,7 +2,7 @@
 
 <img align="right" width="144" height="144" alt="Pomme" src="https://raw.githubusercontent.com/xoofx/Pomme/main/img/Pomme.png">
 
-Pomme is an **experimental .NET 11 binding for macOS 26+ on Apple silicon**. It calls system frameworks directly from C#, without a Pomme native binary or an Apple workload. Bindings are generated from the macOS 26.5 SDK. You do not need Xcode to use the compiled libraries.
+Pomme is an **experimental .NET 11 binding for macOS 26+ on Apple silicon**. It generates C# bindings from the macOS 26.5 SDK. A small Objective-C bridge catches native exceptions before they can unwind through .NET. The package supplies the bridge for both CoreCLR and NativeAOT. Using the compiled libraries does not require the Apple .NET workload or Xcode.
 
 ```csharp
 using Pomme;
@@ -26,7 +26,7 @@ Console.WriteLine(fruit.ToString());
 
 Reference the project you need from `src/`. The [minimal consumer](samples/HelloPomme) references only Pomme. The [Metal tests](src/Pomme.Tests/MetalTests.cs) compile Metal Shading Language source, dispatch a kernel, check the results and exercise shader diagnostics.
 
-**These are low-level bindings, not a complete or memory-safe wrapper.** Value handles do not retain on copy. Invalid selectors, incorrect ownership and invalid native arguments can terminate your process. A generated declaration is not proof of runtime availability or ABI correctness. Intel, Swift-only APIs and general Objective-C exception translation are not supported.
+**These are low-level bindings, not a complete or memory-safe wrapper.** Value handles do not retain on copy. Generated messages and C calls translate synchronous Objective-C exceptions to `Pomme.ObjCException`. Containment does not make a failed native operation safe to retry. Memory faults, native assertions and aborts can still terminate your process. A generated declaration is not proof of runtime availability or ABI correctness. Intel and Swift-only APIs are not supported.
 
 See the [user guide](doc/readme.md) for ownership, optional protocols, blocks, NativeAOT checks, SDK coverage and regeneration.
 

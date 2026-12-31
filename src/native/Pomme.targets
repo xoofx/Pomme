@@ -1,18 +1,21 @@
 <Project>
-  <!-- Imported transitively by NuGet. In-tree project-reference probes import this
-       explicitly because project references do not propagate buildTransitive. -->
-  <PropertyGroup Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' == 'osx-arm64'">
-    <_PommeStaticArchive>$(MSBuildThisFileDirectory)osx-arm64/libPommeNative.a</_PommeStaticArchive>
-    <_PommeStaticArchive Condition="Exists('$(MSBuildThisFileDirectory)PommeException.h')">$(MSBuildThisFileDirectory)../Pomme/obj/$(Configuration)/native/osx-arm64/libPommeNative.a</_PommeStaticArchive>
-  </PropertyGroup>
-  <ItemGroup Condition="'$(_PommeStaticArchive)' != ''">
-    <DirectPInvoke Include="libPommeNative.dylib" />
-    <NativeLibrary Include="$(_PommeStaticArchive)" />
-    <NativeFramework Include="Foundation" />
-    <ExtraLinkerArg Include="-dead_strip" />
-  </ItemGroup>
-  <Target Name="PommeStaticLink" AfterTargets="ComputeFilesToPublish" Condition="'$(_PommeStaticArchive)' != ''">
+  <!-- Wait for SDK RID inference. Imported transitively by NuGet, explicitly by
+       project-reference probes. Both paths use the same direct P/Invoke settings. -->
+  <Target Name="PommeStaticLink" BeforeTargets="ComputeIlcCompileInputs"
+          Condition="'$(PublishAot)' == 'true' and $([System.Text.RegularExpressions.Regex]::IsMatch('$(RuntimeIdentifier)', '^osx(\.[0-9.]+)?-arm64$'))">
+    <PropertyGroup>
+      <_PommeStaticArchive>$(MSBuildThisFileDirectory)osx-arm64/libPommeNative.a</_PommeStaticArchive>
+      <_PommeStaticArchive Condition="Exists('$(MSBuildThisFileDirectory)PommeException.h')">$(MSBuildThisFileDirectory)../Pomme/obj/$(Configuration)/native/osx-arm64/libPommeNative.a</_PommeStaticArchive>
+    </PropertyGroup>
     <Error Condition="!Exists('$(_PommeStaticArchive)')" Text="Missing Pomme exception bridge: $(_PommeStaticArchive)" />
+    <ItemGroup>
+      <DirectPInvoke Include="libPommeNative.dylib" />
+      <NativeLibrary Include="$(_PommeStaticArchive)" />
+      <NativeFramework Include="Foundation" />
+      <ExtraLinkerArg Include="-dead_strip" />
+    </ItemGroup>
+  </Target>
+  <Target Name="PommeRemoveDynamicBridge" AfterTargets="ComputeFilesToPublish" Condition="'$(_PommeStaticArchive)' != ''">
     <ItemGroup>
       <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)' == 'libPommeNative.dylib'" />
     </ItemGroup>

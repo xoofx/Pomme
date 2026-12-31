@@ -1,6 +1,6 @@
 ---
 title: Contain Objective-C exceptions in Pomme
-status: in-progress
+status: done
 created: 2026-12-31
 summary: Protect generated macOS calls on arm64 without steady-state managed allocations.
 ---
@@ -19,4 +19,4 @@ Missing protection must fail closed. No process-wide hooks or per-call runtime s
 - [x] 2. Generate protected arm64 message and C calls, guard runtime helpers and build native assets.
 - [x] 3. Package and test CoreCLR and static NativeAOT consumption and trimming.
 - [x] 4. Exercise isolated failures, ABI shapes, nested callbacks, concurrency and ownership.
-- [ ] 5. Measure allocations, latency and size; verify regeneration, CI, docs and full suite.
+- [x] 5. Measure allocations, latency and size; verify regeneration, CI, docs and full suite.

@@ -26,9 +26,23 @@ typedef struct {
     PommeString stack;
 } PommeError;
 
-PommeError *pomme_capture(id thrown);
+id pomme_hold(id thrown);
+PommeError *pomme_capture_and_release(id owned);
+extern PommeError pomme_foreign;
 POMME_EXPORT void pomme_v1_free(PommeError *error);
 
 // The status pointer is per invocation. A nested native-to-managed-to-native call
 // cannot overwrite an outer error, and the success path needs neither TLS nor a pool.
-#define POMME_CATCH @catch (id thrown) { return pomme_capture(thrown); }
+// Keep the exception alive past objc_end_catch. If its last release ran there,
+// a throwing dealloc could terminate inside libc++abi before another catch ran.
+#define POMME_PROTECT(...)                              \
+    id owned = nil;                                     \
+    @try {                                              \
+        __VA_ARGS__                                     \
+        return NULL;                                    \
+    } @catch (id thrown) {                              \
+        owned = pomme_hold(thrown);                     \
+    } @catch (...) {                                    \
+        return &pomme_foreign;                          \
+    }                                                   \
+    return pomme_capture_and_release(owned)
