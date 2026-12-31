@@ -8,6 +8,8 @@ public static unsafe partial class ObjCRuntime
 {
     internal const string ObjCRuntimeLibraryName = "/usr/lib/libobjc.A.dylib";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(ObjCRuntimeLibraryName); }
+    private static class Cache_NewInstance { internal static nint Value; }
+    internal static nint NewInstance(ObjCClass type) => PommeDispatch.msg_nint_nint_nint(type.Handle, Selector(ref Cache_NewInstance.Value, Native.Library, "new"u8));
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 8)]
     public partial struct objc_object
     {

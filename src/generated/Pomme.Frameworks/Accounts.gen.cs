@@ -21,14 +21,14 @@ public static unsafe partial class Accounts
         public static implicit operator ObjCRuntime.ObjCObject(ACAccount value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ACAccount"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ACAccount Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ACAccount Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ACAccount New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ACAccount New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithAccountType { internal static nint Value; }
         public ACAccount InitWithAccountType(Accounts.ACAccountType type) =>
             new ACAccount(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAccountType.Value, Native.Library, "initWithAccountType:"u8), type.Handle));
@@ -73,14 +73,14 @@ public static unsafe partial class Accounts
         public static implicit operator ObjCRuntime.ObjCObject(ACAccountType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ACAccountType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ACAccountType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ACAccountType Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ACAccountType New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ACAccountType New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AccountTypeDescription { internal static nint Value; }
         public Foundation.NSString AccountTypeDescription() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccountTypeDescription.Value, Native.Library, "accountTypeDescription"u8)));
@@ -104,14 +104,14 @@ public static unsafe partial class Accounts
         public static implicit operator ObjCRuntime.ObjCObject(ACAccountCredential value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ACAccountCredential"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ACAccountCredential Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ACAccountCredential Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ACAccountCredential New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ACAccountCredential New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithOAuthTokenTokenSecret { internal static nint Value; }
         public ACAccountCredential InitWithOAuthTokenTokenSecret(Foundation.NSString token, Foundation.NSString secret) =>
             new ACAccountCredential(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithOAuthTokenTokenSecret.Value, Native.Library, "initWithOAuthToken:tokenSecret:"u8), token.Handle, secret.Handle));
@@ -138,14 +138,14 @@ public static unsafe partial class Accounts
         public static implicit operator ObjCRuntime.ObjCObject(ACAccountStore value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ACAccountStore"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ACAccountStore Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ACAccountStore Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ACAccountStore New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ACAccountStore New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AccountWithIdentifier { internal static nint Value; }
         public Accounts.ACAccount AccountWithIdentifier(Foundation.NSString identifier) =>
             new Accounts.ACAccount(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccountWithIdentifier.Value, Native.Library, "accountWithIdentifier:"u8), identifier.Handle));

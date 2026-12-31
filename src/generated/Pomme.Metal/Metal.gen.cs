@@ -796,14 +796,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLTextureDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLTextureDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLTextureDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLTextureDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLTextureDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLTextureDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Texture2DDescriptorWithPixelFormatWidthHeightMipmapped { internal static nint Value; }
         public static Metal.MTLTextureDescriptor Texture2DDescriptorWithPixelFormatWidthHeightMipmapped(Metal.MTLPixelFormat pixelFormat, nuint width, nuint height, bool mipmapped) =>
@@ -985,14 +985,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLTensorExtents value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLTensorExtents"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLTensorExtents Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLTensorExtents Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLTensorExtents New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLTensorExtents New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithRankValues { internal static nint Value; }
         public MTLTensorExtents InitWithRankValues(nuint rank, nint* values) =>
             new MTLTensorExtents(PommeMetalDispatch.msg_nint_nint_nuint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRankValues.Value, Native.Library, "initWithRank:values:"u8), rank, values));
@@ -1016,14 +1016,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLTensorDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLTensorDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLTensorDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLTensorDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLTensorDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLTensorDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Dimensions { internal static nint Value; }
         public Metal.MTLTensorExtents Dimensions() =>
@@ -1107,14 +1107,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLSharedTextureHandle value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLSharedTextureHandle"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLSharedTextureHandle Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLSharedTextureHandle Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLSharedTextureHandle New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLSharedTextureHandle New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Device { internal static nint Value; }
         public Metal.MTLDeviceProtocol Device() =>
@@ -1136,14 +1136,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLTextureViewDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLTextureViewDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLTextureViewDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLTextureViewDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLTextureViewDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLTextureViewDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_PixelFormat { internal static nint Value; }
         public Metal.MTLPixelFormat PixelFormat() =>
@@ -1234,14 +1234,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLType Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLType New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLType New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DataType { internal static nint Value; }
         public Metal.MTLDataType DataType() =>
             (Metal.MTLDataType)PommeMetalDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_DataType.Value, Native.Library, "dataType"u8));
@@ -1259,14 +1259,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLStructMember value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLStructMember"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLStructMember Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLStructMember Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLStructMember New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLStructMember New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_StructType { internal static nint Value; }
         public Metal.MTLStructType StructType() =>
             new Metal.MTLStructType(PommeMetalDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StructType.Value, Native.Library, "structType"u8)));
@@ -1308,13 +1308,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLStructType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLStructType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLStructType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLStructType Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLStructType New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLStructType New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLType AsMTLType => new(Handle);
         private static class Cache_MemberByName { internal static nint Value; }
         public Metal.MTLStructMember MemberByName(Foundation.NSString name) =>
@@ -1336,13 +1337,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLArrayType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLArrayType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLArrayType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLArrayType Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLArrayType New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLArrayType New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLType AsMTLType => new(Handle);
         private static class Cache_ElementStructType { internal static nint Value; }
         public Metal.MTLStructType ElementStructType() =>
@@ -1385,13 +1387,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLTextureReferenceType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLTextureReferenceType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLTextureReferenceType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLTextureReferenceType Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLTextureReferenceType New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLTextureReferenceType New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLType AsMTLType => new(Handle);
         private static class Cache_TextureDataType { internal static nint Value; }
         public Metal.MTLDataType TextureDataType() =>
@@ -1419,13 +1422,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLPointerType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLPointerType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLPointerType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLPointerType Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLPointerType New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLPointerType New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLType AsMTLType => new(Handle);
         private static class Cache_ElementStructType { internal static nint Value; }
         public Metal.MTLStructType ElementStructType() =>
@@ -1462,13 +1466,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLTensorReferenceType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLTensorReferenceType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLTensorReferenceType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLTensorReferenceType Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLTensorReferenceType New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLTensorReferenceType New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLType AsMTLType => new(Handle);
         private static class Cache_TensorDataType { internal static nint Value; }
         public Metal.MTLTensorDataType TensorDataType() =>
@@ -1496,14 +1501,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLArgument value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLArgument"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLArgument Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLArgument Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLArgument New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLArgument New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             new Foundation.NSString(PommeMetalDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
@@ -1722,14 +1727,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLFunctionConstantValues value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLFunctionConstantValues"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLFunctionConstantValues Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLFunctionConstantValues Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLFunctionConstantValues New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLFunctionConstantValues New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SetConstantValueTypeAtIndex { internal static nint Value; }
         public void SetConstantValueTypeAtIndex(void* value, Metal.MTLDataType type, nuint index) =>
@@ -1757,14 +1762,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLFunctionDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLFunctionDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLFunctionDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLFunctionDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLFunctionDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLFunctionDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_FunctionDescriptor { internal static nint Value; }
         public static Metal.MTLFunctionDescriptor FunctionDescriptor() =>
@@ -1858,13 +1863,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLIntersectionFunctionDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLIntersectionFunctionDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLIntersectionFunctionDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLIntersectionFunctionDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLIntersectionFunctionDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLIntersectionFunctionDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLFunctionDescriptor AsMTLFunctionDescriptor => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
@@ -1881,14 +1887,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRenderPipelineReflection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRenderPipelineReflection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRenderPipelineReflection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRenderPipelineReflection Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRenderPipelineReflection New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLRenderPipelineReflection New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_VertexBindings { internal static nint Value; }
         public Foundation.NSArray VertexBindings() =>
             new Foundation.NSArray(PommeMetalDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VertexBindings.Value, Native.Library, "vertexBindings"u8)));
@@ -1927,14 +1933,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLComputePipelineReflection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLComputePipelineReflection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLComputePipelineReflection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLComputePipelineReflection Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLComputePipelineReflection New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLComputePipelineReflection New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Bindings { internal static nint Value; }
         public Foundation.NSArray Bindings() =>
             new Foundation.NSArray(PommeMetalDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Bindings.Value, Native.Library, "bindings"u8)));
@@ -2206,14 +2212,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLVertexAttribute value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLVertexAttribute"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLVertexAttribute Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLVertexAttribute Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLVertexAttribute New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLVertexAttribute New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             new Foundation.NSString(PommeMetalDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
@@ -2246,14 +2252,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLAttribute value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLAttribute"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLAttribute Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLAttribute Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLAttribute New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLAttribute New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             new Foundation.NSString(PommeMetalDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
@@ -2286,14 +2292,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLFunctionConstant value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLFunctionConstant"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLFunctionConstant Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLFunctionConstant Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLFunctionConstant New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLFunctionConstant New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             new Foundation.NSString(PommeMetalDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
@@ -2473,14 +2479,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLCompileOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLCompileOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLCompileOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLCompileOptions Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLCompileOptions New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLCompileOptions New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_PreprocessorMacros { internal static nint Value; }
         public Foundation.NSDictionary PreprocessorMacros() =>
@@ -2586,14 +2592,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLFunctionReflection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLFunctionReflection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLFunctionReflection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLFunctionReflection Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLFunctionReflection New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLFunctionReflection New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Bindings { internal static nint Value; }
         public Foundation.NSArray Bindings() =>
             new Foundation.NSArray(PommeMetalDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Bindings.Value, Native.Library, "bindings"u8)));
@@ -2680,14 +2686,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLCounterSampleBufferDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLCounterSampleBufferDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLCounterSampleBufferDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLCounterSampleBufferDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLCounterSampleBufferDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLCounterSampleBufferDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_CounterSet { internal static nint Value; }
         public Metal.MTLCounterSetProtocol CounterSet() =>
@@ -2862,14 +2868,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4CompilerDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4CompilerDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4CompilerDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4CompilerDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4CompilerDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4CompilerDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
@@ -2918,14 +2924,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4CompilerTaskOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4CompilerTaskOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4CompilerTaskOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4CompilerTaskOptions Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4CompilerTaskOptions New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4CompilerTaskOptions New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_LookupArchives { internal static nint Value; }
         public Foundation.NSArray LookupArchives() =>
@@ -3032,14 +3038,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4LibraryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4LibraryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4LibraryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4LibraryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4LibraryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4LibraryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Source { internal static nint Value; }
         public Foundation.NSString Source() =>
@@ -3073,13 +3079,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4ComputePipelineDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4ComputePipelineDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4ComputePipelineDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4ComputePipelineDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4ComputePipelineDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4ComputePipelineDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4PipelineDescriptor AsMTL4PipelineDescriptor => new(Handle);
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
@@ -3140,14 +3147,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4PipelineDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4PipelineDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4PipelineDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4PipelineDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4PipelineDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4PipelineDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
@@ -3175,14 +3182,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4PipelineOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4PipelineOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4PipelineOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4PipelineOptions Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4PipelineOptions New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4PipelineOptions New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ShaderValidation { internal static nint Value; }
         public Metal.MTLShaderValidation ShaderValidation() =>
@@ -3210,14 +3217,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4FunctionDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4FunctionDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4FunctionDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4FunctionDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4FunctionDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4FunctionDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct MTL4StaticLinkingDescriptor(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MTL4StaticLinkingDescriptor>
@@ -3233,14 +3240,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4StaticLinkingDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4StaticLinkingDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4StaticLinkingDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4StaticLinkingDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4StaticLinkingDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4StaticLinkingDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_FunctionDescriptors { internal static nint Value; }
         public Foundation.NSArray FunctionDescriptors() =>
@@ -3274,14 +3281,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4PipelineStageDynamicLinkingDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4PipelineStageDynamicLinkingDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4PipelineStageDynamicLinkingDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4PipelineStageDynamicLinkingDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4PipelineStageDynamicLinkingDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4PipelineStageDynamicLinkingDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_MaxCallStackDepth { internal static nint Value; }
         public nuint MaxCallStackDepth() =>
@@ -3315,14 +3322,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLArchitecture value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLArchitecture"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLArchitecture Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLArchitecture Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLArchitecture New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLArchitecture New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -3359,14 +3366,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLLogStateDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLLogStateDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLLogStateDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLLogStateDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLLogStateDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLLogStateDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Level { internal static nint Value; }
         public Metal.MTLLogLevel Level() =>
@@ -3442,14 +3449,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLCommandQueueDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLCommandQueueDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLCommandQueueDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLCommandQueueDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLCommandQueueDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLCommandQueueDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_MaxCommandBufferCount { internal static nint Value; }
         public nuint MaxCommandBufferCount() =>
@@ -3483,14 +3490,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLHeapDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLHeapDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLHeapDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLHeapDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLHeapDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLHeapDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Size { internal static nint Value; }
         public nuint Size() =>
@@ -3578,14 +3585,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLDepthStencilDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLDepthStencilDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLDepthStencilDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLDepthStencilDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLDepthStencilDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLDepthStencilDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DepthCompareFunction { internal static nint Value; }
         public Metal.MTLCompareFunction DepthCompareFunction() =>
@@ -3631,14 +3638,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLStencilDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLStencilDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLStencilDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLStencilDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLStencilDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLStencilDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_StencilCompareFunction { internal static nint Value; }
         public Metal.MTLCompareFunction StencilCompareFunction() =>
@@ -3714,14 +3721,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLSamplerDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLSamplerDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLSamplerDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLSamplerDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLSamplerDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLSamplerDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_MinFilter { internal static nint Value; }
         public Metal.MTLSamplerMinMagFilter MinFilter() =>
@@ -3839,14 +3846,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLStitchedLibraryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLStitchedLibraryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLStitchedLibraryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLStitchedLibraryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLStitchedLibraryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLStitchedLibraryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_FunctionGraphs { internal static nint Value; }
         public Foundation.NSArray FunctionGraphs() =>
@@ -3886,14 +3893,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLFunctionStitchingGraph value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLFunctionStitchingGraph"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLFunctionStitchingGraph Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLFunctionStitchingGraph Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLFunctionStitchingGraph New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLFunctionStitchingGraph New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithFunctionNameNodesOutputNodeAttributes { internal static nint Value; }
         public MTLFunctionStitchingGraph InitWithFunctionNameNodesOutputNodeAttributes(Foundation.NSString functionName, Foundation.NSArray nodes, Metal.MTLFunctionStitchingFunctionNode outputNode, Foundation.NSArray attributes) =>
@@ -3936,14 +3943,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLFunctionStitchingFunctionNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLFunctionStitchingFunctionNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLFunctionStitchingFunctionNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLFunctionStitchingFunctionNode Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLFunctionStitchingFunctionNode New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLFunctionStitchingFunctionNode New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLFunctionStitchingNodeProtocol AsMTLFunctionStitchingNodeProtocol => new(Handle);
         private static class Cache_InitWithNameArgumentsControlDependencies { internal static nint Value; }
         public MTLFunctionStitchingFunctionNode InitWithNameArgumentsControlDependencies(Foundation.NSString name, Foundation.NSArray arguments, Foundation.NSArray controlDependencies) =>
@@ -4011,14 +4018,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLComputePipelineDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLComputePipelineDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLComputePipelineDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLComputePipelineDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLComputePipelineDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLComputePipelineDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
@@ -4124,14 +4131,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLStageInputOutputDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLStageInputOutputDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLStageInputOutputDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLStageInputOutputDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLStageInputOutputDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLStageInputOutputDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_StageInputOutputDescriptor { internal static nint Value; }
         public static Metal.MTLStageInputOutputDescriptor StageInputOutputDescriptor() =>
@@ -4171,14 +4178,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLBufferLayoutDescriptorArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLBufferLayoutDescriptorArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLBufferLayoutDescriptorArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLBufferLayoutDescriptorArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLBufferLayoutDescriptorArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLBufferLayoutDescriptorArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Metal.MTLBufferLayoutDescriptor ObjectAtIndexedSubscript(nuint index) =>
             new Metal.MTLBufferLayoutDescriptor(PommeMetalDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), index));
@@ -4199,14 +4206,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLBufferLayoutDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLBufferLayoutDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLBufferLayoutDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLBufferLayoutDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLBufferLayoutDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLBufferLayoutDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Stride { internal static nint Value; }
         public nuint Stride() =>
@@ -4240,14 +4247,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLAttributeDescriptorArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLAttributeDescriptorArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLAttributeDescriptorArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLAttributeDescriptorArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLAttributeDescriptorArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLAttributeDescriptorArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Metal.MTLAttributeDescriptor ObjectAtIndexedSubscript(nuint index) =>
             new Metal.MTLAttributeDescriptor(PommeMetalDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), index));
@@ -4268,14 +4275,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLAttributeDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLAttributeDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLAttributeDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLAttributeDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLAttributeDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLAttributeDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Format { internal static nint Value; }
         public Metal.MTLAttributeFormat Format() =>
@@ -4309,14 +4316,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLPipelineBufferDescriptorArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLPipelineBufferDescriptorArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLPipelineBufferDescriptorArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLPipelineBufferDescriptorArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLPipelineBufferDescriptorArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLPipelineBufferDescriptorArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Metal.MTLPipelineBufferDescriptor ObjectAtIndexedSubscript(nuint bufferIndex) =>
             new Metal.MTLPipelineBufferDescriptor(PommeMetalDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), bufferIndex));
@@ -4337,14 +4344,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLPipelineBufferDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLPipelineBufferDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLPipelineBufferDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLPipelineBufferDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLPipelineBufferDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLPipelineBufferDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Mutability { internal static nint Value; }
         public Metal.MTLMutability Mutability() =>
@@ -4366,14 +4373,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLLinkedFunctions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLLinkedFunctions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLLinkedFunctions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLLinkedFunctions Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLLinkedFunctions New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLLinkedFunctions New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_LinkedFunctions { internal static nint Value; }
         public static Metal.MTLLinkedFunctions LinkedFunctions() =>
@@ -4416,14 +4423,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRenderPipelineDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRenderPipelineDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRenderPipelineDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRenderPipelineDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRenderPipelineDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLRenderPipelineDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
@@ -4637,14 +4644,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLVertexDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLVertexDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLVertexDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLVertexDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLVertexDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLVertexDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_VertexDescriptor { internal static nint Value; }
         public static Metal.MTLVertexDescriptor VertexDescriptor() =>
@@ -4672,14 +4679,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLVertexBufferLayoutDescriptorArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLVertexBufferLayoutDescriptorArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLVertexBufferLayoutDescriptorArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLVertexBufferLayoutDescriptorArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLVertexBufferLayoutDescriptorArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLVertexBufferLayoutDescriptorArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Metal.MTLVertexBufferLayoutDescriptor ObjectAtIndexedSubscript(nuint index) =>
             new Metal.MTLVertexBufferLayoutDescriptor(PommeMetalDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), index));
@@ -4700,14 +4707,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLVertexBufferLayoutDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLVertexBufferLayoutDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLVertexBufferLayoutDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLVertexBufferLayoutDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLVertexBufferLayoutDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLVertexBufferLayoutDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Stride { internal static nint Value; }
         public nuint Stride() =>
@@ -4741,14 +4748,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLVertexAttributeDescriptorArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLVertexAttributeDescriptorArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLVertexAttributeDescriptorArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLVertexAttributeDescriptorArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLVertexAttributeDescriptorArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLVertexAttributeDescriptorArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Metal.MTLVertexAttributeDescriptor ObjectAtIndexedSubscript(nuint index) =>
             new Metal.MTLVertexAttributeDescriptor(PommeMetalDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), index));
@@ -4769,14 +4776,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLVertexAttributeDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLVertexAttributeDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLVertexAttributeDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLVertexAttributeDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLVertexAttributeDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLVertexAttributeDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Format { internal static nint Value; }
         public Metal.MTLVertexFormat Format() =>
@@ -4810,14 +4817,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRenderPipelineColorAttachmentDescriptorArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRenderPipelineColorAttachmentDescriptorArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRenderPipelineColorAttachmentDescriptorArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRenderPipelineColorAttachmentDescriptorArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRenderPipelineColorAttachmentDescriptorArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLRenderPipelineColorAttachmentDescriptorArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Metal.MTLRenderPipelineColorAttachmentDescriptor ObjectAtIndexedSubscript(nuint attachmentIndex) =>
             new Metal.MTLRenderPipelineColorAttachmentDescriptor(PommeMetalDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), attachmentIndex));
@@ -4838,14 +4845,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRenderPipelineColorAttachmentDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRenderPipelineColorAttachmentDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRenderPipelineColorAttachmentDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRenderPipelineColorAttachmentDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRenderPipelineColorAttachmentDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLRenderPipelineColorAttachmentDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_PixelFormat { internal static nint Value; }
         public Metal.MTLPixelFormat PixelFormat() =>
@@ -4915,14 +4922,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLTileRenderPipelineDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLTileRenderPipelineDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLTileRenderPipelineDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLTileRenderPipelineDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLTileRenderPipelineDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLTileRenderPipelineDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
@@ -5019,14 +5026,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLTileRenderPipelineColorAttachmentDescriptorArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLTileRenderPipelineColorAttachmentDescriptorArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLTileRenderPipelineColorAttachmentDescriptorArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLTileRenderPipelineColorAttachmentDescriptorArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLTileRenderPipelineColorAttachmentDescriptorArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLTileRenderPipelineColorAttachmentDescriptorArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Metal.MTLTileRenderPipelineColorAttachmentDescriptor ObjectAtIndexedSubscript(nuint attachmentIndex) =>
             new Metal.MTLTileRenderPipelineColorAttachmentDescriptor(PommeMetalDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), attachmentIndex));
@@ -5047,14 +5054,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLTileRenderPipelineColorAttachmentDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLTileRenderPipelineColorAttachmentDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLTileRenderPipelineColorAttachmentDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLTileRenderPipelineColorAttachmentDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLTileRenderPipelineColorAttachmentDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLTileRenderPipelineColorAttachmentDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_PixelFormat { internal static nint Value; }
         public Metal.MTLPixelFormat PixelFormat() =>
@@ -5076,14 +5083,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLMeshRenderPipelineDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLMeshRenderPipelineDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLMeshRenderPipelineDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLMeshRenderPipelineDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLMeshRenderPipelineDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLMeshRenderPipelineDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
@@ -5288,14 +5295,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLArgumentDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLArgumentDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLArgumentDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLArgumentDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLArgumentDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLArgumentDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ArgumentDescriptor { internal static nint Value; }
         public static Metal.MTLArgumentDescriptor ArgumentDescriptor() =>
@@ -5395,14 +5402,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRasterizationRateMapDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRasterizationRateMapDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRasterizationRateMapDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRasterizationRateMapDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRasterizationRateMapDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLRasterizationRateMapDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_RasterizationRateMapDescriptorWithScreenSize { internal static nint Value; }
         public static Metal.MTLRasterizationRateMapDescriptor RasterizationRateMapDescriptorWithScreenSize(Metal.MTLSize screenSize) =>
@@ -5451,9 +5458,10 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRasterizationRateLayerDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRasterizationRateLayerDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRasterizationRateLayerDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithSampleCount { internal static nint Value; }
         public MTLRasterizationRateLayerDescriptor InitWithSampleCount(Metal.MTLSize sampleCount) =>
@@ -5496,14 +5504,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRasterizationRateSampleArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRasterizationRateSampleArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRasterizationRateSampleArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRasterizationRateSampleArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRasterizationRateSampleArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLRasterizationRateSampleArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Foundation.NSNumber ObjectAtIndexedSubscript(nuint index) =>
             new Foundation.NSNumber(PommeMetalDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), index));
@@ -5524,14 +5532,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRasterizationRateLayerArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRasterizationRateLayerArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRasterizationRateLayerArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRasterizationRateLayerArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRasterizationRateLayerArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLRasterizationRateLayerArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Metal.MTLRasterizationRateLayerDescriptor ObjectAtIndexedSubscript(nuint layerIndex) =>
             new Metal.MTLRasterizationRateLayerDescriptor(PommeMetalDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), layerIndex));
@@ -5582,14 +5590,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLIndirectCommandBufferDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLIndirectCommandBufferDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLIndirectCommandBufferDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLIndirectCommandBufferDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLIndirectCommandBufferDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLIndirectCommandBufferDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_CommandTypes { internal static nint Value; }
         public Metal.MTLIndirectCommandType CommandTypes() =>
@@ -5773,14 +5781,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLSharedEventHandle value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLSharedEventHandle"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLSharedEventHandle Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLSharedEventHandle Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLSharedEventHandle New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLSharedEventHandle New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
@@ -5850,14 +5858,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLIOCommandQueueDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLIOCommandQueueDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLIOCommandQueueDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLIOCommandQueueDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLIOCommandQueueDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLIOCommandQueueDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_MaxCommandBufferCount { internal static nint Value; }
         public nuint MaxCommandBufferCount() =>
@@ -5939,14 +5947,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLBinaryArchiveDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLBinaryArchiveDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLBinaryArchiveDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLBinaryArchiveDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLBinaryArchiveDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLBinaryArchiveDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
@@ -5975,14 +5983,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLAccelerationStructureDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLAccelerationStructureDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLAccelerationStructureDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLAccelerationStructureDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLAccelerationStructureDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLAccelerationStructureDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Usage { internal static nint Value; }
         public Metal.MTLAccelerationStructureUsage Usage() =>
@@ -6082,14 +6090,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLResidencySetDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLResidencySetDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLResidencySetDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLResidencySetDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLResidencySetDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLResidencySetDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
@@ -6171,14 +6179,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4CommandAllocatorDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4CommandAllocatorDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4CommandAllocatorDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4CommandAllocatorDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4CommandAllocatorDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4CommandAllocatorDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
@@ -6263,14 +6271,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4CommandQueueDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4CommandQueueDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4CommandQueueDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4CommandQueueDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4CommandQueueDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4CommandQueueDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
@@ -6397,14 +6405,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4ArgumentTableDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4ArgumentTableDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4ArgumentTableDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4ArgumentTableDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4ArgumentTableDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4ArgumentTableDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_MaxBufferBindCount { internal static nint Value; }
         public nuint MaxBufferBindCount() =>
@@ -6480,14 +6488,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLResourceViewPoolDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLResourceViewPoolDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLResourceViewPoolDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLResourceViewPoolDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLResourceViewPoolDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLResourceViewPoolDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ResourceViewCount { internal static nint Value; }
         public nuint ResourceViewCount() =>
@@ -6515,14 +6523,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4PipelineDataSetSerializerDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4PipelineDataSetSerializerDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4PipelineDataSetSerializerDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4PipelineDataSetSerializerDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4PipelineDataSetSerializerDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4PipelineDataSetSerializerDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Configuration { internal static nint Value; }
         public Metal.MTL4PipelineDataSetSerializerConfiguration Configuration() =>
@@ -6577,14 +6585,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4CounterHeapDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4CounterHeapDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4CounterHeapDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4CounterHeapDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4CounterHeapDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4CounterHeapDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Type { internal static nint Value; }
         public Metal.MTL4CounterHeapType Type() =>
@@ -6612,14 +6620,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4RenderPipelineDynamicLinkingDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4RenderPipelineDynamicLinkingDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4RenderPipelineDynamicLinkingDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4RenderPipelineDynamicLinkingDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4RenderPipelineDynamicLinkingDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4RenderPipelineDynamicLinkingDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_VertexLinkingDescriptor { internal static nint Value; }
         public Metal.MTL4PipelineStageDynamicLinkingDescriptor VertexLinkingDescriptor() =>
@@ -6650,14 +6658,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4BinaryFunctionDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4BinaryFunctionDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4BinaryFunctionDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4BinaryFunctionDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4BinaryFunctionDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4BinaryFunctionDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -6691,13 +6699,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4MachineLearningPipelineDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4MachineLearningPipelineDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4MachineLearningPipelineDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4MachineLearningPipelineDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4MachineLearningPipelineDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4MachineLearningPipelineDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4PipelineDescriptor AsMTL4PipelineDescriptor => new(Handle);
         private static class Cache_SetInputDimensionsAtBufferIndex { internal static nint Value; }
         public void SetInputDimensionsAtBufferIndex(Metal.MTLTensorExtents dimensions, nint bufferIndex) =>
@@ -6742,14 +6751,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLResourceStatePassSampleBufferAttachmentDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLResourceStatePassSampleBufferAttachmentDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLResourceStatePassSampleBufferAttachmentDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLResourceStatePassSampleBufferAttachmentDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLResourceStatePassSampleBufferAttachmentDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLResourceStatePassSampleBufferAttachmentDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SampleBuffer { internal static nint Value; }
         public Metal.MTLCounterSampleBufferProtocol SampleBuffer() =>
@@ -6783,14 +6792,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLResourceStatePassSampleBufferAttachmentDescriptorArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLResourceStatePassSampleBufferAttachmentDescriptorArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLResourceStatePassSampleBufferAttachmentDescriptorArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLResourceStatePassSampleBufferAttachmentDescriptorArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLResourceStatePassSampleBufferAttachmentDescriptorArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLResourceStatePassSampleBufferAttachmentDescriptorArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor ObjectAtIndexedSubscript(nuint attachmentIndex) =>
             new Metal.MTLResourceStatePassSampleBufferAttachmentDescriptor(PommeMetalDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), attachmentIndex));
@@ -6811,14 +6820,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLResourceStatePassDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLResourceStatePassDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLResourceStatePassDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLResourceStatePassDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLResourceStatePassDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLResourceStatePassDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ResourceStatePassDescriptor { internal static nint Value; }
         public static Metal.MTLResourceStatePassDescriptor ResourceStatePassDescriptor() =>
@@ -6905,14 +6914,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRenderPassAttachmentDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRenderPassAttachmentDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRenderPassAttachmentDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRenderPassAttachmentDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRenderPassAttachmentDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLRenderPassAttachmentDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Texture { internal static nint Value; }
         public Metal.MTLTextureProtocol Texture() =>
@@ -6994,13 +7003,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRenderPassColorAttachmentDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRenderPassColorAttachmentDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRenderPassColorAttachmentDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRenderPassColorAttachmentDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRenderPassColorAttachmentDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLRenderPassColorAttachmentDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLRenderPassAttachmentDescriptor AsMTLRenderPassAttachmentDescriptor => new(Handle);
         private static class Cache_ClearColor { internal static nint Value; }
         public Metal.MTLClearColor ClearColor() =>
@@ -7022,13 +7032,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRenderPassDepthAttachmentDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRenderPassDepthAttachmentDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRenderPassDepthAttachmentDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRenderPassDepthAttachmentDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRenderPassDepthAttachmentDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLRenderPassDepthAttachmentDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLRenderPassAttachmentDescriptor AsMTLRenderPassAttachmentDescriptor => new(Handle);
         private static class Cache_ClearDepth { internal static nint Value; }
         public double ClearDepth() =>
@@ -7056,13 +7067,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRenderPassStencilAttachmentDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRenderPassStencilAttachmentDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRenderPassStencilAttachmentDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRenderPassStencilAttachmentDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRenderPassStencilAttachmentDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLRenderPassStencilAttachmentDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLRenderPassAttachmentDescriptor AsMTLRenderPassAttachmentDescriptor => new(Handle);
         private static class Cache_ClearStencil { internal static nint Value; }
         public uint ClearStencil() =>
@@ -7090,14 +7102,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRenderPassColorAttachmentDescriptorArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRenderPassColorAttachmentDescriptorArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRenderPassColorAttachmentDescriptorArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRenderPassColorAttachmentDescriptorArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRenderPassColorAttachmentDescriptorArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLRenderPassColorAttachmentDescriptorArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Metal.MTLRenderPassColorAttachmentDescriptor ObjectAtIndexedSubscript(nuint attachmentIndex) =>
             new Metal.MTLRenderPassColorAttachmentDescriptor(PommeMetalDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), attachmentIndex));
@@ -7118,14 +7130,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRenderPassSampleBufferAttachmentDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRenderPassSampleBufferAttachmentDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRenderPassSampleBufferAttachmentDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRenderPassSampleBufferAttachmentDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRenderPassSampleBufferAttachmentDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLRenderPassSampleBufferAttachmentDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SampleBuffer { internal static nint Value; }
         public Metal.MTLCounterSampleBufferProtocol SampleBuffer() =>
@@ -7171,14 +7183,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRenderPassSampleBufferAttachmentDescriptorArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRenderPassSampleBufferAttachmentDescriptorArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRenderPassSampleBufferAttachmentDescriptorArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRenderPassSampleBufferAttachmentDescriptorArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRenderPassSampleBufferAttachmentDescriptorArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLRenderPassSampleBufferAttachmentDescriptorArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Metal.MTLRenderPassSampleBufferAttachmentDescriptor ObjectAtIndexedSubscript(nuint attachmentIndex) =>
             new Metal.MTLRenderPassSampleBufferAttachmentDescriptor(PommeMetalDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), attachmentIndex));
@@ -7199,14 +7211,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRenderPassDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRenderPassDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRenderPassDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRenderPassDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRenderPassDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLRenderPassDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_RenderPassDescriptor { internal static nint Value; }
         public static Metal.MTLRenderPassDescriptor RenderPassDescriptor() =>
@@ -7321,14 +7333,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLBlitPassSampleBufferAttachmentDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLBlitPassSampleBufferAttachmentDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLBlitPassSampleBufferAttachmentDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLBlitPassSampleBufferAttachmentDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLBlitPassSampleBufferAttachmentDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLBlitPassSampleBufferAttachmentDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SampleBuffer { internal static nint Value; }
         public Metal.MTLCounterSampleBufferProtocol SampleBuffer() =>
@@ -7362,14 +7374,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLBlitPassSampleBufferAttachmentDescriptorArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLBlitPassSampleBufferAttachmentDescriptorArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLBlitPassSampleBufferAttachmentDescriptorArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLBlitPassSampleBufferAttachmentDescriptorArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLBlitPassSampleBufferAttachmentDescriptorArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLBlitPassSampleBufferAttachmentDescriptorArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Metal.MTLBlitPassSampleBufferAttachmentDescriptor ObjectAtIndexedSubscript(nuint attachmentIndex) =>
             new Metal.MTLBlitPassSampleBufferAttachmentDescriptor(PommeMetalDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), attachmentIndex));
@@ -7390,14 +7402,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLBlitPassDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLBlitPassDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLBlitPassDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLBlitPassDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLBlitPassDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLBlitPassDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_BlitPassDescriptor { internal static nint Value; }
         public static Metal.MTLBlitPassDescriptor BlitPassDescriptor() =>
@@ -7516,14 +7528,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLCommandBufferDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLCommandBufferDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLCommandBufferDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLCommandBufferDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLCommandBufferDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLCommandBufferDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_RetainedReferences { internal static nint Value; }
         public bool RetainedReferences() =>
@@ -8302,14 +8314,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLComputePassDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLComputePassDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLComputePassDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLComputePassDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLComputePassDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLComputePassDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ComputePassDescriptor { internal static nint Value; }
         public static Metal.MTLComputePassDescriptor ComputePassDescriptor() =>
@@ -8337,14 +8349,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLComputePassSampleBufferAttachmentDescriptorArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLComputePassSampleBufferAttachmentDescriptorArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLComputePassSampleBufferAttachmentDescriptorArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLComputePassSampleBufferAttachmentDescriptorArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLComputePassSampleBufferAttachmentDescriptorArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLComputePassSampleBufferAttachmentDescriptorArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Metal.MTLComputePassSampleBufferAttachmentDescriptor ObjectAtIndexedSubscript(nuint attachmentIndex) =>
             new Metal.MTLComputePassSampleBufferAttachmentDescriptor(PommeMetalDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), attachmentIndex));
@@ -8365,14 +8377,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLComputePassSampleBufferAttachmentDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLComputePassSampleBufferAttachmentDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLComputePassSampleBufferAttachmentDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLComputePassSampleBufferAttachmentDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLComputePassSampleBufferAttachmentDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLComputePassSampleBufferAttachmentDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SampleBuffer { internal static nint Value; }
         public Metal.MTLCounterSampleBufferProtocol SampleBuffer() =>
@@ -8499,14 +8511,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLAccelerationStructurePassDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLAccelerationStructurePassDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLAccelerationStructurePassDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLAccelerationStructurePassDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLAccelerationStructurePassDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLAccelerationStructurePassDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_AccelerationStructurePassDescriptor { internal static nint Value; }
         public static Metal.MTLAccelerationStructurePassDescriptor AccelerationStructurePassDescriptor() =>
@@ -8528,14 +8540,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Metal.MTLAccelerationStructurePassSampleBufferAttachmentDescriptor ObjectAtIndexedSubscript(nuint attachmentIndex) =>
             new Metal.MTLAccelerationStructurePassSampleBufferAttachmentDescriptor(PommeMetalDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), attachmentIndex));
@@ -8556,14 +8568,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLAccelerationStructurePassSampleBufferAttachmentDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLAccelerationStructurePassSampleBufferAttachmentDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLAccelerationStructurePassSampleBufferAttachmentDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLAccelerationStructurePassSampleBufferAttachmentDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLAccelerationStructurePassSampleBufferAttachmentDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLAccelerationStructurePassSampleBufferAttachmentDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SampleBuffer { internal static nint Value; }
         public Metal.MTLCounterSampleBufferProtocol SampleBuffer() =>
@@ -8696,14 +8708,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLVisibleFunctionTableDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLVisibleFunctionTableDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLVisibleFunctionTableDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLVisibleFunctionTableDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLVisibleFunctionTableDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLVisibleFunctionTableDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_VisibleFunctionTableDescriptor { internal static nint Value; }
         public static Metal.MTLVisibleFunctionTableDescriptor VisibleFunctionTableDescriptor() =>
@@ -8728,14 +8740,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLIntersectionFunctionTableDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLIntersectionFunctionTableDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLIntersectionFunctionTableDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLIntersectionFunctionTableDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLIntersectionFunctionTableDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLIntersectionFunctionTableDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_IntersectionFunctionTableDescriptor { internal static nint Value; }
         public static Metal.MTLIntersectionFunctionTableDescriptor IntersectionFunctionTableDescriptor() =>
@@ -8827,14 +8839,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLLogicalToPhysicalColorAttachmentMap value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLLogicalToPhysicalColorAttachmentMap"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLLogicalToPhysicalColorAttachmentMap Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLLogicalToPhysicalColorAttachmentMap Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLLogicalToPhysicalColorAttachmentMap New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLLogicalToPhysicalColorAttachmentMap New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SetPhysicalIndexForLogicalIndex { internal static nint Value; }
         public void SetPhysicalIndexForLogicalIndex(nuint physicalIndex, nuint logicalIndex) =>
@@ -8859,14 +8871,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLRenderPipelineFunctionsDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRenderPipelineFunctionsDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLRenderPipelineFunctionsDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLRenderPipelineFunctionsDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLRenderPipelineFunctionsDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLRenderPipelineFunctionsDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_VertexAdditionalBinaryFunctions { internal static nint Value; }
         public Foundation.NSArray VertexAdditionalBinaryFunctions() =>
@@ -8900,14 +8912,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4RenderPipelineBinaryFunctionsDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4RenderPipelineBinaryFunctionsDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4RenderPipelineBinaryFunctionsDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4RenderPipelineBinaryFunctionsDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4RenderPipelineBinaryFunctionsDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4RenderPipelineBinaryFunctionsDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
@@ -8992,14 +9004,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLAccelerationStructureGeometryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLAccelerationStructureGeometryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLAccelerationStructureGeometryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLAccelerationStructureGeometryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLAccelerationStructureGeometryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLAccelerationStructureGeometryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_IntersectionFunctionTableOffset { internal static nint Value; }
         public nuint IntersectionFunctionTableOffset() =>
@@ -9063,13 +9075,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLPrimitiveAccelerationStructureDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLPrimitiveAccelerationStructureDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLPrimitiveAccelerationStructureDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLPrimitiveAccelerationStructureDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLPrimitiveAccelerationStructureDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLPrimitiveAccelerationStructureDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLAccelerationStructureDescriptor AsMTLAccelerationStructureDescriptor => new(Handle);
         private static class Cache_Descriptor { internal static nint Value; }
         public static MTLPrimitiveAccelerationStructureDescriptor Descriptor() =>
@@ -9124,13 +9137,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLAccelerationStructureTriangleGeometryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLAccelerationStructureTriangleGeometryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLAccelerationStructureTriangleGeometryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLAccelerationStructureTriangleGeometryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLAccelerationStructureTriangleGeometryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLAccelerationStructureTriangleGeometryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLAccelerationStructureGeometryDescriptor AsMTLAccelerationStructureGeometryDescriptor => new(Handle);
         private static class Cache_Descriptor { internal static nint Value; }
         public static MTLAccelerationStructureTriangleGeometryDescriptor Descriptor() =>
@@ -9215,13 +9229,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLAccelerationStructureBoundingBoxGeometryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLAccelerationStructureBoundingBoxGeometryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLAccelerationStructureBoundingBoxGeometryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLAccelerationStructureBoundingBoxGeometryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLAccelerationStructureBoundingBoxGeometryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLAccelerationStructureBoundingBoxGeometryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLAccelerationStructureGeometryDescriptor AsMTLAccelerationStructureGeometryDescriptor => new(Handle);
         private static class Cache_Descriptor { internal static nint Value; }
         public static MTLAccelerationStructureBoundingBoxGeometryDescriptor Descriptor() =>
@@ -9264,14 +9279,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLMotionKeyframeData value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLMotionKeyframeData"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLMotionKeyframeData Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLMotionKeyframeData Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLMotionKeyframeData New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLMotionKeyframeData New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Data { internal static nint Value; }
         public static MTLMotionKeyframeData Data() =>
             new MTLMotionKeyframeData(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8)));
@@ -9301,13 +9316,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLAccelerationStructureMotionTriangleGeometryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLAccelerationStructureMotionTriangleGeometryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLAccelerationStructureMotionTriangleGeometryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLAccelerationStructureMotionTriangleGeometryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLAccelerationStructureMotionTriangleGeometryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLAccelerationStructureMotionTriangleGeometryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLAccelerationStructureGeometryDescriptor AsMTLAccelerationStructureGeometryDescriptor => new(Handle);
         private static class Cache_Descriptor { internal static nint Value; }
         public static MTLAccelerationStructureMotionTriangleGeometryDescriptor Descriptor() =>
@@ -9386,13 +9402,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLAccelerationStructureMotionBoundingBoxGeometryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLAccelerationStructureMotionBoundingBoxGeometryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLAccelerationStructureMotionBoundingBoxGeometryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLAccelerationStructureMotionBoundingBoxGeometryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLAccelerationStructureMotionBoundingBoxGeometryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLAccelerationStructureMotionBoundingBoxGeometryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLAccelerationStructureGeometryDescriptor AsMTLAccelerationStructureGeometryDescriptor => new(Handle);
         private static class Cache_Descriptor { internal static nint Value; }
         public static MTLAccelerationStructureMotionBoundingBoxGeometryDescriptor Descriptor() =>
@@ -9429,13 +9446,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLAccelerationStructureCurveGeometryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLAccelerationStructureCurveGeometryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLAccelerationStructureCurveGeometryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLAccelerationStructureCurveGeometryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLAccelerationStructureCurveGeometryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLAccelerationStructureCurveGeometryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLAccelerationStructureGeometryDescriptor AsMTLAccelerationStructureGeometryDescriptor => new(Handle);
         private static class Cache_Descriptor { internal static nint Value; }
         public static MTLAccelerationStructureCurveGeometryDescriptor Descriptor() =>
@@ -9556,13 +9574,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLAccelerationStructureMotionCurveGeometryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLAccelerationStructureMotionCurveGeometryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLAccelerationStructureMotionCurveGeometryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLAccelerationStructureMotionCurveGeometryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLAccelerationStructureMotionCurveGeometryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLAccelerationStructureMotionCurveGeometryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLAccelerationStructureGeometryDescriptor AsMTLAccelerationStructureGeometryDescriptor => new(Handle);
         private static class Cache_Descriptor { internal static nint Value; }
         public static MTLAccelerationStructureMotionCurveGeometryDescriptor Descriptor() =>
@@ -9730,13 +9749,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLInstanceAccelerationStructureDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLInstanceAccelerationStructureDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLInstanceAccelerationStructureDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLInstanceAccelerationStructureDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLInstanceAccelerationStructureDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLInstanceAccelerationStructureDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLAccelerationStructureDescriptor AsMTLAccelerationStructureDescriptor => new(Handle);
         private static class Cache_Descriptor { internal static nint Value; }
         public static MTLInstanceAccelerationStructureDescriptor Descriptor() =>
@@ -9827,13 +9847,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLIndirectInstanceAccelerationStructureDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLIndirectInstanceAccelerationStructureDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLIndirectInstanceAccelerationStructureDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLIndirectInstanceAccelerationStructureDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLIndirectInstanceAccelerationStructureDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTLIndirectInstanceAccelerationStructureDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLAccelerationStructureDescriptor AsMTLAccelerationStructureDescriptor => new(Handle);
         private static class Cache_Descriptor { internal static nint Value; }
         public static MTLIndirectInstanceAccelerationStructureDescriptor Descriptor() =>
@@ -10131,14 +10152,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4CommandBufferOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4CommandBufferOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4CommandBufferOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4CommandBufferOptions Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4CommandBufferOptions New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4CommandBufferOptions New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_LogState { internal static nint Value; }
         public Metal.MTLLogStateProtocol LogState() =>
@@ -10160,14 +10181,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4RenderPassDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4RenderPassDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4RenderPassDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4RenderPassDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4RenderPassDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4RenderPassDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SetSamplePositionsCount { internal static nint Value; }
         public void SetSamplePositionsCount(Metal.MTLSamplePosition* positions, nuint count) =>
@@ -10423,12 +10444,12 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLSharedEventListener value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLSharedEventListener"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLSharedEventListener Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLSharedEventListener New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLSharedEventListener New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public MTLSharedEventListener Init() =>
             new MTLSharedEventListener(PommeMetalDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -10479,14 +10500,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4CommitOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4CommitOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4CommitOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4CommitOptions Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4CommitOptions New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4CommitOptions New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AddFeedbackHandler { internal static nint Value; }
         public void AddFeedbackHandler(nint block) =>
             PommeMetalDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddFeedbackHandler.Value, Native.Library, "addFeedbackHandler:"u8), block);
@@ -10536,14 +10557,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLCaptureDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLCaptureDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLCaptureDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLCaptureDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLCaptureDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLCaptureDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_CaptureObject { internal static nint Value; }
         public ObjCRuntime.ObjCObject CaptureObject() =>
@@ -10577,9 +10598,10 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLCaptureManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLCaptureManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLCaptureManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedCaptureManager { internal static nint Value; }
         public static Metal.MTLCaptureManager SharedCaptureManager() =>
             new Metal.MTLCaptureManager(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCaptureManager.Value, Native.Library, "sharedCaptureManager"u8)));
@@ -10865,14 +10887,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLFunctionStitchingAttributeAlwaysInline value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLFunctionStitchingAttributeAlwaysInline"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLFunctionStitchingAttributeAlwaysInline Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLFunctionStitchingAttributeAlwaysInline Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLFunctionStitchingAttributeAlwaysInline New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLFunctionStitchingAttributeAlwaysInline New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLFunctionStitchingAttributeProtocol AsMTLFunctionStitchingAttributeProtocol => new(Handle);
     }
     public readonly partial struct MTLFunctionStitchingInputNode(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MTLFunctionStitchingInputNode>
@@ -10888,14 +10910,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTLFunctionStitchingInputNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLFunctionStitchingInputNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTLFunctionStitchingInputNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTLFunctionStitchingInputNode Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTLFunctionStitchingInputNode New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTLFunctionStitchingInputNode New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLFunctionStitchingNodeProtocol AsMTLFunctionStitchingNodeProtocol => new(Handle);
         private static class Cache_InitWithArgumentIndex { internal static nint Value; }
         public MTLFunctionStitchingInputNode InitWithArgumentIndex(nuint argument) =>
@@ -11019,13 +11041,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4AccelerationStructureDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4AccelerationStructureDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4AccelerationStructureDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4AccelerationStructureDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4AccelerationStructureDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4AccelerationStructureDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTLAccelerationStructureDescriptor AsMTLAccelerationStructureDescriptor => new(Handle);
     }
     public readonly partial struct MTL4AccelerationStructureGeometryDescriptor(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MTL4AccelerationStructureGeometryDescriptor>
@@ -11041,14 +11064,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4AccelerationStructureGeometryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4AccelerationStructureGeometryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4AccelerationStructureGeometryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4AccelerationStructureGeometryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4AccelerationStructureGeometryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4AccelerationStructureGeometryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_IntersectionFunctionTableOffset { internal static nint Value; }
         public nuint IntersectionFunctionTableOffset() =>
@@ -11106,13 +11129,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4PrimitiveAccelerationStructureDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4PrimitiveAccelerationStructureDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4PrimitiveAccelerationStructureDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4PrimitiveAccelerationStructureDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4PrimitiveAccelerationStructureDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4PrimitiveAccelerationStructureDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4AccelerationStructureDescriptor AsMTL4AccelerationStructureDescriptor => new(Handle);
         private static class Cache_GeometryDescriptors { internal static nint Value; }
         public Foundation.NSArray GeometryDescriptors() =>
@@ -11164,13 +11188,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4AccelerationStructureTriangleGeometryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4AccelerationStructureTriangleGeometryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4AccelerationStructureTriangleGeometryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4AccelerationStructureTriangleGeometryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4AccelerationStructureTriangleGeometryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4AccelerationStructureTriangleGeometryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4AccelerationStructureGeometryDescriptor AsMTL4AccelerationStructureGeometryDescriptor => new(Handle);
         private static class Cache_VertexBuffer { internal static nint Value; }
         public Metal.MTL4BufferRange VertexBuffer() =>
@@ -11234,13 +11259,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4AccelerationStructureBoundingBoxGeometryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4AccelerationStructureBoundingBoxGeometryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4AccelerationStructureBoundingBoxGeometryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4AccelerationStructureBoundingBoxGeometryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4AccelerationStructureBoundingBoxGeometryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4AccelerationStructureBoundingBoxGeometryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4AccelerationStructureGeometryDescriptor AsMTL4AccelerationStructureGeometryDescriptor => new(Handle);
         private static class Cache_BoundingBoxBuffer { internal static nint Value; }
         public Metal.MTL4BufferRange BoundingBoxBuffer() =>
@@ -11274,13 +11300,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4AccelerationStructureMotionTriangleGeometryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4AccelerationStructureMotionTriangleGeometryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4AccelerationStructureMotionTriangleGeometryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4AccelerationStructureMotionTriangleGeometryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4AccelerationStructureMotionTriangleGeometryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4AccelerationStructureMotionTriangleGeometryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4AccelerationStructureGeometryDescriptor AsMTL4AccelerationStructureGeometryDescriptor => new(Handle);
         private static class Cache_VertexBuffers { internal static nint Value; }
         public Metal.MTL4BufferRange VertexBuffers() =>
@@ -11344,13 +11371,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4AccelerationStructureMotionBoundingBoxGeometryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4AccelerationStructureMotionBoundingBoxGeometryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4AccelerationStructureMotionBoundingBoxGeometryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4AccelerationStructureMotionBoundingBoxGeometryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4AccelerationStructureMotionBoundingBoxGeometryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4AccelerationStructureMotionBoundingBoxGeometryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4AccelerationStructureGeometryDescriptor AsMTL4AccelerationStructureGeometryDescriptor => new(Handle);
         private static class Cache_BoundingBoxBuffers { internal static nint Value; }
         public Metal.MTL4BufferRange BoundingBoxBuffers() =>
@@ -11384,13 +11412,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4AccelerationStructureCurveGeometryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4AccelerationStructureCurveGeometryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4AccelerationStructureCurveGeometryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4AccelerationStructureCurveGeometryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4AccelerationStructureCurveGeometryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4AccelerationStructureCurveGeometryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4AccelerationStructureGeometryDescriptor AsMTL4AccelerationStructureGeometryDescriptor => new(Handle);
         private static class Cache_ControlPointBuffer { internal static nint Value; }
         public Metal.MTL4BufferRange ControlPointBuffer() =>
@@ -11490,13 +11519,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4AccelerationStructureMotionCurveGeometryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4AccelerationStructureMotionCurveGeometryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4AccelerationStructureMotionCurveGeometryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4AccelerationStructureMotionCurveGeometryDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4AccelerationStructureMotionCurveGeometryDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4AccelerationStructureMotionCurveGeometryDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4AccelerationStructureGeometryDescriptor AsMTL4AccelerationStructureGeometryDescriptor => new(Handle);
         private static class Cache_ControlPointBuffers { internal static nint Value; }
         public Metal.MTL4BufferRange ControlPointBuffers() =>
@@ -11596,13 +11626,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4InstanceAccelerationStructureDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4InstanceAccelerationStructureDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4InstanceAccelerationStructureDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4InstanceAccelerationStructureDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4InstanceAccelerationStructureDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4InstanceAccelerationStructureDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4AccelerationStructureDescriptor AsMTL4AccelerationStructureDescriptor => new(Handle);
         private static class Cache_InstanceDescriptorBuffer { internal static nint Value; }
         public Metal.MTL4BufferRange InstanceDescriptorBuffer() =>
@@ -11672,13 +11703,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4IndirectInstanceAccelerationStructureDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4IndirectInstanceAccelerationStructureDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4IndirectInstanceAccelerationStructureDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4IndirectInstanceAccelerationStructureDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4IndirectInstanceAccelerationStructureDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4IndirectInstanceAccelerationStructureDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4AccelerationStructureDescriptor AsMTL4AccelerationStructureDescriptor => new(Handle);
         private static class Cache_InstanceDescriptorBuffer { internal static nint Value; }
         public Metal.MTL4BufferRange InstanceDescriptorBuffer() =>
@@ -11760,13 +11792,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4LibraryFunctionDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4LibraryFunctionDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4LibraryFunctionDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4LibraryFunctionDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4LibraryFunctionDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4LibraryFunctionDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4FunctionDescriptor AsMTL4FunctionDescriptor => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -11794,13 +11827,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4SpecializedFunctionDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4SpecializedFunctionDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4SpecializedFunctionDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4SpecializedFunctionDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4SpecializedFunctionDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4SpecializedFunctionDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4FunctionDescriptor AsMTL4FunctionDescriptor => new(Handle);
         private static class Cache_FunctionDescriptor { internal static nint Value; }
         public Metal.MTL4FunctionDescriptor FunctionDescriptor() =>
@@ -11834,13 +11868,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4StitchedFunctionDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4StitchedFunctionDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4StitchedFunctionDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4StitchedFunctionDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4StitchedFunctionDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4StitchedFunctionDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4FunctionDescriptor AsMTL4FunctionDescriptor => new(Handle);
         private static class Cache_FunctionGraph { internal static nint Value; }
         public Metal.MTLFunctionStitchingGraph FunctionGraph() =>
@@ -11868,14 +11903,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4RenderPipelineColorAttachmentDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4RenderPipelineColorAttachmentDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4RenderPipelineColorAttachmentDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4RenderPipelineColorAttachmentDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4RenderPipelineColorAttachmentDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4RenderPipelineColorAttachmentDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
@@ -11948,14 +11983,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4RenderPipelineColorAttachmentDescriptorArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4RenderPipelineColorAttachmentDescriptorArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4RenderPipelineColorAttachmentDescriptorArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4RenderPipelineColorAttachmentDescriptorArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4RenderPipelineColorAttachmentDescriptorArray New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4RenderPipelineColorAttachmentDescriptorArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Metal.MTL4RenderPipelineColorAttachmentDescriptor ObjectAtIndexedSubscript(nuint attachmentIndex) =>
@@ -11980,13 +12015,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4RenderPipelineDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4RenderPipelineDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4RenderPipelineDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4RenderPipelineDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4RenderPipelineDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4RenderPipelineDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4PipelineDescriptor AsMTL4PipelineDescriptor => new(Handle);
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
@@ -12098,14 +12134,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4MachineLearningPipelineReflection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4MachineLearningPipelineReflection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4MachineLearningPipelineReflection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4MachineLearningPipelineReflection Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4MachineLearningPipelineReflection New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MTL4MachineLearningPipelineReflection New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Bindings { internal static nint Value; }
         public Foundation.NSArray Bindings() =>
             new Foundation.NSArray(PommeMetalDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Bindings.Value, Native.Library, "bindings"u8)));
@@ -12123,13 +12159,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4TileRenderPipelineDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4TileRenderPipelineDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4TileRenderPipelineDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4TileRenderPipelineDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4TileRenderPipelineDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4TileRenderPipelineDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4PipelineDescriptor AsMTL4PipelineDescriptor => new(Handle);
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
@@ -12193,13 +12230,14 @@ public static unsafe partial class Metal
         public static implicit operator ObjCRuntime.ObjCObject(MTL4MeshRenderPipelineDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTL4MeshRenderPipelineDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTL4MeshRenderPipelineDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTL4MeshRenderPipelineDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTL4MeshRenderPipelineDescriptor New() => new(PommeMetalDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTL4MeshRenderPipelineDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Metal.MTL4PipelineDescriptor AsMTL4PipelineDescriptor => new(Handle);
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>

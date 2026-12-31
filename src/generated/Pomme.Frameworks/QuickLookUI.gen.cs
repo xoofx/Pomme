@@ -49,13 +49,14 @@ public static unsafe partial class QuickLookUI
         public static implicit operator ObjCRuntime.ObjCObject(QLPreviewPanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "QLPreviewPanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static QLPreviewPanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public QLPreviewPanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static QLPreviewPanel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static QLPreviewPanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_SharedPreviewPanel { internal static nint Value; }
         public static QuickLookUI.QLPreviewPanel SharedPreviewPanel() =>
@@ -175,13 +176,14 @@ public static unsafe partial class QuickLookUI
         public static implicit operator ObjCRuntime.ObjCObject(QLPreviewView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "QLPreviewView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static QLPreviewView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public QLPreviewView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static QLPreviewView New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static QLPreviewView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_InitWithFrameStyle { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithFrameStyle(CoreFoundation.CGRect frame, QuickLookUI.QLPreviewViewStyle style) =>
@@ -263,14 +265,14 @@ public static unsafe partial class QuickLookUI
         public static implicit operator ObjCRuntime.ObjCObject(QLFilePreviewRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "QLFilePreviewRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static QLFilePreviewRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public QLFilePreviewRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static QLFilePreviewRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static QLFilePreviewRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_FileURL { internal static nint Value; }
         public Foundation.NSURL FileURL() =>
             new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FileURL.Value, Native.Library, "fileURL"u8)));
@@ -288,14 +290,14 @@ public static unsafe partial class QuickLookUI
         public static implicit operator ObjCRuntime.ObjCObject(QLPreviewReply value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "QLPreviewReply"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static QLPreviewReply Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public QLPreviewReply Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static QLPreviewReply New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static QLPreviewReply New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithContextSizeIsBitmapDrawingBlock { internal static nint Value; }
         public QLPreviewReply InitWithContextSizeIsBitmapDrawingBlock(CoreFoundation.CGSize contextSize, bool isBitmap, nint drawingBlock) =>
             new QLPreviewReply(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_bool_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContextSizeIsBitmapDrawingBlock.Value, Native.Library, "initWithContextSize:isBitmap:drawingBlock:"u8), contextSize, isBitmap, drawingBlock));
@@ -340,14 +342,14 @@ public static unsafe partial class QuickLookUI
         public static implicit operator ObjCRuntime.ObjCObject(QLPreviewReplyAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "QLPreviewReplyAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static QLPreviewReplyAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public QLPreviewReplyAttachment Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static QLPreviewReplyAttachment New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static QLPreviewReplyAttachment New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithDataContentType { internal static nint Value; }
         public QLPreviewReplyAttachment InitWithDataContentType(Foundation.NSData data, UniformTypeIdentifiers.UTType contentType) =>
             new QLPreviewReplyAttachment(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataContentType.Value, Native.Library, "initWithData:contentType:"u8), data.Handle, contentType.Handle));
@@ -371,14 +373,14 @@ public static unsafe partial class QuickLookUI
         public static implicit operator ObjCRuntime.ObjCObject(QLPreviewProvider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "QLPreviewProvider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static QLPreviewProvider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public QLPreviewProvider Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static QLPreviewProvider New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static QLPreviewProvider New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSExtensionRequestHandlingProtocol AsNSExtensionRequestHandlingProtocol => new(Handle);
     }
     public enum QLPreviewViewStyle : ulong

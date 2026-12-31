@@ -21,9 +21,10 @@ public static unsafe partial class CoreMediaIO
         public static implicit operator ObjCRuntime.ObjCObject(CMIOExtensionPropertyAttributes value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionPropertyAttributes"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CMIOExtensionPropertyAttributes Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_PropertyAttributesWithMinValueMaxValueValidValuesReadOnly { internal static nint Value; }
@@ -61,9 +62,10 @@ public static unsafe partial class CoreMediaIO
         public static implicit operator ObjCRuntime.ObjCObject(CMIOExtensionPropertyState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionPropertyState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CMIOExtensionPropertyState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_PropertyStateWithValue { internal static nint Value; }
@@ -98,9 +100,10 @@ public static unsafe partial class CoreMediaIO
         public static implicit operator ObjCRuntime.ObjCObject(CMIOExtensionStreamCustomClockConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionStreamCustomClockConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CMIOExtensionStreamCustomClockConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_CustomClockConfigurationWithClockNameSourceIdentifierGetTimeCallMinimumIntervalNumberOfEventsForRateSmoothingNumberOfAveragesForRateSmoothing { internal static nint Value; }
@@ -138,9 +141,10 @@ public static unsafe partial class CoreMediaIO
         public static implicit operator ObjCRuntime.ObjCObject(CMIOExtensionStreamFormat value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionStreamFormat"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CMIOExtensionStreamFormat Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_StreamFormatWithFormatDescriptionMaxFrameDurationMinFrameDurationValidFrameDurations { internal static nint Value; }
@@ -175,9 +179,10 @@ public static unsafe partial class CoreMediaIO
         public static implicit operator ObjCRuntime.ObjCObject(CMIOExtensionScheduledOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionScheduledOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CMIOExtensionScheduledOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ScheduledOutputWithSequenceNumberHostTimeInNanoseconds { internal static nint Value; }
@@ -206,9 +211,10 @@ public static unsafe partial class CoreMediaIO
         public static implicit operator ObjCRuntime.ObjCObject(CMIOExtensionClient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionClient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CMIOExtensionClient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ClientID { internal static nint Value; }
         public Foundation.NSUUID ClientID() =>
@@ -233,9 +239,10 @@ public static unsafe partial class CoreMediaIO
         public static implicit operator ObjCRuntime.ObjCObject(CMIOExtensionProviderProperties value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionProviderProperties"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CMIOExtensionProviderProperties Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ProviderPropertiesWithDictionary { internal static nint Value; }
         public static CMIOExtensionProviderProperties ProviderPropertiesWithDictionary(Foundation.NSDictionary propertiesDictionary) =>
             new CMIOExtensionProviderProperties(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ProviderPropertiesWithDictionary.Value, Native.Library, "providerPropertiesWithDictionary:"u8), propertiesDictionary.Handle));
@@ -307,9 +314,10 @@ public static unsafe partial class CoreMediaIO
         public static implicit operator ObjCRuntime.ObjCObject(CMIOExtensionProvider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionProvider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CMIOExtensionProvider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StartServiceWithProvider { internal static nint Value; }
         public static void StartServiceWithProvider(CoreMediaIO.CMIOExtensionProvider provider) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StartServiceWithProvider.Value, Native.Library, "startServiceWithProvider:"u8), provider.Handle);
@@ -360,9 +368,10 @@ public static unsafe partial class CoreMediaIO
         public static implicit operator ObjCRuntime.ObjCObject(CMIOExtensionDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CMIOExtensionDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DeviceWithLocalizedNameDeviceIDLegacyDeviceIDSource { internal static nint Value; }
         public static CMIOExtensionDevice DeviceWithLocalizedNameDeviceIDLegacyDeviceIDSource(Foundation.NSString localizedName, Foundation.NSUUID deviceID, Foundation.NSString legacyDeviceID, CoreMediaIO.CMIOExtensionDeviceSourceProtocol source) =>
             new CMIOExtensionDevice(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeviceWithLocalizedNameDeviceIDLegacyDeviceIDSource.Value, Native.Library, "deviceWithLocalizedName:deviceID:legacyDeviceID:source:"u8), localizedName.Handle, deviceID.Handle, legacyDeviceID.Handle, source.Handle));
@@ -431,9 +440,10 @@ public static unsafe partial class CoreMediaIO
         public static implicit operator ObjCRuntime.ObjCObject(CMIOExtensionDeviceProperties value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionDeviceProperties"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CMIOExtensionDeviceProperties Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DevicePropertiesWithDictionary { internal static nint Value; }
         public static CMIOExtensionDeviceProperties DevicePropertiesWithDictionary(Foundation.NSDictionary propertiesDictionary) =>
             new CMIOExtensionDeviceProperties(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DevicePropertiesWithDictionary.Value, Native.Library, "devicePropertiesWithDictionary:"u8), propertiesDictionary.Handle));
@@ -487,9 +497,10 @@ public static unsafe partial class CoreMediaIO
         public static implicit operator ObjCRuntime.ObjCObject(CMIOExtensionStream value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionStream"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CMIOExtensionStream Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StreamWithLocalizedNameStreamIDDirectionClockTypeSource { internal static nint Value; }
         public static CMIOExtensionStream StreamWithLocalizedNameStreamIDDirectionClockTypeSource(Foundation.NSString localizedName, Foundation.NSUUID streamID, CoreMediaIO.CMIOExtensionStreamDirection direction, CoreMediaIO.CMIOExtensionStreamClockType clockType, CoreMediaIO.CMIOExtensionStreamSourceProtocol source) =>
             new CMIOExtensionStream(PommeFrameworksDispatch.msg_nint_nint_nint_nint_long_long_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StreamWithLocalizedNameStreamIDDirectionClockTypeSource.Value, Native.Library, "streamWithLocalizedName:streamID:direction:clockType:source:"u8), localizedName.Handle, streamID.Handle, (long)direction, (long)clockType, source.Handle));
@@ -585,9 +596,10 @@ public static unsafe partial class CoreMediaIO
         public static implicit operator ObjCRuntime.ObjCObject(CMIOExtensionStreamProperties value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionStreamProperties"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CMIOExtensionStreamProperties Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StreamPropertiesWithDictionary { internal static nint Value; }
         public static CMIOExtensionStreamProperties StreamPropertiesWithDictionary(Foundation.NSDictionary propertiesDictionary) =>
             new CMIOExtensionStreamProperties(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StreamPropertiesWithDictionary.Value, Native.Library, "streamPropertiesWithDictionary:"u8), propertiesDictionary.Handle));

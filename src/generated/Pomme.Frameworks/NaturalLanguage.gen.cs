@@ -21,14 +21,14 @@ public static unsafe partial class NaturalLanguage
         public static implicit operator ObjCRuntime.ObjCObject(NLEmbedding value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NLEmbedding"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NLEmbedding Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NLEmbedding Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NLEmbedding New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NLEmbedding New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_WordEmbeddingForLanguage { internal static nint Value; }
         public static NaturalLanguage.NLEmbedding WordEmbeddingForLanguage(Foundation.NSString language) =>
             new NaturalLanguage.NLEmbedding(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WordEmbeddingForLanguage.Value, Native.Library, "wordEmbeddingForLanguage:"u8), language.Handle));
@@ -121,14 +121,14 @@ public static unsafe partial class NaturalLanguage
         public static implicit operator ObjCRuntime.ObjCObject(NLTokenizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NLTokenizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NLTokenizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NLTokenizer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NLTokenizer New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NLTokenizer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithUnit { internal static nint Value; }
         public NLTokenizer InitWithUnit(NaturalLanguage.NLTokenUnit unit) =>
             new NLTokenizer(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithUnit.Value, Native.Library, "initWithUnit:"u8), (long)unit));
@@ -170,9 +170,10 @@ public static unsafe partial class NaturalLanguage
         public static implicit operator ObjCRuntime.ObjCObject(NLContextualEmbedding value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NLContextualEmbedding"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NLContextualEmbedding Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ContextualEmbeddingWithModelIdentifier { internal static nint Value; }
         public static NLContextualEmbedding ContextualEmbeddingWithModelIdentifier(Foundation.NSString modelIdentifier) =>
             new NLContextualEmbedding(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextualEmbeddingWithModelIdentifier.Value, Native.Library, "contextualEmbeddingWithModelIdentifier:"u8), modelIdentifier.Handle));
@@ -232,9 +233,10 @@ public static unsafe partial class NaturalLanguage
         public static implicit operator ObjCRuntime.ObjCObject(NLContextualEmbeddingResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NLContextualEmbeddingResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NLContextualEmbeddingResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_EnumerateTokenVectorsInRangeUsingBlock { internal static nint Value; }
         public void EnumerateTokenVectorsInRangeUsingBlock(Foundation.NSRange range, nint block) =>
             PommeFrameworksDispatch.msg_nint_nint_Foundation_NSRange_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateTokenVectorsInRangeUsingBlock.Value, Native.Library, "enumerateTokenVectorsInRange:usingBlock:"u8), range, block);
@@ -264,14 +266,14 @@ public static unsafe partial class NaturalLanguage
         public static implicit operator ObjCRuntime.ObjCObject(NLGazetteer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NLGazetteer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NLGazetteer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NLGazetteer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NLGazetteer New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NLGazetteer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_GazetteerWithContentsOfURLError { internal static nint Value; }
         public static NLGazetteer GazetteerWithContentsOfURLError(Foundation.NSURL url, Foundation.NSError* error) =>
             new NLGazetteer(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GazetteerWithContentsOfURLError.Value, Native.Library, "gazetteerWithContentsOfURL:error:"u8), url.Handle, error));
@@ -310,12 +312,12 @@ public static unsafe partial class NaturalLanguage
         public static implicit operator ObjCRuntime.ObjCObject(NLLanguageRecognizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NLLanguageRecognizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NLLanguageRecognizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NLLanguageRecognizer New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NLLanguageRecognizer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DominantLanguageForString { internal static nint Value; }
         public static Foundation.NSString DominantLanguageForString(Foundation.NSString @string) =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DominantLanguageForString.Value, Native.Library, "dominantLanguageForString:"u8), @string.Handle));
@@ -360,14 +362,14 @@ public static unsafe partial class NaturalLanguage
         public static implicit operator ObjCRuntime.ObjCObject(NLModel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NLModel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NLModel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NLModel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NLModel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NLModel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ModelWithContentsOfURLError { internal static nint Value; }
         public static NLModel ModelWithContentsOfURLError(Foundation.NSURL url, Foundation.NSError* error) =>
             new NLModel(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ModelWithContentsOfURLError.Value, Native.Library, "modelWithContentsOfURL:error:"u8), url.Handle, error));
@@ -403,14 +405,14 @@ public static unsafe partial class NaturalLanguage
         public static implicit operator ObjCRuntime.ObjCObject(NLModelConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NLModelConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NLModelConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NLModelConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NLModelConfiguration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NLModelConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SupportedRevisionsForType { internal static nint Value; }
@@ -442,14 +444,14 @@ public static unsafe partial class NaturalLanguage
         public static implicit operator ObjCRuntime.ObjCObject(NLTagger value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NLTagger"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NLTagger Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NLTagger Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NLTagger New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NLTagger New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithTagSchemes { internal static nint Value; }
         public NLTagger InitWithTagSchemes(Foundation.NSArray tagSchemes) =>
             new NLTagger(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTagSchemes.Value, Native.Library, "initWithTagSchemes:"u8), tagSchemes.Handle));

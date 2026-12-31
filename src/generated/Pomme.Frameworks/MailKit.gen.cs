@@ -21,9 +21,10 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEEmailAddress value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEEmailAddress"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEEmailAddress Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithRawString { internal static nint Value; }
@@ -123,9 +124,10 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEComposeSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEComposeSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEComposeSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ReloadSession { internal static nint Value; }
         public void ReloadSession() =>
@@ -153,9 +155,10 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEMessage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEMessage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEMessage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_State { internal static nint Value; }
         public MailKit.MEMessageState State() =>
@@ -210,14 +213,14 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEComposeContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEComposeContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEComposeContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MEComposeContext Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MEComposeContext New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MEComposeContext New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ContextID { internal static nint Value; }
         public Foundation.NSUUID ContextID() =>
             new Foundation.NSUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContextID.Value, Native.Library, "contextID"u8)));
@@ -319,13 +322,14 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEExtensionViewController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEExtensionViewController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEExtensionViewController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MEExtensionViewController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MEExtensionViewController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MEExtensionViewController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSViewController AsNSViewController => new(Handle);
     }
     public readonly partial struct MEMessageActionDecision(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MEMessageActionDecision>
@@ -341,9 +345,10 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEMessageActionDecision value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEMessageActionDecision"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEMessageActionDecision Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_DecisionApplyingAction { internal static nint Value; }
         public static MEMessageActionDecision DecisionApplyingAction(MailKit.MEMessageAction action) =>
@@ -368,9 +373,10 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEMessageAction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEMessageAction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEMessageAction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_FlagActionWithFlag { internal static nint Value; }
         public static MEMessageAction FlagActionWithFlag(MailKit.MEMessageActionFlag flag) =>
@@ -407,9 +413,10 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEAddressAnnotation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEAddressAnnotation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEAddressAnnotation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ErrorWithLocalizedDescription { internal static nint Value; }
         public static MailKit.MEAddressAnnotation ErrorWithLocalizedDescription(Foundation.NSString localizedDescription) =>
@@ -434,9 +441,10 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEExtensionManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEExtensionManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEExtensionManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ReloadContentBlockerWithIdentifierCompletionHandler { internal static nint Value; }
         public static void ReloadContentBlockerWithIdentifierCompletionHandler(Foundation.NSString identifier, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReloadContentBlockerWithIdentifierCompletionHandler.Value, Native.Library, "reloadContentBlockerWithIdentifier:completionHandler:"u8), identifier.Handle, completionHandler);
@@ -478,9 +486,10 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEOutgoingMessageEncodingStatus value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEOutgoingMessageEncodingStatus"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEOutgoingMessageEncodingStatus Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithCanSignCanEncryptSecurityErrorAddressesFailingEncryption { internal static nint Value; }
         public MEOutgoingMessageEncodingStatus InitWithCanSignCanEncryptSecurityErrorAddressesFailingEncryption(bool canSign, bool canEncrypt, Foundation.NSError securityError, Foundation.NSArray addressesFailingEncryption) =>
@@ -511,9 +520,10 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEMessageEncodingResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEMessageEncodingResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEMessageEncodingResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithEncodedMessageSigningErrorEncryptionError { internal static nint Value; }
         public MEMessageEncodingResult InitWithEncodedMessageSigningErrorEncryptionError(MailKit.MEEncodedOutgoingMessage encodedMessage, Foundation.NSError signingError, Foundation.NSError encryptionError) =>
@@ -541,14 +551,14 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEEncodedOutgoingMessage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEEncodedOutgoingMessage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEEncodedOutgoingMessage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MEEncodedOutgoingMessage Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MEEncodedOutgoingMessage New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MEEncodedOutgoingMessage New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithRawDataIsSignedIsEncrypted { internal static nint Value; }
         public MEEncodedOutgoingMessage InitWithRawDataIsSignedIsEncrypted(Foundation.NSData rawData, bool isSigned, bool isEncrypted) =>
@@ -576,9 +586,10 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEDecodedMessage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEDecodedMessage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEDecodedMessage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithDataSecurityInformationContext { internal static nint Value; }
         public MEDecodedMessage InitWithDataSecurityInformationContext(Foundation.NSData rawData, MailKit.MEMessageSecurityInformation securityInformation, Foundation.NSData context) =>
@@ -612,9 +623,10 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEMessageSecurityInformation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEMessageSecurityInformation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEMessageSecurityInformation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithSignersIsEncryptedSigningErrorEncryptionError { internal static nint Value; }
         public MEMessageSecurityInformation InitWithSignersIsEncryptedSigningErrorEncryptionError(Foundation.NSArray signers, bool isEncrypted, Foundation.NSError signingError, Foundation.NSError encryptionError) =>
@@ -654,9 +666,10 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEMessageSigner value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEMessageSigner"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEMessageSigner Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithEmailAddressesSignatureLabelContext { internal static nint Value; }
         public MEMessageSigner InitWithEmailAddressesSignatureLabelContext(Foundation.NSArray emailAddresses, Foundation.NSString label, Foundation.NSData context) =>
@@ -684,9 +697,10 @@ public static unsafe partial class MailKit
         public static implicit operator ObjCRuntime.ObjCObject(MEDecodedMessageBanner value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEDecodedMessageBanner"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEDecodedMessageBanner Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithTitlePrimaryActionTitleDismissable { internal static nint Value; }

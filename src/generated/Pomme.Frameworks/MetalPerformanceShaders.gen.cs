@@ -92,14 +92,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSImageDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ImageDescriptorWithChannelFormatWidthHeightFeatureChannels { internal static nint Value; }
         public static MPSImageDescriptor ImageDescriptorWithChannelFormatWidthHeightFeatureChannels(MetalPerformanceShaders.MPSImageFeatureChannelFormat channelFormat, nuint width, nuint height, nuint featureChannels) =>
@@ -175,9 +175,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DefaultAllocator { internal static nint Value; }
         public static MetalPerformanceShaders.MPSImageAllocatorProtocol DefaultAllocator() =>
             new MetalPerformanceShaders.MPSImageAllocatorProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultAllocator.Value, Native.Library, "defaultAllocator"u8)));
@@ -312,14 +313,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
@@ -369,6 +370,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSTemporaryImage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSTemporaryImage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSTemporaryImage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSImage AsMPSImage => new(Handle);
@@ -407,14 +410,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSPredicate value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSPredicate"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSPredicate Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSPredicate Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSPredicate New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSPredicate New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_PredicateWithBufferOffset { internal static nint Value; }
         public static MPSPredicate PredicateWithBufferOffset(Metal.MTLBufferProtocol buffer, nuint offset) =>
             new MPSPredicate(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateWithBufferOffset.Value, Native.Library, "predicateWithBuffer:offset:"u8), buffer.Handle, offset));
@@ -467,9 +470,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCommandBuffer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCommandBuffer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCommandBuffer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Metal.MTLCommandBufferProtocol AsMTLCommandBufferProtocol => new(Handle);
         private static class Cache_CommandBufferWithCommandBuffer { internal static nint Value; }
         public static MPSCommandBuffer CommandBufferWithCommandBuffer(Metal.MTLCommandBufferProtocol commandBuffer) =>
@@ -518,14 +522,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSMatrixDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_MatrixDescriptorWithDimensionsColumnsRowBytesDataType { internal static nint Value; }
         public static MPSMatrixDescriptor MatrixDescriptorWithDimensionsColumnsRowBytesDataType(nuint rows, nuint columns, nuint rowBytes, MetalPerformanceShaders.MPSDataType dataType) =>
             new MPSMatrixDescriptor(PommeFrameworksDispatch.msg_nint_nint_nuint_nuint_nuint_uint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MatrixDescriptorWithDimensionsColumnsRowBytesDataType.Value, Native.Library, "matrixDescriptorWithDimensions:columns:rowBytes:dataType:"u8), rows, columns, rowBytes, (uint)dataType));
@@ -585,14 +589,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSVectorDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSVectorDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSVectorDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSVectorDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSVectorDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSVectorDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_VectorDescriptorWithLengthDataType { internal static nint Value; }
         public static MPSVectorDescriptor VectorDescriptorWithLengthDataType(nuint length, MetalPerformanceShaders.MPSDataType dataType) =>
             new MPSVectorDescriptor(PommeFrameworksDispatch.msg_nint_nint_nuint_uint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VectorDescriptorWithLengthDataType.Value, Native.Library, "vectorDescriptorWithLength:dataType:"u8), length, (uint)dataType));
@@ -634,9 +638,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrix value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrix"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrix Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithBufferDescriptor { internal static nint Value; }
         public MPSMatrix InitWithBufferDescriptor(Metal.MTLBufferProtocol buffer, MetalPerformanceShaders.MPSMatrixDescriptor descriptor) =>
             new MPSMatrix(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBufferDescriptor.Value, Native.Library, "initWithBuffer:descriptor:"u8), buffer.Handle, descriptor.Handle));
@@ -693,9 +698,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSVector value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSVector"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSVector Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithBufferDescriptor { internal static nint Value; }
         public MPSVector InitWithBufferDescriptor(Metal.MTLBufferProtocol buffer, MetalPerformanceShaders.MPSVectorDescriptor descriptor) =>
             new MPSVector(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBufferDescriptor.Value, Native.Library, "initWithBuffer:descriptor:"u8), buffer.Handle, descriptor.Handle));
@@ -746,6 +752,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSTemporaryMatrix value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSTemporaryMatrix"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSTemporaryMatrix Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSMatrix AsMPSMatrix => new(Handle);
@@ -775,6 +783,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSTemporaryVector value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSTemporaryVector"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSTemporaryVector Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSVector AsMPSVector => new(Handle);
@@ -804,12 +814,12 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSStateResourceList value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSStateResourceList"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSStateResourceList Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSStateResourceList New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSStateResourceList New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ResourceList { internal static nint Value; }
         public static MPSStateResourceList ResourceList() =>
             new MPSStateResourceList(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ResourceList.Value, Native.Library, "resourceList"u8)));
@@ -850,9 +860,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_TemporaryStateWithCommandBufferBufferSize { internal static nint Value; }
         public static MPSState TemporaryStateWithCommandBufferBufferSize(Metal.MTLCommandBufferProtocol cmdBuf, nuint bufferSize) =>
             new MPSState(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TemporaryStateWithCommandBufferBufferSize.Value, Native.Library, "temporaryStateWithCommandBuffer:bufferSize:"u8), cmdBuf.Handle, bufferSize));
@@ -957,6 +968,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSKeyedUnarchiver value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSKeyedUnarchiver"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSKeyedUnarchiver Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Foundation.NSKeyedUnarchiver AsNSKeyedUnarchiver => new(Handle);
@@ -1002,9 +1015,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LengthOfDimension { internal static nint Value; }
         public nuint LengthOfDimension(nuint dimensionIndex) =>
             PommeFrameworksDispatch.msg_nint_nint_nuint_nuint(Handle, ObjCRuntime.Selector(ref Cache_LengthOfDimension.Value, Native.Library, "lengthOfDimension:"u8), dimensionIndex);
@@ -1087,9 +1101,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DefaultAllocator { internal static nint Value; }
         public static MetalPerformanceShaders.MPSNDArrayAllocatorProtocol DefaultAllocator() =>
             new MetalPerformanceShaders.MPSNDArrayAllocatorProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultAllocator.Value, Native.Library, "defaultAllocator"u8)));
@@ -1182,6 +1197,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSTemporaryNDArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSTemporaryNDArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSTemporaryNDArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNDArray AsMPSNDArray => new(Handle);
@@ -1211,13 +1228,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSUnaryImageKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSUnaryImageKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSUnaryImageKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSUnaryImageKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSUnaryImageKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSUnaryImageKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSUnaryImageKernel InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -1269,13 +1287,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSBinaryImageKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSBinaryImageKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSBinaryImageKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSBinaryImageKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSBinaryImageKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSBinaryImageKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSBinaryImageKernel InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -1345,13 +1364,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageConversion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageConversion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageConversion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageConversion Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageConversion New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageConversion New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo { internal static nint Value; }
         public MPSImageConversion InitWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSAlphaType srcAlpha, MetalPerformanceShaders.MPSAlphaType destAlpha, double* backgroundColor, CoreGraphics.CGColorConversionInfoRef conversionInfo) =>
@@ -1376,13 +1396,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageConvolution value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageConvolution"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageConvolution Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageConvolution Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageConvolution New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageConvolution New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeightWeights { internal static nint Value; }
         public MPSImageConvolution InitWithDeviceKernelWidthKernelHeightWeights(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight, float* kernelWeights) =>
@@ -1416,13 +1437,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageLaplacian value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageLaplacian"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageLaplacian Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageLaplacian Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageLaplacian New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageLaplacian New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_Bias { internal static nint Value; }
         public float Bias() =>
@@ -1444,13 +1466,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageBox value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageBox"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageBox Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageBox Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageBox New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageBox New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeight { internal static nint Value; }
         public MPSImageBox InitWithDeviceKernelWidthKernelHeight(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight) =>
@@ -1478,13 +1501,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageTent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageTent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageTent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageTent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageTent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageTent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageBox AsMPSImageBox => new(Handle);
     }
     public readonly partial struct MPSImageGaussianBlur(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSImageGaussianBlur>
@@ -1500,13 +1524,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageGaussianBlur value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageGaussianBlur"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageGaussianBlur Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageGaussianBlur Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageGaussianBlur New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageGaussianBlur New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDeviceSigma { internal static nint Value; }
         public MPSImageGaussianBlur InitWithDeviceSigma(Metal.MTLDeviceProtocol device, float sigma) =>
@@ -1531,13 +1556,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageSobel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageSobel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageSobel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageSobel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageSobel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageSobel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageSobel InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -1565,13 +1591,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageCanny value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageCanny"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageCanny Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageCanny Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageCanny New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageCanny New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageCanny InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -1620,13 +1647,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImagePyramid value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImagePyramid"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImagePyramid Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImagePyramid Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImagePyramid New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImagePyramid New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImagePyramid InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -1660,13 +1688,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageGaussianPyramid value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageGaussianPyramid"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageGaussianPyramid Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageGaussianPyramid Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageGaussianPyramid New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageGaussianPyramid New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImagePyramid AsMPSImagePyramid => new(Handle);
     }
     public readonly partial struct MPSImageLaplacianPyramid(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSImageLaplacianPyramid>
@@ -1682,13 +1711,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageLaplacianPyramid value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageLaplacianPyramid"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageLaplacianPyramid Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageLaplacianPyramid Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageLaplacianPyramid New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageLaplacianPyramid New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImagePyramid AsMPSImagePyramid => new(Handle);
         private static class Cache_GetLaplacianBias { internal static nint Value; }
         public float GetLaplacianBias() =>
@@ -1716,13 +1746,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageLaplacianPyramidSubtract value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageLaplacianPyramidSubtract"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageLaplacianPyramidSubtract Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageLaplacianPyramidSubtract Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageLaplacianPyramidSubtract New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageLaplacianPyramidSubtract New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageLaplacianPyramid AsMPSImageLaplacianPyramid => new(Handle);
     }
     public readonly partial struct MPSImageLaplacianPyramidAdd(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSImageLaplacianPyramidAdd>
@@ -1738,13 +1769,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageLaplacianPyramidAdd value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageLaplacianPyramidAdd"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageLaplacianPyramidAdd Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageLaplacianPyramidAdd Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageLaplacianPyramidAdd New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageLaplacianPyramidAdd New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageLaplacianPyramid AsMPSImageLaplacianPyramid => new(Handle);
     }
     public readonly partial struct MPSMatrixUnaryKernel(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSMatrixUnaryKernel>
@@ -1760,13 +1792,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixUnaryKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixUnaryKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixUnaryKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixUnaryKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixUnaryKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixUnaryKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_SourceMatrixOrigin { internal static nint Value; }
         public Metal.MTLOrigin SourceMatrixOrigin() =>
@@ -1806,13 +1839,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixBinaryKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixBinaryKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixBinaryKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixBinaryKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixBinaryKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixBinaryKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_PrimarySourceMatrixOrigin { internal static nint Value; }
         public Metal.MTLOrigin PrimarySourceMatrixOrigin() =>
@@ -1858,13 +1892,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixMultiplication value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixMultiplication"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixMultiplication Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixMultiplication Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixMultiplication New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixMultiplication New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDeviceTransposeLeftTransposeRightResultRowsResultColumnsInteriorColumnsAlphaBeta { internal static nint Value; }
         public MPSMatrixMultiplication InitWithDeviceTransposeLeftTransposeRightResultRowsResultColumnsInteriorColumnsAlphaBeta(Metal.MTLDeviceProtocol device, bool transposeLeft, bool transposeRight, nuint resultRows, nuint resultColumns, nuint interiorColumns, double alpha, double beta) =>
@@ -1919,13 +1954,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixVectorMultiplication value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixVectorMultiplication"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixVectorMultiplication Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixVectorMultiplication Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixVectorMultiplication New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixVectorMultiplication New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixBinaryKernel AsMPSMatrixBinaryKernel => new(Handle);
         private static class Cache_InitWithDeviceTransposeRowsColumnsAlphaBeta { internal static nint Value; }
         public MPSMatrixVectorMultiplication InitWithDeviceTransposeRowsColumnsAlphaBeta(Metal.MTLDeviceProtocol device, bool transpose, nuint rows, nuint columns, double alpha, double beta) =>
@@ -1950,13 +1986,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixSolveTriangular value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixSolveTriangular"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixSolveTriangular Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixSolveTriangular Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixSolveTriangular New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixSolveTriangular New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixBinaryKernel AsMPSMatrixBinaryKernel => new(Handle);
         private static class Cache_InitWithDeviceRightUpperTransposeUnitOrderNumberOfRightHandSidesAlpha { internal static nint Value; }
         public MPSMatrixSolveTriangular InitWithDeviceRightUpperTransposeUnitOrderNumberOfRightHandSidesAlpha(Metal.MTLDeviceProtocol device, bool right, bool upper, bool transpose, bool unit, nuint order, nuint numberOfRightHandSides, double alpha) =>
@@ -1978,13 +2015,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixSolveLU value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixSolveLU"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixSolveLU Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixSolveLU Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixSolveLU New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixSolveLU New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixBinaryKernel AsMPSMatrixBinaryKernel => new(Handle);
         private static class Cache_InitWithDeviceTransposeOrderNumberOfRightHandSides { internal static nint Value; }
         public MPSMatrixSolveLU InitWithDeviceTransposeOrderNumberOfRightHandSides(Metal.MTLDeviceProtocol device, bool transpose, nuint order, nuint numberOfRightHandSides) =>
@@ -2006,13 +2044,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixSolveCholesky value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixSolveCholesky"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixSolveCholesky Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixSolveCholesky Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixSolveCholesky New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixSolveCholesky New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixBinaryKernel AsMPSMatrixBinaryKernel => new(Handle);
         private static class Cache_InitWithDeviceUpperOrderNumberOfRightHandSides { internal static nint Value; }
         public MPSMatrixSolveCholesky InitWithDeviceUpperOrderNumberOfRightHandSides(Metal.MTLDeviceProtocol device, bool upper, nuint order, nuint numberOfRightHandSides) =>
@@ -2034,13 +2073,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixDecompositionLU value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixDecompositionLU"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixDecompositionLU Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixDecompositionLU Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixDecompositionLU New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixDecompositionLU New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixUnaryKernel AsMPSMatrixUnaryKernel => new(Handle);
         private static class Cache_InitWithDeviceRowsColumns { internal static nint Value; }
         public MPSMatrixDecompositionLU InitWithDeviceRowsColumns(Metal.MTLDeviceProtocol device, nuint rows, nuint columns) =>
@@ -2062,13 +2102,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixDecompositionCholesky value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixDecompositionCholesky"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixDecompositionCholesky Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixDecompositionCholesky Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixDecompositionCholesky New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixDecompositionCholesky New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixUnaryKernel AsMPSMatrixUnaryKernel => new(Handle);
         private static class Cache_InitWithDeviceLowerOrder { internal static nint Value; }
         public MPSMatrixDecompositionCholesky InitWithDeviceLowerOrder(Metal.MTLDeviceProtocol device, bool lower, nuint order) =>
@@ -2098,9 +2139,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixCopyDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixCopyDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixCopyDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DescriptorWithSourceMatrixDestinationMatrixOffsets { internal static nint Value; }
         public static MPSMatrixCopyDescriptor DescriptorWithSourceMatrixDestinationMatrixOffsets(MetalPerformanceShaders.MPSMatrix sourceMatrix, MetalPerformanceShaders.MPSMatrix destinationMatrix, MetalPerformanceShaders.MPSMatrixCopyOffsets offsets) =>
             new MPSMatrixCopyDescriptor(PommeFrameworksDispatch.msg_nint_nint_nint_nint_MetalPerformanceShaders_MPSMatrixCopyOffsets_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithSourceMatrixDestinationMatrixOffsets.Value, Native.Library, "descriptorWithSourceMatrix:destinationMatrix:offsets:"u8), sourceMatrix.Handle, destinationMatrix.Handle, offsets));
@@ -2127,13 +2169,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixCopy value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixCopy"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixCopy Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixCopy Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixCopy New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixCopy New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinationsAreTransposed { internal static nint Value; }
         public MPSMatrixCopy InitWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDestinationsAreTransposed(Metal.MTLDeviceProtocol device, nuint copyRows, nuint copyColumns, bool sourcesAreTransposed, bool destinationsAreTransposed) =>
@@ -2173,13 +2216,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixSoftMax value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixSoftMax"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixSoftMax Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixSoftMax Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixSoftMax New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixSoftMax New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixUnaryKernel AsMPSMatrixUnaryKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSMatrixSoftMax InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -2219,13 +2263,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixLogSoftMax value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixLogSoftMax"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixLogSoftMax Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixLogSoftMax Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixLogSoftMax New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixLogSoftMax New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixSoftMax AsMPSMatrixSoftMax => new(Handle);
     }
     public readonly partial struct MPSMatrixSoftMaxGradient(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSMatrixSoftMaxGradient>
@@ -2241,13 +2286,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixSoftMaxGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixSoftMaxGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixSoftMaxGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixSoftMaxGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixSoftMaxGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixSoftMaxGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixBinaryKernel AsMPSMatrixBinaryKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSMatrixSoftMaxGradient InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -2287,13 +2333,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixLogSoftMaxGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixLogSoftMaxGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixLogSoftMaxGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixLogSoftMaxGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixLogSoftMaxGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixLogSoftMaxGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixSoftMaxGradient AsMPSMatrixSoftMaxGradient => new(Handle);
     }
     public readonly partial struct MPSMatrixFindTopK(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSMatrixFindTopK>
@@ -2309,13 +2356,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixFindTopK value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixFindTopK"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixFindTopK Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixFindTopK Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixFindTopK New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixFindTopK New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixUnaryKernel AsMPSMatrixUnaryKernel => new(Handle);
         private static class Cache_InitWithDeviceNumberOfTopKValues { internal static nint Value; }
         public MPSMatrixFindTopK InitWithDeviceNumberOfTopKValues(Metal.MTLDeviceProtocol device, nuint numberOfTopKValues) =>
@@ -2367,14 +2415,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixRandomDistributionDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixRandomDistributionDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixRandomDistributionDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixRandomDistributionDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixRandomDistributionDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSMatrixRandomDistributionDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_UniformDistributionDescriptorWithMinimumMaximum { internal static nint Value; }
         public static MetalPerformanceShaders.MPSMatrixRandomDistributionDescriptor UniformDistributionDescriptorWithMinimumMaximum(float minimum, float maximum) =>
@@ -2432,13 +2480,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixRandom value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixRandom"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixRandom Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixRandom Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixRandom New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixRandom New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_EncodeToCommandBufferDestinationVector { internal static nint Value; }
         public void EncodeToCommandBufferDestinationVector(Metal.MTLCommandBufferProtocol commandBuffer, MetalPerformanceShaders.MPSVector destinationVector) =>
@@ -2478,13 +2527,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixRandomMTGP32 value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixRandomMTGP32"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixRandomMTGP32 Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixRandomMTGP32 Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixRandomMTGP32 New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixRandomMTGP32 New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixRandom AsMPSMatrixRandom => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSMatrixRandomMTGP32 InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -2515,13 +2565,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixRandomPhilox value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixRandomPhilox"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixRandomPhilox Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixRandomPhilox Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixRandomPhilox New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixRandomPhilox New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixRandom AsMPSMatrixRandom => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSMatrixRandomPhilox InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -2549,13 +2600,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageCopyToMatrix value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageCopyToMatrix"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageCopyToMatrix Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageCopyToMatrix Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageCopyToMatrix New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageCopyToMatrix New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDeviceDataLayout { internal static nint Value; }
         public MPSImageCopyToMatrix InitWithDeviceDataLayout(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSDataLayout dataLayout) =>
@@ -2598,13 +2650,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixCopyToImage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixCopyToImage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixCopyToImage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixCopyToImage Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixCopyToImage New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixCopyToImage New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDeviceDataLayout { internal static nint Value; }
         public MPSMatrixCopyToImage InitWithDeviceDataLayout(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSDataLayout dataLayout) =>
@@ -2647,13 +2700,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageEuclideanDistanceTransform value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageEuclideanDistanceTransform"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageEuclideanDistanceTransform Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageEuclideanDistanceTransform Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageEuclideanDistanceTransform New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageEuclideanDistanceTransform New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageEuclideanDistanceTransform InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -2681,13 +2735,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageEDLines value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageEDLines"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageEDLines Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageEDLines Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageEDLines New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageEDLines New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGradientThresholdLineErrorThresholdMergeLocalityThreshold { internal static nint Value; }
         public MPSImageEDLines InitWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailRatioGradientThresholdLineErrorThresholdMergeLocalityThreshold(Metal.MTLDeviceProtocol device, float gaussianSigma, ushort minLineLength, nuint maxLines, ushort detailRatio, float gradientThreshold, float lineErrorThreshold, float mergeLocalityThreshold) =>
@@ -2757,13 +2812,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageGuidedFilter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageGuidedFilter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageGuidedFilter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageGuidedFilter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageGuidedFilter New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageGuidedFilter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDeviceKernelDiameter { internal static nint Value; }
         public MPSImageGuidedFilter InitWithDeviceKernelDiameter(Metal.MTLDeviceProtocol device, nuint kernelDiameter) =>
@@ -2824,13 +2880,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageFindKeypoints value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageFindKeypoints"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageFindKeypoints Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageFindKeypoints Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageFindKeypoints New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageFindKeypoints New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDeviceInfo { internal static nint Value; }
         public MPSImageFindKeypoints InitWithDeviceInfo(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSImageKeypointRangeInfo* info) =>
@@ -2858,13 +2915,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageHistogram value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageHistogram"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageHistogram Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageHistogram Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageHistogram New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageHistogram New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDeviceHistogramInfo { internal static nint Value; }
         public MPSImageHistogram InitWithDeviceHistogramInfo(Metal.MTLDeviceProtocol device, void* histogramInfo) =>
@@ -2904,13 +2962,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageNormalizedHistogram value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageNormalizedHistogram"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageNormalizedHistogram Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageNormalizedHistogram Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageNormalizedHistogram New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageNormalizedHistogram New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDeviceHistogramInfo { internal static nint Value; }
         public MPSImageNormalizedHistogram InitWithDeviceHistogramInfo(Metal.MTLDeviceProtocol device, void* histogramInfo) =>
@@ -2950,13 +3009,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageHistogramEqualization value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageHistogramEqualization"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageHistogramEqualization Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageHistogramEqualization Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageHistogramEqualization New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageHistogramEqualization New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDeviceHistogramInfo { internal static nint Value; }
         public MPSImageHistogramEqualization InitWithDeviceHistogramInfo(Metal.MTLDeviceProtocol device, void* histogramInfo) =>
@@ -2981,13 +3041,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageHistogramSpecification value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageHistogramSpecification"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageHistogramSpecification Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageHistogramSpecification Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageHistogramSpecification New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageHistogramSpecification New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDeviceHistogramInfo { internal static nint Value; }
         public MPSImageHistogramSpecification InitWithDeviceHistogramInfo(Metal.MTLDeviceProtocol device, void* histogramInfo) =>
@@ -3012,13 +3073,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageIntegral value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageIntegral"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageIntegral Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageIntegral Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageIntegral New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageIntegral New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
     }
     public readonly partial struct MPSImageIntegralOfSquares(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSImageIntegralOfSquares>
@@ -3034,13 +3096,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageIntegralOfSquares value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageIntegralOfSquares"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageIntegralOfSquares Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageIntegralOfSquares Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageIntegralOfSquares New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageIntegralOfSquares New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
     }
     public readonly partial struct MPSImageArithmetic(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSImageArithmetic>
@@ -3056,13 +3119,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageArithmetic value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageArithmetic"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageArithmetic Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageArithmetic Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageArithmetic New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageArithmetic New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSBinaryImageKernel AsMPSBinaryImageKernel => new(Handle);
         private static class Cache_PrimaryScale { internal static nint Value; }
         public float PrimaryScale() =>
@@ -3120,13 +3184,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageAdd value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageAdd"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageAdd Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageAdd Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageAdd New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageAdd New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageArithmetic AsMPSImageArithmetic => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageAdd InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3145,13 +3210,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageSubtract value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageSubtract"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageSubtract Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageSubtract Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageSubtract New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageSubtract New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageArithmetic AsMPSImageArithmetic => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageSubtract InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3170,13 +3236,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageMultiply value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageMultiply"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageMultiply Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageMultiply Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageMultiply New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageMultiply New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageArithmetic AsMPSImageArithmetic => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageMultiply InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3195,13 +3262,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageDivide value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageDivide"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageDivide Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageDivide Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageDivide New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageDivide New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageArithmetic AsMPSImageArithmetic => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageDivide InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3220,13 +3288,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageMedian value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageMedian"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageMedian Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageMedian Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageMedian New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageMedian New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDeviceKernelDiameter { internal static nint Value; }
         public MPSImageMedian InitWithDeviceKernelDiameter(Metal.MTLDeviceProtocol device, nuint kernelDiameter) =>
@@ -3257,13 +3326,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageAreaMax value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageAreaMax"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageAreaMax Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageAreaMax Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageAreaMax New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageAreaMax New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeight { internal static nint Value; }
         public MPSImageAreaMax InitWithDeviceKernelWidthKernelHeight(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight) =>
@@ -3291,13 +3361,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageAreaMin value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageAreaMin"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageAreaMin Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageAreaMin Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageAreaMin New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageAreaMin New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageAreaMax AsMPSImageAreaMax => new(Handle);
     }
     public readonly partial struct MPSImageDilate(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSImageDilate>
@@ -3313,13 +3384,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageDilate value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageDilate"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageDilate Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageDilate Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageDilate New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageDilate New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeightValues { internal static nint Value; }
         public MPSImageDilate InitWithDeviceKernelWidthKernelHeightValues(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight, float* values) =>
@@ -3347,13 +3419,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageErode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageErode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageErode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageErode Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageErode New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageErode New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageDilate AsMPSImageDilate => new(Handle);
     }
     public readonly partial struct MPSImageReduceUnary(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSImageReduceUnary>
@@ -3369,13 +3442,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageReduceUnary value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageReduceUnary"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageReduceUnary Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageReduceUnary Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageReduceUnary New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageReduceUnary New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_ClipRectSource { internal static nint Value; }
         public Metal.MTLRegion ClipRectSource() =>
@@ -3397,13 +3471,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageReduceRowMin value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageReduceRowMin"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageReduceRowMin Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageReduceRowMin Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageReduceRowMin New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageReduceRowMin New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageReduceUnary AsMPSImageReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageReduceRowMin InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3422,13 +3497,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageReduceColumnMin value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageReduceColumnMin"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageReduceColumnMin Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageReduceColumnMin Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageReduceColumnMin New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageReduceColumnMin New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageReduceUnary AsMPSImageReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageReduceColumnMin InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3447,13 +3523,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageReduceRowMax value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageReduceRowMax"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageReduceRowMax Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageReduceRowMax Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageReduceRowMax New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageReduceRowMax New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageReduceUnary AsMPSImageReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageReduceRowMax InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3472,13 +3549,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageReduceColumnMax value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageReduceColumnMax"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageReduceColumnMax Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageReduceColumnMax Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageReduceColumnMax New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageReduceColumnMax New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageReduceUnary AsMPSImageReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageReduceColumnMax InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3497,13 +3575,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageReduceRowMean value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageReduceRowMean"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageReduceRowMean Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageReduceRowMean Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageReduceRowMean New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageReduceRowMean New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageReduceUnary AsMPSImageReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageReduceRowMean InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3522,13 +3601,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageReduceColumnMean value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageReduceColumnMean"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageReduceColumnMean Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageReduceColumnMean Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageReduceColumnMean New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageReduceColumnMean New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageReduceUnary AsMPSImageReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageReduceColumnMean InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3547,13 +3627,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageReduceRowSum value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageReduceRowSum"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageReduceRowSum Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageReduceRowSum Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageReduceRowSum New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageReduceRowSum New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageReduceUnary AsMPSImageReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageReduceRowSum InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3572,13 +3653,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageReduceColumnSum value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageReduceColumnSum"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageReduceColumnSum Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageReduceColumnSum Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageReduceColumnSum New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageReduceColumnSum New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageReduceUnary AsMPSImageReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageReduceColumnSum InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3597,13 +3679,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageScale value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageScale"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageScale Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageScale Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageScale New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageScale New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageScale InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3631,13 +3714,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageLanczosScale value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageLanczosScale"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageLanczosScale Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageLanczosScale Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageLanczosScale New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageLanczosScale New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageScale AsMPSImageScale => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageLanczosScale InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3659,13 +3743,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageBilinearScale value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageBilinearScale"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageBilinearScale Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageBilinearScale Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageBilinearScale New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageBilinearScale New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSImageScale AsMPSImageScale => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageBilinearScale InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3687,13 +3772,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageStatisticsMinAndMax value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageStatisticsMinAndMax"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageStatisticsMinAndMax Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageStatisticsMinAndMax Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageStatisticsMinAndMax New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageStatisticsMinAndMax New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageStatisticsMinAndMax InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3721,13 +3807,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageStatisticsMeanAndVariance value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageStatisticsMeanAndVariance"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageStatisticsMeanAndVariance Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageStatisticsMeanAndVariance Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageStatisticsMeanAndVariance New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageStatisticsMeanAndVariance New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageStatisticsMeanAndVariance InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3755,13 +3842,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageStatisticsMean value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageStatisticsMean"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageStatisticsMean Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageStatisticsMean Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageStatisticsMean New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageStatisticsMean New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSImageStatisticsMean InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -3789,13 +3877,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageThresholdBinary value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageThresholdBinary"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageThresholdBinary Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageThresholdBinary Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageThresholdBinary New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageThresholdBinary New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDeviceThresholdValueMaximumValueLinearGrayColorTransform { internal static nint Value; }
         public MPSImageThresholdBinary InitWithDeviceThresholdValueMaximumValueLinearGrayColorTransform(Metal.MTLDeviceProtocol device, float thresholdValue, float maximumValue, float* transform) =>
@@ -3826,13 +3915,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageThresholdBinaryInverse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageThresholdBinaryInverse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageThresholdBinaryInverse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageThresholdBinaryInverse Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageThresholdBinaryInverse New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageThresholdBinaryInverse New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDeviceThresholdValueMaximumValueLinearGrayColorTransform { internal static nint Value; }
         public MPSImageThresholdBinaryInverse InitWithDeviceThresholdValueMaximumValueLinearGrayColorTransform(Metal.MTLDeviceProtocol device, float thresholdValue, float maximumValue, float* transform) =>
@@ -3863,13 +3953,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageThresholdTruncate value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageThresholdTruncate"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageThresholdTruncate Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageThresholdTruncate Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageThresholdTruncate New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageThresholdTruncate New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDeviceThresholdValueLinearGrayColorTransform { internal static nint Value; }
         public MPSImageThresholdTruncate InitWithDeviceThresholdValueLinearGrayColorTransform(Metal.MTLDeviceProtocol device, float thresholdValue, float* transform) =>
@@ -3897,13 +3988,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageThresholdToZero value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageThresholdToZero"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageThresholdToZero Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageThresholdToZero Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageThresholdToZero New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageThresholdToZero New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDeviceThresholdValueLinearGrayColorTransform { internal static nint Value; }
         public MPSImageThresholdToZero InitWithDeviceThresholdValueLinearGrayColorTransform(Metal.MTLDeviceProtocol device, float thresholdValue, float* transform) =>
@@ -3931,13 +4023,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageThresholdToZeroInverse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageThresholdToZeroInverse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageThresholdToZeroInverse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageThresholdToZeroInverse Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageThresholdToZeroInverse New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageThresholdToZeroInverse New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDeviceThresholdValueLinearGrayColorTransform { internal static nint Value; }
         public MPSImageThresholdToZeroInverse InitWithDeviceThresholdValueLinearGrayColorTransform(Metal.MTLDeviceProtocol device, float thresholdValue, float* transform) =>
@@ -3965,13 +4058,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageTranspose value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSImageTranspose"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSImageTranspose Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSImageTranspose Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSImageTranspose New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSImageTranspose New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
     }
     public readonly partial struct MPSNNPaddingProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSNNPaddingProtocol>
@@ -4021,14 +4115,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNDefaultPadding value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNDefaultPadding"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNDefaultPadding Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNDefaultPadding Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNDefaultPadding New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSNNDefaultPadding New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNPaddingProtocol AsMPSNNPaddingProtocol => new(Handle);
         private static class Cache_PaddingWithMethod { internal static nint Value; }
         public static MPSNNDefaultPadding PaddingWithMethod(MetalPerformanceShaders.MPSNNPaddingMethod method) =>
@@ -4077,6 +4171,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNGradientState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNGradientState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNGradientState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSState AsMPSState => new(Handle);
@@ -4094,6 +4190,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNBinaryGradientState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNBinaryGradientState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNBinaryGradientState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSState AsMPSState => new(Handle);
@@ -4111,6 +4209,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNMultiaryGradientState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNMultiaryGradientState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNMultiaryGradientState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSState AsMPSState => new(Handle);
@@ -4128,13 +4228,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSCNNKernel InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -4279,13 +4380,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNBinaryKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNBinaryKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNBinaryKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNBinaryKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNBinaryKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNBinaryKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSCNNBinaryKernel InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -4478,13 +4580,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNGradientKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNGradientKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNGradientKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNGradientKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNGradientKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNGradientKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNBinaryKernel AsMPSCNNBinaryKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSCNNGradientKernel InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -4530,13 +4633,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNMultiaryKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNMultiaryKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNMultiaryKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNMultiaryKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNMultiaryKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNMultiaryKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDeviceSourceCount { internal static nint Value; }
         public MPSCNNMultiaryKernel InitWithDeviceSourceCount(Metal.MTLDeviceProtocol device, nuint sourceCount) =>
@@ -4690,13 +4794,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNSpatialNormalization value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNSpatialNormalization"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNSpatialNormalization Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNSpatialNormalization Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNSpatialNormalization New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNSpatialNormalization New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeight { internal static nint Value; }
         public MPSCNNSpatialNormalization InitWithDeviceKernelWidthKernelHeight(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight) =>
@@ -4736,13 +4841,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNSpatialNormalizationGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNSpatialNormalizationGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNSpatialNormalizationGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNSpatialNormalizationGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNSpatialNormalizationGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNSpatialNormalizationGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeight { internal static nint Value; }
         public MPSCNNSpatialNormalizationGradient InitWithDeviceKernelWidthKernelHeight(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight) =>
@@ -4782,13 +4888,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNLocalContrastNormalization value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNLocalContrastNormalization"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNLocalContrastNormalization Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNLocalContrastNormalization Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNLocalContrastNormalization New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNLocalContrastNormalization New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeight { internal static nint Value; }
         public MPSCNNLocalContrastNormalization InitWithDeviceKernelWidthKernelHeight(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight) =>
@@ -4846,13 +4953,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNLocalContrastNormalizationGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNLocalContrastNormalizationGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNLocalContrastNormalizationGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNLocalContrastNormalizationGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNLocalContrastNormalizationGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNLocalContrastNormalizationGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeight { internal static nint Value; }
         public MPSCNNLocalContrastNormalizationGradient InitWithDeviceKernelWidthKernelHeight(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight) =>
@@ -4910,13 +5018,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNCrossChannelNormalization value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNCrossChannelNormalization"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNCrossChannelNormalization Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNCrossChannelNormalization Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNCrossChannelNormalization New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNCrossChannelNormalization New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceKernelSize { internal static nint Value; }
         public MPSCNNCrossChannelNormalization InitWithDeviceKernelSize(Metal.MTLDeviceProtocol device, nuint kernelSize) =>
@@ -4959,13 +5068,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNCrossChannelNormalizationGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNCrossChannelNormalizationGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNCrossChannelNormalizationGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNCrossChannelNormalizationGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNCrossChannelNormalizationGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNCrossChannelNormalizationGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_InitWithDeviceKernelSize { internal static nint Value; }
         public MPSCNNCrossChannelNormalizationGradient InitWithDeviceKernelSize(Metal.MTLDeviceProtocol device, nuint kernelSize) =>
@@ -5008,9 +5118,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNNeuronDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNNeuronDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNNeuronDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_CnnNeuronDescriptorWithType { internal static nint Value; }
@@ -5072,13 +5183,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuron value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuron"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuron Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuron Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuron New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuron New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceNeuronDescriptor { internal static nint Value; }
         public MPSCNNNeuron InitWithDeviceNeuronDescriptor(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSNNNeuronDescriptor neuronDescriptor) =>
@@ -5115,13 +5227,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuronGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuronGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuronGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_InitWithDeviceNeuronDescriptor { internal static nint Value; }
         public MPSCNNNeuronGradient InitWithDeviceNeuronDescriptor(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSNNNeuronDescriptor neuronDescriptor) =>
@@ -5158,13 +5271,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronLinear value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronLinear"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronLinear Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuronLinear Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuronLinear New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuronLinear New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNNeuron AsMPSCNNNeuron => new(Handle);
         private static class Cache_InitWithDeviceAB { internal static nint Value; }
         public MPSCNNNeuronLinear InitWithDeviceAB(Metal.MTLDeviceProtocol device, float a, float b) =>
@@ -5183,13 +5297,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronReLU value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronReLU"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronReLU Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuronReLU Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuronReLU New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuronReLU New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNNeuron AsMPSCNNNeuron => new(Handle);
         private static class Cache_InitWithDeviceA { internal static nint Value; }
         public MPSCNNNeuronReLU InitWithDeviceA(Metal.MTLDeviceProtocol device, float a) =>
@@ -5208,13 +5323,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronPReLU value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronPReLU"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronPReLU Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuronPReLU Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuronPReLU New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuronPReLU New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNNeuron AsMPSCNNNeuron => new(Handle);
         private static class Cache_InitWithDeviceACount { internal static nint Value; }
         public MPSCNNNeuronPReLU InitWithDeviceACount(Metal.MTLDeviceProtocol device, float* a, nuint count) =>
@@ -5233,13 +5349,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronSigmoid value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronSigmoid"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronSigmoid Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuronSigmoid Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuronSigmoid New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuronSigmoid New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNNeuron AsMPSCNNNeuron => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSCNNNeuronSigmoid InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -5258,13 +5375,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronHardSigmoid value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronHardSigmoid"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronHardSigmoid Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuronHardSigmoid Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuronHardSigmoid New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuronHardSigmoid New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNNeuron AsMPSCNNNeuron => new(Handle);
         private static class Cache_InitWithDeviceAB { internal static nint Value; }
         public MPSCNNNeuronHardSigmoid InitWithDeviceAB(Metal.MTLDeviceProtocol device, float a, float b) =>
@@ -5283,13 +5401,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronTanH value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronTanH"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronTanH Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuronTanH Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuronTanH New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuronTanH New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNNeuron AsMPSCNNNeuron => new(Handle);
         private static class Cache_InitWithDeviceAB { internal static nint Value; }
         public MPSCNNNeuronTanH InitWithDeviceAB(Metal.MTLDeviceProtocol device, float a, float b) =>
@@ -5308,13 +5427,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronAbsolute value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronAbsolute"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronAbsolute Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuronAbsolute Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuronAbsolute New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuronAbsolute New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNNeuron AsMPSCNNNeuron => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSCNNNeuronAbsolute InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -5333,13 +5453,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronSoftPlus value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronSoftPlus"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronSoftPlus Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuronSoftPlus Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuronSoftPlus New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuronSoftPlus New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNNeuron AsMPSCNNNeuron => new(Handle);
         private static class Cache_InitWithDeviceAB { internal static nint Value; }
         public MPSCNNNeuronSoftPlus InitWithDeviceAB(Metal.MTLDeviceProtocol device, float a, float b) =>
@@ -5358,13 +5479,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronSoftSign value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronSoftSign"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronSoftSign Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuronSoftSign Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuronSoftSign New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuronSoftSign New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNNeuron AsMPSCNNNeuron => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSCNNNeuronSoftSign InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -5383,13 +5505,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronELU value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronELU"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronELU Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuronELU Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuronELU New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuronELU New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNNeuron AsMPSCNNNeuron => new(Handle);
         private static class Cache_InitWithDeviceA { internal static nint Value; }
         public MPSCNNNeuronELU InitWithDeviceA(Metal.MTLDeviceProtocol device, float a) =>
@@ -5408,13 +5531,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronReLUN value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronReLUN"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronReLUN Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuronReLUN Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuronReLUN New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuronReLUN New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNNeuron AsMPSCNNNeuron => new(Handle);
         private static class Cache_InitWithDeviceAB { internal static nint Value; }
         public MPSCNNNeuronReLUN InitWithDeviceAB(Metal.MTLDeviceProtocol device, float a, float b) =>
@@ -5433,13 +5557,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronPower value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronPower"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronPower Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuronPower Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuronPower New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuronPower New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNNeuron AsMPSCNNNeuron => new(Handle);
         private static class Cache_InitWithDeviceABC { internal static nint Value; }
         public MPSCNNNeuronPower InitWithDeviceABC(Metal.MTLDeviceProtocol device, float a, float b, float c) =>
@@ -5458,13 +5583,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronExponential value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronExponential"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronExponential Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuronExponential Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuronExponential New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuronExponential New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNNeuron AsMPSCNNNeuron => new(Handle);
         private static class Cache_InitWithDeviceABC { internal static nint Value; }
         public MPSCNNNeuronExponential InitWithDeviceABC(Metal.MTLDeviceProtocol device, float a, float b, float c) =>
@@ -5483,13 +5609,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronLogarithm value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronLogarithm"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronLogarithm Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNNeuronLogarithm Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNNeuronLogarithm New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNNeuronLogarithm New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNNeuron AsMPSCNNNeuron => new(Handle);
         private static class Cache_InitWithDeviceABC { internal static nint Value; }
         public MPSCNNNeuronLogarithm InitWithDeviceABC(Metal.MTLDeviceProtocol device, float a, float b, float c) =>
@@ -5508,14 +5635,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNConvolutionDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNConvolutionDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNConvolutionDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNConvolutionDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNConvolutionDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSCNNConvolutionDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_EncodeWithCoder { internal static nint Value; }
@@ -5631,13 +5758,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNSubPixelConvolutionDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNSubPixelConvolutionDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNSubPixelConvolutionDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNSubPixelConvolutionDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNSubPixelConvolutionDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNSubPixelConvolutionDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNConvolutionDescriptor AsMPSCNNConvolutionDescriptor => new(Handle);
         private static class Cache_SubPixelScaleFactor { internal static nint Value; }
         public nuint SubPixelScaleFactor() =>
@@ -5659,13 +5787,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNDepthWiseConvolutionDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNDepthWiseConvolutionDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNDepthWiseConvolutionDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNDepthWiseConvolutionDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNDepthWiseConvolutionDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNDepthWiseConvolutionDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNConvolutionDescriptor AsMPSCNNConvolutionDescriptor => new(Handle);
         private static class Cache_ChannelMultiplier { internal static nint Value; }
         public nuint ChannelMultiplier() =>
@@ -5684,6 +5813,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNConvolutionGradientState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNConvolutionGradientState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNConvolutionGradientState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientState AsMPSNNGradientState => new(Handle);
@@ -5714,13 +5845,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNConvolution value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNConvolution"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNConvolution Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNConvolution Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNConvolution New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNConvolution New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceWeights { internal static nint Value; }
         public MPSCNNConvolution InitWithDeviceWeights(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSCNNConvolutionDataSourceProtocol weights) =>
@@ -5888,6 +6020,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNConvolutionWeightsAndBiasesState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNConvolutionWeightsAndBiasesState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNConvolutionWeightsAndBiasesState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSState AsMPSState => new(Handle);
@@ -5929,6 +6063,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNConvolutionTransposeGradientState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNConvolutionTransposeGradientState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNConvolutionTransposeGradientState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNConvolutionGradientState AsMPSCNNConvolutionGradientState => new(Handle);
@@ -5949,13 +6085,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNConvolutionTranspose value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNConvolutionTranspose"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNConvolutionTranspose Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNConvolutionTranspose Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNConvolutionTranspose New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNConvolutionTranspose New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceWeights { internal static nint Value; }
         public MPSCNNConvolutionTranspose InitWithDeviceWeights(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSCNNConvolutionDataSourceProtocol weights) =>
@@ -6046,13 +6183,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNConvolutionGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNConvolutionGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNConvolutionGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNConvolutionGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNConvolutionGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNConvolutionGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_InitWithDeviceWeights { internal static nint Value; }
         public MPSCNNConvolutionGradient InitWithDeviceWeights(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSCNNConvolutionDataSourceProtocol weights) =>
@@ -6107,13 +6245,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNFullyConnected value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNFullyConnected"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNFullyConnected Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNFullyConnected Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNFullyConnected New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNFullyConnected New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNConvolution AsMPSCNNConvolution => new(Handle);
         private static class Cache_InitWithDeviceWeights { internal static nint Value; }
         public MPSCNNFullyConnected InitWithDeviceWeights(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSCNNConvolutionDataSourceProtocol weights) =>
@@ -6135,13 +6274,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNFullyConnectedGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNFullyConnectedGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNFullyConnectedGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNFullyConnectedGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNFullyConnectedGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNFullyConnectedGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNConvolutionGradient AsMPSCNNConvolutionGradient => new(Handle);
         private static class Cache_InitWithDeviceWeights { internal static nint Value; }
         public MPSCNNFullyConnectedGradient InitWithDeviceWeights(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSCNNConvolutionDataSourceProtocol weights) =>
@@ -6163,13 +6303,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNConvolutionTransposeGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNConvolutionTransposeGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNConvolutionTransposeGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNConvolutionTransposeGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNConvolutionTransposeGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNConvolutionTransposeGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_InitWithDeviceWeights { internal static nint Value; }
         public MPSCNNConvolutionTransposeGradient InitWithDeviceWeights(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSCNNConvolutionDataSourceProtocol weights) =>
@@ -6215,13 +6356,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNBinaryConvolution value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNBinaryConvolution"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNBinaryConvolution Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNBinaryConvolution Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNBinaryConvolution New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNBinaryConvolution New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceConvolutionDataScaleValueTypeFlags { internal static nint Value; }
         public MPSCNNBinaryConvolution InitWithDeviceConvolutionDataScaleValueTypeFlags(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSCNNConvolutionDataSourceProtocol convolutionData, float scaleValue, MetalPerformanceShaders.MPSCNNBinaryConvolutionType type, MetalPerformanceShaders.MPSCNNBinaryConvolutionFlags flags) =>
@@ -6252,13 +6394,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNBinaryFullyConnected value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNBinaryFullyConnected"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNBinaryFullyConnected Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNBinaryFullyConnected Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNBinaryFullyConnected New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNBinaryFullyConnected New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNBinaryConvolution AsMPSCNNBinaryConvolution => new(Handle);
         private static class Cache_InitWithDeviceConvolutionDataScaleValueTypeFlags { internal static nint Value; }
         public MPSCNNBinaryFullyConnected InitWithDeviceConvolutionDataScaleValueTypeFlags(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSCNNConvolutionDataSourceProtocol convolutionData, float scaleValue, MetalPerformanceShaders.MPSCNNBinaryConvolutionType type, MetalPerformanceShaders.MPSCNNBinaryConvolutionFlags flags) =>
@@ -6283,13 +6426,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNGramMatrixCalculation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNGramMatrixCalculation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNGramMatrixCalculation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNGramMatrixCalculation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNGramMatrixCalculation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNGramMatrixCalculation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithCoderDevice { internal static nint Value; }
         public MPSNNGramMatrixCalculation InitWithCoderDevice(Foundation.NSCoder aDecoder, Metal.MTLDeviceProtocol device) =>
@@ -6320,13 +6464,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNGramMatrixCalculationGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNGramMatrixCalculationGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNGramMatrixCalculationGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNGramMatrixCalculationGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNGramMatrixCalculationGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNGramMatrixCalculationGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_InitWithCoderDevice { internal static nint Value; }
         public MPSNNGramMatrixCalculationGradient InitWithCoderDevice(Foundation.NSCoder aDecoder, Metal.MTLDeviceProtocol device) =>
@@ -6357,13 +6502,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPooling value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPooling"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPooling Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNPooling Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNPooling New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNPooling New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeight { internal static nint Value; }
         public MPSCNNPooling InitWithDeviceKernelWidthKernelHeight(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight) =>
@@ -6388,13 +6534,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPoolingMax value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPoolingMax"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPoolingMax Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNPoolingMax Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNPoolingMax New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNPoolingMax New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNPooling AsMPSCNNPooling => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY { internal static nint Value; }
         public MPSCNNPoolingMax InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight, nuint strideInPixelsX, nuint strideInPixelsY) =>
@@ -6416,13 +6563,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPoolingAverage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPoolingAverage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPoolingAverage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNPoolingAverage Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNPoolingAverage New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNPoolingAverage New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNPooling AsMPSCNNPooling => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY { internal static nint Value; }
         public MPSCNNPoolingAverage InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight, nuint strideInPixelsX, nuint strideInPixelsY) =>
@@ -6456,13 +6604,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPoolingL2Norm value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPoolingL2Norm"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPoolingL2Norm Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNPoolingL2Norm Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNPoolingL2Norm New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNPoolingL2Norm New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNPooling AsMPSCNNPooling => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY { internal static nint Value; }
         public MPSCNNPoolingL2Norm InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight, nuint strideInPixelsX, nuint strideInPixelsY) =>
@@ -6484,13 +6633,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNDilatedPoolingMax value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNDilatedPoolingMax"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNDilatedPoolingMax Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNDilatedPoolingMax Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNDilatedPoolingMax New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNDilatedPoolingMax New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNPooling AsMPSCNNPooling => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY { internal static nint Value; }
         public MPSCNNDilatedPoolingMax InitWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight, nuint dilationRateX, nuint dilationRateY, nuint strideInPixelsX, nuint strideInPixelsY) =>
@@ -6518,13 +6668,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPoolingGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPoolingGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPoolingGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNPoolingGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNPoolingGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNPoolingGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeight { internal static nint Value; }
         public MPSCNNPoolingGradient InitWithDeviceKernelWidthKernelHeight(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight) =>
@@ -6555,13 +6706,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPoolingAverageGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPoolingAverageGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPoolingAverageGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNPoolingAverageGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNPoolingAverageGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNPoolingAverageGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNPoolingGradient AsMPSCNNPoolingGradient => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY { internal static nint Value; }
         public MPSCNNPoolingAverageGradient InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight, nuint strideInPixelsX, nuint strideInPixelsY) =>
@@ -6595,13 +6747,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPoolingMaxGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPoolingMaxGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPoolingMaxGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNPoolingMaxGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNPoolingMaxGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNPoolingMaxGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNPoolingGradient AsMPSCNNPoolingGradient => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY { internal static nint Value; }
         public MPSCNNPoolingMaxGradient InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight, nuint strideInPixelsX, nuint strideInPixelsY) =>
@@ -6623,13 +6776,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPoolingL2NormGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPoolingL2NormGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPoolingL2NormGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNPoolingL2NormGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNPoolingL2NormGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNPoolingL2NormGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNPoolingGradient AsMPSCNNPoolingGradient => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY { internal static nint Value; }
         public MPSCNNPoolingL2NormGradient InitWithDeviceKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight, nuint strideInPixelsX, nuint strideInPixelsY) =>
@@ -6651,13 +6805,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNDilatedPoolingMaxGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNDilatedPoolingMaxGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNDilatedPoolingMaxGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNDilatedPoolingMaxGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNDilatedPoolingMaxGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNDilatedPoolingMaxGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNPoolingGradient AsMPSCNNPoolingGradient => new(Handle);
         private static class Cache_InitWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY { internal static nint Value; }
         public MPSCNNDilatedPoolingMaxGradient InitWithDeviceKernelWidthKernelHeightDilationRateXDilationRateYStrideInPixelsXStrideInPixelsY(Metal.MTLDeviceProtocol device, nuint kernelWidth, nuint kernelHeight, nuint dilationRateX, nuint dilationRateY, nuint strideInPixelsX, nuint strideInPixelsY) =>
@@ -6679,9 +6834,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNLossDataDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNLossDataDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNLossDataDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_CnnLossDataDescriptorWithDataLayoutSize { internal static nint Value; }
         public static MetalPerformanceShaders.MPSCNNLossDataDescriptor CnnLossDataDescriptorWithDataLayoutSize(Foundation.NSData data, MetalPerformanceShaders.MPSDataLayout layout, Metal.MTLSize size) =>
@@ -6718,6 +6874,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNLossLabels value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNLossLabels"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNLossLabels Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSState AsMPSState => new(Handle);
@@ -6753,9 +6911,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNLossDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNLossDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNLossDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_CnnLossDescriptorWithTypeReductionType { internal static nint Value; }
         public static MetalPerformanceShaders.MPSCNNLossDescriptor CnnLossDescriptorWithTypeReductionType(MetalPerformanceShaders.MPSCNNLossType lossType, MetalPerformanceShaders.MPSCNNReductionType reductionType) =>
@@ -6822,13 +6981,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNLoss value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNLoss"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNLoss Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNLoss Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNLoss New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNLoss New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceLossDescriptor { internal static nint Value; }
         public MPSCNNLoss InitWithDeviceLossDescriptor(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSCNNLossDescriptor lossDescriptor) =>
@@ -6886,9 +7046,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNYOLOLossDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNYOLOLossDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNYOLOLossDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_CnnLossDescriptorWithXYLossTypeWHLossTypeConfidenceLossTypeClassesLossTypeReductionTypeAnchorBoxesNumberOfAnchorBoxes { internal static nint Value; }
         public static MetalPerformanceShaders.MPSCNNYOLOLossDescriptor CnnLossDescriptorWithXYLossTypeWHLossTypeConfidenceLossTypeClassesLossTypeReductionTypeAnchorBoxesNumberOfAnchorBoxes(MetalPerformanceShaders.MPSCNNLossType XYLossType, MetalPerformanceShaders.MPSCNNLossType WHLossType, MetalPerformanceShaders.MPSCNNLossType confidenceLossType, MetalPerformanceShaders.MPSCNNLossType classesLossType, MetalPerformanceShaders.MPSCNNReductionType reductionType, Foundation.NSData anchorBoxes, nuint numberOfAnchorBoxes) =>
@@ -7003,13 +7164,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNYOLOLoss value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNYOLOLoss"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNYOLOLoss Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNYOLOLoss Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNYOLOLoss New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNYOLOLoss New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceLossDescriptor { internal static nint Value; }
         public MPSCNNYOLOLoss InitWithDeviceLossDescriptor(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSCNNYOLOLossDescriptor lossDescriptor) =>
@@ -7088,13 +7250,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNForwardLoss value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNForwardLoss"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNForwardLoss Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNForwardLoss Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNForwardLoss New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNForwardLoss New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceLossDescriptor { internal static nint Value; }
         public MPSNNForwardLoss InitWithDeviceLossDescriptor(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSCNNLossDescriptor lossDescriptor) =>
@@ -7158,13 +7321,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNLossGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNLossGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNLossGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNLossGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNLossGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNLossGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNBinaryKernel AsMPSCNNBinaryKernel => new(Handle);
         private static class Cache_InitWithDeviceLossDescriptor { internal static nint Value; }
         public MPSNNLossGradient InitWithDeviceLossDescriptor(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSCNNLossDescriptor lossDescriptor) =>
@@ -7234,13 +7398,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNInitialGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNInitialGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNInitialGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNInitialGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNInitialGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNInitialGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNInitialGradient InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -7259,6 +7424,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNArithmeticGradientState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNArithmeticGradientState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNArithmeticGradientState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNBinaryGradientState AsMPSNNBinaryGradientState => new(Handle);
@@ -7276,13 +7443,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNArithmetic value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNArithmetic"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNArithmetic Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNArithmetic Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNArithmetic New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNArithmetic New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNBinaryKernel AsMPSCNNBinaryKernel => new(Handle);
         private static class Cache_EncodeToCommandBufferPrimaryImageSecondaryImageDestinationStateDestinationImage { internal static nint Value; }
         public void EncodeToCommandBufferPrimaryImageSecondaryImageDestinationStateDestinationImage(Metal.MTLCommandBufferProtocol commandBuffer, MetalPerformanceShaders.MPSImage primaryImage, MetalPerformanceShaders.MPSImage secondaryImage, MetalPerformanceShaders.MPSCNNArithmeticGradientState destinationState, MetalPerformanceShaders.MPSImage destinationImage) =>
@@ -7346,13 +7514,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNAdd value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNAdd"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNAdd Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNAdd Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNAdd New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNAdd New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNArithmetic AsMPSCNNArithmetic => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSCNNAdd InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -7371,13 +7540,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNSubtract value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNSubtract"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNSubtract Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNSubtract Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNSubtract New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNSubtract New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNArithmetic AsMPSCNNArithmetic => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSCNNSubtract InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -7396,13 +7566,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNMultiply value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNMultiply"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNMultiply Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNMultiply Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNMultiply New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNMultiply New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNArithmetic AsMPSCNNArithmetic => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSCNNMultiply InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -7421,13 +7592,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNDivide value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNDivide"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNDivide Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNDivide Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNDivide New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNDivide New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNArithmetic AsMPSCNNArithmetic => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSCNNDivide InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -7446,13 +7618,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNCompare value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNCompare"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNCompare Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNCompare Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNCompare New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNCompare New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNArithmetic AsMPSCNNArithmetic => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNCompare InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -7483,13 +7656,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNArithmeticGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNArithmeticGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNArithmeticGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNArithmeticGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNArithmeticGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNArithmeticGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_PrimaryScale { internal static nint Value; }
         public float PrimaryScale() =>
@@ -7544,13 +7718,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNAddGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNAddGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNAddGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNAddGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNAddGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNAddGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNArithmeticGradient AsMPSCNNArithmeticGradient => new(Handle);
         private static class Cache_InitWithDeviceIsSecondarySourceFilter { internal static nint Value; }
         public MPSCNNAddGradient InitWithDeviceIsSecondarySourceFilter(Metal.MTLDeviceProtocol device, bool isSecondarySourceFilter) =>
@@ -7569,13 +7744,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNSubtractGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNSubtractGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNSubtractGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNSubtractGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNSubtractGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNSubtractGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNArithmeticGradient AsMPSCNNArithmeticGradient => new(Handle);
         private static class Cache_InitWithDeviceIsSecondarySourceFilter { internal static nint Value; }
         public MPSCNNSubtractGradient InitWithDeviceIsSecondarySourceFilter(Metal.MTLDeviceProtocol device, bool isSecondarySourceFilter) =>
@@ -7594,13 +7770,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNMultiplyGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNMultiplyGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNMultiplyGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNMultiplyGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNMultiplyGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNMultiplyGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNArithmeticGradient AsMPSCNNArithmeticGradient => new(Handle);
         private static class Cache_InitWithDeviceIsSecondarySourceFilter { internal static nint Value; }
         public MPSCNNMultiplyGradient InitWithDeviceIsSecondarySourceFilter(Metal.MTLDeviceProtocol device, bool isSecondarySourceFilter) =>
@@ -7619,13 +7796,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNSoftMax value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNSoftMax"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNSoftMax Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNSoftMax Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNSoftMax New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNSoftMax New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
     }
     public readonly partial struct MPSCNNSoftMaxGradient(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSCNNSoftMaxGradient>
@@ -7641,13 +7819,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNSoftMaxGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNSoftMaxGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNSoftMaxGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNSoftMaxGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNSoftMaxGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNSoftMaxGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSCNNSoftMaxGradient InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -7669,13 +7848,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNLogSoftMax value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNLogSoftMax"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNLogSoftMax Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNLogSoftMax Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNLogSoftMax New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNLogSoftMax New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
     }
     public readonly partial struct MPSCNNLogSoftMaxGradient(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSCNNLogSoftMaxGradient>
@@ -7691,13 +7871,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNLogSoftMaxGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNLogSoftMaxGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNLogSoftMaxGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNLogSoftMaxGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNLogSoftMaxGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNLogSoftMaxGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSCNNLogSoftMaxGradient InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -7719,13 +7900,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNUpsampling value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNUpsampling"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNUpsampling Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNUpsampling Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNUpsampling New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNUpsampling New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_ScaleFactorX { internal static nint Value; }
         public double ScaleFactorX() =>
@@ -7750,13 +7932,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNUpsamplingNearest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNUpsamplingNearest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNUpsamplingNearest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNUpsamplingNearest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNUpsamplingNearest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNUpsamplingNearest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNUpsampling AsMPSCNNUpsampling => new(Handle);
         private static class Cache_InitWithDeviceIntegerScaleFactorXIntegerScaleFactorY { internal static nint Value; }
         public MPSCNNUpsamplingNearest InitWithDeviceIntegerScaleFactorXIntegerScaleFactorY(Metal.MTLDeviceProtocol device, nuint integerScaleFactorX, nuint integerScaleFactorY) =>
@@ -7775,13 +7958,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNUpsamplingBilinear value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNUpsamplingBilinear"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNUpsamplingBilinear Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNUpsamplingBilinear Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNUpsamplingBilinear New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNUpsamplingBilinear New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNUpsampling AsMPSCNNUpsampling => new(Handle);
         private static class Cache_InitWithDeviceIntegerScaleFactorXIntegerScaleFactorY { internal static nint Value; }
         public MPSCNNUpsamplingBilinear InitWithDeviceIntegerScaleFactorXIntegerScaleFactorY(Metal.MTLDeviceProtocol device, nuint integerScaleFactorX, nuint integerScaleFactorY) =>
@@ -7803,13 +7987,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNUpsamplingGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNUpsamplingGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNUpsamplingGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNUpsamplingGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNUpsamplingGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNUpsamplingGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_ScaleFactorX { internal static nint Value; }
         public double ScaleFactorX() =>
@@ -7831,13 +8016,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNUpsamplingNearestGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNUpsamplingNearestGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNUpsamplingNearestGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNUpsamplingNearestGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNUpsamplingNearestGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNUpsamplingNearestGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNUpsamplingGradient AsMPSCNNUpsamplingGradient => new(Handle);
         private static class Cache_InitWithDeviceIntegerScaleFactorXIntegerScaleFactorY { internal static nint Value; }
         public MPSCNNUpsamplingNearestGradient InitWithDeviceIntegerScaleFactorXIntegerScaleFactorY(Metal.MTLDeviceProtocol device, nuint integerScaleFactorX, nuint integerScaleFactorY) =>
@@ -7856,13 +8042,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNUpsamplingBilinearGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNUpsamplingBilinearGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNUpsamplingBilinearGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNUpsamplingBilinearGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNUpsamplingBilinearGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNUpsamplingBilinearGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNUpsamplingGradient AsMPSCNNUpsamplingGradient => new(Handle);
         private static class Cache_InitWithDeviceIntegerScaleFactorXIntegerScaleFactorY { internal static nint Value; }
         public MPSCNNUpsamplingBilinearGradient InitWithDeviceIntegerScaleFactorXIntegerScaleFactorY(Metal.MTLDeviceProtocol device, nuint integerScaleFactorX, nuint integerScaleFactorY) =>
@@ -7881,6 +8068,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNormalizationGammaAndBetaState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNormalizationGammaAndBetaState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNormalizationGammaAndBetaState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSState AsMPSState => new(Handle);
@@ -7910,6 +8099,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNBatchNormalizationState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNBatchNormalizationState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNBatchNormalizationState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientState AsMPSNNGradientState => new(Handle);
@@ -7951,13 +8142,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNBatchNormalization value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNBatchNormalization"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNBatchNormalization Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNBatchNormalization Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNBatchNormalization New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNBatchNormalization New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceDataSource { internal static nint Value; }
         public MPSCNNBatchNormalization InitWithDeviceDataSource(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSCNNBatchNormalizationDataSourceProtocol dataSource) =>
@@ -8106,6 +8298,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNormalizationMeanAndVarianceState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNormalizationMeanAndVarianceState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNormalizationMeanAndVarianceState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSState AsMPSState => new(Handle);
@@ -8135,13 +8329,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNBatchNormalizationStatistics value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNBatchNormalizationStatistics"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNBatchNormalizationStatistics Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNBatchNormalizationStatistics Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNBatchNormalizationStatistics New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNBatchNormalizationStatistics New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSCNNBatchNormalizationStatistics InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -8166,13 +8361,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNBatchNormalizationGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNBatchNormalizationGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNBatchNormalizationGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNBatchNormalizationGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNBatchNormalizationGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNBatchNormalizationGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_InitWithDeviceFusedNeuronDescriptor { internal static nint Value; }
         public MPSCNNBatchNormalizationGradient InitWithDeviceFusedNeuronDescriptor(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSNNNeuronDescriptor fusedNeuronDescriptor) =>
@@ -8206,13 +8402,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNBatchNormalizationStatisticsGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNBatchNormalizationStatisticsGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNBatchNormalizationStatisticsGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNBatchNormalizationStatisticsGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNBatchNormalizationStatisticsGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNBatchNormalizationStatisticsGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_InitWithDeviceFusedNeuronDescriptor { internal static nint Value; }
         public MPSCNNBatchNormalizationStatisticsGradient InitWithDeviceFusedNeuronDescriptor(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSNNNeuronDescriptor fusedNeuronDescriptor) =>
@@ -8237,6 +8434,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNInstanceNormalizationGradientState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNInstanceNormalizationGradientState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNInstanceNormalizationGradientState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientState AsMPSNNGradientState => new(Handle);
@@ -8269,13 +8468,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNInstanceNormalization value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNInstanceNormalization"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNInstanceNormalization Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNInstanceNormalization Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNInstanceNormalization New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNInstanceNormalization New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceDataSource { internal static nint Value; }
         public MPSCNNInstanceNormalization InitWithDeviceDataSource(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSCNNInstanceNormalizationDataSourceProtocol dataSource) =>
@@ -8394,13 +8594,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNInstanceNormalizationGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNInstanceNormalizationGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNInstanceNormalizationGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNInstanceNormalizationGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNInstanceNormalizationGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNInstanceNormalizationGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
     }
     public readonly partial struct MPSCNNGroupNormalizationGradientState(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSCNNGroupNormalizationGradientState>
@@ -8416,6 +8617,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNGroupNormalizationGradientState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNGroupNormalizationGradientState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNGroupNormalizationGradientState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientState AsMPSNNGradientState => new(Handle);
@@ -8448,13 +8651,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNGroupNormalization value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNGroupNormalization"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNGroupNormalization Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNGroupNormalization Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNGroupNormalization New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNGroupNormalization New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceDataSource { internal static nint Value; }
         public MPSCNNGroupNormalization InitWithDeviceDataSource(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSCNNGroupNormalizationDataSourceProtocol dataSource) =>
@@ -8566,13 +8770,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNGroupNormalizationGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNGroupNormalizationGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNGroupNormalizationGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNGroupNormalizationGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNGroupNormalizationGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNGroupNormalizationGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
     }
     public readonly partial struct MPSCNNDropoutGradientState(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSCNNDropoutGradientState>
@@ -8588,6 +8793,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNDropoutGradientState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNDropoutGradientState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNDropoutGradientState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientState AsMPSNNGradientState => new(Handle);
@@ -8608,13 +8815,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNDropout value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNDropout"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNDropout Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNDropout Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNDropout New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNDropout New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithCoderDevice { internal static nint Value; }
         public MPSCNNDropout InitWithCoderDevice(Foundation.NSCoder aDecoder, Metal.MTLDeviceProtocol device) =>
@@ -8657,13 +8865,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNDropoutGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNDropoutGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNDropoutGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSCNNDropoutGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSCNNDropoutGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSCNNDropoutGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_InitWithCoderDevice { internal static nint Value; }
         public MPSCNNDropoutGradient InitWithCoderDevice(Foundation.NSCoder aDecoder, Metal.MTLDeviceProtocol device) =>
@@ -8694,14 +8903,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSRNNDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSRNNDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSRNNDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSRNNDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSRNNDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSRNNDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InputFeatureChannels { internal static nint Value; }
         public nuint InputFeatureChannels() =>
             PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_InputFeatureChannels.Value, Native.Library, "inputFeatureChannels"u8));
@@ -8746,13 +8955,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSRNNSingleGateDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSRNNSingleGateDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSRNNSingleGateDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSRNNSingleGateDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSRNNSingleGateDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSRNNSingleGateDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSRNNDescriptor AsMPSRNNDescriptor => new(Handle);
         private static class Cache_CreateRNNSingleGateDescriptorWithInputFeatureChannelsOutputFeatureChannels { internal static nint Value; }
         public static MPSRNNSingleGateDescriptor CreateRNNSingleGateDescriptorWithInputFeatureChannelsOutputFeatureChannels(nuint inputFeatureChannels, nuint outputFeatureChannels) =>
@@ -8783,13 +8993,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSGRUDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGRUDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGRUDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGRUDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGRUDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGRUDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSRNNDescriptor AsMPSRNNDescriptor => new(Handle);
         private static class Cache_CreateGRUDescriptorWithInputFeatureChannelsOutputFeatureChannels { internal static nint Value; }
         public static MPSGRUDescriptor CreateGRUDescriptorWithInputFeatureChannelsOutputFeatureChannels(nuint inputFeatureChannels, nuint outputFeatureChannels) =>
@@ -8862,13 +9073,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSLSTMDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSLSTMDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSLSTMDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSLSTMDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSLSTMDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSLSTMDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSRNNDescriptor AsMPSRNNDescriptor => new(Handle);
         private static class Cache_CreateLSTMDescriptorWithInputFeatureChannelsOutputFeatureChannels { internal static nint Value; }
         public static MPSLSTMDescriptor CreateLSTMDescriptorWithInputFeatureChannelsOutputFeatureChannels(nuint inputFeatureChannels, nuint outputFeatureChannels) =>
@@ -8989,6 +9201,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSRNNRecurrentImageState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSRNNRecurrentImageState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSRNNRecurrentImageState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSState AsMPSState => new(Handle);
@@ -9012,13 +9226,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSRNNImageInferenceLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSRNNImageInferenceLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSRNNImageInferenceLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSRNNImageInferenceLayer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSRNNImageInferenceLayer New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSRNNImageInferenceLayer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceRnnDescriptor { internal static nint Value; }
         public MPSRNNImageInferenceLayer InitWithDeviceRnnDescriptor(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSRNNDescriptor rnnDescriptor) =>
@@ -9079,6 +9294,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSRNNRecurrentMatrixState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSRNNRecurrentMatrixState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSRNNRecurrentMatrixState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSState AsMPSState => new(Handle);
@@ -9102,13 +9319,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSRNNMatrixInferenceLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSRNNMatrixInferenceLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSRNNMatrixInferenceLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSRNNMatrixInferenceLayer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSRNNMatrixInferenceLayer New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSRNNMatrixInferenceLayer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDeviceRnnDescriptor { internal static nint Value; }
         public MPSRNNMatrixInferenceLayer InitWithDeviceRnnDescriptor(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSRNNDescriptor rnnDescriptor) =>
@@ -9172,6 +9390,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSRNNMatrixTrainingState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSRNNMatrixTrainingState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSRNNMatrixTrainingState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSState AsMPSState => new(Handle);
@@ -9189,13 +9409,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSRNNMatrixTrainingLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSRNNMatrixTrainingLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSRNNMatrixTrainingLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSRNNMatrixTrainingLayer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSRNNMatrixTrainingLayer New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSRNNMatrixTrainingLayer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDeviceRnnDescriptorTrainableWeights { internal static nint Value; }
         public MPSRNNMatrixTrainingLayer InitWithDeviceRnnDescriptorTrainableWeights(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSRNNDescriptor rnnDescriptor, Foundation.NSMutableArray trainableWeights) =>
@@ -9274,13 +9495,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixNeuron value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixNeuron"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixNeuron Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixNeuron Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixNeuron New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixNeuron New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixUnaryKernel AsMPSMatrixUnaryKernel => new(Handle);
         private static class Cache_SetNeuronTypeParameterAParameterBParameterC { internal static nint Value; }
         public void SetNeuronTypeParameterAParameterBParameterC(MetalPerformanceShaders.MPSCNNNeuronType neuronType, float parameterA, float parameterB, float parameterC) =>
@@ -9344,13 +9566,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixNeuronGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixNeuronGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixNeuronGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixNeuronGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixNeuronGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixNeuronGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixBinaryKernel AsMPSMatrixBinaryKernel => new(Handle);
         private static class Cache_SetNeuronTypeParameterAParameterBParameterC { internal static nint Value; }
         public void SetNeuronTypeParameterAParameterBParameterC(MetalPerformanceShaders.MPSCNNNeuronType neuronType, float parameterA, float parameterB, float parameterC) =>
@@ -9414,13 +9637,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixFullyConnected value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixFullyConnected"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixFullyConnected Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixFullyConnected Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixFullyConnected New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixFullyConnected New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixBinaryKernel AsMPSMatrixBinaryKernel => new(Handle);
         private static class Cache_SetNeuronTypeParameterAParameterBParameterC { internal static nint Value; }
         public void SetNeuronTypeParameterAParameterBParameterC(MetalPerformanceShaders.MPSCNNNeuronType neuronType, float parameterA, float parameterB, float parameterC) =>
@@ -9487,13 +9711,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixFullyConnectedGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixFullyConnectedGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixFullyConnectedGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixFullyConnectedGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixFullyConnectedGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixFullyConnectedGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixBinaryKernel AsMPSMatrixBinaryKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSMatrixFullyConnectedGradient InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -9548,13 +9773,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixSum value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixSum"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixSum Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixSum Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixSum New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixSum New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDeviceCountRowsColumnsTranspose { internal static nint Value; }
         public MPSMatrixSum InitWithDeviceCountRowsColumnsTranspose(Metal.MTLDeviceProtocol device, nuint count, nuint rows, nuint columns, bool transpose) =>
@@ -9612,13 +9838,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixBatchNormalization value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixBatchNormalization"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixBatchNormalization Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixBatchNormalization Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixBatchNormalization New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixBatchNormalization New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixUnaryKernel AsMPSMatrixUnaryKernel => new(Handle);
         private static class Cache_SetNeuronTypeParameterAParameterBParameterC { internal static nint Value; }
         public void SetNeuronTypeParameterAParameterBParameterC(MetalPerformanceShaders.MPSCNNNeuronType neuronType, float parameterA, float parameterB, float parameterC) =>
@@ -9685,13 +9912,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSMatrixBatchNormalizationGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSMatrixBatchNormalizationGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSMatrixBatchNormalizationGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSMatrixBatchNormalizationGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSMatrixBatchNormalizationGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSMatrixBatchNormalizationGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSMatrixBinaryKernel AsMPSMatrixBinaryKernel => new(Handle);
         private static class Cache_SetNeuronTypeParameterAParameterBParameterC { internal static nint Value; }
         public void SetNeuronTypeParameterAParameterBParameterC(MetalPerformanceShaders.MPSCNNNeuronType neuronType, float parameterA, float parameterB, float parameterC) =>
@@ -9752,13 +9980,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNGridSample value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNGridSample"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNGridSample Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNGridSample Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNGridSample New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNGridSample New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNBinaryKernel AsMPSCNNBinaryKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNGridSample InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -9786,14 +10015,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNOptimizerDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNOptimizerDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNOptimizerDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNOptimizerDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNOptimizerDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSNNOptimizerDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithLearningRateGradientRescaleRegularizationTypeRegularizationScale { internal static nint Value; }
         public MPSNNOptimizerDescriptor InitWithLearningRateGradientRescaleRegularizationTypeRegularizationScale(float learningRate, float gradientRescale, MetalPerformanceShaders.MPSNNRegularizationType regularizationType, float regularizationScale) =>
             new MPSNNOptimizerDescriptor(PommeFrameworksDispatch.msg_nint_nint_float_float_ulong_float_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLearningRateGradientRescaleRegularizationTypeRegularizationScale.Value, Native.Library, "initWithLearningRate:gradientRescale:regularizationType:regularizationScale:"u8), learningRate, gradientRescale, (ulong)regularizationType, regularizationScale));
@@ -9862,13 +10091,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNOptimizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNOptimizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNOptimizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNOptimizer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNOptimizer New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNOptimizer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_SetLearningRate { internal static nint Value; }
         public void SetLearningRate(float newLearningRate) =>
@@ -9911,13 +10141,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNOptimizerStochasticGradientDescent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNOptimizerStochasticGradientDescent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNOptimizerStochasticGradientDescent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNOptimizerStochasticGradientDescent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNOptimizerStochasticGradientDescent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNOptimizerStochasticGradientDescent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNOptimizer AsMPSNNOptimizer => new(Handle);
         private static class Cache_InitWithDeviceLearningRate { internal static nint Value; }
         public MPSNNOptimizerStochasticGradientDescent InitWithDeviceLearningRate(Metal.MTLDeviceProtocol device, float learningRate) =>
@@ -9966,13 +10197,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNOptimizerRMSProp value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNOptimizerRMSProp"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNOptimizerRMSProp Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNOptimizerRMSProp Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNOptimizerRMSProp New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNOptimizerRMSProp New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNOptimizer AsMPSNNOptimizer => new(Handle);
         private static class Cache_InitWithDeviceLearningRate { internal static nint Value; }
         public MPSNNOptimizerRMSProp InitWithDeviceLearningRate(Metal.MTLDeviceProtocol device, float learningRate) =>
@@ -10015,13 +10247,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNOptimizerAdam value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNOptimizerAdam"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNOptimizerAdam Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNOptimizerAdam Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNOptimizerAdam New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNOptimizerAdam New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNOptimizer AsMPSNNOptimizer => new(Handle);
         private static class Cache_InitWithDeviceLearningRate { internal static nint Value; }
         public MPSNNOptimizerAdam InitWithDeviceLearningRate(Metal.MTLDeviceProtocol device, float learningRate) =>
@@ -10088,13 +10321,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceUnary value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceUnary"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceUnary Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceUnary Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceUnary New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceUnary New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_ClipRectSource { internal static nint Value; }
         public Metal.MTLRegion ClipRectSource() =>
@@ -10122,13 +10356,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceRowMin value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceRowMin"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceRowMin Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceRowMin Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceRowMin New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceRowMin New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceUnary AsMPSNNReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceRowMin InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10150,13 +10385,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceColumnMin value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceColumnMin"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceColumnMin Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceColumnMin Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceColumnMin New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceColumnMin New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceUnary AsMPSNNReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceColumnMin InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10178,13 +10414,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceFeatureChannelsMin value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceFeatureChannelsMin"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceFeatureChannelsMin Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceFeatureChannelsMin Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceFeatureChannelsMin New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceFeatureChannelsMin New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceUnary AsMPSNNReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceFeatureChannelsMin InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10206,13 +10443,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceFeatureChannelsArgumentMin value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceFeatureChannelsArgumentMin"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceFeatureChannelsArgumentMin Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceFeatureChannelsArgumentMin Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceFeatureChannelsArgumentMin New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceFeatureChannelsArgumentMin New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceUnary AsMPSNNReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceFeatureChannelsArgumentMin InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10234,13 +10472,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceRowMax value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceRowMax"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceRowMax Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceRowMax Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceRowMax New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceRowMax New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceUnary AsMPSNNReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceRowMax InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10262,13 +10501,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceColumnMax value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceColumnMax"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceColumnMax Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceColumnMax Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceColumnMax New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceColumnMax New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceUnary AsMPSNNReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceColumnMax InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10290,13 +10530,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceFeatureChannelsMax value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceFeatureChannelsMax"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceFeatureChannelsMax Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceFeatureChannelsMax Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceFeatureChannelsMax New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceFeatureChannelsMax New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceUnary AsMPSNNReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceFeatureChannelsMax InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10318,13 +10559,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceFeatureChannelsArgumentMax value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceFeatureChannelsArgumentMax"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceFeatureChannelsArgumentMax Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceFeatureChannelsArgumentMax Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceFeatureChannelsArgumentMax New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceFeatureChannelsArgumentMax New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceUnary AsMPSNNReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceFeatureChannelsArgumentMax InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10346,13 +10588,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceRowMean value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceRowMean"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceRowMean Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceRowMean Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceRowMean New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceRowMean New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceUnary AsMPSNNReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceRowMean InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10374,13 +10617,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceColumnMean value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceColumnMean"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceColumnMean Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceColumnMean Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceColumnMean New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceColumnMean New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceUnary AsMPSNNReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceColumnMean InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10402,13 +10646,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceFeatureChannelsMean value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceFeatureChannelsMean"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceFeatureChannelsMean Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceFeatureChannelsMean Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceFeatureChannelsMean New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceFeatureChannelsMean New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceUnary AsMPSNNReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceFeatureChannelsMean InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10430,13 +10675,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceRowSum value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceRowSum"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceRowSum Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceRowSum Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceRowSum New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceRowSum New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceUnary AsMPSNNReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceRowSum InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10458,13 +10704,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceColumnSum value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceColumnSum"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceColumnSum Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceColumnSum Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceColumnSum New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceColumnSum New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceUnary AsMPSNNReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceColumnSum InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10486,13 +10733,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceFeatureChannelsSum value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceFeatureChannelsSum"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceFeatureChannelsSum Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceFeatureChannelsSum Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceFeatureChannelsSum New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceFeatureChannelsSum New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceUnary AsMPSNNReduceUnary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceFeatureChannelsSum InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10520,13 +10768,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceBinary value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceBinary"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceBinary Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceBinary Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceBinary New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceBinary New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNBinaryKernel AsMPSCNNBinaryKernel => new(Handle);
         private static class Cache_PrimarySourceClipRect { internal static nint Value; }
         public Metal.MTLRegion PrimarySourceClipRect() =>
@@ -10566,13 +10815,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceFeatureChannelsAndWeightsMean value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceFeatureChannelsAndWeightsMean"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceFeatureChannelsAndWeightsMean Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceFeatureChannelsAndWeightsMean Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceFeatureChannelsAndWeightsMean New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceFeatureChannelsAndWeightsMean New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceBinary AsMPSNNReduceBinary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceFeatureChannelsAndWeightsMean InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10594,13 +10844,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReduceFeatureChannelsAndWeightsSum value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReduceFeatureChannelsAndWeightsSum"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReduceFeatureChannelsAndWeightsSum Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReduceFeatureChannelsAndWeightsSum Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReduceFeatureChannelsAndWeightsSum New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReduceFeatureChannelsAndWeightsSum New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceBinary AsMPSNNReduceBinary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReduceFeatureChannelsAndWeightsSum InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10628,13 +10879,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNLocalCorrelation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNLocalCorrelation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNLocalCorrelation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNLocalCorrelation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNLocalCorrelation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNLocalCorrelation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNNReduceBinary AsMPSNNReduceBinary => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNLocalCorrelation InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10683,13 +10935,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReshape value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReshape"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReshape Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReshape Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReshape New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReshape New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReshape InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10723,13 +10976,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReshapeGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReshapeGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReshapeGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNReshapeGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNReshapeGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNReshapeGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNReshapeGradient InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10751,13 +11005,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNPad value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNPad"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNPad Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNPad Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNPad New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNPad New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNPad InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10803,13 +11058,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNPadGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNPadGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNPadGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNPadGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNPadGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNPadGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNGradientKernel AsMPSCNNGradientKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNPadGradient InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10831,13 +11087,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNResizeBilinear value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNResizeBilinear"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNResizeBilinear Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNResizeBilinear Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNResizeBilinear New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNResizeBilinear New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceResizeWidthResizeHeightAlignCorners { internal static nint Value; }
         public MPSNNResizeBilinear InitWithDeviceResizeWidthResizeHeightAlignCorners(Metal.MTLDeviceProtocol device, nuint resizeWidth, nuint resizeHeight, bool alignCorners) =>
@@ -10868,13 +11125,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNCropAndResizeBilinear value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNCropAndResizeBilinear"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNCropAndResizeBilinear Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNCropAndResizeBilinear Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNCropAndResizeBilinear New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNCropAndResizeBilinear New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceResizeWidthResizeHeightNumberOfRegionsRegions { internal static nint Value; }
         public MPSNNCropAndResizeBilinear InitWithDeviceResizeWidthResizeHeightNumberOfRegionsRegions(Metal.MTLDeviceProtocol device, nuint resizeWidth, nuint resizeHeight, nuint numberOfRegions, MetalPerformanceShaders.MPSRegion* regions) =>
@@ -10908,13 +11166,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNSlice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNSlice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNSlice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNSlice Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNSlice New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNSlice New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNNSlice InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -10976,9 +11235,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNImageNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNImageNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNImageNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithHandle { internal static nint Value; }
         public MPSNNImageNode InitWithHandle(ObjCRuntime.NSObject handle) =>
             new MPSNNImageNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHandle.Value, Native.Library, "initWithHandle:"u8), handle.Handle));
@@ -11038,9 +11298,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNStateNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNStateNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNStateNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InstanceHandle { internal static nint Value; }
         public MetalPerformanceShaders.MPSHandleProtocol InstanceHandle() =>
             new MetalPerformanceShaders.MPSHandleProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceHandle.Value, Native.Library, "handle"u8)));
@@ -11073,6 +11334,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNGradientStateNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNGradientStateNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNGradientStateNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNStateNode AsMPSNNStateNode => new(Handle);
@@ -11090,6 +11353,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNConvolutionGradientStateNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNConvolutionGradientStateNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNConvolutionGradientStateNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientStateNode AsMPSNNGradientStateNode => new(Handle);
@@ -11107,6 +11372,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNConvolutionTransposeGradientStateNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNConvolutionTransposeGradientStateNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNConvolutionTransposeGradientStateNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNConvolutionGradientStateNode AsMPSCNNConvolutionGradientStateNode => new(Handle);
@@ -11124,6 +11391,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNBinaryGradientStateNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNBinaryGradientStateNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNBinaryGradientStateNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNStateNode AsMPSNNStateNode => new(Handle);
@@ -11141,6 +11410,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNMultiaryGradientStateNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNMultiaryGradientStateNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNMultiaryGradientStateNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNStateNode AsMPSNNStateNode => new(Handle);
@@ -11158,6 +11429,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNArithmeticGradientStateNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNArithmeticGradientStateNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNArithmeticGradientStateNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNBinaryGradientStateNode AsMPSNNBinaryGradientStateNode => new(Handle);
@@ -11175,9 +11448,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNFilterNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNFilterNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNFilterNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GradientFilterWithSource { internal static nint Value; }
         public MetalPerformanceShaders.MPSNNGradientFilterNode GradientFilterWithSource(MetalPerformanceShaders.MPSNNImageNode gradientImage) =>
             new MetalPerformanceShaders.MPSNNGradientFilterNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GradientFilterWithSource.Value, Native.Library, "gradientFilterWithSource:"u8), gradientImage.Handle));
@@ -11228,6 +11502,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNGradientFilterNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNGradientFilterNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNGradientFilterNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -11245,6 +11521,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNConvolutionNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNConvolutionNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNConvolutionNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -11284,6 +11562,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNFullyConnectedNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNFullyConnectedNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNFullyConnectedNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNConvolutionNode AsMPSCNNConvolutionNode => new(Handle);
@@ -11307,6 +11587,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNBinaryConvolutionNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNBinaryConvolutionNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNBinaryConvolutionNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNConvolutionNode AsMPSCNNConvolutionNode => new(Handle);
@@ -11336,6 +11618,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNBinaryFullyConnectedNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNBinaryFullyConnectedNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNBinaryFullyConnectedNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNBinaryConvolutionNode AsMPSCNNBinaryConvolutionNode => new(Handle);
@@ -11365,6 +11649,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNConvolutionTransposeNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNConvolutionTransposeNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNConvolutionTransposeNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNConvolutionNode AsMPSCNNConvolutionNode => new(Handle);
@@ -11388,6 +11674,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNConvolutionGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNConvolutionGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNConvolutionGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -11412,6 +11700,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNFullyConnectedGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNFullyConnectedGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNFullyConnectedGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNConvolutionGradientNode AsMPSCNNConvolutionGradientNode => new(Handle);
@@ -11435,6 +11725,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNConvolutionTransposeGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNConvolutionTransposeGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNConvolutionTransposeGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNConvolutionGradientNode AsMPSCNNConvolutionGradientNode => new(Handle);
@@ -11458,6 +11750,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -11487,6 +11781,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronAbsoluteNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronAbsoluteNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronAbsoluteNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNeuronNode AsMPSCNNNeuronNode => new(Handle);
@@ -11510,6 +11806,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronELUNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronELUNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronELUNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNeuronNode AsMPSCNNNeuronNode => new(Handle);
@@ -11539,6 +11837,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronReLUNNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronReLUNNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronReLUNNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNeuronNode AsMPSCNNNeuronNode => new(Handle);
@@ -11568,6 +11868,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronLinearNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronLinearNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronLinearNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNeuronNode AsMPSCNNNeuronNode => new(Handle);
@@ -11597,6 +11899,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronReLUNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronReLUNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronReLUNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNeuronNode AsMPSCNNNeuronNode => new(Handle);
@@ -11626,6 +11930,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronSigmoidNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronSigmoidNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronSigmoidNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNeuronNode AsMPSCNNNeuronNode => new(Handle);
@@ -11649,6 +11955,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronHardSigmoidNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronHardSigmoidNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronHardSigmoidNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNeuronNode AsMPSCNNNeuronNode => new(Handle);
@@ -11678,6 +11986,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronSoftPlusNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronSoftPlusNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronSoftPlusNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNeuronNode AsMPSCNNNeuronNode => new(Handle);
@@ -11707,6 +12017,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronSoftSignNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronSoftSignNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronSoftSignNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNeuronNode AsMPSCNNNeuronNode => new(Handle);
@@ -11730,6 +12042,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronTanHNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronTanHNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronTanHNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNeuronNode AsMPSCNNNeuronNode => new(Handle);
@@ -11759,6 +12073,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronPReLUNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronPReLUNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronPReLUNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNeuronNode AsMPSCNNNeuronNode => new(Handle);
@@ -11782,6 +12098,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronPowerNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronPowerNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronPowerNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNeuronNode AsMPSCNNNeuronNode => new(Handle);
@@ -11811,6 +12129,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronExponentialNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronExponentialNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronExponentialNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNeuronNode AsMPSCNNNeuronNode => new(Handle);
@@ -11840,6 +12160,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronLogarithmNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronLogarithmNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronLogarithmNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNeuronNode AsMPSCNNNeuronNode => new(Handle);
@@ -11869,6 +12191,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronGeLUNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronGeLUNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronGeLUNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNeuronNode AsMPSCNNNeuronNode => new(Handle);
@@ -11892,6 +12216,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNeuronGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNeuronGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNeuronGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -11918,6 +12244,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNUnaryReductionNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNUnaryReductionNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNUnaryReductionNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -11947,6 +12275,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionRowMinNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionRowMinNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionRowMinNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNUnaryReductionNode AsMPSNNUnaryReductionNode => new(Handle);
@@ -11964,6 +12294,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionColumnMinNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionColumnMinNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionColumnMinNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNUnaryReductionNode AsMPSNNUnaryReductionNode => new(Handle);
@@ -11981,6 +12313,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionFeatureChannelsMinNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionFeatureChannelsMinNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionFeatureChannelsMinNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNUnaryReductionNode AsMPSNNUnaryReductionNode => new(Handle);
@@ -11998,6 +12332,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionFeatureChannelsArgumentMinNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionFeatureChannelsArgumentMinNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionFeatureChannelsArgumentMinNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNUnaryReductionNode AsMPSNNUnaryReductionNode => new(Handle);
@@ -12015,6 +12351,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionRowMaxNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionRowMaxNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionRowMaxNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNUnaryReductionNode AsMPSNNUnaryReductionNode => new(Handle);
@@ -12032,6 +12370,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionColumnMaxNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionColumnMaxNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionColumnMaxNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNUnaryReductionNode AsMPSNNUnaryReductionNode => new(Handle);
@@ -12049,6 +12389,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionFeatureChannelsMaxNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionFeatureChannelsMaxNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionFeatureChannelsMaxNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNUnaryReductionNode AsMPSNNUnaryReductionNode => new(Handle);
@@ -12066,6 +12408,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionFeatureChannelsArgumentMaxNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionFeatureChannelsArgumentMaxNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionFeatureChannelsArgumentMaxNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNUnaryReductionNode AsMPSNNUnaryReductionNode => new(Handle);
@@ -12083,6 +12427,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionRowMeanNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionRowMeanNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionRowMeanNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNUnaryReductionNode AsMPSNNUnaryReductionNode => new(Handle);
@@ -12100,6 +12446,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionColumnMeanNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionColumnMeanNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionColumnMeanNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNUnaryReductionNode AsMPSNNUnaryReductionNode => new(Handle);
@@ -12117,6 +12465,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionFeatureChannelsMeanNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionFeatureChannelsMeanNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionFeatureChannelsMeanNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNUnaryReductionNode AsMPSNNUnaryReductionNode => new(Handle);
@@ -12134,6 +12484,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionSpatialMeanNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionSpatialMeanNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionSpatialMeanNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNUnaryReductionNode AsMPSNNUnaryReductionNode => new(Handle);
@@ -12151,6 +12503,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionRowSumNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionRowSumNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionRowSumNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNUnaryReductionNode AsMPSNNUnaryReductionNode => new(Handle);
@@ -12168,6 +12522,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionColumnSumNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionColumnSumNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionColumnSumNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNUnaryReductionNode AsMPSNNUnaryReductionNode => new(Handle);
@@ -12185,6 +12541,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionFeatureChannelsSumNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionFeatureChannelsSumNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionFeatureChannelsSumNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNUnaryReductionNode AsMPSNNUnaryReductionNode => new(Handle);
@@ -12208,6 +12566,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPoolingNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPoolingNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPoolingNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -12252,6 +12612,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPoolingAverageNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPoolingAverageNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPoolingAverageNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNPoolingNode AsMPSCNNPoolingNode => new(Handle);
@@ -12269,6 +12631,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPoolingL2NormNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPoolingL2NormNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPoolingL2NormNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNPoolingNode AsMPSCNNPoolingNode => new(Handle);
@@ -12286,6 +12650,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPoolingMaxNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPoolingMaxNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPoolingMaxNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNPoolingNode AsMPSCNNPoolingNode => new(Handle);
@@ -12303,6 +12669,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNDilatedPoolingMaxNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNDilatedPoolingMaxNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNDilatedPoolingMaxNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -12341,6 +12709,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPoolingGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPoolingGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPoolingGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -12376,6 +12746,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPoolingMaxGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPoolingMaxGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPoolingMaxGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNPoolingGradientNode AsMPSCNNPoolingGradientNode => new(Handle);
@@ -12393,6 +12765,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPoolingAverageGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPoolingAverageGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPoolingAverageGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNPoolingGradientNode AsMPSCNNPoolingGradientNode => new(Handle);
@@ -12410,6 +12784,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNPoolingL2NormGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNPoolingL2NormGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNPoolingL2NormGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNPoolingGradientNode AsMPSCNNPoolingGradientNode => new(Handle);
@@ -12427,6 +12803,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNDilatedPoolingMaxGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNDilatedPoolingMaxGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNDilatedPoolingMaxGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNPoolingGradientNode AsMPSCNNPoolingGradientNode => new(Handle);
@@ -12456,6 +12834,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNNormalizationNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNNormalizationNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNNormalizationNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -12497,6 +12877,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNSpatialNormalizationNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNSpatialNormalizationNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNSpatialNormalizationNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNormalizationNode AsMPSCNNNormalizationNode => new(Handle);
@@ -12535,6 +12917,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNSpatialNormalizationGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNSpatialNormalizationGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNSpatialNormalizationGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -12588,6 +12972,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNLocalContrastNormalizationNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNLocalContrastNormalizationNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNLocalContrastNormalizationNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNormalizationNode AsMPSCNNNormalizationNode => new(Handle);
@@ -12644,6 +13030,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNLocalContrastNormalizationGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNLocalContrastNormalizationGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNLocalContrastNormalizationGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -12709,6 +13097,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNCrossChannelNormalizationNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNCrossChannelNormalizationNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNCrossChannelNormalizationNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSCNNNormalizationNode AsMPSCNNNormalizationNode => new(Handle);
@@ -12741,6 +13131,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNCrossChannelNormalizationGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNCrossChannelNormalizationGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNCrossChannelNormalizationGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -12767,6 +13159,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNInstanceNormalizationNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNInstanceNormalizationNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNInstanceNormalizationNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -12797,6 +13191,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNInstanceNormalizationGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNInstanceNormalizationGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNInstanceNormalizationGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -12821,6 +13217,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNGroupNormalizationNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNGroupNormalizationNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNGroupNormalizationNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -12851,6 +13249,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNGroupNormalizationGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNGroupNormalizationGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNGroupNormalizationGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -12875,6 +13275,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNBatchNormalizationNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNBatchNormalizationNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNBatchNormalizationNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -12911,6 +13313,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNBatchNormalizationGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNBatchNormalizationGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNBatchNormalizationGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -12954,6 +13358,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNScaleNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNScaleNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNScaleNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -12983,6 +13389,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNBilinearScaleNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNBilinearScaleNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNBilinearScaleNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNScaleNode AsMPSNNScaleNode => new(Handle);
@@ -13000,6 +13408,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNLanczosScaleNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNLanczosScaleNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNLanczosScaleNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNScaleNode AsMPSNNScaleNode => new(Handle);
@@ -13017,6 +13427,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNBinaryArithmeticNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNBinaryArithmeticNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNBinaryArithmeticNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -13118,6 +13530,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNAdditionNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNAdditionNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNAdditionNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNBinaryArithmeticNode AsMPSNNBinaryArithmeticNode => new(Handle);
@@ -13135,6 +13549,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNSubtractionNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNSubtractionNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNSubtractionNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNBinaryArithmeticNode AsMPSNNBinaryArithmeticNode => new(Handle);
@@ -13152,6 +13568,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNMultiplicationNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNMultiplicationNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNMultiplicationNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNBinaryArithmeticNode AsMPSNNBinaryArithmeticNode => new(Handle);
@@ -13169,6 +13587,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNDivisionNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNDivisionNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNDivisionNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNBinaryArithmeticNode AsMPSNNBinaryArithmeticNode => new(Handle);
@@ -13186,6 +13606,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNComparisonNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNComparisonNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNComparisonNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNBinaryArithmeticNode AsMPSNNBinaryArithmeticNode => new(Handle);
@@ -13209,6 +13631,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNArithmeticGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNArithmeticGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNArithmeticGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -13286,6 +13710,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNAdditionGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNAdditionGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNAdditionGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNArithmeticGradientNode AsMPSNNArithmeticGradientNode => new(Handle);
@@ -13303,6 +13729,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNSubtractionGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNSubtractionGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNSubtractionGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNArithmeticGradientNode AsMPSNNArithmeticGradientNode => new(Handle);
@@ -13320,6 +13748,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNMultiplicationGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNMultiplicationGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNMultiplicationGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNArithmeticGradientNode AsMPSNNArithmeticGradientNode => new(Handle);
@@ -13337,6 +13767,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNDropoutNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNDropoutNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNDropoutNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -13381,6 +13813,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNDropoutGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNDropoutGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNDropoutGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -13413,6 +13847,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNLabelsNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNLabelsNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNLabelsNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNStateNode AsMPSNNStateNode => new(Handle);
@@ -13430,6 +13866,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNLossNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNLossNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNLossNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -13456,6 +13894,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNYOLOLossNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNYOLOLossNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNYOLOLossNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -13482,6 +13922,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNConcatenationNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNConcatenationNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNConcatenationNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -13505,6 +13947,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNConcatenationGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNConcatenationGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNConcatenationGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -13528,6 +13972,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReshapeNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReshapeNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReshapeNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -13551,6 +13997,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReshapeGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReshapeGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReshapeGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -13574,6 +14022,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNReductionSpatialMeanGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNReductionSpatialMeanGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNReductionSpatialMeanGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -13597,6 +14047,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNPadNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNPadNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNPadNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -13626,6 +14078,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNPadGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNPadGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNPadGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -13649,6 +14103,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNSoftMaxNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNSoftMaxNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNSoftMaxNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -13672,6 +14128,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNSoftMaxGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNSoftMaxGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNSoftMaxGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -13695,6 +14153,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNLogSoftMaxNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNLogSoftMaxNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNLogSoftMaxNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -13718,6 +14178,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNLogSoftMaxGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNLogSoftMaxGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNLogSoftMaxGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -13741,6 +14203,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNUpsamplingNearestNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNUpsamplingNearestNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNUpsamplingNearestNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -13770,6 +14234,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNUpsamplingBilinearNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNUpsamplingBilinearNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNUpsamplingBilinearNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -13808,6 +14274,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNUpsamplingNearestGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNUpsamplingNearestGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNUpsamplingNearestGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -13837,6 +14305,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNUpsamplingBilinearGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSCNNUpsamplingBilinearGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSCNNUpsamplingBilinearGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -13886,6 +14356,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNGramMatrixCalculationNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNGramMatrixCalculationNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNGramMatrixCalculationNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -13924,6 +14396,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNGramMatrixCalculationGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNGramMatrixCalculationGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNGramMatrixCalculationGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -13976,6 +14450,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNForwardLossNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNForwardLossNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNForwardLossNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -14053,6 +14529,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNLossGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNLossGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNLossGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNGradientFilterNode AsMPSNNGradientFilterNode => new(Handle);
@@ -14121,6 +14599,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNInitialGradientNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNInitialGradientNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNInitialGradientNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNNFilterNode AsMPSNNFilterNode => new(Handle);
@@ -14144,13 +14624,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNGraph value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNNGraph"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNNGraph Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNNGraph Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNNGraph New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNNGraph New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
@@ -14263,13 +14744,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayMultiaryBase value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayMultiaryBase"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayMultiaryBase Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayMultiaryBase Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayMultiaryBase New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayMultiaryBase New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_OffsetsAtSourceIndex { internal static nint Value; }
         public MetalPerformanceShaders.MPSNDArrayOffsets OffsetsAtSourceIndex(nuint sourceIndex) =>
@@ -14324,13 +14806,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayMultiaryKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayMultiaryKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayMultiaryKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayMultiaryKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayMultiaryKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayMultiaryKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayMultiaryBase AsMPSNDArrayMultiaryBase => new(Handle);
         private static class Cache_InitWithDeviceSourceCount { internal static nint Value; }
         public MPSNDArrayMultiaryKernel InitWithDeviceSourceCount(Metal.MTLDeviceProtocol device, nuint count) =>
@@ -14367,13 +14850,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayMultiaryGradientKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayMultiaryGradientKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayMultiaryGradientKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayMultiaryGradientKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayMultiaryGradientKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayMultiaryGradientKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayMultiaryBase AsMPSNDArrayMultiaryBase => new(Handle);
         private static class Cache_InitWithCoderDevice { internal static nint Value; }
         public MPSNDArrayMultiaryGradientKernel InitWithCoderDevice(Foundation.NSCoder coder, Metal.MTLDeviceProtocol device) =>
@@ -14401,13 +14885,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayUnaryKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayUnaryKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayUnaryKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayUnaryKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayUnaryKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayUnaryKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayMultiaryKernel AsMPSNDArrayMultiaryKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNDArrayUnaryKernel InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -14456,13 +14941,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayUnaryGradientKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayUnaryGradientKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayUnaryGradientKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayUnaryGradientKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayUnaryGradientKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayUnaryGradientKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayMultiaryGradientKernel AsMPSNDArrayMultiaryGradientKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNDArrayUnaryGradientKernel InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -14490,13 +14976,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayBinaryKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayBinaryKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayBinaryKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayBinaryKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayBinaryKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayBinaryKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayMultiaryKernel AsMPSNDArrayMultiaryKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNDArrayBinaryKernel InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -14560,13 +15047,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayBinaryPrimaryGradientKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayBinaryPrimaryGradientKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayBinaryPrimaryGradientKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayBinaryPrimaryGradientKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayBinaryPrimaryGradientKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayBinaryPrimaryGradientKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayMultiaryGradientKernel AsMPSNDArrayMultiaryGradientKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNDArrayBinaryPrimaryGradientKernel InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -14594,13 +15082,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayBinarySecondaryGradientKernel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayBinarySecondaryGradientKernel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayBinarySecondaryGradientKernel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayBinarySecondaryGradientKernel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayBinarySecondaryGradientKernel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayBinarySecondaryGradientKernel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayMultiaryGradientKernel AsMPSNDArrayMultiaryGradientKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNDArrayBinarySecondaryGradientKernel InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -14628,6 +15117,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayGradientState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayGradientState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayGradientState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSState AsMPSState => new(Handle);
@@ -14645,13 +15136,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayMatrixMultiplication value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayMatrixMultiplication"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayMatrixMultiplication Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayMatrixMultiplication Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayMatrixMultiplication New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayMatrixMultiplication New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayMultiaryKernel AsMPSNDArrayMultiaryKernel => new(Handle);
         private static class Cache_Alpha { internal static nint Value; }
         public double Alpha() =>
@@ -14679,13 +15171,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayStridedSlice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayStridedSlice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayStridedSlice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayStridedSlice Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayStridedSlice New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayStridedSlice New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayUnaryKernel AsMPSNDArrayUnaryKernel => new(Handle);
         private static class Cache_Strides { internal static nint Value; }
         public MetalPerformanceShaders.MPSNDArrayOffsets Strides() =>
@@ -14707,13 +15200,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayStridedSliceGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayStridedSliceGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayStridedSliceGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayStridedSliceGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayStridedSliceGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayStridedSliceGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayUnaryGradientKernel AsMPSNDArrayUnaryGradientKernel => new(Handle);
     }
     public readonly partial struct MPSNDArrayGatherGradientState(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSNDArrayGatherGradientState>
@@ -14729,6 +15223,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayGatherGradientState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayGatherGradientState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayGatherGradientState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSNDArrayGradientState AsMPSNDArrayGradientState => new(Handle);
@@ -14746,13 +15242,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayGather value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayGather"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayGather Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayGather Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayGather New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayGather New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayBinaryKernel AsMPSNDArrayBinaryKernel => new(Handle);
         private static class Cache_Axis { internal static nint Value; }
         public nuint Axis() =>
@@ -14774,13 +15271,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayGatherGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayGatherGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayGatherGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayGatherGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayGatherGradient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayGatherGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayBinaryPrimaryGradientKernel AsMPSNDArrayBinaryPrimaryGradientKernel => new(Handle);
     }
     public readonly partial struct MPSNDArrayIdentity(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSNDArrayIdentity>
@@ -14796,13 +15294,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayIdentity value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayIdentity"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayIdentity Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayIdentity Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayIdentity New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayIdentity New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayUnaryKernel AsMPSNDArrayUnaryKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNDArrayIdentity InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -14833,14 +15332,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayQuantizationDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayQuantizationDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayQuantizationDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayQuantizationDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayQuantizationDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSNDArrayQuantizationDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_QuantizationDataType { internal static nint Value; }
         public MetalPerformanceShaders.MPSDataType QuantizationDataType() =>
@@ -14862,11 +15361,12 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayAffineQuantizationDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayAffineQuantizationDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayAffineQuantizationDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayAffineQuantizationDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayAffineQuantizationDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayQuantizationDescriptor AsMPSNDArrayQuantizationDescriptor => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public MPSNDArrayAffineQuantizationDescriptor Init() =>
@@ -14906,13 +15406,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayLUTQuantizationDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayLUTQuantizationDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayLUTQuantizationDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayLUTQuantizationDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayLUTQuantizationDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayLUTQuantizationDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayQuantizationDescriptor AsMPSNDArrayQuantizationDescriptor => new(Handle);
         private static class Cache_InitWithDataType { internal static nint Value; }
         public MPSNDArrayLUTQuantizationDescriptor InitWithDataType(MetalPerformanceShaders.MPSDataType quantizationDataType) =>
@@ -14934,13 +15435,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayQuantizedMatrixMultiplication value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayQuantizedMatrixMultiplication"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayQuantizedMatrixMultiplication Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayQuantizedMatrixMultiplication Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayQuantizedMatrixMultiplication New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayQuantizedMatrixMultiplication New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayMatrixMultiplication AsMPSNDArrayMatrixMultiplication => new(Handle);
         private static class Cache_InitWithDeviceLeftQuantizationDescriptorRightQuantizationDescriptor { internal static nint Value; }
         public MPSNDArrayQuantizedMatrixMultiplication InitWithDeviceLeftQuantizationDescriptorRightQuantizationDescriptor(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSNDArrayQuantizationDescriptor leftQuantizationDescriptor, MetalPerformanceShaders.MPSNDArrayQuantizationDescriptor rightQuantizationDescriptor) =>
@@ -14959,13 +15461,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayLUTDequantize value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayLUTDequantize"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayLUTDequantize Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayLUTDequantize Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayLUTDequantize New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayLUTDequantize New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayMultiaryKernel AsMPSNDArrayMultiaryKernel => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSNDArrayLUTDequantize InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -14984,13 +15487,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayVectorLUTDequantize value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayVectorLUTDequantize"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayVectorLUTDequantize Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayVectorLUTDequantize Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayVectorLUTDequantize New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayVectorLUTDequantize New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayMultiaryKernel AsMPSNDArrayMultiaryKernel => new(Handle);
         private static class Cache_InitWithDeviceAxis { internal static nint Value; }
         public MPSNDArrayVectorLUTDequantize InitWithDeviceAxis(Metal.MTLDeviceProtocol device, nuint axis) =>
@@ -15015,13 +15519,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayAffineInt4Dequantize value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayAffineInt4Dequantize"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSNDArrayAffineInt4Dequantize Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSNDArrayAffineInt4Dequantize Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSNDArrayAffineInt4Dequantize New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSNDArrayAffineInt4Dequantize New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSNDArrayMultiaryKernel AsMPSNDArrayMultiaryKernel => new(Handle);
         private static class Cache_InitWithDeviceQuantizationDescriptor { internal static nint Value; }
         public MPSNDArrayAffineInt4Dequantize InitWithDeviceQuantizationDescriptor(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSNDArrayAffineQuantizationDescriptor quantizationDescriptor) =>
@@ -15040,9 +15545,10 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSAccelerationStructureGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSAccelerationStructureGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSAccelerationStructureGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSAccelerationStructureGroup InitWithDevice(Metal.MTLDeviceProtocol device) =>
             new MPSAccelerationStructureGroup(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDevice.Value, Native.Library, "initWithDevice:"u8), device.Handle));
@@ -15096,6 +15602,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSAccelerationStructure value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSAccelerationStructure"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSAccelerationStructure Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
@@ -15157,12 +15665,12 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSPolygonBuffer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSPolygonBuffer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSPolygonBuffer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSPolygonBuffer New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSPolygonBuffer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
@@ -15233,6 +15741,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSPolygonAccelerationStructure value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSPolygonAccelerationStructure"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSPolygonAccelerationStructure Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSAccelerationStructure AsMPSAccelerationStructure => new(Handle);
@@ -15316,6 +15826,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSTriangleAccelerationStructure value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSTriangleAccelerationStructure"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSTriangleAccelerationStructure Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSPolygonAccelerationStructure AsMPSPolygonAccelerationStructure => new(Handle);
@@ -15339,6 +15851,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSQuadrilateralAccelerationStructure value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSQuadrilateralAccelerationStructure"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSQuadrilateralAccelerationStructure Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSPolygonAccelerationStructure AsMPSPolygonAccelerationStructure => new(Handle);
@@ -15362,6 +15876,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSInstanceAccelerationStructure value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSInstanceAccelerationStructure"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSInstanceAccelerationStructure Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSAccelerationStructure AsMPSAccelerationStructure => new(Handle);
@@ -15433,13 +15949,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSSVGF value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSSVGF"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSSVGF Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSSVGF Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSSVGF New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSSVGF New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
@@ -15598,14 +16115,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSSVGFDefaultTextureAllocator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSSVGFDefaultTextureAllocator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSSVGFDefaultTextureAllocator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSSVGFDefaultTextureAllocator Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSSVGFDefaultTextureAllocator New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSSVGFDefaultTextureAllocator New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSSVGFTextureAllocatorProtocol AsMPSSVGFTextureAllocatorProtocol => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSSVGFDefaultTextureAllocator InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -15639,14 +16156,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSSVGFDenoiser value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSSVGFDenoiser"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSSVGFDenoiser Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSSVGFDenoiser Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSSVGFDenoiser New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSSVGFDenoiser New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MPSSVGFDenoiser InitWithDevice(Metal.MTLDeviceProtocol device) =>
             new MPSSVGFDenoiser(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDevice.Value, Native.Library, "initWithDevice:"u8), device.Handle));
@@ -15691,13 +16208,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSTemporalAA value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSTemporalAA"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSTemporalAA Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSTemporalAA Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSTemporalAA New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSTemporalAA New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
@@ -15736,6 +16254,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static implicit operator ObjCRuntime.ObjCObject(MPSRayIntersector value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSRayIntersector"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSRayIntersector Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);

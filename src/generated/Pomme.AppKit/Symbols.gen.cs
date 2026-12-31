@@ -21,9 +21,10 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolEffectOptionsRepeatBehavior value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolEffectOptionsRepeatBehavior"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolEffectOptionsRepeatBehavior Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_BehaviorPeriodic { internal static nint Value; }
@@ -55,9 +56,10 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolEffectOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolEffectOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolEffectOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Options { internal static nint Value; }
@@ -107,9 +109,10 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
     }
@@ -126,6 +129,8 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolPulseEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolPulseEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolPulseEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
@@ -152,6 +157,8 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolBounceEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolBounceEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolBounceEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
@@ -184,6 +191,8 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolVariableColorEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolVariableColorEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolVariableColorEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
@@ -222,6 +231,8 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolScaleEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolScaleEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolScaleEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
@@ -254,6 +265,8 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolAppearEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolAppearEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolAppearEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
@@ -286,6 +299,8 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolDisappearEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolDisappearEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolDisappearEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
@@ -318,6 +333,8 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolWiggleEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolWiggleEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolWiggleEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
@@ -371,6 +388,8 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolRotateEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolRotateEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolRotateEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
@@ -403,6 +422,8 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolBreatheEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolBreatheEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolBreatheEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
@@ -435,6 +456,8 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolDrawOnEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolDrawOnEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolDrawOnEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
@@ -464,6 +487,8 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolDrawOffEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolDrawOffEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolDrawOffEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Symbols.NSSymbolEffect AsNSSymbolEffect => new(Handle);
@@ -499,9 +524,10 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolContentTransition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolContentTransition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolContentTransition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
     }
@@ -518,6 +544,8 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolMagicReplaceContentTransition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolMagicReplaceContentTransition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolMagicReplaceContentTransition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Symbols.NSSymbolContentTransition AsNSSymbolContentTransition => new(Handle);
@@ -535,6 +563,8 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolReplaceContentTransition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolReplaceContentTransition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolReplaceContentTransition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Symbols.NSSymbolContentTransition AsNSSymbolContentTransition => new(Handle);
@@ -573,6 +603,8 @@ public static unsafe partial class Symbols
         public static implicit operator ObjCRuntime.ObjCObject(NSSymbolAutomaticContentTransition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSymbolAutomaticContentTransition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSymbolAutomaticContentTransition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Symbols.NSSymbolContentTransition AsNSSymbolContentTransition => new(Handle);

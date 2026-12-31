@@ -21,12 +21,12 @@ public static unsafe partial class ScriptingBridge
         public static implicit operator ObjCRuntime.ObjCObject(SBObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SBObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SBObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SBObject New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static SBObject New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public SBObject Init() =>
@@ -72,13 +72,14 @@ public static unsafe partial class ScriptingBridge
         public static implicit operator ObjCRuntime.ObjCObject(SBElementArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SBElementArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SBElementArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SBElementArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SBElementArray New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static SBElementArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSMutableArray AsNSMutableArray => new(Handle);
         private static class Cache_ObjectWithName { internal static nint Value; }
         public ObjCRuntime.ObjCObject ObjectWithName(Foundation.NSString name) =>
@@ -112,13 +113,14 @@ public static unsafe partial class ScriptingBridge
         public static implicit operator ObjCRuntime.ObjCObject(SBApplication value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SBApplication"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SBApplication Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SBApplication Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SBApplication New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static SBApplication New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ScriptingBridge.SBObject AsSBObject => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_InitWithBundleIdentifier { internal static nint Value; }

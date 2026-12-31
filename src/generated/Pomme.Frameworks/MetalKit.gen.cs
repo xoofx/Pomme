@@ -21,13 +21,14 @@ public static unsafe partial class MetalKit
         public static implicit operator ObjCRuntime.ObjCObject(MTKView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTKView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTKView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MTKView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MTKView New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MTKView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public QuartzCore.CALayerDelegateProtocol AsCALayerDelegateProtocol => new(Handle);
@@ -216,9 +217,10 @@ public static unsafe partial class MetalKit
         public static implicit operator ObjCRuntime.ObjCObject(MTKTextureLoader value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTKTextureLoader"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTKTextureLoader Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MTKTextureLoader InitWithDevice(Metal.MTLDeviceProtocol device) =>
             new MTKTextureLoader(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDevice.Value, Native.Library, "initWithDevice:"u8), device.Handle));
@@ -287,9 +289,10 @@ public static unsafe partial class MetalKit
         public static implicit operator ObjCRuntime.ObjCObject(MTKMeshBufferAllocator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTKMeshBufferAllocator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTKMeshBufferAllocator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public ModelIO.MDLMeshBufferAllocatorProtocol AsMDLMeshBufferAllocatorProtocol => new(Handle);
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MTKMeshBufferAllocator InitWithDevice(Metal.MTLDeviceProtocol device) =>
@@ -311,9 +314,10 @@ public static unsafe partial class MetalKit
         public static implicit operator ObjCRuntime.ObjCObject(MTKMeshBuffer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTKMeshBuffer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTKMeshBuffer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public ModelIO.MDLMeshBufferProtocol AsMDLMeshBufferProtocol => new(Handle);
         public ModelIO.MDLNamedProtocol AsMDLNamedProtocol => new(Handle);
         private static class Cache_Length { internal static nint Value; }
@@ -348,9 +352,10 @@ public static unsafe partial class MetalKit
         public static implicit operator ObjCRuntime.ObjCObject(MTKSubmesh value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTKSubmesh"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTKSubmesh Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_PrimitiveType { internal static nint Value; }
         public Metal.MTLPrimitiveType PrimitiveType() =>
             (Metal.MTLPrimitiveType)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_PrimitiveType.Value, Native.Library, "primitiveType"u8));
@@ -386,9 +391,10 @@ public static unsafe partial class MetalKit
         public static implicit operator ObjCRuntime.ObjCObject(MTKMesh value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTKMesh"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MTKMesh Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithMeshDeviceError { internal static nint Value; }
         public MTKMesh InitWithMeshDeviceError(ModelIO.MDLMesh mesh, Metal.MTLDeviceProtocol device, Foundation.NSError* error) =>
             new MTKMesh(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMeshDeviceError.Value, Native.Library, "initWithMesh:device:error:"u8), mesh.Handle, device.Handle, error));

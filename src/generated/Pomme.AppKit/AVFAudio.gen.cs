@@ -41,14 +41,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioBuffer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioBuffer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioBuffer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioBuffer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioBuffer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAudioBuffer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         private static class Cache_Format { internal static nint Value; }
@@ -74,14 +74,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioFormat value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioFormat"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioFormat Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioFormat Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioFormat New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAudioFormat New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithStreamDescription { internal static nint Value; }
         public AVAudioFormat InitWithStreamDescription(CoreAudioTypes.AudioStreamBasicDescription* asbd) =>
@@ -157,9 +157,10 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioChannelLayout value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioChannelLayout"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioChannelLayout Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithLayoutTag { internal static nint Value; }
         public AVAudioChannelLayout InitWithLayoutTag(uint layoutTag) =>
@@ -199,13 +200,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioPCMBuffer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioPCMBuffer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioPCMBuffer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioPCMBuffer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioPCMBuffer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioPCMBuffer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioBuffer AsAVAudioBuffer => new(Handle);
         private static class Cache_InitWithPCMFormatFrameCapacity { internal static nint Value; }
         public AVAudioPCMBuffer InitWithPCMFormatFrameCapacity(AVFAudio.AVAudioFormat format, uint frameCapacity) =>
@@ -248,13 +250,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioCompressedBuffer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioCompressedBuffer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioCompressedBuffer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioCompressedBuffer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioCompressedBuffer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioCompressedBuffer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioBuffer AsAVAudioBuffer => new(Handle);
         private static class Cache_InitWithFormatPacketCapacityMaximumPacketSize { internal static nint Value; }
         public AVAudioCompressedBuffer InitWithFormatPacketCapacityMaximumPacketSize(AVFAudio.AVAudioFormat format, uint packetCapacity, nint maximumPacketSize) =>
@@ -306,14 +309,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioTime value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioTime"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioTime Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioTime Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioTime New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAudioTime New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithAudioTimeStampSampleRate { internal static nint Value; }
         public AVAudioTime InitWithAudioTimeStampSampleRate(CoreAudioTypes.AudioTimeStamp* ts, double sampleRate) =>
             new AVAudioTime(PommeAppKitDispatch.msg_nint_nint_ptr_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioTimeStampSampleRate.Value, Native.Library, "initWithAudioTimeStamp:sampleRate:"u8), ts, sampleRate));
@@ -379,9 +382,10 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioConnectionPoint value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioConnectionPoint"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioConnectionPoint Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithNodeBus { internal static nint Value; }
         public AVAudioConnectionPoint InitWithNodeBus(AVFAudio.AVAudioNode node, nuint bus) =>
             new AVAudioConnectionPoint(PommeAppKitDispatch.msg_nint_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNodeBus.Value, Native.Library, "initWithNode:bus:"u8), node.Handle, bus));
@@ -405,14 +409,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioNode Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioNode New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAudioNode New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
             PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset"u8));
@@ -469,12 +473,12 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioEngine value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioEngine"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioEngine Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioEngine New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAudioEngine New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public AVAudioEngine Init() =>
             new AVAudioEngine(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -618,6 +622,8 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioOutputNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioOutputNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioOutputNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFAudio.AVAudioIONode AsAVAudioIONode => new(Handle);
@@ -635,13 +641,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioIONode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioIONode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioIONode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioIONode Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioIONode New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioIONode New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioNode AsAVAudioNode => new(Handle);
         private static class Cache_SetVoiceProcessingEnabledError { internal static nint Value; }
         public bool SetVoiceProcessingEnabledError(bool enabled, Foundation.NSError* outError) =>
@@ -669,6 +676,8 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioInputNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioInputNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioInputNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFAudio.AVAudioIONode AsAVAudioIONode => new(Handle);
@@ -748,11 +757,12 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioMixerNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioMixerNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioMixerNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioMixerNode New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioMixerNode New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioNode AsAVAudioNode => new(Handle);
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
@@ -787,14 +797,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioConverter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioConverter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioConverter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioConverter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioConverter New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAudioConverter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitFromFormatToFormat { internal static nint Value; }
         public AVAudioConverter InitFromFormatToFormat(AVFAudio.AVAudioFormat fromFormat, AVFAudio.AVAudioFormat toFormat) =>
             new AVAudioConverter(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitFromFormatToFormat.Value, Native.Library, "initFromFormat:toFormat:"u8), fromFormat.Handle, toFormat.Handle));
@@ -1007,9 +1017,10 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioMixingDestination value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioMixingDestination"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioMixingDestination Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
         private static class Cache_ConnectionPoint { internal static nint Value; }
         public AVFAudio.AVAudioConnectionPoint ConnectionPoint() =>
@@ -1028,13 +1039,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioUnit value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnit"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioUnit Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioUnit Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioUnit New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioUnit New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioNode AsAVAudioNode => new(Handle);
         private static class Cache_InstantiateWithComponentDescriptionOptionsCompletionHandler { internal static nint Value; }
         public static void InstantiateWithComponentDescriptionOptionsCompletionHandler(AudioToolbox.AudioComponentDescription audioComponentDescription, AudioToolbox.AudioComponentInstantiationOptions options, nint completionHandler) =>
@@ -1074,13 +1086,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioUnitEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnitEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioUnitEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioUnitEffect Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioUnitEffect New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioUnitEffect New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioUnit AsAVAudioUnit => new(Handle);
         private static class Cache_InitWithAudioComponentDescription { internal static nint Value; }
         public AVAudioUnitEffect InitWithAudioComponentDescription(AudioToolbox.AudioComponentDescription audioComponentDescription) =>
@@ -1105,13 +1118,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioUnitReverb value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnitReverb"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioUnitReverb Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioUnitReverb Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioUnitReverb New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioUnitReverb New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioUnitEffect AsAVAudioUnitEffect => new(Handle);
         private static class Cache_LoadFactoryPreset { internal static nint Value; }
         public void LoadFactoryPreset(AVFAudio.AVAudioUnitReverbPreset preset) =>
@@ -1136,9 +1150,10 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioUnitEQFilterParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnitEQFilterParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioUnitEQFilterParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_FilterType { internal static nint Value; }
         public AVFAudio.AVAudioUnitEQFilterType FilterType() =>
             (AVFAudio.AVAudioUnitEQFilterType)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_FilterType.Value, Native.Library, "filterType"u8));
@@ -1183,13 +1198,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioUnitEQ value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnitEQ"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioUnitEQ Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioUnitEQ Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioUnitEQ New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioUnitEQ New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioUnitEffect AsAVAudioUnitEffect => new(Handle);
         private static class Cache_InitWithNumberOfBands { internal static nint Value; }
         public AVAudioUnitEQ InitWithNumberOfBands(nuint numberOfBands) =>
@@ -1217,9 +1233,10 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioEnvironmentDistanceAttenuationParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioEnvironmentDistanceAttenuationParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioEnvironmentDistanceAttenuationParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DistanceAttenuationModel { internal static nint Value; }
         public AVFAudio.AVAudioEnvironmentDistanceAttenuationModel DistanceAttenuationModel() =>
             (AVFAudio.AVAudioEnvironmentDistanceAttenuationModel)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DistanceAttenuationModel.Value, Native.Library, "distanceAttenuationModel"u8));
@@ -1258,9 +1275,10 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioEnvironmentReverbParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioEnvironmentReverbParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioEnvironmentReverbParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LoadFactoryReverbPreset { internal static nint Value; }
         public void LoadFactoryReverbPreset(AVFAudio.AVAudioUnitReverbPreset preset) =>
             PommeAppKitDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_LoadFactoryReverbPreset.Value, Native.Library, "loadFactoryReverbPreset:"u8), (long)preset);
@@ -1293,11 +1311,12 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioEnvironmentNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioEnvironmentNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioEnvironmentNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioEnvironmentNode New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioEnvironmentNode New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioNode AsAVAudioNode => new(Handle);
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
@@ -1365,12 +1384,12 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioFile value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioFile"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioFile Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioFile New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAudioFile New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public AVAudioFile Init() =>
             new AVAudioFile(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -1463,14 +1482,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioSessionCapability value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioSessionCapability"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioSessionCapability Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioSessionCapability Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioSessionCapability New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAudioSessionCapability New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_IsSupported { internal static nint Value; }
         public bool IsSupported() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
@@ -1592,14 +1611,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioPlayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioPlayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioPlayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioPlayer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioPlayer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAudioPlayer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithContentsOfURLError { internal static nint Value; }
         public AVAudioPlayer InitWithContentsOfURLError(Foundation.NSURL url, Foundation.NSError* outError) =>
             new AVAudioPlayer(PommeAppKitDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLError.Value, Native.Library, "initWithContentsOfURL:error:"u8), url.Handle, outError));
@@ -1756,11 +1775,12 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioPlayerNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioPlayerNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioPlayerNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioPlayerNode New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioPlayerNode New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioNode AsAVAudioNode => new(Handle);
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
@@ -1828,14 +1848,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioRecorder value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioRecorder"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioRecorder Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioRecorder Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioRecorder New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAudioRecorder New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithURLSettingsError { internal static nint Value; }
         public AVAudioRecorder InitWithURLSettingsError(Foundation.NSURL url, Foundation.NSDictionary settings, Foundation.NSError* outError) =>
             new AVAudioRecorder(PommeAppKitDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLSettingsError.Value, Native.Library, "initWithURL:settings:error:"u8), url.Handle, settings.Handle, outError));
@@ -1944,9 +1964,10 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioRoutingArbiter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioRoutingArbiter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioRoutingArbiter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_BeginArbitrationWithCategoryCompletionHandler { internal static nint Value; }
         public void BeginArbitrationWithCategoryCompletionHandler(AVFAudio.AVAudioRoutingArbitrationCategory category, nint handler) =>
             PommeAppKitDispatch.msg_nint_nint_long_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginArbitrationWithCategoryCompletionHandler.Value, Native.Library, "beginArbitrationWithCategory:completionHandler:"u8), (long)category, handler);
@@ -1976,12 +1997,12 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioSequencer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioSequencer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioSequencer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioSequencer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAudioSequencer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public AVAudioSequencer Init() =>
             new AVAudioSequencer(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -2077,14 +2098,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVMusicTrack value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMusicTrack"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMusicTrack Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMusicTrack Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMusicTrack New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVMusicTrack New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DestinationAudioUnit { internal static nint Value; }
         public AVFAudio.AVAudioUnit DestinationAudioUnit() =>
             new AVFAudio.AVAudioUnit(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DestinationAudioUnit.Value, Native.Library, "destinationAudioUnit"u8)));
@@ -2189,14 +2210,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVMusicEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMusicEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMusicEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMusicEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMusicEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVMusicEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
     }
     public readonly partial struct AVAudioSinkNode(nint handle) : ObjCRuntime.IObjCObject, IEquatable<AVAudioSinkNode>
     {
@@ -2211,6 +2232,8 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioSinkNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioSinkNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioSinkNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFAudio.AVAudioNode AsAVAudioNode => new(Handle);
@@ -2231,6 +2254,8 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioSourceNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioSourceNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioSourceNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFAudio.AVAudioNode AsAVAudioNode => new(Handle);
@@ -2255,14 +2280,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioUnitComponent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnitComponent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioUnitComponent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioUnitComponent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioUnitComponent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAudioUnitComponent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SupportsNumberInputChannelsOutputChannels { internal static nint Value; }
         public bool SupportsNumberInputChannelsOutputChannels(nint numInputChannels, nint numOutputChannels) =>
             PommeAppKitDispatch.msg_nint_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsNumberInputChannelsOutputChannels.Value, Native.Library, "supportsNumberInputChannels:outputChannels:"u8), numInputChannels, numOutputChannels);
@@ -2343,14 +2368,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioUnitComponentManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnitComponentManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioUnitComponentManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioUnitComponentManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioUnitComponentManager New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAudioUnitComponentManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SharedAudioUnitComponentManager { internal static nint Value; }
         public static AVAudioUnitComponentManager SharedAudioUnitComponentManager() =>
             new AVAudioUnitComponentManager(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedAudioUnitComponentManager.Value, Native.Library, "sharedAudioUnitComponentManager"u8)));
@@ -2383,13 +2408,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioUnitDelay value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnitDelay"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioUnitDelay Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioUnitDelay Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioUnitDelay New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioUnitDelay New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioUnitEffect AsAVAudioUnitEffect => new(Handle);
         private static class Cache_DelayTime { internal static nint Value; }
         public double DelayTime() =>
@@ -2429,13 +2455,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioUnitDistortion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnitDistortion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioUnitDistortion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioUnitDistortion Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioUnitDistortion New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioUnitDistortion New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioUnitEffect AsAVAudioUnitEffect => new(Handle);
         private static class Cache_LoadFactoryPreset { internal static nint Value; }
         public void LoadFactoryPreset(AVFAudio.AVAudioUnitDistortionPreset preset) =>
@@ -2466,13 +2493,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioUnitGenerator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnitGenerator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioUnitGenerator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioUnitGenerator Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioUnitGenerator New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioUnitGenerator New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioUnit AsAVAudioUnit => new(Handle);
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
         private static class Cache_InitWithAudioComponentDescription { internal static nint Value; }
@@ -2498,13 +2526,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioUnitMIDIInstrument value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnitMIDIInstrument"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioUnitMIDIInstrument Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioUnitMIDIInstrument Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioUnitMIDIInstrument New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioUnitMIDIInstrument New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioUnit AsAVAudioUnit => new(Handle);
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
         private static class Cache_InitWithAudioComponentDescription { internal static nint Value; }
@@ -2560,13 +2589,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioUnitSampler value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnitSampler"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioUnitSampler Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioUnitSampler Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioUnitSampler New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioUnitSampler New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioUnitMIDIInstrument AsAVAudioUnitMIDIInstrument => new(Handle);
         private static class Cache_LoadSoundBankInstrumentAtURLProgramBankMSBBankLSBError { internal static nint Value; }
         public bool LoadSoundBankInstrumentAtURLProgramBankMSBBankLSBError(Foundation.NSURL bankURL, byte program, byte bankMSB, byte bankLSB, Foundation.NSError* outError) =>
@@ -2615,13 +2645,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioUnitTimeEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnitTimeEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioUnitTimeEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioUnitTimeEffect Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioUnitTimeEffect New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioUnitTimeEffect New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioUnit AsAVAudioUnit => new(Handle);
         private static class Cache_InitWithAudioComponentDescription { internal static nint Value; }
         public AVAudioUnitTimeEffect InitWithAudioComponentDescription(AudioToolbox.AudioComponentDescription audioComponentDescription) =>
@@ -2646,13 +2677,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioUnitTimePitch value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnitTimePitch"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioUnitTimePitch Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioUnitTimePitch Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioUnitTimePitch New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioUnitTimePitch New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioUnitTimeEffect AsAVAudioUnitTimeEffect => new(Handle);
         private static class Cache_Rate { internal static nint Value; }
         public float Rate() =>
@@ -2686,13 +2718,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioUnitVarispeed value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnitVarispeed"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioUnitVarispeed Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioUnitVarispeed Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioUnitVarispeed New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAudioUnitVarispeed New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVAudioUnitTimeEffect AsAVAudioUnitTimeEffect => new(Handle);
         private static class Cache_Rate { internal static nint Value; }
         public float Rate() =>
@@ -2714,14 +2747,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVMIDIPlayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMIDIPlayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMIDIPlayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMIDIPlayer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMIDIPlayer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVMIDIPlayer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithContentsOfURLSoundBankURLError { internal static nint Value; }
         public AVMIDIPlayer InitWithContentsOfURLSoundBankURLError(Foundation.NSURL inURL, Foundation.NSURL bankURL, Foundation.NSError* outError) =>
             new AVMIDIPlayer(PommeAppKitDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLSoundBankURLError.Value, Native.Library, "initWithContentsOfURL:soundBankURL:error:"u8), inURL.Handle, bankURL.Handle, outError));
@@ -2769,13 +2802,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVMIDINoteEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMIDINoteEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMIDINoteEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMIDINoteEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMIDINoteEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMIDINoteEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithChannelKeyVelocityDuration { internal static nint Value; }
         public AVMIDINoteEvent InitWithChannelKeyVelocityDuration(uint channel, uint keyNum, uint velocity, double duration) =>
@@ -2818,13 +2852,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVMIDIChannelEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMIDIChannelEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMIDIChannelEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMIDIChannelEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMIDIChannelEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMIDIChannelEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_Channel { internal static nint Value; }
         public uint Channel() =>
@@ -2846,13 +2881,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVMIDIControlChangeEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMIDIControlChangeEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMIDIControlChangeEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMIDIControlChangeEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMIDIControlChangeEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMIDIControlChangeEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVMIDIChannelEvent AsAVMIDIChannelEvent => new(Handle);
         private static class Cache_InitWithChannelMessageTypeValue { internal static nint Value; }
         public AVMIDIControlChangeEvent InitWithChannelMessageTypeValue(uint channel, AVFAudio.AVMIDIControlChangeMessageType messageType, uint value) =>
@@ -2877,13 +2913,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVMIDIPolyPressureEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMIDIPolyPressureEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMIDIPolyPressureEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMIDIPolyPressureEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMIDIPolyPressureEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMIDIPolyPressureEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVMIDIChannelEvent AsAVMIDIChannelEvent => new(Handle);
         private static class Cache_InitWithChannelKeyPressure { internal static nint Value; }
         public AVMIDIPolyPressureEvent InitWithChannelKeyPressure(uint channel, uint key, uint pressure) =>
@@ -2914,13 +2951,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVMIDIProgramChangeEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMIDIProgramChangeEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMIDIProgramChangeEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMIDIProgramChangeEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMIDIProgramChangeEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMIDIProgramChangeEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVMIDIChannelEvent AsAVMIDIChannelEvent => new(Handle);
         private static class Cache_InitWithChannelProgramNumber { internal static nint Value; }
         public AVMIDIProgramChangeEvent InitWithChannelProgramNumber(uint channel, uint programNumber) =>
@@ -2945,13 +2983,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVMIDIChannelPressureEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMIDIChannelPressureEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMIDIChannelPressureEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMIDIChannelPressureEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMIDIChannelPressureEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMIDIChannelPressureEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVMIDIChannelEvent AsAVMIDIChannelEvent => new(Handle);
         private static class Cache_InitWithChannelPressure { internal static nint Value; }
         public AVMIDIChannelPressureEvent InitWithChannelPressure(uint channel, uint pressure) =>
@@ -2976,13 +3015,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVMIDIPitchBendEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMIDIPitchBendEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMIDIPitchBendEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMIDIPitchBendEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMIDIPitchBendEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMIDIPitchBendEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVMIDIChannelEvent AsAVMIDIChannelEvent => new(Handle);
         private static class Cache_InitWithChannelValue { internal static nint Value; }
         public AVMIDIPitchBendEvent InitWithChannelValue(uint channel, uint value) =>
@@ -3007,13 +3047,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVMIDISysexEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMIDISysexEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMIDISysexEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMIDISysexEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMIDISysexEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMIDISysexEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithData { internal static nint Value; }
         public AVMIDISysexEvent InitWithData(Foundation.NSData data) =>
@@ -3035,13 +3076,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVMIDIMetaEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMIDIMetaEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMIDIMetaEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMIDIMetaEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMIDIMetaEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMIDIMetaEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithTypeData { internal static nint Value; }
         public AVMIDIMetaEvent InitWithTypeData(AVFAudio.AVMIDIMetaEventType type, Foundation.NSData data) =>
@@ -3063,13 +3105,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVMusicUserEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMusicUserEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMusicUserEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMusicUserEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMusicUserEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMusicUserEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithData { internal static nint Value; }
         public AVMusicUserEvent InitWithData(Foundation.NSData data) =>
@@ -3091,13 +3134,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVExtendedNoteOnEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVExtendedNoteOnEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVExtendedNoteOnEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVExtendedNoteOnEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVExtendedNoteOnEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVExtendedNoteOnEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithMIDINoteVelocityGroupIDDuration { internal static nint Value; }
         public AVExtendedNoteOnEvent InitWithMIDINoteVelocityGroupIDDuration(float midiNote, float velocity, uint groupID, double duration) =>
@@ -3149,13 +3193,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVParameterEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVParameterEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVParameterEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVParameterEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVParameterEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVParameterEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithParameterIDScopeElementValue { internal static nint Value; }
         public AVParameterEvent InitWithParameterIDScopeElementValue(uint parameterID, uint scope, uint element, float value) =>
@@ -3198,13 +3243,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAUPresetEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAUPresetEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAUPresetEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAUPresetEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAUPresetEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVAUPresetEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithScopeElementDictionary { internal static nint Value; }
         public AVAUPresetEvent InitWithScopeElementDictionary(uint scope, uint element, Foundation.NSDictionary presetDictionary) =>
@@ -3238,13 +3284,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVExtendedTempoEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVExtendedTempoEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVExtendedTempoEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVExtendedTempoEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVExtendedTempoEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVExtendedTempoEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFAudio.AVMusicEvent AsAVMusicEvent => new(Handle);
         private static class Cache_InitWithTempo { internal static nint Value; }
         public AVExtendedTempoEvent InitWithTempo(double tempo) =>
@@ -3269,14 +3316,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVSpeechSynthesisMarker value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSpeechSynthesisMarker"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSpeechSynthesisMarker Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVSpeechSynthesisMarker Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVSpeechSynthesisMarker New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVSpeechSynthesisMarker New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithMarkerTypeForTextRangeAtByteSampleOffset { internal static nint Value; }
@@ -3341,14 +3388,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVSpeechSynthesisVoice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSpeechSynthesisVoice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSpeechSynthesisVoice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVSpeechSynthesisVoice Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVSpeechSynthesisVoice New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVSpeechSynthesisVoice New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SpeechVoices { internal static nint Value; }
         public static Foundation.NSArray SpeechVoices() =>
@@ -3397,14 +3444,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVSpeechUtterance value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSpeechUtterance"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSpeechUtterance Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVSpeechUtterance Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVSpeechUtterance New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVSpeechUtterance New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SpeechUtteranceWithString { internal static nint Value; }
@@ -3487,14 +3534,14 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVSpeechSynthesizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSpeechSynthesizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSpeechSynthesizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVSpeechSynthesizer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVSpeechSynthesizer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVSpeechSynthesizer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SpeakUtterance { internal static nint Value; }
         public void SpeakUtterance(AVFAudio.AVSpeechUtterance utterance) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SpeakUtterance.Value, Native.Library, "speakUtterance:"u8), utterance.Handle);
@@ -3595,9 +3642,10 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVSpeechSynthesisProviderVoice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSpeechSynthesisProviderVoice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSpeechSynthesisProviderVoice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithNameIdentifierPrimaryLanguagesSupportedLanguages { internal static nint Value; }
@@ -3656,9 +3704,10 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVSpeechSynthesisProviderRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSpeechSynthesisProviderRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSpeechSynthesisProviderRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithSSMLRepresentationVoice { internal static nint Value; }
@@ -3684,6 +3733,8 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVSpeechSynthesisProviderAudioUnit value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSpeechSynthesisProviderAudioUnit"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSpeechSynthesisProviderAudioUnit Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AudioToolbox.AUAudioUnit AsAUAudioUnit => new(Handle);
@@ -3719,9 +3770,10 @@ public static unsafe partial class AVFAudio
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioApplication value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioApplication"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioApplication Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SetInputMutedError { internal static nint Value; }
         public bool SetInputMutedError(bool muted, Foundation.NSError* outError) =>
             PommeAppKitDispatch.msg_nint_nint_bool_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetInputMutedError.Value, Native.Library, "setInputMuted:error:"u8), muted, outError);

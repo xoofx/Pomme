@@ -21,12 +21,12 @@ public static unsafe partial class JavaScriptCore
         public static implicit operator ObjCRuntime.ObjCObject(JSContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "JSContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static JSContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static JSContext New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static JSContext New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public JSContext Init() =>
             new JSContext(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -107,12 +107,12 @@ public static unsafe partial class JavaScriptCore
         public static implicit operator ObjCRuntime.ObjCObject(JSVirtualMachine value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "JSVirtualMachine"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static JSVirtualMachine Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static JSVirtualMachine New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static JSVirtualMachine New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public JSVirtualMachine Init() =>
             new JSVirtualMachine(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -136,14 +136,14 @@ public static unsafe partial class JavaScriptCore
         public static implicit operator ObjCRuntime.ObjCObject(JSValue value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "JSValue"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static JSValue Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public JSValue Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static JSValue New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static JSValue New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ValueWithObjectInContext { internal static nint Value; }
         public static JavaScriptCore.JSValue ValueWithObjectInContext(ObjCRuntime.ObjCObject value, JavaScriptCore.JSContext context) =>
             new JavaScriptCore.JSValue(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithObjectInContext.Value, Native.Library, "valueWithObject:inContext:"u8), value.Handle, context.Handle));
@@ -416,14 +416,14 @@ public static unsafe partial class JavaScriptCore
         public static implicit operator ObjCRuntime.ObjCObject(JSManagedValue value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "JSManagedValue"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static JSManagedValue Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public JSManagedValue Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static JSManagedValue New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static JSManagedValue New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ManagedValueWithValue { internal static nint Value; }
         public static JavaScriptCore.JSManagedValue ManagedValueWithValue(JavaScriptCore.JSValue value) =>
             new JavaScriptCore.JSManagedValue(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ManagedValueWithValue.Value, Native.Library, "managedValueWithValue:"u8), value.Handle));

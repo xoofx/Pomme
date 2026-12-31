@@ -21,9 +21,10 @@ public static unsafe partial class ScreenTime
         public static implicit operator ObjCRuntime.ObjCObject(STScreenTimeConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "STScreenTimeConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static STScreenTimeConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_EnforcesChildRestrictions { internal static nint Value; }
         public bool EnforcesChildRestrictions() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EnforcesChildRestrictions.Value, Native.Library, "enforcesChildRestrictions"u8));
@@ -41,9 +42,10 @@ public static unsafe partial class ScreenTime
         public static implicit operator ObjCRuntime.ObjCObject(STScreenTimeConfigurationObserver value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "STScreenTimeConfigurationObserver"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static STScreenTimeConfigurationObserver Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithUpdateQueue { internal static nint Value; }
         public STScreenTimeConfigurationObserver InitWithUpdateQueue(ObjCRuntime.NSObject updateQueue) =>
             new STScreenTimeConfigurationObserver(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithUpdateQueue.Value, Native.Library, "initWithUpdateQueue:"u8), updateQueue.Handle));
@@ -70,14 +72,14 @@ public static unsafe partial class ScreenTime
         public static implicit operator ObjCRuntime.ObjCObject(STWebHistory value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "STWebHistory"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static STWebHistory Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public STWebHistory Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static STWebHistory New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static STWebHistory New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithBundleIdentifierProfileIdentifierError { internal static nint Value; }
         public STWebHistory InitWithBundleIdentifierProfileIdentifierError(Foundation.NSString bundleIdentifier, Foundation.NSString profileIdentifier, Foundation.NSError* error) =>
             new STWebHistory(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBundleIdentifierProfileIdentifierError.Value, Native.Library, "initWithBundleIdentifier:profileIdentifier:error:"u8), bundleIdentifier.Handle, profileIdentifier.Handle, error));
@@ -116,13 +118,14 @@ public static unsafe partial class ScreenTime
         public static implicit operator ObjCRuntime.ObjCObject(STWebpageController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "STWebpageController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static STWebpageController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public STWebpageController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static STWebpageController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static STWebpageController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSViewController AsNSViewController => new(Handle);
         private static class Cache_SetBundleIdentifierError { internal static nint Value; }
         public bool SetBundleIdentifierError(Foundation.NSString bundleIdentifier, Foundation.NSError* error) =>

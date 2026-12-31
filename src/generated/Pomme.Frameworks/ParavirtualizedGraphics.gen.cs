@@ -27,14 +27,14 @@ public static unsafe partial class ParavirtualizedGraphics
         public static implicit operator ObjCRuntime.ObjCObject(PGDeviceDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PGDeviceDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PGDeviceDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PGDeviceDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PGDeviceDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PGDeviceDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Device { internal static nint Value; }
         public Metal.MTLDeviceProtocol Device() =>
             new Metal.MTLDeviceProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8)));
@@ -229,14 +229,14 @@ public static unsafe partial class ParavirtualizedGraphics
         public static implicit operator ObjCRuntime.ObjCObject(PGDisplayDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PGDisplayDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PGDisplayDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PGDisplayDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PGDisplayDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PGDisplayDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
@@ -305,14 +305,14 @@ public static unsafe partial class ParavirtualizedGraphics
         public static implicit operator ObjCRuntime.ObjCObject(PGDisplayMode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PGDisplayMode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PGDisplayMode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PGDisplayMode Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PGDisplayMode New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PGDisplayMode New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithSizeInPixelsRefreshRateInHz { internal static nint Value; }
         public ParavirtualizedGraphics.PGDisplayMode InitWithSizeInPixelsRefreshRateInHz(ParavirtualizedGraphics.PGDisplayCoord_t sizeInPixels, double refreshRateInHz) =>
             new ParavirtualizedGraphics.PGDisplayMode(PommeFrameworksDispatch.msg_nint_nint_ParavirtualizedGraphics_PGDisplayCoord_t_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSizeInPixelsRefreshRateInHz.Value, Native.Library, "initWithSizeInPixels:refreshRateInHz:"u8), sizeInPixels, refreshRateInHz));

@@ -21,14 +21,14 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MEFormatReaderInstantiationOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEFormatReaderInstantiationOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEFormatReaderInstantiationOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MEFormatReaderInstantiationOptions Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MEFormatReaderInstantiationOptions New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MEFormatReaderInstantiationOptions New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_AllowIncrementalFragmentParsing { internal static nint Value; }
         public bool AllowIncrementalFragmentParsing() =>
@@ -97,9 +97,10 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MEByteSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEByteSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEByteSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ReadDataOfLengthFromOffsetToDestinationCompletionHandler { internal static nint Value; }
         public void ReadDataOfLengthFromOffsetToDestinationCompletionHandler(nuint length, long offset, void* dest, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nuint_long_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReadDataOfLengthFromOffsetToDestinationCompletionHandler.Value, Native.Library, "readDataOfLength:fromOffset:toDestination:completionHandler:"u8), length, offset, dest, completionHandler);
@@ -141,14 +142,14 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MEFileInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEFileInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEFileInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MEFileInfo Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MEFileInfo New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MEFileInfo New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Duration { internal static nint Value; }
         public CoreMedia.CMTime Duration() =>
@@ -229,9 +230,10 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(METrackInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "METrackInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static METrackInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithMediaTypeTrackIDFormatDescriptions { internal static nint Value; }
         public METrackInfo InitWithMediaTypeTrackIDFormatDescriptions(uint mediaType, int trackID, Foundation.NSArray formatDescriptions) =>
@@ -407,14 +409,14 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MEHEVCDependencyInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEHEVCDependencyInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEHEVCDependencyInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MEHEVCDependencyInfo Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MEHEVCDependencyInfo New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MEHEVCDependencyInfo New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_HasTemporalSubLayerAccess { internal static nint Value; }
         public bool HasTemporalSubLayerAccess() =>
@@ -490,9 +492,10 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MESampleCursorChunk value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MESampleCursorChunk"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MESampleCursorChunk Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithByteSourceChunkStorageRangeChunkInfoSampleIndexWithinChunk { internal static nint Value; }
         public MESampleCursorChunk InitWithByteSourceChunkStorageRangeChunkInfoSampleIndexWithinChunk(MediaExtension.MEByteSource byteSource, AVFoundation.AVSampleCursorStorageRange chunkStorageRange, AVFoundation.AVSampleCursorChunkInfo chunkInfo, long sampleIndexWithinChunk) =>
@@ -523,9 +526,10 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MESampleLocation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MESampleLocation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MESampleLocation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithByteSourceSampleLocation { internal static nint Value; }
         public MESampleLocation InitWithByteSourceSampleLocation(MediaExtension.MEByteSource byteSource, AVFoundation.AVSampleCursorStorageRange sampleLocation) =>
@@ -550,9 +554,10 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MEEstimatedSampleLocation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEEstimatedSampleLocation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEEstimatedSampleLocation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithByteSourceEstimatedSampleLocationRefinementDataLocation { internal static nint Value; }
         public MEEstimatedSampleLocation InitWithByteSourceEstimatedSampleLocationRefinementDataLocation(MediaExtension.MEByteSource byteSource, AVFoundation.AVSampleCursorStorageRange estimatedSampleLocation, AVFoundation.AVSampleCursorStorageRange refinementDataLocation) =>
@@ -672,14 +677,14 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MEVideoDecoderPixelBufferManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEVideoDecoderPixelBufferManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEVideoDecoderPixelBufferManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MEVideoDecoderPixelBufferManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MEVideoDecoderPixelBufferManager New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MEVideoDecoderPixelBufferManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_CreatePixelBufferAndReturnError { internal static nint Value; }
         public CoreVideo.CVBufferRef CreatePixelBufferAndReturnError(Foundation.NSError* error) =>
             (CoreVideo.CVBufferRef)PommeFrameworksDispatch.msg_nint_nint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreatePixelBufferAndReturnError.Value, Native.Library, "createPixelBufferAndReturnError:"u8), error);
@@ -706,14 +711,14 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MEDecodeFrameOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEDecodeFrameOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MEDecodeFrameOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MEDecodeFrameOptions Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MEDecodeFrameOptions New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MEDecodeFrameOptions New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DoNotOutputFrame { internal static nint Value; }
         public bool DoNotOutputFrame() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DoNotOutputFrame.Value, Native.Library, "doNotOutputFrame"u8));
@@ -805,14 +810,14 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MERAWProcessorPixelBufferManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MERAWProcessorPixelBufferManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MERAWProcessorPixelBufferManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MERAWProcessorPixelBufferManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MERAWProcessorPixelBufferManager New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MERAWProcessorPixelBufferManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_CreatePixelBufferAndReturnError { internal static nint Value; }
         public CoreVideo.CVBufferRef CreatePixelBufferAndReturnError(Foundation.NSError* error) =>
             (CoreVideo.CVBufferRef)PommeFrameworksDispatch.msg_nint_nint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreatePixelBufferAndReturnError.Value, Native.Library, "createPixelBufferAndReturnError:"u8), error);
@@ -836,14 +841,14 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MERAWProcessingParameter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MERAWProcessingParameter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MERAWProcessingParameter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MERAWProcessingParameter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MERAWProcessingParameter New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MERAWProcessingParameter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
@@ -873,13 +878,14 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MERAWProcessingListElementParameter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MERAWProcessingListElementParameter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MERAWProcessingListElementParameter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MERAWProcessingListElementParameter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MERAWProcessingListElementParameter New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MERAWProcessingListElementParameter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MediaExtension.MERAWProcessingParameter AsMERAWProcessingParameter => new(Handle);
         private static class Cache_InitWithNameDescriptionElementID { internal static nint Value; }
         public MERAWProcessingListElementParameter InitWithNameDescriptionElementID(Foundation.NSString name, Foundation.NSString description, nint elementID) =>
@@ -901,13 +907,14 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MERAWProcessingBooleanParameter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MERAWProcessingBooleanParameter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MERAWProcessingBooleanParameter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MERAWProcessingBooleanParameter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MERAWProcessingBooleanParameter New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MERAWProcessingBooleanParameter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MediaExtension.MERAWProcessingParameter AsMERAWProcessingParameter => new(Handle);
         private static class Cache_InitWithNameKeyDescriptionInitialValue { internal static nint Value; }
         public MERAWProcessingBooleanParameter InitWithNameKeyDescriptionInitialValue(Foundation.NSString name, Foundation.NSString key, Foundation.NSString description, bool initialValue) =>
@@ -950,13 +957,14 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MERAWProcessingIntegerParameter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MERAWProcessingIntegerParameter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MERAWProcessingIntegerParameter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MERAWProcessingIntegerParameter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MERAWProcessingIntegerParameter New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MERAWProcessingIntegerParameter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MediaExtension.MERAWProcessingParameter AsMERAWProcessingParameter => new(Handle);
         private static class Cache_InitWithNameKeyDescriptionInitialValueMaximumMinimum { internal static nint Value; }
         public MERAWProcessingIntegerParameter InitWithNameKeyDescriptionInitialValueMaximumMinimum(Foundation.NSString name, Foundation.NSString key, Foundation.NSString description, nint initialValue, nint maximum, nint minimum) =>
@@ -1005,13 +1013,14 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MERAWProcessingFloatParameter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MERAWProcessingFloatParameter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MERAWProcessingFloatParameter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MERAWProcessingFloatParameter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MERAWProcessingFloatParameter New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MERAWProcessingFloatParameter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MediaExtension.MERAWProcessingParameter AsMERAWProcessingParameter => new(Handle);
         private static class Cache_InitWithNameKeyDescriptionInitialValueMaximumMinimum { internal static nint Value; }
         public MERAWProcessingFloatParameter InitWithNameKeyDescriptionInitialValueMaximumMinimum(Foundation.NSString name, Foundation.NSString key, Foundation.NSString description, float initialValue, float maximum, float minimum) =>
@@ -1060,13 +1069,14 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MERAWProcessingListParameter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MERAWProcessingListParameter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MERAWProcessingListParameter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MERAWProcessingListParameter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MERAWProcessingListParameter New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MERAWProcessingListParameter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MediaExtension.MERAWProcessingParameter AsMERAWProcessingParameter => new(Handle);
         private static class Cache_InitWithNameKeyDescriptionListInitialValue { internal static nint Value; }
         public MERAWProcessingListParameter InitWithNameKeyDescriptionListInitialValue(Foundation.NSString name, Foundation.NSString key, Foundation.NSString description, Foundation.NSArray listElements, nint initialValue) =>
@@ -1112,13 +1122,14 @@ public static unsafe partial class MediaExtension
         public static implicit operator ObjCRuntime.ObjCObject(MERAWProcessingSubGroupParameter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MERAWProcessingSubGroupParameter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MERAWProcessingSubGroupParameter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MERAWProcessingSubGroupParameter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MERAWProcessingSubGroupParameter New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MERAWProcessingSubGroupParameter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MediaExtension.MERAWProcessingParameter AsMERAWProcessingParameter => new(Handle);
         private static class Cache_InitWithNameDescriptionParameters { internal static nint Value; }
         public MERAWProcessingSubGroupParameter InitWithNameDescriptionParameters(Foundation.NSString name, Foundation.NSString description, Foundation.NSArray parameters) =>

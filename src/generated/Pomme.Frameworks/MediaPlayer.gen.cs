@@ -21,14 +21,14 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPNowPlayingInfoLanguageOption value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPNowPlayingInfoLanguageOption"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPNowPlayingInfoLanguageOption Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPNowPlayingInfoLanguageOption Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPNowPlayingInfoLanguageOption New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPNowPlayingInfoLanguageOption New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithTypeLanguageTagCharacteristicsDisplayNameIdentifier { internal static nint Value; }
         public MPNowPlayingInfoLanguageOption InitWithTypeLanguageTagCharacteristicsDisplayNameIdentifier(MediaPlayer.MPNowPlayingInfoLanguageOptionType languageOptionType, Foundation.NSString languageTag, Foundation.NSArray languageOptionCharacteristics, Foundation.NSString displayName, Foundation.NSString identifier) =>
             new MPNowPlayingInfoLanguageOption(PommeFrameworksDispatch.msg_nint_nint_ulong_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTypeLanguageTagCharacteristicsDisplayNameIdentifier.Value, Native.Library, "initWithType:languageTag:characteristics:displayName:identifier:"u8), (ulong)languageOptionType, languageTag.Handle, languageOptionCharacteristics.Handle, displayName.Handle, identifier.Handle));
@@ -67,14 +67,14 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPNowPlayingInfoLanguageOptionGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPNowPlayingInfoLanguageOptionGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPNowPlayingInfoLanguageOptionGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPNowPlayingInfoLanguageOptionGroup Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPNowPlayingInfoLanguageOptionGroup New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPNowPlayingInfoLanguageOptionGroup New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithLanguageOptionsDefaultLanguageOptionAllowEmptySelection { internal static nint Value; }
         public MPNowPlayingInfoLanguageOptionGroup InitWithLanguageOptionsDefaultLanguageOptionAllowEmptySelection(Foundation.NSArray languageOptions, MediaPlayer.MPNowPlayingInfoLanguageOption defaultLanguageOption, bool allowEmptySelection) =>
             new MPNowPlayingInfoLanguageOptionGroup(PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLanguageOptionsDefaultLanguageOptionAllowEmptySelection.Value, Native.Library, "initWithLanguageOptions:defaultLanguageOption:allowEmptySelection:"u8), languageOptions.Handle, defaultLanguageOption.Handle, allowEmptySelection));
@@ -101,14 +101,14 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPContentItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPContentItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPContentItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPContentItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPContentItem New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPContentItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithIdentifier { internal static nint Value; }
         public MPContentItem InitWithIdentifier(Foundation.NSString identifier) =>
             new MPContentItem(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), identifier.Handle));
@@ -177,9 +177,10 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPMediaItemArtwork value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPMediaItemArtwork"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPMediaItemArtwork Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithBoundsSizeRequestHandler { internal static nint Value; }
         public MPMediaItemArtwork InitWithBoundsSizeRequestHandler(CoreFoundation.CGSize boundsSize, nint requestHandler) =>
             new MPMediaItemArtwork(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBoundsSizeRequestHandler.Value, Native.Library, "initWithBoundsSize:requestHandler:"u8), boundsSize, requestHandler));
@@ -360,9 +361,10 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPMediaItemAnimatedArtwork value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPMediaItemAnimatedArtwork"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPMediaItemAnimatedArtwork Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithArtworkIDPreviewImageRequestHandlerVideoAssetFileURLRequestHandler { internal static nint Value; }
         public MPMediaItemAnimatedArtwork InitWithArtworkIDPreviewImageRequestHandlerVideoAssetFileURLRequestHandler(Foundation.NSString artworkID, nint previewImageRequestHandler, nint videoAssetFileURLRequestHandler) =>
             new MPMediaItemAnimatedArtwork(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithArtworkIDPreviewImageRequestHandlerVideoAssetFileURLRequestHandler.Value, Native.Library, "initWithArtworkID:previewImageRequestHandler:videoAssetFileURLRequestHandler:"u8), artworkID.Handle, previewImageRequestHandler, videoAssetFileURLRequestHandler));
@@ -1031,9 +1033,10 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPNowPlayingInfoCenter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPNowPlayingInfoCenter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPNowPlayingInfoCenter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DefaultCenter { internal static nint Value; }
         public static MediaPlayer.MPNowPlayingInfoCenter DefaultCenter() =>
             new MediaPlayer.MPNowPlayingInfoCenter(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultCenter.Value, Native.Library, "defaultCenter"u8)));
@@ -1112,9 +1115,10 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPRemoteCommandCenter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPRemoteCommandCenter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPRemoteCommandCenter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedCommandCenter { internal static nint Value; }
         public static MediaPlayer.MPRemoteCommandCenter SharedCommandCenter() =>
             new MediaPlayer.MPRemoteCommandCenter(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCommandCenter.Value, Native.Library, "sharedCommandCenter"u8)));
@@ -1192,9 +1196,10 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPRemoteCommand value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPRemoteCommand"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPRemoteCommand Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AddTargetAction { internal static nint Value; }
         public void AddTargetAction(ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddTargetAction.Value, Native.Library, "addTarget:action:"u8), target.Handle, action.Handle);
@@ -1227,14 +1232,14 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPRemoteCommandEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPRemoteCommandEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPRemoteCommandEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPRemoteCommandEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPRemoteCommandEvent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPRemoteCommandEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Command { internal static nint Value; }
         public MediaPlayer.MPRemoteCommand Command() =>
             new MediaPlayer.MPRemoteCommand(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Command.Value, Native.Library, "command"u8)));
@@ -1255,6 +1260,8 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPChangePlaybackRateCommand value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPChangePlaybackRateCommand"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPChangePlaybackRateCommand Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MediaPlayer.MPRemoteCommand AsMPRemoteCommand => new(Handle);
@@ -1278,6 +1285,8 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPChangeRepeatModeCommand value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPChangeRepeatModeCommand"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPChangeRepeatModeCommand Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MediaPlayer.MPRemoteCommand AsMPRemoteCommand => new(Handle);
@@ -1301,6 +1310,8 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPChangeShuffleModeCommand value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPChangeShuffleModeCommand"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPChangeShuffleModeCommand Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MediaPlayer.MPRemoteCommand AsMPRemoteCommand => new(Handle);
@@ -1324,6 +1335,8 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPSkipIntervalCommand value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSkipIntervalCommand"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSkipIntervalCommand Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MediaPlayer.MPRemoteCommand AsMPRemoteCommand => new(Handle);
@@ -1347,6 +1360,8 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPChangePlaybackPositionCommand value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPChangePlaybackPositionCommand"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPChangePlaybackPositionCommand Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MediaPlayer.MPRemoteCommand AsMPRemoteCommand => new(Handle);
@@ -1364,6 +1379,8 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPRatingCommand value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPRatingCommand"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPRatingCommand Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MediaPlayer.MPRemoteCommand AsMPRemoteCommand => new(Handle);
@@ -1393,6 +1410,8 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPFeedbackCommand value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPFeedbackCommand"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPFeedbackCommand Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MediaPlayer.MPRemoteCommand AsMPRemoteCommand => new(Handle);
@@ -1552,13 +1571,14 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPSkipIntervalCommandEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSkipIntervalCommandEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSkipIntervalCommandEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSkipIntervalCommandEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSkipIntervalCommandEvent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSkipIntervalCommandEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MediaPlayer.MPRemoteCommandEvent AsMPRemoteCommandEvent => new(Handle);
         private static class Cache_Interval { internal static nint Value; }
         public double Interval() =>
@@ -1577,13 +1597,14 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPSeekCommandEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSeekCommandEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSeekCommandEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSeekCommandEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSeekCommandEvent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSeekCommandEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MediaPlayer.MPRemoteCommandEvent AsMPRemoteCommandEvent => new(Handle);
         private static class Cache_Type { internal static nint Value; }
         public MediaPlayer.MPSeekCommandEventType Type() =>
@@ -1602,13 +1623,14 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPRatingCommandEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPRatingCommandEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPRatingCommandEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPRatingCommandEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPRatingCommandEvent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPRatingCommandEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MediaPlayer.MPRemoteCommandEvent AsMPRemoteCommandEvent => new(Handle);
         private static class Cache_Rating { internal static nint Value; }
         public float Rating() =>
@@ -1627,13 +1649,14 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPChangePlaybackRateCommandEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPChangePlaybackRateCommandEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPChangePlaybackRateCommandEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPChangePlaybackRateCommandEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPChangePlaybackRateCommandEvent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPChangePlaybackRateCommandEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MediaPlayer.MPRemoteCommandEvent AsMPRemoteCommandEvent => new(Handle);
         private static class Cache_PlaybackRate { internal static nint Value; }
         public float PlaybackRate() =>
@@ -1652,13 +1675,14 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPFeedbackCommandEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPFeedbackCommandEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPFeedbackCommandEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPFeedbackCommandEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPFeedbackCommandEvent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPFeedbackCommandEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MediaPlayer.MPRemoteCommandEvent AsMPRemoteCommandEvent => new(Handle);
         private static class Cache_IsNegative { internal static nint Value; }
         public bool IsNegative() =>
@@ -1677,13 +1701,14 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPChangeLanguageOptionCommandEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPChangeLanguageOptionCommandEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPChangeLanguageOptionCommandEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPChangeLanguageOptionCommandEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPChangeLanguageOptionCommandEvent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPChangeLanguageOptionCommandEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MediaPlayer.MPRemoteCommandEvent AsMPRemoteCommandEvent => new(Handle);
         private static class Cache_LanguageOption { internal static nint Value; }
         public MediaPlayer.MPNowPlayingInfoLanguageOption LanguageOption() =>
@@ -1705,13 +1730,14 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPChangePlaybackPositionCommandEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPChangePlaybackPositionCommandEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPChangePlaybackPositionCommandEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPChangePlaybackPositionCommandEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPChangePlaybackPositionCommandEvent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPChangePlaybackPositionCommandEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MediaPlayer.MPRemoteCommandEvent AsMPRemoteCommandEvent => new(Handle);
         private static class Cache_PositionTime { internal static nint Value; }
         public double PositionTime() =>
@@ -1730,13 +1756,14 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPChangeShuffleModeCommandEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPChangeShuffleModeCommandEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPChangeShuffleModeCommandEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPChangeShuffleModeCommandEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPChangeShuffleModeCommandEvent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPChangeShuffleModeCommandEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MediaPlayer.MPRemoteCommandEvent AsMPRemoteCommandEvent => new(Handle);
         private static class Cache_ShuffleType { internal static nint Value; }
         public MediaPlayer.MPShuffleType ShuffleType() =>
@@ -1758,13 +1785,14 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPChangeRepeatModeCommandEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPChangeRepeatModeCommandEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPChangeRepeatModeCommandEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPChangeRepeatModeCommandEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPChangeRepeatModeCommandEvent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPChangeRepeatModeCommandEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MediaPlayer.MPRemoteCommandEvent AsMPRemoteCommandEvent => new(Handle);
         private static class Cache_RepeatType { internal static nint Value; }
         public MediaPlayer.MPRepeatType RepeatType() =>

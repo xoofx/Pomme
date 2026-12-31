@@ -21,9 +21,10 @@ public static unsafe partial class AppTrackingTransparency
         public static implicit operator ObjCRuntime.ObjCObject(ATTrackingManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ATTrackingManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ATTrackingManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RequestTrackingAuthorizationWithCompletionHandler { internal static nint Value; }
         public static void RequestTrackingAuthorizationWithCompletionHandler(nint completion) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestTrackingAuthorizationWithCompletionHandler.Value, Native.Library, "requestTrackingAuthorizationWithCompletionHandler:"u8), completion);

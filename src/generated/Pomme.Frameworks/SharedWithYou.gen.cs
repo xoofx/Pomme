@@ -21,9 +21,10 @@ public static unsafe partial class SharedWithYou
         public static implicit operator ObjCRuntime.ObjCObject(SWHighlight value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWHighlight"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWHighlight Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
@@ -46,6 +47,8 @@ public static unsafe partial class SharedWithYou
         public static implicit operator ObjCRuntime.ObjCObject(SWCollaborationHighlight value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWCollaborationHighlight"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWCollaborationHighlight Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public SharedWithYou.SWHighlight AsSWHighlight => new(Handle);
@@ -115,14 +118,14 @@ public static unsafe partial class SharedWithYou
         public static implicit operator ObjCRuntime.ObjCObject(SWHighlightCenter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWHighlightCenter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWHighlightCenter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SWHighlightCenter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SWHighlightCenter New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static SWHighlightCenter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_GetHighlightForURLCompletionHandler { internal static nint Value; }
         public void GetHighlightForURLCompletionHandler(Foundation.NSURL URL, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetHighlightForURLCompletionHandler.Value, Native.Library, "getHighlightForURL:completionHandler:"u8), URL.Handle, completionHandler);
@@ -170,9 +173,10 @@ public static unsafe partial class SharedWithYou
         public static implicit operator ObjCRuntime.ObjCObject(SWHighlightChangeEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWHighlightChangeEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWHighlightChangeEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public SharedWithYou.SWHighlightEventProtocol AsSWHighlightEventProtocol => new(Handle);
         private static class Cache_InitWithHighlightTrigger { internal static nint Value; }
         public SWHighlightChangeEvent InitWithHighlightTrigger(SharedWithYou.SWHighlight highlight, SharedWithYou.SWHighlightChangeEventTrigger trigger) =>
@@ -197,9 +201,10 @@ public static unsafe partial class SharedWithYou
         public static implicit operator ObjCRuntime.ObjCObject(SWHighlightMembershipEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWHighlightMembershipEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWHighlightMembershipEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public SharedWithYou.SWHighlightEventProtocol AsSWHighlightEventProtocol => new(Handle);
         private static class Cache_InitWithHighlightTrigger { internal static nint Value; }
         public SWHighlightMembershipEvent InitWithHighlightTrigger(SharedWithYou.SWHighlight highlight, SharedWithYou.SWHighlightMembershipEventTrigger trigger) =>
@@ -221,9 +226,10 @@ public static unsafe partial class SharedWithYou
         public static implicit operator ObjCRuntime.ObjCObject(SWHighlightMentionEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWHighlightMentionEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWHighlightMentionEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public SharedWithYou.SWHighlightEventProtocol AsSWHighlightEventProtocol => new(Handle);
         private static class Cache_InitWithHighlightMentionedPersonCloudKitShareHandle { internal static nint Value; }
         public SWHighlightMentionEvent InitWithHighlightMentionedPersonCloudKitShareHandle(SharedWithYou.SWHighlight highlight, Foundation.NSString handle) =>
@@ -248,9 +254,10 @@ public static unsafe partial class SharedWithYou
         public static implicit operator ObjCRuntime.ObjCObject(SWHighlightPersistenceEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWHighlightPersistenceEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWHighlightPersistenceEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public SharedWithYou.SWHighlightEventProtocol AsSWHighlightEventProtocol => new(Handle);
         private static class Cache_InitWithHighlightTrigger { internal static nint Value; }
         public SWHighlightPersistenceEvent InitWithHighlightTrigger(SharedWithYou.SWHighlight highlight, SharedWithYou.SWHighlightPersistenceEventTrigger trigger) =>
@@ -272,13 +279,14 @@ public static unsafe partial class SharedWithYou
         public static implicit operator ObjCRuntime.ObjCObject(SWAttributionView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWAttributionView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWAttributionView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SWAttributionView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SWAttributionView New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static SWAttributionView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_Highlight { internal static nint Value; }
         public SharedWithYou.SWHighlight Highlight() =>
@@ -369,13 +377,14 @@ public static unsafe partial class SharedWithYou
         public static implicit operator ObjCRuntime.ObjCObject(SWCollaborationView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWCollaborationView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWCollaborationView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SWCollaborationView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SWCollaborationView New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static SWCollaborationView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_SetContentView { internal static nint Value; }
         public void SetContentView(AppKit.NSView detailViewListContentView) =>
@@ -454,9 +463,10 @@ public static unsafe partial class SharedWithYou
         public static implicit operator ObjCRuntime.ObjCObject(SWRemoveParticipantAlert value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWRemoveParticipantAlert"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWRemoveParticipantAlert Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ShowAlertWithParticipantHighlightInWindow { internal static nint Value; }
         public static void ShowAlertWithParticipantHighlightInWindow(SharedWithYouCore.SWPerson participant, SharedWithYou.SWCollaborationHighlight highlight, AppKit.NSWindow window) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShowAlertWithParticipantHighlightInWindow.Value, Native.Library, "showAlertWithParticipant:highlight:inWindow:"u8), participant.Handle, highlight.Handle, window.Handle);

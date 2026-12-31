@@ -21,14 +21,14 @@ public static unsafe partial class SyncServices
         public static implicit operator ObjCRuntime.ObjCObject(ISyncChange value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ISyncChange"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ISyncChange Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ISyncChange Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ISyncChange New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ISyncChange New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ChangeWithTypeRecordIdentifierChanges { internal static nint Value; }
         public static ObjCRuntime.ObjCObject ChangeWithTypeRecordIdentifierChanges(int type, Foundation.NSString recordIdentifier, Foundation.NSArray changes) =>
             new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_int_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ChangeWithTypeRecordIdentifierChanges.Value, Native.Library, "changeWithType:recordIdentifier:changes:"u8), type, recordIdentifier.Handle, changes.Handle));
@@ -61,14 +61,14 @@ public static unsafe partial class SyncServices
         public static implicit operator ObjCRuntime.ObjCObject(ISyncClient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ISyncClient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ISyncClient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ISyncClient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ISyncClient New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ISyncClient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ClientIdentifier { internal static nint Value; }
         public Foundation.NSString ClientIdentifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ClientIdentifier.Value, Native.Library, "clientIdentifier"u8)));
@@ -188,14 +188,14 @@ public static unsafe partial class SyncServices
         public static implicit operator ObjCRuntime.ObjCObject(ISyncFilter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ISyncFilter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ISyncFilter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ISyncFilter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ISyncFilter New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ISyncFilter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_FilterMatchingAllFilters { internal static nint Value; }
         public static SyncServices.ISyncFilteringProtocol FilterMatchingAllFilters(Foundation.NSArray filters) =>
             new SyncServices.ISyncFilteringProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterMatchingAllFilters.Value, Native.Library, "filterMatchingAllFilters:"u8), filters.Handle));
@@ -216,14 +216,14 @@ public static unsafe partial class SyncServices
         public static implicit operator ObjCRuntime.ObjCObject(ISyncManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ISyncManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ISyncManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ISyncManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ISyncManager New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ISyncManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SharedManager { internal static nint Value; }
         public static SyncServices.ISyncManager SharedManager() =>
             new SyncServices.ISyncManager(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8)));
@@ -277,14 +277,14 @@ public static unsafe partial class SyncServices
         public static implicit operator ObjCRuntime.ObjCObject(ISyncRecordSnapshot value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ISyncRecordSnapshot"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ISyncRecordSnapshot Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ISyncRecordSnapshot Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ISyncRecordSnapshot New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ISyncRecordSnapshot New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_RecordsWithIdentifiers { internal static nint Value; }
         public Foundation.NSDictionary RecordsWithIdentifiers(Foundation.NSArray recordIds) =>
             new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RecordsWithIdentifiers.Value, Native.Library, "recordsWithIdentifiers:"u8), recordIds.Handle));
@@ -317,14 +317,14 @@ public static unsafe partial class SyncServices
         public static implicit operator ObjCRuntime.ObjCObject(ISyncRecordReference value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ISyncRecordReference"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ISyncRecordReference Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ISyncRecordReference Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ISyncRecordReference New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ISyncRecordReference New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
     }
     public readonly partial struct ISyncSession(nint handle) : ObjCRuntime.IObjCObject, IEquatable<ISyncSession>
@@ -340,14 +340,14 @@ public static unsafe partial class SyncServices
         public static implicit operator ObjCRuntime.ObjCObject(ISyncSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ISyncSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ISyncSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ISyncSession Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ISyncSession New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ISyncSession New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_BeginSessionWithClientEntityNamesBeforeDate { internal static nint Value; }
         public static SyncServices.ISyncSession BeginSessionWithClientEntityNamesBeforeDate(SyncServices.ISyncClient client, Foundation.NSArray entityNames, Foundation.NSDate date) =>
             new SyncServices.ISyncSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BeginSessionWithClientEntityNamesBeforeDate.Value, Native.Library, "beginSessionWithClient:entityNames:beforeDate:"u8), client.Handle, entityNames.Handle, date.Handle));
@@ -455,14 +455,14 @@ public static unsafe partial class SyncServices
         public static implicit operator ObjCRuntime.ObjCObject(ISyncSessionDriver value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ISyncSessionDriver"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ISyncSessionDriver Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ISyncSessionDriver Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ISyncSessionDriver New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ISyncSessionDriver New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SessionDriverWithDataSource { internal static nint Value; }
         public static SyncServices.ISyncSessionDriver SessionDriverWithDataSource(SyncServices.ISyncSessionDriverDataSourceProtocol dataSource) =>
             new SyncServices.ISyncSessionDriver(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SessionDriverWithDataSource.Value, Native.Library, "sessionDriverWithDataSource:"u8), dataSource.Handle));

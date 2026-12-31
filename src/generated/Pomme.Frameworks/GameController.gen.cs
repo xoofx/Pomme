@@ -27,9 +27,10 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCColor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCColor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCColor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithRedGreenBlue { internal static nint Value; }
@@ -88,14 +89,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCPhysicalInputProfile value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCPhysicalInputProfile"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCPhysicalInputProfile Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCPhysicalInputProfile Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCPhysicalInputProfile New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GCPhysicalInputProfile New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ObjectForKeyedSubscript { internal static nint Value; }
         public GameController.GCControllerElement ObjectForKeyedSubscript(Foundation.NSString key) =>
             new GameController.GCControllerElement(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKeyedSubscript.Value, Native.Library, "objectForKeyedSubscript:"u8), key.Handle));
@@ -170,14 +171,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCControllerElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCControllerElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCControllerElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCControllerElement Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCControllerElement New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GCControllerElement New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Collection { internal static nint Value; }
         public GameController.GCControllerElement Collection() =>
             new GameController.GCControllerElement(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Collection.Value, Native.Library, "collection"u8)));
@@ -234,13 +235,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCControllerButtonInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCControllerButtonInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCControllerButtonInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCControllerButtonInput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCControllerButtonInput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCControllerButtonInput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCControllerElement AsGCControllerElement => new(Handle);
         private static class Cache_SetValue { internal static nint Value; }
         public void SetValue(float value) =>
@@ -286,13 +288,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCControllerAxisInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCControllerAxisInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCControllerAxisInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCControllerAxisInput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCControllerAxisInput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCControllerAxisInput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCControllerElement AsGCControllerElement => new(Handle);
         private static class Cache_SetValue { internal static nint Value; }
         public void SetValue(float value) =>
@@ -320,13 +323,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCControllerDirectionPad value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCControllerDirectionPad"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCControllerDirectionPad Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCControllerDirectionPad Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCControllerDirectionPad New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCControllerDirectionPad New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCControllerElement AsGCControllerElement => new(Handle);
         private static class Cache_SetValueForXAxisYAxis { internal static nint Value; }
         public void SetValueForXAxisYAxis(float xAxis, float yAxis) =>
@@ -369,13 +373,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCControllerTouchpad value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCControllerTouchpad"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCControllerTouchpad Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCControllerTouchpad Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCControllerTouchpad New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCControllerTouchpad New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCControllerElement AsGCControllerElement => new(Handle);
         private static class Cache_SetValueForXAxisYAxisTouchDownButtonValue { internal static nint Value; }
         public void SetValueForXAxisYAxisTouchDownButtonValue(float xAxis, float yAxis, bool touchDown, float buttonValue) =>
@@ -525,9 +530,10 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCPhysicalInputElementCollection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCPhysicalInputElementCollection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCPhysicalInputElementCollection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSFastEnumerationProtocol AsNSFastEnumerationProtocol => new(Handle);
         private static class Cache_ElementForAlias { internal static nint Value; }
         public ObjCRuntime.ObjCObject ElementForAlias(ObjCRuntime.ObjCObject alias) =>
@@ -1080,9 +1086,10 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCDeviceLight value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCDeviceLight"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCDeviceLight Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Color { internal static nint Value; }
         public GameController.GCColor Color() =>
             new GameController.GCColor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8)));
@@ -1103,9 +1110,10 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCDeviceBattery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCDeviceBattery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCDeviceBattery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_BatteryLevel { internal static nint Value; }
         public float BatteryLevel() =>
             PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_BatteryLevel.Value, Native.Library, "batteryLevel"u8));
@@ -1140,13 +1148,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCDualSenseAdaptiveTrigger value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCDualSenseAdaptiveTrigger"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCDualSenseAdaptiveTrigger Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCDualSenseAdaptiveTrigger Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCDualSenseAdaptiveTrigger New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCDualSenseAdaptiveTrigger New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCControllerButtonInput AsGCControllerButtonInput => new(Handle);
         private static class Cache_SetModeSlopeFeedbackWithStartPositionEndPositionStartStrengthEndStrength { internal static nint Value; }
         public void SetModeSlopeFeedbackWithStartPositionEndPositionStartStrengthEndStrength(float startPosition, float endPosition, float startStrength, float endStrength) =>
@@ -1192,13 +1201,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCDeviceCursor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCDeviceCursor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCDeviceCursor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCDeviceCursor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCDeviceCursor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCDeviceCursor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCControllerDirectionPad AsGCControllerDirectionPad => new(Handle);
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
@@ -1243,14 +1253,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCMotion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCMotion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCMotion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCMotion Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCMotion New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GCMotion New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SetGravity { internal static nint Value; }
         public void SetGravity(GameController.GCAcceleration gravity) =>
             PommeFrameworksDispatch.msg_nint_nint_GameController_GCAcceleration_void(Handle, ObjCRuntime.Selector(ref Cache_SetGravity.Value, Native.Library, "setGravity:"u8), gravity);
@@ -1328,14 +1338,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GCController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCDeviceProtocol AsGCDeviceProtocol => new(Handle);
         private static class Cache_Controllers { internal static nint Value; }
         public static Foundation.NSArray Controllers() =>
@@ -1426,13 +1436,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCControllerLiveInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCControllerLiveInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCControllerLiveInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCControllerLiveInput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCControllerLiveInput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCControllerLiveInput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCControllerInputState AsGCControllerInputState => new(Handle);
         public GameController.GCDevicePhysicalInputProtocol AsGCDevicePhysicalInputProtocol => new(Handle);
         private static class Cache_Capture { internal static nint Value; }
@@ -1458,14 +1469,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCControllerInputState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCControllerInputState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCControllerInputState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCControllerInputState Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCControllerInputState New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GCControllerInputState New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCDevicePhysicalInputStateProtocol AsGCDevicePhysicalInputStateProtocol => new(Handle);
     }
     public readonly partial struct GCGamepad(nint handle) : ObjCRuntime.IObjCObject, IEquatable<GCGamepad>
@@ -1481,13 +1492,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCGamepad value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCGamepad"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCGamepad Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCGamepad Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCGamepad New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCGamepad New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCPhysicalInputProfile AsGCPhysicalInputProfile => new(Handle);
         private static class Cache_SaveSnapshot { internal static nint Value; }
         public GameController.GCGamepadSnapshot SaveSnapshot() =>
@@ -1536,13 +1548,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCGamepadSnapshot value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCGamepadSnapshot"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCGamepadSnapshot Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCGamepadSnapshot Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCGamepadSnapshot New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCGamepadSnapshot New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCGamepad AsGCGamepad => new(Handle);
         private static class Cache_InitWithSnapshotData { internal static nint Value; }
         public GCGamepadSnapshot InitWithSnapshotData(Foundation.NSData data) =>
@@ -1570,13 +1583,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCMicroGamepad value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCMicroGamepad"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCMicroGamepad Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCMicroGamepad Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCMicroGamepad New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCMicroGamepad New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCPhysicalInputProfile AsGCPhysicalInputProfile => new(Handle);
         private static class Cache_SaveSnapshot { internal static nint Value; }
         public GameController.GCMicroGamepadSnapshot SaveSnapshot() =>
@@ -1631,13 +1645,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCMicroGamepadSnapshot value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCMicroGamepadSnapshot"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCMicroGamepadSnapshot Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCMicroGamepadSnapshot Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCMicroGamepadSnapshot New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCMicroGamepadSnapshot New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCMicroGamepad AsGCMicroGamepad => new(Handle);
         private static class Cache_InitWithSnapshotData { internal static nint Value; }
         public GCMicroGamepadSnapshot InitWithSnapshotData(Foundation.NSData data) =>
@@ -1665,13 +1680,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCExtendedGamepad value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCExtendedGamepad"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCExtendedGamepad Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCExtendedGamepad Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCExtendedGamepad New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCExtendedGamepad New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCPhysicalInputProfile AsGCPhysicalInputProfile => new(Handle);
         private static class Cache_SaveSnapshot { internal static nint Value; }
         public GameController.GCExtendedGamepadSnapshot SaveSnapshot() =>
@@ -1750,13 +1766,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCExtendedGamepadSnapshot value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCExtendedGamepadSnapshot"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCExtendedGamepadSnapshot Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCExtendedGamepadSnapshot Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCExtendedGamepadSnapshot New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCExtendedGamepadSnapshot New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCExtendedGamepad AsGCExtendedGamepad => new(Handle);
         private static class Cache_InitWithSnapshotData { internal static nint Value; }
         public GCExtendedGamepadSnapshot InitWithSnapshotData(Foundation.NSData data) =>
@@ -1784,9 +1801,10 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCDeviceHaptics value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCDeviceHaptics"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCDeviceHaptics Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CreateEngineWithLocality { internal static nint Value; }
         public GameController.CHHapticEngine CreateEngineWithLocality(Foundation.NSString locality) =>
             new GameController.CHHapticEngine(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreateEngineWithLocality.Value, Native.Library, "createEngineWithLocality:"u8), locality.Handle));
@@ -1878,13 +1896,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCKeyboardInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCKeyboardInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCKeyboardInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCKeyboardInput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCKeyboardInput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCKeyboardInput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCPhysicalInputProfile AsGCPhysicalInputProfile => new(Handle);
         private static class Cache_ButtonForKeyCode { internal static nint Value; }
         public GameController.GCControllerButtonInput ButtonForKeyCode(long code) =>
@@ -1912,13 +1931,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCMouseInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCMouseInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCMouseInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCMouseInput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCMouseInput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCMouseInput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCPhysicalInputProfile AsGCPhysicalInputProfile => new(Handle);
         private static class Cache_MouseMovedHandler { internal static nint Value; }
         public nint MouseMovedHandler() =>
@@ -1955,13 +1975,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCXboxGamepad value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCXboxGamepad"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCXboxGamepad Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCXboxGamepad Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCXboxGamepad New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCXboxGamepad New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCExtendedGamepad AsGCExtendedGamepad => new(Handle);
         private static class Cache_PaddleButton1 { internal static nint Value; }
         public GameController.GCControllerButtonInput PaddleButton1() =>
@@ -1992,13 +2013,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCDualShockGamepad value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCDualShockGamepad"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCDualShockGamepad Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCDualShockGamepad Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCDualShockGamepad New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCDualShockGamepad New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCExtendedGamepad AsGCExtendedGamepad => new(Handle);
         private static class Cache_TouchpadButton { internal static nint Value; }
         public GameController.GCControllerButtonInput TouchpadButton() =>
@@ -2023,13 +2045,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCDualSenseGamepad value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCDualSenseGamepad"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCDualSenseGamepad Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCDualSenseGamepad Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCDualSenseGamepad New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCDualSenseGamepad New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCExtendedGamepad AsGCExtendedGamepad => new(Handle);
         private static class Cache_TouchpadButton { internal static nint Value; }
         public GameController.GCControllerButtonInput TouchpadButton() =>
@@ -2080,13 +2103,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCDirectionalGamepad value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCDirectionalGamepad"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCDirectionalGamepad Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCDirectionalGamepad Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCDirectionalGamepad New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCDirectionalGamepad New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCMicroGamepad AsGCMicroGamepad => new(Handle);
     }
     public readonly partial struct GCStylus(nint handle) : ObjCRuntime.IObjCObject, IEquatable<GCStylus>
@@ -2127,14 +2151,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCKeyboard value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCKeyboard"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCKeyboard Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCKeyboard Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCKeyboard New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GCKeyboard New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCDeviceProtocol AsGCDeviceProtocol => new(Handle);
         private static class Cache_KeyboardInput { internal static nint Value; }
         public GameController.GCKeyboardInput KeyboardInput() =>
@@ -2156,14 +2180,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCMouse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCMouse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCMouse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCMouse Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCMouse New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GCMouse New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCDeviceProtocol AsGCDeviceProtocol => new(Handle);
         private static class Cache_Mice { internal static nint Value; }
         public static Foundation.NSArray Mice() =>
@@ -2188,9 +2212,10 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCRacingWheel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCRacingWheel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCRacingWheel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public GameController.GCDeviceProtocol AsGCDeviceProtocol => new(Handle);
         private static class Cache_AcquireDeviceWithError { internal static nint Value; }
         public bool AcquireDeviceWithError(Foundation.NSError* error) =>
@@ -2227,13 +2252,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCRacingWheelInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCRacingWheelInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCRacingWheelInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCRacingWheelInput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCRacingWheelInput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCRacingWheelInput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCRacingWheelInputState AsGCRacingWheelInputState => new(Handle);
         public GameController.GCDevicePhysicalInputProtocol AsGCDevicePhysicalInputProtocol => new(Handle);
         private static class Cache_Capture { internal static nint Value; }
@@ -2256,14 +2282,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCRacingWheelInputState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCRacingWheelInputState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCRacingWheelInputState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCRacingWheelInputState Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCRacingWheelInputState New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GCRacingWheelInputState New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCDevicePhysicalInputStateProtocol AsGCDevicePhysicalInputStateProtocol => new(Handle);
         private static class Cache_Wheel { internal static nint Value; }
         public GameController.GCSteeringWheelElement Wheel() =>
@@ -2294,9 +2320,10 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCSteeringWheelElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCSteeringWheelElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCSteeringWheelElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public GameController.GCAxisElementProtocol AsGCAxisElementProtocol => new(Handle);
         private static class Cache_MaximumDegreesOfRotation { internal static nint Value; }
         public float MaximumDegreesOfRotation() =>
@@ -2315,14 +2342,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCGearShifterElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCGearShifterElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCGearShifterElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCGearShifterElement Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCGearShifterElement New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GCGearShifterElement New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameController.GCPhysicalInputElementProtocol AsGCPhysicalInputElementProtocol => new(Handle);
         private static class Cache_PatternInput { internal static nint Value; }
         public GameController.GCSwitchPositionInputProtocol PatternInput() =>
@@ -2344,13 +2371,14 @@ public static unsafe partial class GameController
         public static implicit operator ObjCRuntime.ObjCObject(GCEventViewController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCEventViewController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GCEventViewController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GCEventViewController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GCEventViewController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GCEventViewController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSViewController AsNSViewController => new(Handle);
         private static class Cache_ControllerUserInteractionEnabled { internal static nint Value; }
         public bool ControllerUserInteractionEnabled() =>

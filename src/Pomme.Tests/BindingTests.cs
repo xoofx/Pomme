@@ -68,6 +68,11 @@ public sealed unsafe class BindingTests
             Assert.IsNull(typeof(Metal.MTLCaptureManager).GetMethod("New"));
             Assert.IsNull(typeof(Metal.MTLCaptureManager).GetMethod("Init"));
             Assert.IsNull(typeof(NSCopyingProtocol).GetMethod("Alloc"));
+            Assert.IsNull(typeof(CoreBluetooth.CBManager).GetMethod("New"));
+            Assert.IsNotNull(typeof(CoreBluetooth.CBCentralManager).GetMethod("New"));
+            Assert.IsNotNull(typeof(CoreBluetooth.CBPeripheralManager).GetMethod("New"));
+            Assert.IsNotNull(typeof(PencilKit.PKLassoTool).GetMethod("New"));
+            Assert.IsTrue(queue.AsNSObjectProtocol.RespondsToSelector(NSSelectorFromString(NSString.FromString("operationCount"))));
         }
         finally
         {
@@ -196,7 +201,7 @@ public sealed unsafe class BindingTests
         using var pool = new AutoreleasePool();
         var value = NSString.FromUtf8("Pomme"u8);
         var selector = NSSelectorFromString(NSString.FromUtf8("length"u8));
-        var target = value.AsNSObject.AsNSObjectProtocol;
+        var target = value.AsNSObjectProtocol;
         _ = target.RespondsToSelector(selector);
         _ = value.Length();
         _ = value.CharacterAtIndex(0);

@@ -21,14 +21,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSImage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSImage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSImage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSImage Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSImage New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSImage New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public AppKit.NSPasteboardReadingProtocol AsNSPasteboardReadingProtocol => new(Handle);
@@ -337,14 +337,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPasteboard value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPasteboard"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPasteboard Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPasteboard Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPasteboard New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSPasteboard New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_PasteboardWithName { internal static nint Value; }
         public static AppKit.NSPasteboard PasteboardWithName(Foundation.NSString name) =>
             new AppKit.NSPasteboard(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PasteboardWithName.Value, Native.Library, "pasteboardWithName:"u8), name.Handle));
@@ -493,14 +493,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPasteboardItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPasteboardItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPasteboardItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPasteboardItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPasteboardItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSPasteboardItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSPasteboardWritingProtocol AsNSPasteboardWritingProtocol => new(Handle);
         public AppKit.NSPasteboardReadingProtocol AsNSPasteboardReadingProtocol => new(Handle);
         private static class Cache_AvailableTypeFromArray { internal static nint Value; }
@@ -604,12 +604,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSColor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSColor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSColor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSColor New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSColor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public AppKit.NSPasteboardReadingProtocol AsNSPasteboardReadingProtocol => new(Handle);
@@ -1103,14 +1103,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSColorSpace value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSColorSpace"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSColorSpace Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSColorSpace Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSColorSpace New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSColorSpace New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithICCProfileData { internal static nint Value; }
         public NSColorSpace InitWithICCProfileData(Foundation.NSData iccData) =>
@@ -1192,14 +1192,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSAppearance value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSAppearance"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSAppearance Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSAppearance Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSAppearance New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSAppearance New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_PerformAsCurrentDrawingAppearance { internal static nint Value; }
         public void PerformAsCurrentDrawingAppearance(nint block) =>
@@ -1245,12 +1245,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSImageRep value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSImageRep"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSImageRep Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSImageRep New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSImageRep New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
@@ -1399,14 +1399,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSGraphicsContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSGraphicsContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSGraphicsContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSGraphicsContext Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSGraphicsContext New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSGraphicsContext New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_GraphicsContextWithAttributes { internal static nint Value; }
         public static AppKit.NSGraphicsContext GraphicsContextWithAttributes(Foundation.NSDictionary attributes) =>
             new AppKit.NSGraphicsContext(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GraphicsContextWithAttributes.Value, Native.Library, "graphicsContextWithAttributes:"u8), attributes.Handle));
@@ -1517,13 +1517,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSBitmapImageRep value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSBitmapImageRep"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSBitmapImageRep Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSBitmapImageRep Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSBitmapImageRep New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSBitmapImageRep New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSImageRep AsNSImageRep => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithFocusedViewRect { internal static nint Value; }
@@ -1703,14 +1704,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSImageSymbolConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSImageSymbolConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSImageSymbolConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSImageSymbolConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSImageSymbolConfiguration New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSImageSymbolConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ConfigurationWithPointSizeWeightScale { internal static nint Value; }
@@ -1766,13 +1767,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSResponder AsNSResponder => new(Handle);
         public AppKit.NSAnimatablePropertyContainerProtocol AsNSAnimatablePropertyContainerProtocol => new(Handle);
         public AppKit.NSUserInterfaceItemIdentificationProtocol AsNSUserInterfaceItemIdentificationProtocol => new(Handle);
@@ -3818,12 +3820,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSResponder value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSResponder"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSResponder Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSResponder New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSResponder New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public AppKit.NSStandardKeyBindingRespondingProtocol AsNSStandardKeyBindingRespondingProtocol => new(Handle);
         public AppKit.NSUserActivityRestoringProtocol AsNSUserActivityRestoringProtocol => new(Handle);
@@ -4076,14 +4078,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_CharactersByApplyingModifiers { internal static nint Value; }
@@ -4346,13 +4348,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSWindow value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSWindow"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSWindow Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSWindow Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSWindow New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSWindow New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSResponder AsNSResponder => new(Handle);
         public AppKit.NSAnimatablePropertyContainerProtocol AsNSAnimatablePropertyContainerProtocol => new(Handle);
         public AppKit.NSMenuItemValidationProtocol AsNSMenuItemValidationProtocol => new(Handle);
@@ -5439,14 +5442,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSScreen value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSScreen"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSScreen Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSScreen Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSScreen New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSScreen New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_CanRepresentDisplayGamut { internal static nint Value; }
         public bool CanRepresentDisplayGamut(AppKit.NSDisplayGamut displayGamut) =>
             PommeAppKitDispatch.msg_nint_nint_long_bool(Handle, ObjCRuntime.Selector(ref Cache_CanRepresentDisplayGamut.Value, Native.Library, "canRepresentDisplayGamut:"u8), (long)displayGamut);
@@ -5551,13 +5554,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTitlebarAccessoryViewController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTitlebarAccessoryViewController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTitlebarAccessoryViewController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTitlebarAccessoryViewController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTitlebarAccessoryViewController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTitlebarAccessoryViewController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSViewController AsNSViewController => new(Handle);
         public AppKit.NSAnimationDelegateProtocol AsNSAnimationDelegateProtocol => new(Handle);
         public AppKit.NSAnimatablePropertyContainerProtocol AsNSAnimatablePropertyContainerProtocol => new(Handle);
@@ -5654,13 +5658,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSViewController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSViewController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSViewController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSViewController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSViewController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSViewController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSResponder AsNSResponder => new(Handle);
         public AppKit.NSEditorProtocol AsNSEditorProtocol => new(Handle);
         public AppKit.NSSeguePerformingProtocol AsNSSeguePerformingProtocol => new(Handle);
@@ -5899,9 +5904,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSScrollEdgeEffectStyle value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSScrollEdgeEffectStyle"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSScrollEdgeEffectStyle Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AutomaticStyle { internal static nint Value; }
         public static AppKit.NSScrollEdgeEffectStyle AutomaticStyle() =>
             new AppKit.NSScrollEdgeEffectStyle(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AutomaticStyle.Value, Native.Library, "automaticStyle"u8)));
@@ -6205,13 +6211,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSText value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSText"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSText Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSText Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSText New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSText New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         public AppKit.NSChangeSpellingProtocol AsNSChangeSpellingProtocol => new(Handle);
         public AppKit.NSIgnoreMisspelledWordsProtocol AsNSIgnoreMisspelledWordsProtocol => new(Handle);
@@ -6519,14 +6526,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSFont value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFont"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFont Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSFont Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSFont New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSFont New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_FontWithNameSize { internal static nint Value; }
@@ -6744,14 +6751,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSFontDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFontDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFontDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSFontDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSFontDescriptor New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSFontDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ObjectForKey { internal static nint Value; }
@@ -6831,14 +6838,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSDockTile value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSDockTile"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSDockTile Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSDockTile Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSDockTile New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSDockTile New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Display { internal static nint Value; }
         public void Display() =>
             PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Display.Value, Native.Library, "display"u8));
@@ -6880,13 +6887,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSWindowController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSWindowController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSWindowController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSWindowController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSWindowController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSWindowController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSResponder AsNSResponder => new(Handle);
         public AppKit.NSSeguePerformingProtocol AsNSSeguePerformingProtocol => new(Handle);
         private static class Cache_InitWithWindow { internal static nint Value; }
@@ -7035,13 +7043,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSButton value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSButton"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSButton Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSButton Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSButton New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSButton New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         public AppKit.NSUserInterfaceValidationsProtocol AsNSUserInterfaceValidationsProtocol => new(Handle);
         public AppKit.NSAccessibilityButtonProtocol AsNSAccessibilityButtonProtocol => new(Handle);
@@ -7305,13 +7314,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSControl value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSControl"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSControl Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSControl Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSControl New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSControl New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_InitWithFrame { internal static nint Value; }
         public NSControl InitWithFrame(CoreFoundation.CGRect frameRect) =>
@@ -7573,14 +7583,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSound value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSound"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSound Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSound Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSound New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSSound New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public AppKit.NSPasteboardReadingProtocol AsNSPasteboardReadingProtocol => new(Handle);
@@ -7709,12 +7719,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSUserInterfaceCompressionOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSUserInterfaceCompressionOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSUserInterfaceCompressionOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSUserInterfaceCompressionOptions New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSUserInterfaceCompressionOptions New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
@@ -7773,13 +7783,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSButtonCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSButtonCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSButtonCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSButtonCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSButtonCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSButtonCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSActionCell AsNSActionCell => new(Handle);
         private static class Cache_InitTextCell { internal static nint Value; }
         public NSButtonCell InitTextCell(Foundation.NSString @string) =>
@@ -7966,13 +7977,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSActionCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSActionCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSActionCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSActionCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSActionCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSActionCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSCell AsNSCell => new(Handle);
         private static class Cache_Target { internal static nint Value; }
         public ObjCRuntime.ObjCObject Target() =>
@@ -8006,12 +8018,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public AppKit.NSUserInterfaceItemIdentificationProtocol AsNSUserInterfaceItemIdentificationProtocol => new(Handle);
@@ -8493,14 +8505,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSMenu value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSMenu"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSMenu Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSMenu Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSMenu New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSMenu New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public AppKit.NSUserInterfaceItemIdentificationProtocol AsNSUserInterfaceItemIdentificationProtocol => new(Handle);
@@ -8767,14 +8779,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSMenuItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSMenuItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSMenuItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSMenuItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSMenuItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSMenuItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public AppKit.NSValidatedUserInterfaceItemProtocol AsNSValidatedUserInterfaceItemProtocol => new(Handle);
@@ -9025,9 +9037,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSMenuItemBadge value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSMenuItemBadge"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSMenuItemBadge Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_UpdatesWithCount { internal static nint Value; }
         public static NSMenuItemBadge UpdatesWithCount(nint itemCount) =>
@@ -9125,13 +9138,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTextView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSText AsNSText => new(Handle);
         public AppKit.NSColorChangingProtocol AsNSColorChangingProtocol => new(Handle);
         public AppKit.NSMenuItemValidationProtocol AsNSMenuItemValidationProtocol => new(Handle);
@@ -10626,14 +10640,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextContainer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextContainer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextContainer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextContainer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextContainer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTextContainer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public AppKit.NSTextLayoutOrientationProviderProtocol AsNSTextLayoutOrientationProviderProtocol => new(Handle);
         private static class Cache_InitWithSize { internal static nint Value; }
@@ -10737,12 +10751,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextLayoutManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextLayoutManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextLayoutManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextLayoutManager New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTextLayoutManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public AppKit.NSTextSelectionDataSourceProtocol AsNSTextSelectionDataSourceProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
@@ -10964,12 +10978,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextContentManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextContentManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextContentManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextContentManager New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTextContentManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextElementProviderProtocol AsNSTextElementProviderProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
@@ -11107,14 +11121,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextElement Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextElement New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTextElement New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithTextContentManager { internal static nint Value; }
         public NSTextElement InitWithTextContentManager(AppKit.NSTextContentManager textContentManager) =>
             new NSTextElement(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTextContentManager.Value, Native.Library, "initWithTextContentManager:"u8), textContentManager.Handle));
@@ -11153,9 +11167,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextRange value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextRange"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextRange Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithLocationEndLocation { internal static nint Value; }
         public NSTextRange InitWithLocationEndLocation(AppKit.NSTextLocationProtocol location, AppKit.NSTextLocationProtocol endLocation) =>
             new NSTextRange(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocationEndLocation.Value, Native.Library, "initWithLocation:endLocation:"u8), location.Handle, endLocation.Handle));
@@ -11221,9 +11236,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextViewportLayoutController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextViewportLayoutController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextViewportLayoutController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithTextLayoutManager { internal static nint Value; }
         public NSTextViewportLayoutController InitWithTextLayoutManager(AppKit.NSTextLayoutManager textLayoutManager) =>
             new NSTextViewportLayoutController(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTextLayoutManager.Value, Native.Library, "initWithTextLayoutManager:"u8), textLayoutManager.Handle));
@@ -11296,9 +11312,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextLayoutFragment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextLayoutFragment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextLayoutFragment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithTextElementRange { internal static nint Value; }
         public NSTextLayoutFragment InitWithTextElementRange(AppKit.NSTextElement textElement, AppKit.NSTextRange rangeInElement) =>
@@ -11377,9 +11394,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextLineFragment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextLineFragment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextLineFragment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithAttributedStringRange { internal static nint Value; }
         public NSTextLineFragment InitWithAttributedStringRange(Foundation.NSAttributedString attributedString, Foundation.NSRange range) =>
@@ -11428,9 +11446,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextAttachmentViewProvider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextAttachmentViewProvider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextAttachmentViewProvider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithTextAttachmentParentViewTextLayoutManagerLocation { internal static nint Value; }
         public NSTextAttachmentViewProvider InitWithTextAttachmentParentViewTextLayoutManagerLocation(AppKit.NSTextAttachment textAttachment, AppKit.NSView parentView, AppKit.NSTextLayoutManager textLayoutManager, AppKit.NSTextLocationProtocol location) =>
             new NSTextAttachmentViewProvider(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTextAttachmentParentViewTextLayoutManagerLocation.Value, Native.Library, "initWithTextAttachment:parentView:textLayoutManager:location:"u8), textAttachment.Handle, parentView.Handle, textLayoutManager.Handle, location.Handle));
@@ -11475,14 +11494,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextAttachment Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextAttachment New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTextAttachment New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextAttachmentLayoutProtocol AsNSTextAttachmentLayoutProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public AppKit.NSTextAttachmentContainerProtocol AsNSTextAttachmentContainerProtocol => new(Handle);
@@ -11641,9 +11660,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextSelection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextSelection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextSelection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithRangesAffinityGranularity { internal static nint Value; }
         public NSTextSelection InitWithRangesAffinityGranularity(Foundation.NSArray textRanges, AppKit.NSTextSelectionAffinity affinity, AppKit.NSTextSelectionGranularity granularity) =>
@@ -11710,9 +11730,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextSelectionNavigation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextSelectionNavigation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextSelectionNavigation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithDataSource { internal static nint Value; }
         public NSTextSelectionNavigation InitWithDataSource(AppKit.NSTextSelectionDataSourceProtocol dataSource) =>
             new NSTextSelectionNavigation(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataSource.Value, Native.Library, "initWithDataSource:"u8), dataSource.Handle));
@@ -11766,12 +11787,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSLayoutManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSLayoutManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSLayoutManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSLayoutManager New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSLayoutManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public AppKit.NSGlyphStorageProtocol AsNSGlyphStorageProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
@@ -12238,13 +12259,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextStorage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextStorage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextStorage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextStorage Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextStorage New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTextStorage New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSMutableAttributedString AsNSMutableAttributedString => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_AddLayoutManager { internal static nint Value; }
@@ -12474,14 +12496,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTypesetter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTypesetter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTypesetter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTypesetter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTypesetter New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTypesetter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SubstituteFontForFont { internal static nint Value; }
         public AppKit.NSFont SubstituteFontForFont(AppKit.NSFont originalFont) =>
             new AppKit.NSFont(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SubstituteFontForFont.Value, Native.Library, "substituteFontForFont:"u8), originalFont.Handle));
@@ -12679,14 +12701,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextTab value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextTab"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextTab Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextTab Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextTab New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTextTab New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
@@ -12725,14 +12747,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSParagraphStyle value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSParagraphStyle"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSParagraphStyle Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSParagraphStyle Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSParagraphStyle New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSParagraphStyle New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
@@ -12822,14 +12844,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextList value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextList"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextList Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextList Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextList New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTextList New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithMarkerFormatOptionsStartingItemNumber { internal static nint Value; }
@@ -12876,12 +12898,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextBlock value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextBlock"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextBlock Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextBlock New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTextBlock New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
@@ -12961,13 +12983,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextContentStorage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextContentStorage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextContentStorage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextContentStorage Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextContentStorage New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTextContentStorage New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextContentManager AsNSTextContentManager => new(Handle);
         public AppKit.NSTextStorageObservingProtocol AsNSTextStorageObservingProtocol => new(Handle);
         private static class Cache_AttributedStringForTextElement { internal static nint Value; }
@@ -13037,13 +13060,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextParagraph value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextParagraph"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextParagraph Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextParagraph Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextParagraph New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTextParagraph New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextElement AsNSTextElement => new(Handle);
         private static class Cache_InitWithAttributedString { internal static nint Value; }
         public NSTextParagraph InitWithAttributedString(Foundation.NSAttributedString attributedString) =>
@@ -13071,13 +13095,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSRulerView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSRulerView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSRulerView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSRulerView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSRulerView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSRulerView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_RegisterUnitWithNameAbbreviationUnitToPointsConversionFactorStepUpCycleStepDownCycle { internal static nint Value; }
         public static void RegisterUnitWithNameAbbreviationUnitToPointsConversionFactorStepUpCycleStepDownCycle(Foundation.NSString unitName, Foundation.NSString abbreviation, double conversionFactor, Foundation.NSArray stepUpCycle, Foundation.NSArray stepDownCycle) =>
@@ -13192,13 +13217,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSScrollView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSScrollView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSScrollView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSScrollView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSScrollView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSScrollView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         public AppKit.NSTextFinderBarContainerProtocol AsNSTextFinderBarContainerProtocol => new(Handle);
         private static class Cache_InitWithFrame { internal static nint Value; }
@@ -13517,13 +13543,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSClipView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSClipView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSClipView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSClipView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSClipView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSClipView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_ViewFrameChanged { internal static nint Value; }
         public void ViewFrameChanged(Foundation.NSNotification notification) =>
@@ -13605,14 +13632,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCursor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCursor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCursor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSCursor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCursor New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSCursor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithImageHotSpot { internal static nint Value; }
         public NSCursor InitWithImageHotSpot(AppKit.NSImage newImage, CoreFoundation.CGPoint point) =>
@@ -13763,13 +13790,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSScroller value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSScroller"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSScroller Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSScroller Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSScroller New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSScroller New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         private static class Cache_ScrollerWidthForControlSizeScrollerStyle { internal static nint Value; }
         public static double ScrollerWidthForControlSizeScrollerStyle(AppKit.NSControlSize controlSize, AppKit.NSScrollerStyle scrollerStyle) =>
@@ -13875,9 +13903,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSRulerMarker value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSRulerMarker"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSRulerMarker Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_InitWithRulerViewMarkerLocationImageImageOrigin { internal static nint Value; }
@@ -13954,9 +13983,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSDraggingImageComponent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSDraggingImageComponent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSDraggingImageComponent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DraggingImageComponentWithKey { internal static nint Value; }
         public static AppKit.NSDraggingImageComponent DraggingImageComponentWithKey(Foundation.NSString key) =>
             new AppKit.NSDraggingImageComponent(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DraggingImageComponentWithKey.Value, Native.Library, "draggingImageComponentWithKey:"u8), key.Handle));
@@ -13995,12 +14025,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSToolbar value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSToolbar"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSToolbar Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSToolbar New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSToolbar New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithIdentifier { internal static nint Value; }
         public NSToolbar InitWithIdentifier(Foundation.NSString identifier) =>
             new NSToolbar(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), identifier.Handle));
@@ -14205,14 +14235,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSToolbarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSToolbarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSToolbarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSToolbarItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSToolbarItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSToolbarItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public AppKit.NSMenuItemValidationProtocol AsNSMenuItemValidationProtocol => new(Handle);
         public AppKit.NSValidatedUserInterfaceItemProtocol AsNSValidatedUserInterfaceItemProtocol => new(Handle);
@@ -14380,14 +14410,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSItemBadge value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSItemBadge"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSItemBadge Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSItemBadge Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSItemBadge New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSItemBadge New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_BadgeWithCount { internal static nint Value; }
         public static AppKit.NSItemBadge BadgeWithCount(nint count) =>
             new AppKit.NSItemBadge(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BadgeWithCount.Value, Native.Library, "badgeWithCount:"u8), count));
@@ -14414,14 +14444,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSWindowTab value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSWindowTab"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSWindowTab Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSWindowTab Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSWindowTab New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSWindowTab New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
             new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
@@ -14460,14 +14490,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSWindowTabGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSWindowTabGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSWindowTabGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSWindowTabGroup Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSWindowTabGroup New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSWindowTabGroup New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AddWindow { internal static nint Value; }
         public void AddWindow(AppKit.NSWindow window) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddWindow.Value, Native.Library, "addWindow:"u8), window.Handle);
@@ -14512,14 +14542,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTrackingArea value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTrackingArea"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTrackingArea Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTrackingArea Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTrackingArea New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTrackingArea New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_InitWithRectOptionsOwnerUserInfo { internal static nint Value; }
@@ -14551,14 +14581,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTouch value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTouch"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTouch Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTouch Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTouch New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTouch New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Identity { internal static nint Value; }
         public ObjCRuntime.ObjCObject Identity() =>
@@ -14601,12 +14631,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSShadow value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSShadow"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSShadow Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSShadow New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSShadow New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
@@ -14647,9 +14677,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextInputContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextInputContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextInputContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithClient { internal static nint Value; }
         public NSTextInputContext InitWithClient(AppKit.NSTextInputClientProtocol client) =>
             new NSTextInputContext(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithClient.Value, Native.Library, "initWithClient:"u8), client.Handle));
@@ -14724,9 +14755,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSAdaptiveImageGlyph value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSAdaptiveImageGlyph"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSAdaptiveImageGlyph Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public CoreText.CTAdaptiveImageProvidingProtocol AsCTAdaptiveImageProvidingProtocol => new(Handle);
@@ -14762,14 +14794,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityCustomAction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSAccessibilityCustomAction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSAccessibilityCustomAction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSAccessibilityCustomAction Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSAccessibilityCustomAction New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSAccessibilityCustomAction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithNameHandler { internal static nint Value; }
         public NSAccessibilityCustomAction InitWithNameHandler(Foundation.NSString name, nint handler) =>
             new NSAccessibilityCustomAction(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameHandler.Value, Native.Library, "initWithName:handler:"u8), name.Handle, handler));
@@ -15236,14 +15268,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityCustomRotor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSAccessibilityCustomRotor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSAccessibilityCustomRotor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSAccessibilityCustomRotor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSAccessibilityCustomRotor New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSAccessibilityCustomRotor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithLabelItemSearchDelegate { internal static nint Value; }
         public NSAccessibilityCustomRotor InitWithLabelItemSearchDelegate(Foundation.NSString label, AppKit.NSAccessibilityCustomRotorItemSearchDelegateProtocol itemSearchDelegate) =>
             new NSAccessibilityCustomRotor(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLabelItemSearchDelegate.Value, Native.Library, "initWithLabel:itemSearchDelegate:"u8), label.Handle, itemSearchDelegate.Handle));
@@ -15306,14 +15338,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSAccessibilityElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSAccessibilityElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSAccessibilityElement Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSAccessibilityElement New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSAccessibilityElement New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSAccessibilityProtocol AsNSAccessibilityProtocol => new(Handle);
         private static class Cache_AccessibilityElementWithRoleFrameLabelParent { internal static nint Value; }
         public static ObjCRuntime.ObjCObject AccessibilityElementWithRoleFrameLabelParent(Foundation.NSString role, CoreFoundation.CGRect frame, Foundation.NSString label, ObjCRuntime.ObjCObject parent) =>
@@ -15341,14 +15373,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityCustomRotorSearchParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSAccessibilityCustomRotorSearchParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSAccessibilityCustomRotorSearchParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSAccessibilityCustomRotorSearchParameters Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSAccessibilityCustomRotorSearchParameters New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSAccessibilityCustomRotorSearchParameters New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_CurrentItem { internal static nint Value; }
         public AppKit.NSAccessibilityCustomRotorItemResult CurrentItem() =>
             new AppKit.NSAccessibilityCustomRotorItemResult(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CurrentItem.Value, Native.Library, "currentItem"u8)));
@@ -15381,9 +15413,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityCustomRotorItemResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSAccessibilityCustomRotorItemResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSAccessibilityCustomRotorItemResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithTargetElement { internal static nint Value; }
         public NSAccessibilityCustomRotorItemResult InitWithTargetElement(AppKit.NSAccessibilityElementProtocol targetElement) =>
             new NSAccessibilityCustomRotorItemResult(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTargetElement.Value, Native.Library, "initWithTargetElement:"u8), targetElement.Handle));
@@ -15422,14 +15455,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSWorkspace value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSWorkspace"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSWorkspace Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSWorkspace Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSWorkspace New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSWorkspace New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_OpenURL { internal static nint Value; }
         public bool OpenURL(Foundation.NSURL url) =>
             PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_OpenURL.Value, Native.Library, "openURL:"u8), url.Handle);
@@ -15690,14 +15723,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSWorkspaceOpenConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSWorkspaceOpenConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSWorkspaceOpenConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSWorkspaceOpenConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSWorkspaceOpenConfiguration New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSWorkspaceOpenConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Configuration { internal static nint Value; }
         public static NSWorkspaceOpenConfiguration Configuration() =>
@@ -15794,14 +15827,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSRunningApplication value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSRunningApplication"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSRunningApplication Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSRunningApplication Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSRunningApplication New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSRunningApplication New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Hide { internal static nint Value; }
         public bool Hide() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Hide.Value, Native.Library, "hide"u8));
@@ -15888,14 +15921,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSWorkspaceAuthorization value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSWorkspaceAuthorization"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSWorkspaceAuthorization Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSWorkspaceAuthorization Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSWorkspaceAuthorization New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSWorkspaceAuthorization New() => new(ObjCRuntime.NewInstance(ClassStatic));
     }
     public readonly partial struct NSPasteboardTypeOwnerProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<NSPasteboardTypeOwnerProtocol>
     {
@@ -15933,14 +15966,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSNib value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSNib"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSNib Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSNib Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSNib New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSNib New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_InitWithNibNamedBundle { internal static nint Value; }
         public NSNib InitWithNibNamedBundle(Foundation.NSString nibName, Foundation.NSBundle bundle) =>
@@ -15974,14 +16007,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSAnimation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSAnimation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSAnimation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSAnimation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSAnimation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSAnimation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_InitWithDurationAnimationCurve { internal static nint Value; }
@@ -16079,13 +16112,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSViewAnimation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSViewAnimation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSViewAnimation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSViewAnimation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSViewAnimation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSViewAnimation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSAnimation AsNSAnimation => new(Handle);
         private static class Cache_InitWithViewAnimations { internal static nint Value; }
         public NSViewAnimation InitWithViewAnimations(Foundation.NSArray viewAnimations) =>
@@ -16182,9 +16216,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSDraggingItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSDraggingItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSDraggingItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithPasteboardWriter { internal static nint Value; }
         public NSDraggingItem InitWithPasteboardWriter(AppKit.NSPasteboardWritingProtocol pasteboardWriter) =>
             new NSDraggingItem(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPasteboardWriter.Value, Native.Library, "initWithPasteboardWriter:"u8), pasteboardWriter.Handle));
@@ -16223,14 +16258,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSDraggingSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSDraggingSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSDraggingSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSDraggingSession Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSDraggingSession New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSDraggingSession New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_EnumerateDraggingItemsWithOptionsForViewClassesSearchOptionsUsingBlock { internal static nint Value; }
         public void EnumerateDraggingItemsWithOptionsForViewClassesSearchOptionsUsingBlock(AppKit.NSDraggingItemEnumerationOptions enumOpts, AppKit.NSView view, Foundation.NSArray classArray, Foundation.NSDictionary searchOptions, nint block) =>
             PommeAppKitDispatch.msg_nint_nint_ulong_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateDraggingItemsWithOptionsForViewClassesSearchOptionsUsingBlock.Value, Native.Library, "enumerateDraggingItemsWithOptions:forView:classes:searchOptions:usingBlock:"u8), (ulong)enumOpts, view.Handle, classArray.Handle, searchOptions.Handle, block);
@@ -16374,14 +16409,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSGestureRecognizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSGestureRecognizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSGestureRecognizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSGestureRecognizer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSGestureRecognizer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSGestureRecognizer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_InitWithTargetAction { internal static nint Value; }
         public NSGestureRecognizer InitWithTargetAction(ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) =>
@@ -16619,14 +16654,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPressureConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPressureConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPressureConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPressureConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPressureConfiguration New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSPressureConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithPressureBehavior { internal static nint Value; }
         public NSPressureConfiguration InitWithPressureBehavior(AppKit.NSPressureBehavior pressureBehavior) =>
             new NSPressureConfiguration(PommeAppKitDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPressureBehavior.Value, Native.Library, "initWithPressureBehavior:"u8), (long)pressureBehavior));
@@ -16650,14 +16685,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSLayoutGuide value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSLayoutGuide"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSLayoutGuide Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSLayoutGuide Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSLayoutGuide New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSLayoutGuide New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public AppKit.NSUserInterfaceItemIdentificationProtocol AsNSUserInterfaceItemIdentificationProtocol => new(Handle);
         private static class Cache_ConstraintsAffectingLayoutForOrientation { internal static nint Value; }
@@ -16725,13 +16760,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSLayoutXAxisAnchor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSLayoutXAxisAnchor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSLayoutXAxisAnchor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSLayoutXAxisAnchor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSLayoutXAxisAnchor New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSLayoutXAxisAnchor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSLayoutAnchor AsNSLayoutAnchor => new(Handle);
         private static class Cache_AnchorWithOffsetToAnchor { internal static nint Value; }
         public AppKit.NSLayoutDimension AnchorWithOffsetToAnchor(AppKit.NSLayoutXAxisAnchor otherAnchor) =>
@@ -16759,14 +16795,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSLayoutAnchor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSLayoutAnchor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSLayoutAnchor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSLayoutAnchor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSLayoutAnchor New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSLayoutAnchor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_ConstraintEqualToAnchor { internal static nint Value; }
@@ -16813,14 +16849,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSLayoutConstraint value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSLayoutConstraint"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSLayoutConstraint Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSLayoutConstraint Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSLayoutConstraint New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSLayoutConstraint New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSAnimatablePropertyContainerProtocol AsNSAnimatablePropertyContainerProtocol => new(Handle);
         private static class Cache_ConstraintsWithVisualFormatOptionsMetricsViews { internal static nint Value; }
         public static Foundation.NSArray ConstraintsWithVisualFormatOptionsMetricsViews(Foundation.NSString format, AppKit.NSLayoutFormatOptions opts, Foundation.NSDictionary metrics, Foundation.NSDictionary views) =>
@@ -16902,13 +16938,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSLayoutDimension value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSLayoutDimension"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSLayoutDimension Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSLayoutDimension Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSLayoutDimension New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSLayoutDimension New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSLayoutAnchor AsNSLayoutAnchor => new(Handle);
         private static class Cache_ConstraintEqualToConstant { internal static nint Value; }
         public AppKit.NSLayoutConstraint ConstraintEqualToConstant(double c) =>
@@ -16951,13 +16988,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSLayoutYAxisAnchor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSLayoutYAxisAnchor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSLayoutYAxisAnchor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSLayoutYAxisAnchor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSLayoutYAxisAnchor New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSLayoutYAxisAnchor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSLayoutAnchor AsNSLayoutAnchor => new(Handle);
         private static class Cache_AnchorWithOffsetToAnchor { internal static nint Value; }
         public AppKit.NSLayoutDimension AnchorWithOffsetToAnchor(AppKit.NSLayoutYAxisAnchor otherAnchor) =>
@@ -16985,14 +17023,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSWritingToolsCoordinator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSWritingToolsCoordinator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSWritingToolsCoordinator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSWritingToolsCoordinator Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSWritingToolsCoordinator New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSWritingToolsCoordinator New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithDelegate { internal static nint Value; }
         public NSWritingToolsCoordinator InitWithDelegate(AppKit.NSWritingToolsCoordinatorDelegateProtocol @delegate) =>
             new NSWritingToolsCoordinator(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDelegate.Value, Native.Library, "initWithDelegate:"u8), @delegate.Handle));
@@ -17129,13 +17167,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSMutableParagraphStyle value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSMutableParagraphStyle"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSMutableParagraphStyle Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSMutableParagraphStyle Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSMutableParagraphStyle New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSMutableParagraphStyle New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSParagraphStyle AsNSParagraphStyle => new(Handle);
         private static class Cache_AddTabStop { internal static nint Value; }
         public void AddTabStop(AppKit.NSTextTab anObject) =>
@@ -17292,14 +17331,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPrinter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPrinter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPrinter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPrinter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPrinter New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSPrinter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_PrinterWithName { internal static nint Value; }
@@ -17397,12 +17436,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPrintInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPrintInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPrintInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPrintInfo New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSPrintInfo New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_InitWithDictionary { internal static nint Value; }
@@ -17566,14 +17605,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPDFInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPDFInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPDFInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPDFInfo Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPDFInfo New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSPDFInfo New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_URL { internal static nint Value; }
@@ -17623,9 +17662,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSBindingSelectionMarker value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSBindingSelectionMarker"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSBindingSelectionMarker Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SetDefaultPlaceholderForMarkerOnClassWithBinding { internal static nint Value; }
         public static void SetDefaultPlaceholderForMarkerOnClassWithBinding(ObjCRuntime.ObjCObject placeholder, AppKit.NSBindingSelectionMarker marker, ObjCRuntime.ObjCClass objectClass, Foundation.NSString binding) =>
@@ -17681,9 +17721,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPreviewRepresentingActivityItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPreviewRepresentingActivityItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPreviewRepresentingActivityItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AppKit.NSPreviewRepresentableActivityItemProtocol AsNSPreviewRepresentableActivityItemProtocol => new(Handle);
         private static class Cache_InitWithItemTitleImageIcon { internal static nint Value; }
         public NSPreviewRepresentingActivityItem InitWithItemTitleImageIcon(ObjCRuntime.ObjCObject item, Foundation.NSString title, AppKit.NSImage image, AppKit.NSImage icon) =>
@@ -17705,12 +17746,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSDocument value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSDocument"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSDocument Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSDocument New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSDocument New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSEditorRegistrationProtocol AsNSEditorRegistrationProtocol => new(Handle);
         public Foundation.NSFilePresenterProtocol AsNSFilePresenterProtocol => new(Handle);
         public AppKit.NSMenuItemValidationProtocol AsNSMenuItemValidationProtocol => new(Handle);
@@ -18264,13 +18305,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSavePanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSavePanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSavePanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSavePanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSavePanel New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSSavePanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_SavePanel { internal static nint Value; }
         public static AppKit.NSSavePanel SavePanel() =>
@@ -18463,13 +18505,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPanel New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSPanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSWindow AsNSWindow => new(Handle);
         private static class Cache_IsFloatingPanel { internal static nint Value; }
         public bool IsFloatingPanel() =>
@@ -18558,14 +18601,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPageLayout value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPageLayout"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPageLayout Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPageLayout Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPageLayout New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSPageLayout New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_PageLayout { internal static nint Value; }
         public static AppKit.NSPageLayout PageLayout() =>
             new AppKit.NSPageLayout(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PageLayout.Value, Native.Library, "pageLayout"u8)));
@@ -18619,14 +18662,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPrintOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPrintOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPrintOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPrintOperation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPrintOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSPrintOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_PrintOperationWithViewPrintInfo { internal static nint Value; }
         public static AppKit.NSPrintOperation PrintOperationWithViewPrintInfo(AppKit.NSView view, AppKit.NSPrintInfo printInfo) =>
             new AppKit.NSPrintOperation(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrintOperationWithViewPrintInfo.Value, Native.Library, "printOperationWithView:printInfo:"u8), view.Handle, printInfo.Handle));
@@ -18773,14 +18816,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPrintPanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPrintPanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPrintPanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPrintPanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPrintPanel New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSPrintPanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_PrintPanel { internal static nint Value; }
         public static AppKit.NSPrintPanel PrintPanel() =>
             new AppKit.NSPrintPanel(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrintPanel.Value, Native.Library, "printPanel"u8)));
@@ -18880,14 +18923,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPDFPanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPDFPanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPDFPanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPDFPanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPDFPanel New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSPDFPanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Panel { internal static nint Value; }
         public static AppKit.NSPDFPanel Panel() =>
             new AppKit.NSPDFPanel(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Panel.Value, Native.Library, "panel"u8)));
@@ -18926,9 +18969,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSharingService value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSharingService"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSharingService Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharingServicesForItems { internal static nint Value; }
         public static Foundation.NSArray SharingServicesForItems(Foundation.NSArray items) =>
             new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharingServicesForItems.Value, Native.Library, "sharingServicesForItems:"u8), items.Handle));
@@ -19053,9 +19097,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSharingServicePicker value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSharingServicePicker"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSharingServicePicker Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithItems { internal static nint Value; }
         public NSSharingServicePicker InitWithItems(Foundation.NSArray items) =>
             new NSSharingServicePicker(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithItems.Value, Native.Library, "initWithItems:"u8), items.Handle));
@@ -19141,13 +19186,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSApplication value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSApplication"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSApplication Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSApplication Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSApplication New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSApplication New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSResponder AsNSResponder => new(Handle);
         public AppKit.NSUserInterfaceValidationsProtocol AsNSUserInterfaceValidationsProtocol => new(Handle);
         public AppKit.NSMenuItemValidationProtocol AsNSMenuItemValidationProtocol => new(Handle);
@@ -19787,14 +19833,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSColorList value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSColorList"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSColorList Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSColorList Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSColorList New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSColorList New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ColorListNamed { internal static nint Value; }
         public static AppKit.NSColorList ColorListNamed(Foundation.NSString name) =>
@@ -19869,14 +19915,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSHelpManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSHelpManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSHelpManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSHelpManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSHelpManager New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSHelpManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SetContextHelpForObject { internal static nint Value; }
         public void SetContextHelpForObject(Foundation.NSAttributedString attrString, ObjCRuntime.ObjCObject @object) =>
             PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContextHelpForObject.Value, Native.Library, "setContextHelp:forObject:"u8), attrString.Handle, @object.Handle);
@@ -19921,14 +19967,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSAlert value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSAlert"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSAlert Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSAlert Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSAlert New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSAlert New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AlertWithError { internal static nint Value; }
         public static AppKit.NSAlert AlertWithError(Foundation.NSError error) =>
             new AppKit.NSAlert(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AlertWithError.Value, Native.Library, "alertWithError:"u8), error.Handle));
@@ -20044,14 +20090,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSAnimationContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSAnimationContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSAnimationContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSAnimationContext Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSAnimationContext New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSAnimationContext New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_RunAnimationGroupCompletionHandler { internal static nint Value; }
         public static void RunAnimationGroupCompletionHandler(nint changes, nint completionHandler) =>
             PommeAppKitDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RunAnimationGroupCompletionHandler.Value, Native.Library, "runAnimationGroup:completionHandler:"u8), changes, completionHandler);
@@ -20105,13 +20151,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSBackgroundExtensionView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSBackgroundExtensionView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSBackgroundExtensionView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSBackgroundExtensionView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSBackgroundExtensionView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSBackgroundExtensionView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_ContentView { internal static nint Value; }
         public AppKit.NSView ContentView() =>
@@ -20139,13 +20186,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSBox value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSBox"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSBox Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSBox Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSBox New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSBox New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_SizeToFit { internal static nint Value; }
         public void SizeToFit() =>
@@ -20316,9 +20364,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTouchBarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTouchBarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTouchBarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_InitWithIdentifier { internal static nint Value; }
         public NSTouchBarItem InitWithIdentifier(Foundation.NSString identifier) =>
@@ -20361,12 +20410,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTouchBar value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTouchBar"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTouchBar Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTouchBar New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTouchBar New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public NSTouchBar Init() =>
@@ -20489,6 +20538,8 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCandidateListTouchBarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCandidateListTouchBarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCandidateListTouchBarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSTouchBarItem AsNSTouchBarItem => new(Handle);
@@ -20595,11 +20646,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPopover value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPopover"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPopover Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPopover New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSPopover New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSResponder AsNSResponder => new(Handle);
         public AppKit.NSAppearanceCustomizationProtocol AsNSAppearanceCustomizationProtocol => new(Handle);
         public AppKit.NSAccessibilityElementProtocol AsNSAccessibilityElementProtocol => new(Handle);
@@ -20748,14 +20800,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSStoryboard value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSStoryboard"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSStoryboard Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSStoryboard Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSStoryboard New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSStoryboard New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_StoryboardWithNameBundle { internal static nint Value; }
         public static NSStoryboard StoryboardWithNameBundle(Foundation.NSString name, Foundation.NSBundle storyboardBundleOrNil) =>
             new NSStoryboard(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StoryboardWithNameBundle.Value, Native.Library, "storyboardWithName:bundle:"u8), name.Handle, storyboardBundleOrNil.Handle));
@@ -20788,14 +20840,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSStoryboardSegue value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSStoryboardSegue"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSStoryboardSegue Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSStoryboardSegue Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSStoryboardSegue New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSStoryboardSegue New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SegueWithIdentifierSourceDestinationPerformHandler { internal static nint Value; }
         public static NSStoryboardSegue SegueWithIdentifierSourceDestinationPerformHandler(Foundation.NSString identifier, ObjCRuntime.ObjCObject sourceController, ObjCRuntime.ObjCObject destinationController, nint performHandler) =>
             new NSStoryboardSegue(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SegueWithIdentifierSourceDestinationPerformHandler.Value, Native.Library, "segueWithIdentifier:source:destination:performHandler:"u8), identifier.Handle, sourceController.Handle, destinationController.Handle, performHandler));
@@ -20890,14 +20942,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewLayoutAttributes value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionViewLayoutAttributes"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionViewLayoutAttributes Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSCollectionViewLayoutAttributes Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCollectionViewLayoutAttributes New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSCollectionViewLayoutAttributes New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_LayoutAttributesForItemWithIndexPath { internal static nint Value; }
         public static NSCollectionViewLayoutAttributes LayoutAttributesForItemWithIndexPath(Foundation.NSIndexPath indexPath) =>
@@ -20967,14 +21019,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewLayout value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionViewLayout"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionViewLayout Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSCollectionViewLayout Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCollectionViewLayout New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSCollectionViewLayout New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_InvalidateLayout { internal static nint Value; }
         public void InvalidateLayout() =>
@@ -21104,13 +21156,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSCollectionView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCollectionView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSCollectionView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         public AppKit.NSDraggingSourceProtocol AsNSDraggingSourceProtocol => new(Handle);
         public AppKit.NSDraggingDestinationProtocol AsNSDraggingDestinationProtocol => new(Handle);
@@ -21576,13 +21629,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionViewItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionViewItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSCollectionViewItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCollectionViewItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSCollectionViewItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSViewController AsNSViewController => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public AppKit.NSCollectionViewElementProtocol AsNSCollectionViewElementProtocol => new(Handle);
@@ -21630,13 +21684,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSImageView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSImageView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSImageView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSImageView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSImageView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSImageView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         public AppKit.NSAccessibilityImageProtocol AsNSAccessibilityImageProtocol => new(Handle);
         public AppKit.NSMenuItemValidationProtocol AsNSMenuItemValidationProtocol => new(Handle);
@@ -21759,13 +21814,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextField value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextField"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextField Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextField Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextField New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTextField New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         public AppKit.NSUserInterfaceValidationsProtocol AsNSUserInterfaceValidationsProtocol => new(Handle);
         public AppKit.NSAccessibilityNavigableStaticTextProtocol AsNSAccessibilityNavigableStaticTextProtocol => new(Handle);
@@ -21994,14 +22050,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewLayoutInvalidationContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionViewLayoutInvalidationContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionViewLayoutInvalidationContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSCollectionViewLayoutInvalidationContext Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCollectionViewLayoutInvalidationContext New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSCollectionViewLayoutInvalidationContext New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InvalidateItemsAtIndexPaths { internal static nint Value; }
         public void InvalidateItemsAtIndexPaths(Foundation.NSSet indexPaths) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InvalidateItemsAtIndexPaths.Value, Native.Library, "invalidateItemsAtIndexPaths:"u8), indexPaths.Handle);
@@ -22077,13 +22133,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewTransitionLayout value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionViewTransitionLayout"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionViewTransitionLayout Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSCollectionViewTransitionLayout Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCollectionViewTransitionLayout New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSCollectionViewTransitionLayout New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSCollectionViewLayout AsNSCollectionViewLayout => new(Handle);
         private static class Cache_InitWithCurrentLayoutNextLayout { internal static nint Value; }
         public NSCollectionViewTransitionLayout InitWithCurrentLayoutNextLayout(AppKit.NSCollectionViewLayout currentLayout, AppKit.NSCollectionViewLayout newLayout) =>
@@ -22120,14 +22177,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewUpdateItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionViewUpdateItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionViewUpdateItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSCollectionViewUpdateItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCollectionViewUpdateItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSCollectionViewUpdateItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_IndexPathBeforeUpdate { internal static nint Value; }
         public Foundation.NSIndexPath IndexPathBeforeUpdate() =>
             new Foundation.NSIndexPath(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IndexPathBeforeUpdate.Value, Native.Library, "indexPathBeforeUpdate"u8)));
@@ -22151,13 +22208,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewFlowLayoutInvalidationContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionViewFlowLayoutInvalidationContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionViewFlowLayoutInvalidationContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSCollectionViewFlowLayoutInvalidationContext Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCollectionViewFlowLayoutInvalidationContext New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSCollectionViewFlowLayoutInvalidationContext New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSCollectionViewLayoutInvalidationContext AsNSCollectionViewLayoutInvalidationContext => new(Handle);
         private static class Cache_InvalidateFlowLayoutDelegateMetrics { internal static nint Value; }
         public bool InvalidateFlowLayoutDelegateMetrics() =>
@@ -22230,13 +22288,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewFlowLayout value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionViewFlowLayout"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionViewFlowLayout Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSCollectionViewFlowLayout Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCollectionViewFlowLayout New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSCollectionViewFlowLayout New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSCollectionViewLayout AsNSCollectionViewLayout => new(Handle);
         private static class Cache_SectionAtIndexIsCollapsed { internal static nint Value; }
         public bool SectionAtIndexIsCollapsed(nuint sectionIndex) =>
@@ -22329,14 +22388,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewCompositionalLayoutConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionViewCompositionalLayoutConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionViewCompositionalLayoutConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSCollectionViewCompositionalLayoutConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCollectionViewCompositionalLayoutConfiguration New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSCollectionViewCompositionalLayoutConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ScrollDirection { internal static nint Value; }
         public AppKit.NSCollectionViewScrollDirection ScrollDirection() =>
@@ -22370,6 +22429,8 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionLayoutBoundarySupplementaryItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionLayoutBoundarySupplementaryItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionLayoutBoundarySupplementaryItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSCollectionLayoutSupplementaryItem AsNSCollectionLayoutSupplementaryItem => new(Handle);
@@ -22412,6 +22473,8 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionLayoutSupplementaryItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionLayoutSupplementaryItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionLayoutSupplementaryItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSCollectionLayoutItem AsNSCollectionLayoutItem => new(Handle);
@@ -22451,9 +22514,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionLayoutItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionLayoutItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionLayoutItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ItemWithLayoutSize { internal static nint Value; }
         public static NSCollectionLayoutItem ItemWithLayoutSize(AppKit.NSCollectionLayoutSize layoutSize) =>
@@ -22493,9 +22557,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionLayoutSize value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionLayoutSize"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionLayoutSize Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SizeWithWidthDimensionHeightDimension { internal static nint Value; }
         public static NSCollectionLayoutSize SizeWithWidthDimensionHeightDimension(AppKit.NSCollectionLayoutDimension width, AppKit.NSCollectionLayoutDimension height) =>
@@ -22520,9 +22585,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionLayoutDimension value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionLayoutDimension"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionLayoutDimension Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_FractionalWidthDimension { internal static nint Value; }
         public static NSCollectionLayoutDimension FractionalWidthDimension(double fractionalWidth) =>
@@ -22565,9 +22631,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionLayoutEdgeSpacing value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionLayoutEdgeSpacing"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionLayoutEdgeSpacing Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SpacingForLeadingTopTrailingBottom { internal static nint Value; }
         public static NSCollectionLayoutEdgeSpacing SpacingForLeadingTopTrailingBottom(AppKit.NSCollectionLayoutSpacing leading, AppKit.NSCollectionLayoutSpacing top, AppKit.NSCollectionLayoutSpacing trailing, AppKit.NSCollectionLayoutSpacing bottom) =>
@@ -22598,9 +22665,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionLayoutSpacing value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionLayoutSpacing"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionLayoutSpacing Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_FlexibleSpacing { internal static nint Value; }
         public static NSCollectionLayoutSpacing FlexibleSpacing(double flexibleSpacing) =>
@@ -22631,9 +22699,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionLayoutAnchor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionLayoutAnchor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionLayoutAnchor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_LayoutAnchorWithEdges { internal static nint Value; }
         public static NSCollectionLayoutAnchor LayoutAnchorWithEdges(AppKit.NSDirectionalRectEdge edges) =>
@@ -22670,9 +22739,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionLayoutSection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionLayoutSection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionLayoutSection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SectionWithGroup { internal static nint Value; }
         public static NSCollectionLayoutSection SectionWithGroup(AppKit.NSCollectionLayoutGroup group) =>
@@ -22733,6 +22803,8 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionLayoutGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionLayoutGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionLayoutGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSCollectionLayoutItem AsNSCollectionLayoutItem => new(Handle);
@@ -22784,9 +22856,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionLayoutGroupCustomItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionLayoutGroupCustomItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionLayoutGroupCustomItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_CustomItemWithFrame { internal static nint Value; }
         public static NSCollectionLayoutGroupCustomItem CustomItemWithFrame(CoreFoundation.CGRect frame) =>
@@ -22889,6 +22962,8 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionLayoutDecorationItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionLayoutDecorationItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionLayoutDecorationItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSCollectionLayoutItem AsNSCollectionLayoutItem => new(Handle);
@@ -22919,6 +22994,8 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewCompositionalLayout value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionViewCompositionalLayout"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionViewCompositionalLayout Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSCollectionViewLayout AsNSCollectionViewLayout => new(Handle);
@@ -22981,13 +23058,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewGridLayout value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionViewGridLayout"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionViewGridLayout Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSCollectionViewGridLayout Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCollectionViewGridLayout New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSCollectionViewGridLayout New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSCollectionViewLayout AsNSCollectionViewLayout => new(Handle);
         private static class Cache_Margins { internal static nint Value; }
         public Foundation.NSEdgeInsets Margins() =>
@@ -23051,14 +23129,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSColorSampler value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSColorSampler"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSColorSampler Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSColorSampler Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSColorSampler New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSColorSampler New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ShowSamplerWithSelectionHandler { internal static nint Value; }
         public void ShowSamplerWithSelectionHandler(nint selectionHandler) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ShowSamplerWithSelectionHandler.Value, Native.Library, "showSamplerWithSelectionHandler:"u8), selectionHandler);
@@ -23076,14 +23154,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSDiffableDataSourceSnapshot value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSDiffableDataSourceSnapshot"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSDiffableDataSourceSnapshot Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSDiffableDataSourceSnapshot Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSDiffableDataSourceSnapshot New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSDiffableDataSourceSnapshot New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_NumberOfItemsInSection { internal static nint Value; }
         public nint NumberOfItemsInSection(ObjCRuntime.ObjCObject sectionIdentifier) =>
@@ -23174,9 +23252,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewDiffableDataSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCollectionViewDiffableDataSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCollectionViewDiffableDataSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AppKit.NSCollectionViewDataSourceProtocol AsNSCollectionViewDataSourceProtocol => new(Handle);
         private static class Cache_InitWithCollectionViewItemProvider { internal static nint Value; }
         public NSCollectionViewDiffableDataSource InitWithCollectionViewItemProvider(AppKit.NSCollectionView collectionView, nint itemProvider) =>
@@ -23236,9 +23315,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSFontAssetRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFontAssetRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFontAssetRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSProgressReportingProtocol AsNSProgressReportingProtocol => new(Handle);
         private static class Cache_InitWithFontDescriptorsOptions { internal static nint Value; }
         public NSFontAssetRequest InitWithFontDescriptorsOptions(Foundation.NSArray fontDescriptors, AppKit.NSFontAssetRequestOptions options) =>
@@ -23266,14 +23346,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSFontCollection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFontCollection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFontCollection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSFontCollection Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSFontCollection New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSFontCollection New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
@@ -23336,13 +23416,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSMutableFontCollection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSMutableFontCollection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSMutableFontCollection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSMutableFontCollection Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSMutableFontCollection New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSMutableFontCollection New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSFontCollection AsNSFontCollection => new(Handle);
         private static class Cache_FontCollectionWithDescriptors { internal static nint Value; }
         public static AppKit.NSMutableFontCollection FontCollectionWithDescriptors(Foundation.NSArray queryDescriptors) =>
@@ -23391,14 +23472,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSFontManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFontManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFontManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSFontManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSFontManager New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSFontManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSMenuItemValidationProtocol AsNSMenuItemValidationProtocol => new(Handle);
         private static class Cache_SetFontPanelFactory { internal static nint Value; }
         public static void SetFontPanelFactory(ObjCRuntime.ObjCClass factoryId) =>
@@ -23567,13 +23648,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSFontPanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFontPanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFontPanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSFontPanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSFontPanel New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSFontPanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_SetPanelFontIsMultiple { internal static nint Value; }
         public void SetPanelFontIsMultiple(AppKit.NSFont fontObj, bool flag) =>
@@ -23647,13 +23729,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSMatrix value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSMatrix"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSMatrix Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSMatrix Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSMatrix New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSMatrix New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         public AppKit.NSUserInterfaceValidationsProtocol AsNSUserInterfaceValidationsProtocol => new(Handle);
         public AppKit.NSViewToolTipOwnerProtocol AsNSViewToolTipOwnerProtocol => new(Handle);
@@ -23977,13 +24060,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSForm value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSForm"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSForm Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSForm Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSForm New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSForm New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSMatrix AsNSMatrix => new(Handle);
         private static class Cache_IndexOfSelectedItem { internal static nint Value; }
         public nint IndexOfSelectedItem() =>
@@ -24062,13 +24146,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSFormCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFormCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFormCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSFormCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSFormCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSFormCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSActionCell AsNSActionCell => new(Handle);
         private static class Cache_InitTextCell { internal static nint Value; }
         public NSFormCell InitTextCell(Foundation.NSString @string) =>
@@ -24153,13 +24238,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSGlassEffectView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSGlassEffectView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSGlassEffectView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSGlassEffectView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSGlassEffectView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSGlassEffectView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_ContentView { internal static nint Value; }
         public AppKit.NSView ContentView() =>
@@ -24199,13 +24285,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSGlassEffectContainerView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSGlassEffectContainerView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSGlassEffectContainerView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSGlassEffectContainerView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSGlassEffectContainerView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSGlassEffectContainerView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_ContentView { internal static nint Value; }
         public AppKit.NSView ContentView() =>
@@ -24233,13 +24320,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSBrowser value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSBrowser"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSBrowser Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSBrowser Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSBrowser New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSBrowser New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         private static class Cache_LoadColumnZero { internal static nint Value; }
         public void LoadColumnZero() =>
@@ -24800,13 +24888,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSBrowserCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSBrowserCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSBrowserCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSBrowserCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSBrowserCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSBrowserCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSCell AsNSCell => new(Handle);
         private static class Cache_InitTextCell { internal static nint Value; }
         public NSBrowserCell InitTextCell(Foundation.NSString @string) =>
@@ -24870,13 +24959,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCachedImageRep value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCachedImageRep"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCachedImageRep Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSCachedImageRep Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCachedImageRep New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSCachedImageRep New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSImageRep AsNSImageRep => new(Handle);
         private static class Cache_InitWithWindowRect { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithWindowRect(AppKit.NSWindow win, CoreFoundation.CGRect rect) =>
@@ -24904,13 +24994,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCIImageRep value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCIImageRep"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCIImageRep Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSCIImageRep Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCIImageRep New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSCIImageRep New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSImageRep AsNSImageRep => new(Handle);
         private static class Cache_ImageRepWithCIImage { internal static nint Value; }
         public static NSCIImageRep ImageRepWithCIImage(CoreImage.CIImage image) =>
@@ -24935,13 +25026,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSColorPanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSColorPanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSColorPanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSColorPanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSColorPanel New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSColorPanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_DragColorWithEventFromView { internal static nint Value; }
         public static bool DragColorWithEventFromView(AppKit.NSColor color, AppKit.NSEvent @event, AppKit.NSView sourceView) =>
@@ -25094,14 +25186,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSColorPicker value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSColorPicker"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSColorPicker Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSColorPicker Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSColorPicker New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSColorPicker New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSColorPickingDefaultProtocol AsNSColorPickingDefaultProtocol => new(Handle);
         private static class Cache_InitWithPickerMaskColorPanel { internal static nint Value; }
         public NSColorPicker InitWithPickerMaskColorPanel(nuint mask, AppKit.NSColorPanel owningColorPanel) =>
@@ -25147,6 +25239,8 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSColorPickerTouchBarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSColorPickerTouchBarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSColorPickerTouchBarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSTouchBarItem AsNSTouchBarItem => new(Handle);
@@ -25224,13 +25318,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSColorWell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSColorWell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSColorWell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSColorWell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSColorWell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSColorWell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         private static class Cache_ColorWellWithStyle { internal static nint Value; }
         public static NSColorWell ColorWellWithStyle(AppKit.NSColorWellStyle style) =>
@@ -25312,13 +25407,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCustomImageRep value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCustomImageRep"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCustomImageRep Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSCustomImageRep Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSCustomImageRep New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSCustomImageRep New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSImageRep AsNSImageRep => new(Handle);
         private static class Cache_InitWithSizeFlippedDrawingHandler { internal static nint Value; }
         public NSCustomImageRep InitWithSizeFlippedDrawingHandler(CoreFoundation.CGSize size, bool drawingHandlerShouldBeCalledWithFlippedContext, nint drawingHandler) =>
@@ -25349,6 +25445,8 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSCustomTouchBarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCustomTouchBarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSCustomTouchBarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSTouchBarItem AsNSTouchBarItem => new(Handle);
@@ -25384,12 +25482,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSDocumentController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSDocumentController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSDocumentController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSDocumentController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSDocumentController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public AppKit.NSMenuItemValidationProtocol AsNSMenuItemValidationProtocol => new(Handle);
         public AppKit.NSUserInterfaceValidationsProtocol AsNSUserInterfaceValidationsProtocol => new(Handle);
@@ -25585,13 +25683,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSOpenPanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSOpenPanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSOpenPanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSOpenPanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSOpenPanel New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSOpenPanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSSavePanel AsNSSavePanel => new(Handle);
         private static class Cache_OpenPanel { internal static nint Value; }
         public static AppKit.NSOpenPanel OpenPanel() =>
@@ -25670,12 +25769,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSFilePromiseProvider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFilePromiseProvider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFilePromiseProvider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSFilePromiseProvider New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSFilePromiseProvider New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSPasteboardWritingProtocol AsNSPasteboardWritingProtocol => new(Handle);
         private static class Cache_InitWithFileTypeDelegate { internal static nint Value; }
         public NSFilePromiseProvider InitWithFileTypeDelegate(Foundation.NSString fileType, AppKit.NSFilePromiseProviderDelegateProtocol @delegate) =>
@@ -25741,14 +25840,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSFilePromiseReceiver value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFilePromiseReceiver"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFilePromiseReceiver Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSFilePromiseReceiver Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSFilePromiseReceiver New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSFilePromiseReceiver New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSPasteboardReadingProtocol AsNSPasteboardReadingProtocol => new(Handle);
         private static class Cache_ReceivePromisedFilesAtDestinationOptionsOperationQueueReader { internal static nint Value; }
         public void ReceivePromisedFilesAtDestinationOptionsOperationQueueReader(Foundation.NSURL destinationDir, Foundation.NSDictionary options, Foundation.NSOperationQueue operationQueue, nint reader) =>
@@ -25776,13 +25875,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSEPSImageRep value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSEPSImageRep"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSEPSImageRep Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSEPSImageRep Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSEPSImageRep New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSEPSImageRep New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSImageRep AsNSImageRep => new(Handle);
         private static class Cache_ImageRepWithData { internal static nint Value; }
         public static NSEPSImageRep ImageRepWithData(Foundation.NSData epsData) =>
@@ -25813,14 +25913,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSGradient value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSGradient"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSGradient Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSGradient Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSGradient New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSGradient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithStartingColorEndingColor { internal static nint Value; }
@@ -25879,14 +25979,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSBezierPath value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSBezierPath"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSBezierPath Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSBezierPath Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSBezierPath New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSBezierPath New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_BezierPath { internal static nint Value; }
@@ -26140,6 +26240,8 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSGroupTouchBarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSGroupTouchBarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSGroupTouchBarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSTouchBarItem AsNSTouchBarItem => new(Handle);
@@ -26205,13 +26307,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSClickGestureRecognizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSClickGestureRecognizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSClickGestureRecognizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSClickGestureRecognizer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSClickGestureRecognizer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSClickGestureRecognizer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSGestureRecognizer AsNSGestureRecognizer => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_ButtonMask { internal static nint Value; }
@@ -26246,13 +26349,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPanGestureRecognizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPanGestureRecognizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPanGestureRecognizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPanGestureRecognizer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPanGestureRecognizer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSPanGestureRecognizer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSGestureRecognizer AsNSGestureRecognizer => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_TranslationInView { internal static nint Value; }
@@ -26290,13 +26394,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPressGestureRecognizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPressGestureRecognizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPressGestureRecognizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPressGestureRecognizer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPressGestureRecognizer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSPressGestureRecognizer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSGestureRecognizer AsNSGestureRecognizer => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_ButtonMask { internal static nint Value; }
@@ -26337,13 +26442,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSMagnificationGestureRecognizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSMagnificationGestureRecognizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSMagnificationGestureRecognizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSMagnificationGestureRecognizer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSMagnificationGestureRecognizer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSMagnificationGestureRecognizer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSGestureRecognizer AsNSGestureRecognizer => new(Handle);
         private static class Cache_Magnification { internal static nint Value; }
         public double Magnification() =>
@@ -26365,13 +26471,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSRotationGestureRecognizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSRotationGestureRecognizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSRotationGestureRecognizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSRotationGestureRecognizer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSRotationGestureRecognizer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSRotationGestureRecognizer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSGestureRecognizer AsNSGestureRecognizer => new(Handle);
         private static class Cache_Rotation { internal static nint Value; }
         public double Rotation() =>
@@ -26399,13 +26506,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSImageCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSImageCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSImageCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSImageCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSImageCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSImageCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSCell AsNSCell => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
@@ -26462,13 +26570,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSScrubber value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSScrubber"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSScrubber Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSScrubber Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSScrubber New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSScrubber New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_InitWithFrame { internal static nint Value; }
         public NSScrubber InitWithFrame(CoreFoundation.CGRect frameRect) =>
@@ -26658,12 +26767,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSScrubberLayout value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSScrubberLayout"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSScrubberLayout Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSScrubberLayout New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSScrubberLayout New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public NSScrubberLayout Init() =>
@@ -26721,14 +26830,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSScrubberLayoutAttributes value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSScrubberLayoutAttributes"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSScrubberLayoutAttributes Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSScrubberLayoutAttributes Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSScrubberLayoutAttributes New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSScrubberLayoutAttributes New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_LayoutAttributesForItemAtIndex { internal static nint Value; }
         public static NSScrubberLayoutAttributes LayoutAttributesForItemAtIndex(nint index) =>
@@ -26765,12 +26874,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSScrubberSelectionStyle value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSScrubberSelectionStyle"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSScrubberSelectionStyle Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSScrubberSelectionStyle New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSScrubberSelectionStyle New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public NSScrubberSelectionStyle Init() =>
@@ -26801,13 +26910,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSScrubberSelectionView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSScrubberSelectionView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSScrubberSelectionView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSScrubberSelectionView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSScrubberSelectionView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSScrubberSelectionView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSScrubberArrangedView AsNSScrubberArrangedView => new(Handle);
     }
     public readonly partial struct NSScrubberArrangedView(nint handle) : ObjCRuntime.IObjCObject, IEquatable<NSScrubberArrangedView>
@@ -26823,13 +26933,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSScrubberArrangedView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSScrubberArrangedView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSScrubberArrangedView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSScrubberArrangedView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSScrubberArrangedView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSScrubberArrangedView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_ApplyLayoutAttributes { internal static nint Value; }
         public void ApplyLayoutAttributes(AppKit.NSScrubberLayoutAttributes layoutAttributes) =>
@@ -26860,13 +26971,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSScrubberItemView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSScrubberItemView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSScrubberItemView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSScrubberItemView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSScrubberItemView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSScrubberItemView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSScrubberArrangedView AsNSScrubberArrangedView => new(Handle);
     }
     public readonly partial struct NSScrubberTextItemView(nint handle) : ObjCRuntime.IObjCObject, IEquatable<NSScrubberTextItemView>
@@ -26882,13 +26994,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSScrubberTextItemView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSScrubberTextItemView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSScrubberTextItemView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSScrubberTextItemView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSScrubberTextItemView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSScrubberTextItemView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSScrubberItemView AsNSScrubberItemView => new(Handle);
         private static class Cache_TextField { internal static nint Value; }
         public AppKit.NSTextField TextField() =>
@@ -26913,13 +27026,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSScrubberImageItemView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSScrubberImageItemView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSScrubberImageItemView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSScrubberImageItemView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSScrubberImageItemView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSScrubberImageItemView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSScrubberItemView AsNSScrubberItemView => new(Handle);
         private static class Cache_ImageView { internal static nint Value; }
         public AppKit.NSImageView ImageView() =>
@@ -26970,13 +27084,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSScrubberFlowLayout value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSScrubberFlowLayout"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSScrubberFlowLayout Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSScrubberFlowLayout Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSScrubberFlowLayout New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSScrubberFlowLayout New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSScrubberLayout AsNSScrubberLayout => new(Handle);
         private static class Cache_InvalidateLayoutForItemsAtIndexes { internal static nint Value; }
         public void InvalidateLayoutForItemsAtIndexes(Foundation.NSIndexSet invalidItemIndexes) =>
@@ -27007,13 +27122,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSScrubberProportionalLayout value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSScrubberProportionalLayout"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSScrubberProportionalLayout Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSScrubberProportionalLayout Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSScrubberProportionalLayout New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSScrubberProportionalLayout New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSScrubberLayout AsNSScrubberLayout => new(Handle);
         private static class Cache_InitWithNumberOfVisibleItems { internal static nint Value; }
         public NSScrubberProportionalLayout InitWithNumberOfVisibleItems(nint numberOfVisibleItems) =>
@@ -27076,9 +27192,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSharingCollaborationModeRestriction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSharingCollaborationModeRestriction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSharingCollaborationModeRestriction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithDisabledMode { internal static nint Value; }
@@ -27125,6 +27242,8 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSharingServicePickerTouchBarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSharingServicePickerTouchBarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSharingServicePickerTouchBarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSTouchBarItem AsNSTouchBarItem => new(Handle);
@@ -27184,14 +27303,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSliderAccessory value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSliderAccessory"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSliderAccessory Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSliderAccessory Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSliderAccessory New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSSliderAccessory New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public AppKit.NSAccessibilityProtocol AsNSAccessibilityProtocol => new(Handle);
         public AppKit.NSAccessibilityElementProtocol AsNSAccessibilityElementProtocol => new(Handle);
@@ -27224,14 +27343,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSliderAccessoryBehavior value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSliderAccessoryBehavior"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSliderAccessoryBehavior Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSliderAccessoryBehavior Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSliderAccessoryBehavior New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSSliderAccessoryBehavior New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_BehaviorWithTargetAction { internal static nint Value; }
@@ -27266,6 +27385,8 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSliderTouchBarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSliderTouchBarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSliderTouchBarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSTouchBarItem AsNSTouchBarItem => new(Handle);
@@ -27352,13 +27473,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSlider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSlider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSlider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSlider Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSlider New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSSlider New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         public AppKit.NSAccessibilitySliderProtocol AsNSAccessibilitySliderProtocol => new(Handle);
         private static class Cache_AcceptsFirstMouse { internal static nint Value; }
@@ -27498,12 +27620,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSpeechRecognizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSpeechRecognizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSpeechRecognizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSpeechRecognizer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSSpeechRecognizer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public NSSpeechRecognizer Init() =>
             new NSSpeechRecognizer(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -27577,14 +27699,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSpeechSynthesizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSpeechSynthesizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSpeechSynthesizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSpeechSynthesizer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSpeechSynthesizer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSSpeechSynthesizer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithVoice { internal static nint Value; }
         public NSSpeechSynthesizer InitWithVoice(Foundation.NSString voice) =>
             new NSSpeechSynthesizer(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithVoice.Value, Native.Library, "initWithVoice:"u8), voice.Handle));
@@ -27717,14 +27839,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSpellChecker value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSpellChecker"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSpellChecker Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSpellChecker Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSpellChecker New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSSpellChecker New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_UniqueSpellDocumentTag { internal static nint Value; }
         public static nint UniqueSpellDocumentTag() =>
             PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UniqueSpellDocumentTag.Value, Native.Library, "uniqueSpellDocumentTag"u8));
@@ -27907,13 +28029,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSplitView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSplitView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSplitView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSplitView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSplitView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSSplitView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_DrawDividerInRect { internal static nint Value; }
         public void DrawDividerInRect(CoreFoundation.CGRect rect) =>
@@ -28082,14 +28205,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSplitViewItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSplitViewItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSplitViewItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSplitViewItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSplitViewItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSSplitViewItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSAnimatablePropertyContainerProtocol AsNSAnimatablePropertyContainerProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_SplitViewItemWithViewController { internal static nint Value; }
@@ -28235,13 +28358,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSplitViewItemAccessoryViewController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSplitViewItemAccessoryViewController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSplitViewItemAccessoryViewController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSplitViewItemAccessoryViewController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSplitViewItemAccessoryViewController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSSplitViewItemAccessoryViewController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSViewController AsNSViewController => new(Handle);
         public AppKit.NSAnimatablePropertyContainerProtocol AsNSAnimatablePropertyContainerProtocol => new(Handle);
         private static class Cache_ViewWillAppear { internal static nint Value; }
@@ -28288,13 +28412,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSplitViewController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSplitViewController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSplitViewController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSplitViewController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSplitViewController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSSplitViewController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSViewController AsNSViewController => new(Handle);
         public AppKit.NSSplitViewDelegateProtocol AsNSSplitViewDelegateProtocol => new(Handle);
         public AppKit.NSUserInterfaceValidationsProtocol AsNSUserInterfaceValidationsProtocol => new(Handle);
@@ -28369,6 +28494,8 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPopoverTouchBarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPopoverTouchBarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPopoverTouchBarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSTouchBarItem AsNSTouchBarItem => new(Handle);
@@ -28437,13 +28564,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSMenuItemCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSMenuItemCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSMenuItemCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSMenuItemCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSMenuItemCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSMenuItemCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSButtonCell AsNSButtonCell => new(Handle);
         private static class Cache_InitTextCell { internal static nint Value; }
         public NSMenuItemCell InitTextCell(Foundation.NSString @string) =>
@@ -28531,13 +28659,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPopUpButtonCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPopUpButtonCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPopUpButtonCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPopUpButtonCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPopUpButtonCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSPopUpButtonCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSMenuItemCell AsNSMenuItemCell => new(Handle);
         public AppKit.NSMenuItemValidationProtocol AsNSMenuItemValidationProtocol => new(Handle);
         private static class Cache_InitTextCellPullsDown { internal static nint Value; }
@@ -28692,13 +28821,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPopUpButton value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPopUpButton"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPopUpButton Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPopUpButton Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPopUpButton New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSPopUpButton New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSButton AsNSButton => new(Handle);
         private static class Cache_PopUpButtonWithMenuTargetAction { internal static nint Value; }
         public static NSPopUpButton PopUpButtonWithMenuTargetAction(AppKit.NSMenu menu, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) =>
@@ -28849,14 +28979,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSMediaLibraryBrowserController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSMediaLibraryBrowserController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSMediaLibraryBrowserController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSMediaLibraryBrowserController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSMediaLibraryBrowserController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSMediaLibraryBrowserController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_TogglePanel { internal static nint Value; }
         public void TogglePanel(ObjCRuntime.ObjCObject sender) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TogglePanel.Value, Native.Library, "togglePanel:"u8), sender.Handle);
@@ -28895,12 +29025,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextFinder value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextFinder"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextFinder Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextFinder New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTextFinder New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public NSTextFinder Init() =>
@@ -29070,13 +29200,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSegmentedControl value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSegmentedControl"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSegmentedControl Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSegmentedControl Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSegmentedControl New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSSegmentedControl New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         public AppKit.NSUserInterfaceCompressionProtocol AsNSUserInterfaceCompressionProtocol => new(Handle);
         private static class Cache_SelectSegmentWithTag { internal static nint Value; }
@@ -29231,13 +29362,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSegmentedCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSegmentedCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSegmentedCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSegmentedCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSegmentedCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSSegmentedCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSActionCell AsNSActionCell => new(Handle);
         private static class Cache_SelectSegmentWithTag { internal static nint Value; }
         public bool SelectSegmentWithTag(nint tag) =>
@@ -29346,13 +29478,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSliderCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSliderCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSliderCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSliderCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSliderCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSSliderCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSActionCell AsNSActionCell => new(Handle);
         private static class Cache_KnobRectFlipped { internal static nint Value; }
         public CoreFoundation.CGRect KnobRectFlipped(bool flipped) =>
@@ -29488,13 +29621,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSStackView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSStackView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSStackView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSStackView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSStackView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSStackView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_StackViewWithViews { internal static nint Value; }
         public static NSStackView StackViewWithViews(Foundation.NSArray views) =>
@@ -29643,13 +29777,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSwitch value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSwitch"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSwitch Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSwitch Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSwitch New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSSwitch New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         public AppKit.NSAccessibilitySwitchProtocol AsNSAccessibilitySwitchProtocol => new(Handle);
         private static class Cache_State { internal static nint Value; }
@@ -29672,13 +29807,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSGridView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSGridView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSGridView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSGridView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSGridView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSGridView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_InitWithFrame { internal static nint Value; }
         public NSGridView InitWithFrame(CoreFoundation.CGRect frameRect) =>
@@ -29787,14 +29923,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSGridRow value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSGridRow"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSGridRow Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSGridRow Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSGridRow New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSGridRow New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_CellAtIndex { internal static nint Value; }
         public AppKit.NSGridCell CellAtIndex(nint index) =>
@@ -29858,14 +29994,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSGridCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSGridCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSGridCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSGridCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSGridCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSGridCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_ContentView { internal static nint Value; }
         public AppKit.NSView ContentView() =>
@@ -29920,14 +30056,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSGridColumn value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSGridColumn"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSGridColumn Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSGridColumn Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSGridColumn New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSGridColumn New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_CellAtIndex { internal static nint Value; }
         public AppKit.NSGridCell CellAtIndex(nint index) =>
@@ -30179,9 +30315,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextCheckingController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextCheckingController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextCheckingController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithClient { internal static nint Value; }
         public NSTextCheckingController InitWithClient(AppKit.NSTextCheckingClientProtocol client) =>
             new NSTextCheckingController(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithClient.Value, Native.Library, "initWithClient:"u8), client.Handle));
@@ -30256,13 +30393,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextFieldCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextFieldCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextFieldCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextFieldCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextFieldCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTextFieldCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSActionCell AsNSActionCell => new(Handle);
         private static class Cache_InitTextCell { internal static nint Value; }
         public NSTextFieldCell InitTextCell(Foundation.NSString @string) =>
@@ -30332,13 +30470,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextInsertionIndicator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextInsertionIndicator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextInsertionIndicator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextInsertionIndicator Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextInsertionIndicator New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTextInsertionIndicator New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_DisplayMode { internal static nint Value; }
         public AppKit.NSTextInsertionIndicatorDisplayMode DisplayMode() =>
@@ -30378,13 +30517,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextTable value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextTable"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextTable Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextTable Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextTable New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTextTable New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextBlock AsNSTextBlock => new(Handle);
         private static class Cache_RectForBlockLayoutAtPointInRectTextContainerCharacterRange { internal static nint Value; }
         public CoreFoundation.CGRect RectForBlockLayoutAtPointInRectTextContainerCharacterRange(AppKit.NSTextTableBlock block, CoreFoundation.CGPoint startingPoint, CoreFoundation.CGRect rect, AppKit.NSTextContainer textContainer, Foundation.NSRange charRange) =>
@@ -30433,13 +30573,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextTableBlock value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextTableBlock"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextTableBlock Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextTableBlock Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextTableBlock New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTextTableBlock New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextBlock AsNSTextBlock => new(Handle);
         private static class Cache_InitWithTableStartingRowRowSpanStartingColumnColumnSpan { internal static nint Value; }
         public NSTextTableBlock InitWithTableStartingRowRowSpanStartingColumnColumnSpan(AppKit.NSTextTable table, nint row, nint rowSpan, nint col, nint colSpan) =>
@@ -30499,14 +30640,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSGlyphGenerator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSGlyphGenerator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSGlyphGenerator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSGlyphGenerator Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSGlyphGenerator New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSGlyphGenerator New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_GenerateGlyphsForGlyphStorageDesiredNumberOfCharactersGlyphIndexCharacterIndex { internal static nint Value; }
         public void GenerateGlyphsForGlyphStorageDesiredNumberOfCharactersGlyphIndexCharacterIndex(AppKit.NSGlyphStorageProtocol glyphStorage, nuint nChars, nuint* glyphIndex, nuint* charIndex) =>
             PommeAppKitDispatch.msg_nint_nint_nint_nuint_ptr_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_GenerateGlyphsForGlyphStorageDesiredNumberOfCharactersGlyphIndexCharacterIndex.Value, Native.Library, "generateGlyphsForGlyphStorage:desiredNumberOfCharacters:glyphIndex:characterIndex:"u8), glyphStorage.Handle, nChars, glyphIndex, charIndex);
@@ -30527,13 +30668,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTokenFieldCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTokenFieldCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTokenFieldCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTokenFieldCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTokenFieldCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTokenFieldCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextFieldCell AsNSTextFieldCell => new(Handle);
         private static class Cache_TokenStyle { internal static nint Value; }
         public AppKit.NSTokenStyle TokenStyle() =>
@@ -30709,13 +30851,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTokenField value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTokenField"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTokenField Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTokenField Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTokenField New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTokenField New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextField AsNSTextField => new(Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public AppKit.NSTokenFieldDelegateProtocol Delegate() =>
@@ -30797,13 +30940,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTrackingSeparatorToolbarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTrackingSeparatorToolbarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTrackingSeparatorToolbarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTrackingSeparatorToolbarItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTrackingSeparatorToolbarItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTrackingSeparatorToolbarItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSToolbarItem AsNSToolbarItem => new(Handle);
         private static class Cache_TrackingSeparatorToolbarItemWithIdentifierSplitViewDividerIndex { internal static nint Value; }
         public static NSTrackingSeparatorToolbarItem TrackingSeparatorToolbarItemWithIdentifierSplitViewDividerIndex(Foundation.NSString identifier, AppKit.NSSplitView splitView, nint dividerIndex) =>
@@ -30834,9 +30978,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSViewLayoutRegion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSViewLayoutRegion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSViewLayoutRegion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SafeAreaLayoutRegionWithCornerAdaptation { internal static nint Value; }
         public static AppKit.NSViewLayoutRegion SafeAreaLayoutRegionWithCornerAdaptation(AppKit.NSViewLayoutRegionAdaptivityAxis adaptivityAxis) =>
             new AppKit.NSViewLayoutRegion(PommeAppKitDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SafeAreaLayoutRegionWithCornerAdaptation.Value, Native.Library, "safeAreaLayoutRegionWithCornerAdaptation:"u8), (long)adaptivityAxis));
@@ -30892,13 +31037,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSComboBox value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSComboBox"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSComboBox Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSComboBox Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSComboBox New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSComboBox New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextField AsNSTextField => new(Handle);
         private static class Cache_ReloadData { internal static nint Value; }
         public void ReloadData() =>
@@ -31060,13 +31206,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSComboBoxCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSComboBoxCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSComboBoxCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSComboBoxCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSComboBoxCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSComboBoxCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextFieldCell AsNSTextFieldCell => new(Handle);
         private static class Cache_ReloadData { internal static nint Value; }
         public void ReloadData() =>
@@ -31225,13 +31372,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSComboButton value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSComboButton"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSComboButton Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSComboButton Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSComboButton New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSComboButton New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         private static class Cache_ComboButtonWithTitleMenuTargetAction { internal static nint Value; }
         public static NSComboButton ComboButtonWithTitleMenuTargetAction(Foundation.NSString title, AppKit.NSMenu menu, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) =>
@@ -31286,14 +31434,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSInputManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSInputManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSInputManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSInputManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSInputManager New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSInputManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextInputProtocol AsNSTextInputProtocol => new(Handle);
         private static class Cache_CurrentInputManager { internal static nint Value; }
         public static AppKit.NSInputManager CurrentInputManager() =>
@@ -31351,14 +31499,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSInputServer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSInputServer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSInputServer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSInputServer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSInputServer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSInputServer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSInputServiceProviderProtocol AsNSInputServiceProviderProtocol => new(Handle);
         public AppKit.NSInputServerMouseTrackerProtocol AsNSInputServerMouseTrackerProtocol => new(Handle);
         private static class Cache_InitWithDelegateName { internal static nint Value; }
@@ -31481,13 +31629,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextAttachmentCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextAttachmentCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextAttachmentCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextAttachmentCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextAttachmentCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTextAttachmentCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSCell AsNSCell => new(Handle);
         public AppKit.NSTextAttachmentCellProtocol AsNSTextAttachmentCellProtocol => new(Handle);
     }
@@ -31689,13 +31838,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTableView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTableView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTableView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTableView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTableView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTableView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         public AppKit.NSUserInterfaceValidationsProtocol AsNSUserInterfaceValidationsProtocol => new(Handle);
         public AppKit.NSTextViewDelegateProtocol AsNSTextViewDelegateProtocol => new(Handle);
@@ -32437,13 +32587,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTableHeaderView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTableHeaderView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTableHeaderView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTableHeaderView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTableHeaderView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTableHeaderView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         public AppKit.NSViewToolTipOwnerProtocol AsNSViewToolTipOwnerProtocol => new(Handle);
         private static class Cache_HeaderRectOfColumn { internal static nint Value; }
@@ -32481,14 +32632,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTableColumn value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTableColumn"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTableColumn Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTableColumn Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTableColumn New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTableColumn New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public AppKit.NSUserInterfaceItemIdentificationProtocol AsNSUserInterfaceItemIdentificationProtocol => new(Handle);
         private static class Cache_InitWithIdentifier { internal static nint Value; }
@@ -32601,13 +32752,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTableHeaderCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTableHeaderCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTableHeaderCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTableHeaderCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTableHeaderCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTableHeaderCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextFieldCell AsNSTextFieldCell => new(Handle);
         private static class Cache_DrawSortIndicatorWithFrameInViewAscendingPriority { internal static nint Value; }
         public void DrawSortIndicatorWithFrameInViewAscendingPriority(CoreFoundation.CGRect cellFrame, AppKit.NSView controlView, bool ascending, nint priority) =>
@@ -32629,13 +32781,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTableRowView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTableRowView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTableRowView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTableRowView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTableRowView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTableRowView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         public AppKit.NSAccessibilityRowProtocol AsNSAccessibilityRowProtocol => new(Handle);
         private static class Cache_DrawBackgroundInRect { internal static nint Value; }
@@ -32739,14 +32892,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTableViewRowAction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTableViewRowAction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTableViewRowAction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTableViewRowAction Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTableViewRowAction New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTableViewRowAction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_RowActionWithStyleTitleHandler { internal static nint Value; }
         public static NSTableViewRowAction RowActionWithStyleTitleHandler(AppKit.NSTableViewRowActionStyle style, Foundation.NSString title, nint handler) =>
@@ -32786,13 +32939,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTableCellView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTableCellView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTableCellView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTableCellView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTableCellView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTableCellView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_ObjectValue { internal static nint Value; }
         public ObjCRuntime.ObjCObject ObjectValue() =>
@@ -32841,9 +32995,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTableViewDiffableDataSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTableViewDiffableDataSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTableViewDiffableDataSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AppKit.NSTableViewDataSourceProtocol AsNSTableViewDataSourceProtocol => new(Handle);
         private static class Cache_InitWithTableViewCellProvider { internal static nint Value; }
         public NSTableViewDiffableDataSource InitWithTableViewCellProvider(AppKit.NSTableView tableView, nint cellProvider) =>
@@ -32901,13 +33056,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSOutlineView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSOutlineView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSOutlineView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSOutlineView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSOutlineView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSOutlineView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTableView AsNSTableView => new(Handle);
         public AppKit.NSAccessibilityOutlineProtocol AsNSAccessibilityOutlineProtocol => new(Handle);
         private static class Cache_IsExpandable { internal static nint Value; }
@@ -33349,14 +33505,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTintConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTintConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTintConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTintConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTintConfiguration New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTintConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_TintConfigurationWithPreferredColor { internal static nint Value; }
@@ -33394,14 +33550,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSStringDrawingContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSStringDrawingContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSStringDrawingContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSStringDrawingContext Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSStringDrawingContext New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSStringDrawingContext New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_MinimumScaleFactor { internal static nint Value; }
         public double MinimumScaleFactor() =>
             PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MinimumScaleFactor.Value, Native.Library, "minimumScaleFactor"u8));
@@ -33428,13 +33584,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSecureTextField value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSecureTextField"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSecureTextField Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSecureTextField Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSecureTextField New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSSecureTextField New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextField AsNSTextField => new(Handle);
     }
     public readonly partial struct NSSecureTextFieldCell(nint handle) : ObjCRuntime.IObjCObject, IEquatable<NSSecureTextFieldCell>
@@ -33450,13 +33607,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSecureTextFieldCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSecureTextFieldCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSecureTextFieldCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSecureTextFieldCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSecureTextFieldCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSSecureTextFieldCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextFieldCell AsNSTextFieldCell => new(Handle);
         private static class Cache_EchosBullets { internal static nint Value; }
         public bool EchosBullets() =>
@@ -33478,13 +33636,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSProgressIndicator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSProgressIndicator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSProgressIndicator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSProgressIndicator Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSProgressIndicator New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSProgressIndicator New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         public AppKit.NSAccessibilityProgressIndicatorProtocol AsNSAccessibilityProgressIndicatorProtocol => new(Handle);
         private static class Cache_IncrementBy { internal static nint Value; }
@@ -33588,13 +33747,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTabView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTabView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTabView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTabView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTabView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTabView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_SelectTabViewItem { internal static nint Value; }
         public void SelectTabViewItem(AppKit.NSTabViewItem tabViewItem) =>
@@ -33727,14 +33887,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTabViewItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTabViewItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTabViewItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTabViewItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTabViewItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTabViewItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_TabViewItemWithViewController { internal static nint Value; }
         public static NSTabViewItem TabViewItemWithViewController(AppKit.NSViewController viewController) =>
@@ -33851,13 +34011,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTabViewController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTabViewController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTabViewController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTabViewController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTabViewController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTabViewController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSViewController AsNSViewController => new(Handle);
         public AppKit.NSTabViewDelegateProtocol AsNSTabViewDelegateProtocol => new(Handle);
         public AppKit.NSToolbarDelegateProtocol AsNSToolbarDelegateProtocol => new(Handle);
@@ -33947,13 +34108,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPICTImageRep value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPICTImageRep"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPICTImageRep Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPICTImageRep Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPICTImageRep New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSPICTImageRep New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSImageRep AsNSImageRep => new(Handle);
         private static class Cache_ImageRepWithData { internal static nint Value; }
         public static NSPICTImageRep ImageRepWithData(Foundation.NSData pictData) =>
@@ -33981,14 +34143,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSStatusBar value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSStatusBar"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSStatusBar Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSStatusBar Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSStatusBar New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSStatusBar New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_StatusItemWithLength { internal static nint Value; }
         public AppKit.NSStatusItem StatusItemWithLength(double length) =>
             new AppKit.NSStatusItem(PommeAppKitDispatch.msg_nint_nint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_StatusItemWithLength.Value, Native.Library, "statusItemWithLength:"u8), length));
@@ -34018,14 +34180,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSStatusItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSStatusItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSStatusItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSStatusItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSStatusItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSStatusItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_StatusBar { internal static nint Value; }
         public AppKit.NSStatusBar StatusBar() =>
             new AppKit.NSStatusBar(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StatusBar.Value, Native.Library, "statusBar"u8)));
@@ -34151,13 +34313,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSStatusBarButton value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSStatusBarButton"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSStatusBarButton Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSStatusBarButton Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSStatusBarButton New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSStatusBarButton New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSButton AsNSButton => new(Handle);
         private static class Cache_AppearsDisabled { internal static nint Value; }
         public bool AppearsDisabled() =>
@@ -34179,12 +34342,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSMovie value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSMovie"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSMovie Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSMovie New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSMovie New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_InitWithCoder { internal static nint Value; }
         public NSMovie InitWithCoder(Foundation.NSCoder coder) =>
@@ -34226,13 +34389,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPDFImageRep value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPDFImageRep"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPDFImageRep Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPDFImageRep Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPDFImageRep New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSPDFImageRep New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSImageRep AsNSImageRep => new(Handle);
         private static class Cache_ImageRepWithData { internal static nint Value; }
         public static NSPDFImageRep ImageRepWithData(Foundation.NSData pdfData) =>
@@ -34269,13 +34433,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSDrawer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSDrawer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSDrawer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSDrawer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSDrawer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSDrawer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSResponder AsNSResponder => new(Handle);
         public AppKit.NSAccessibilityElementProtocol AsNSAccessibilityElementProtocol => new(Handle);
         public AppKit.NSAccessibilityProtocol AsNSAccessibilityProtocol => new(Handle);
@@ -34424,14 +34589,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSOpenGLPixelFormat value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSOpenGLPixelFormat"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSOpenGLPixelFormat Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSOpenGLPixelFormat Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSOpenGLPixelFormat New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSOpenGLPixelFormat New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_InitWithCGLPixelFormatObj { internal static nint Value; }
         public AppKit.NSOpenGLPixelFormat InitWithCGLPixelFormatObj(void* format) =>
@@ -34471,14 +34636,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSOpenGLPixelBuffer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSOpenGLPixelBuffer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSOpenGLPixelBuffer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSOpenGLPixelBuffer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSOpenGLPixelBuffer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSOpenGLPixelBuffer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithTextureTargetTextureInternalFormatTextureMaxMipMapLevelPixelsWidePixelsHigh { internal static nint Value; }
         public NSOpenGLPixelBuffer InitWithTextureTargetTextureInternalFormatTextureMaxMipMapLevelPixelsWidePixelsHigh(uint target, uint format, int maxLevel, int pixelsWide, int pixelsHigh) =>
             new NSOpenGLPixelBuffer(PommeAppKitDispatch.msg_nint_nint_uint_uint_int_int_int_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTextureTargetTextureInternalFormatTextureMaxMipMapLevelPixelsWidePixelsHigh.Value, Native.Library, "initWithTextureTarget:textureInternalFormat:textureMaxMipMapLevel:pixelsWide:pixelsHigh:"u8), target, format, maxLevel, pixelsWide, pixelsHigh));
@@ -34517,14 +34682,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSOpenGLContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSOpenGLContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSOpenGLContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSOpenGLContext Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSOpenGLContext New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSOpenGLContext New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSLockingProtocol AsNSLockingProtocol => new(Handle);
         private static class Cache_InitWithFormatShareContext { internal static nint Value; }
         public NSOpenGLContext InitWithFormatShareContext(AppKit.NSOpenGLPixelFormat format, AppKit.NSOpenGLContext share) =>
@@ -34615,13 +34780,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSOpenGLLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSOpenGLLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSOpenGLLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSOpenGLLayer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSOpenGLLayer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSOpenGLLayer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public QuartzCore.CAOpenGLLayer AsCAOpenGLLayer => new(Handle);
         private static class Cache_OpenGLPixelFormatForDisplayMask { internal static nint Value; }
         public AppKit.NSOpenGLPixelFormat OpenGLPixelFormatForDisplayMask(uint mask) =>
@@ -34667,13 +34833,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSOpenGLView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSOpenGLView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSOpenGLView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSOpenGLView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSOpenGLView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSOpenGLView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_DefaultPixelFormat { internal static nint Value; }
         public static AppKit.NSOpenGLPixelFormat DefaultPixelFormat() =>
@@ -34731,13 +34898,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSToolbarItemGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSToolbarItemGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSToolbarItemGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSToolbarItemGroup Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSToolbarItemGroup New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSToolbarItemGroup New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSToolbarItem AsNSToolbarItem => new(Handle);
         private static class Cache_GroupWithItemIdentifierTitlesSelectionModeLabelsTargetAction { internal static nint Value; }
         public static NSToolbarItemGroup GroupWithItemIdentifierTitlesSelectionModeLabelsTargetAction(Foundation.NSString itemIdentifier, Foundation.NSArray titles, AppKit.NSToolbarItemGroupSelectionMode selectionMode, Foundation.NSArray labels, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) =>
@@ -34789,13 +34957,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSMenuToolbarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSMenuToolbarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSMenuToolbarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSMenuToolbarItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSMenuToolbarItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSMenuToolbarItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSToolbarItem AsNSToolbarItem => new(Handle);
         private static class Cache_Menu { internal static nint Value; }
         public AppKit.NSMenu Menu() =>
@@ -34823,13 +34992,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSharingServicePickerToolbarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSharingServicePickerToolbarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSharingServicePickerToolbarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSharingServicePickerToolbarItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSharingServicePickerToolbarItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSSharingServicePickerToolbarItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSToolbarItem AsNSToolbarItem => new(Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public AppKit.NSSharingServicePickerToolbarItemDelegateProtocol Delegate() =>
@@ -34869,13 +35039,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSStepper value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSStepper"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSStepper Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSStepper Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSStepper New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSStepper New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         public AppKit.NSAccessibilityStepperProtocol AsNSAccessibilityStepperProtocol => new(Handle);
         private static class Cache_MinValue { internal static nint Value; }
@@ -34922,13 +35093,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSStepperCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSStepperCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSStepperCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSStepperCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSStepperCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSStepperCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSActionCell AsNSActionCell => new(Handle);
         private static class Cache_MinValue { internal static nint Value; }
         public double MinValue() =>
@@ -34974,14 +35146,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSGlyphInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSGlyphInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSGlyphInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSGlyphInfo Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSGlyphInfo New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSGlyphInfo New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_GlyphInfoWithCGGlyphForFontBaseString { internal static nint Value; }
@@ -35025,13 +35197,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSATSTypesetter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSATSTypesetter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSATSTypesetter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSATSTypesetter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSATSTypesetter New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSATSTypesetter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTypesetter AsNSTypesetter => new(Handle);
         private static class Cache_SharedTypesetter { internal static nint Value; }
         public static AppKit.NSATSTypesetter SharedTypesetter() =>
@@ -35174,13 +35347,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSearchField value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSearchField"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSearchField Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSearchField Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSearchField New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSSearchField New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextField AsNSTextField => new(Handle);
         private static class Cache_SearchTextBounds { internal static nint Value; }
         public CoreFoundation.CGRect SearchTextBounds() =>
@@ -35262,13 +35436,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSearchFieldCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSearchFieldCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSearchFieldCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSearchFieldCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSearchFieldCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSSearchFieldCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextFieldCell AsNSTextFieldCell => new(Handle);
         private static class Cache_InitTextCell { internal static nint Value; }
         public NSSearchFieldCell InitTextCell(Foundation.NSString @string) =>
@@ -35353,12 +35528,12 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public AppKit.NSEditorProtocol AsNSEditorProtocol => new(Handle);
         public AppKit.NSEditorRegistrationProtocol AsNSEditorRegistrationProtocol => new(Handle);
@@ -35400,13 +35575,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSObjectController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSObjectController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSObjectController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSObjectController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSObjectController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSObjectController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSController AsNSController => new(Handle);
         private static class Cache_InitWithContent { internal static nint Value; }
         public NSObjectController InitWithContent(ObjCRuntime.ObjCObject content) =>
@@ -35518,13 +35694,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSArrayController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSArrayController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSArrayController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSArrayController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSArrayController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSArrayController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSObjectController AsNSObjectController => new(Handle);
         private static class Cache_RearrangeObjects { internal static nint Value; }
         public void RearrangeObjects() =>
@@ -35681,9 +35858,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSDictionaryControllerKeyValuePair value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSDictionaryControllerKeyValuePair"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSDictionaryControllerKeyValuePair Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Key { internal static nint Value; }
         public Foundation.NSString Key() =>
             new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Key.Value, Native.Library, "key"u8)));
@@ -35719,13 +35897,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSDictionaryController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSDictionaryController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSDictionaryController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSDictionaryController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSDictionaryController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSDictionaryController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSArrayController AsNSArrayController => new(Handle);
         private static class Cache_NewObject { internal static nint Value; }
         public AppKit.NSDictionaryControllerKeyValuePair NewObject() =>
@@ -35780,14 +35959,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTreeNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTreeNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTreeNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTreeNode Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTreeNode New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTreeNode New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_TreeNodeWithRepresentedObject { internal static nint Value; }
         public static NSTreeNode TreeNodeWithRepresentedObject(ObjCRuntime.ObjCObject modelObject) =>
             new NSTreeNode(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TreeNodeWithRepresentedObject.Value, Native.Library, "treeNodeWithRepresentedObject:"u8), modelObject.Handle));
@@ -35832,13 +36011,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTreeController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTreeController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTreeController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTreeController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTreeController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTreeController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSObjectController AsNSObjectController => new(Handle);
         private static class Cache_RearrangeObjects { internal static nint Value; }
         public void RearrangeObjects() =>
@@ -35989,13 +36169,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSUserDefaultsController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSUserDefaultsController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSUserDefaultsController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSUserDefaultsController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSUserDefaultsController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSUserDefaultsController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSController AsNSController => new(Handle);
         private static class Cache_InitWithDefaultsInitialValues { internal static nint Value; }
         public NSUserDefaultsController InitWithDefaultsInitialValues(Foundation.NSUserDefaults defaults, Foundation.NSDictionary initialValues) =>
@@ -36050,13 +36231,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSDatePickerCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSDatePickerCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSDatePickerCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSDatePickerCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSDatePickerCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSDatePickerCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSActionCell AsNSActionCell => new(Handle);
         private static class Cache_InitTextCell { internal static nint Value; }
         public NSDatePickerCell InitTextCell(Foundation.NSString @string) =>
@@ -36182,13 +36364,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSDatePicker value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSDatePicker"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSDatePicker Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSDatePicker Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSDatePicker New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSDatePicker New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         private static class Cache_DatePickerStyle { internal static nint Value; }
         public AppKit.NSDatePickerStyle DatePickerStyle() =>
@@ -36306,13 +36489,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSLevelIndicatorCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSLevelIndicatorCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSLevelIndicatorCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSLevelIndicatorCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSLevelIndicatorCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSLevelIndicatorCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSActionCell AsNSActionCell => new(Handle);
         private static class Cache_InitWithLevelIndicatorStyle { internal static nint Value; }
         public NSLevelIndicatorCell InitWithLevelIndicatorStyle(AppKit.NSLevelIndicatorStyle levelIndicatorStyle) =>
@@ -36385,13 +36569,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSLevelIndicator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSLevelIndicator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSLevelIndicator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSLevelIndicator Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSLevelIndicator New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSLevelIndicator New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         private static class Cache_TickMarkValueAtIndex { internal static nint Value; }
         public double TickMarkValueAtIndex(nint index) =>
@@ -36509,13 +36694,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPersistentDocument value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPersistentDocument"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPersistentDocument Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPersistentDocument Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPersistentDocument New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSPersistentDocument New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSDocument AsNSDocument => new(Handle);
         private static class Cache_ConfigurePersistentStoreCoordinatorForURLOfTypeModelConfigurationStoreOptionsError { internal static nint Value; }
         public bool ConfigurePersistentStoreCoordinatorForURLOfTypeModelConfigurationStoreOptionsError(Foundation.NSURL url, Foundation.NSString fileType, Foundation.NSString configuration, Foundation.NSDictionary storeOptions, Foundation.NSError* error) =>
@@ -36558,13 +36744,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSRuleEditor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSRuleEditor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSRuleEditor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSRuleEditor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSRuleEditor New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSRuleEditor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         private static class Cache_ReloadCriteria { internal static nint Value; }
         public void ReloadCriteria() =>
@@ -36740,13 +36927,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPredicateEditor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPredicateEditor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPredicateEditor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPredicateEditor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPredicateEditor New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSPredicateEditor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSRuleEditor AsNSRuleEditor => new(Handle);
         private static class Cache_RowTemplates { internal static nint Value; }
         public Foundation.NSArray RowTemplates() =>
@@ -36768,14 +36956,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPredicateEditorRowTemplate value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPredicateEditorRowTemplate"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPredicateEditorRowTemplate Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPredicateEditorRowTemplate Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPredicateEditorRowTemplate New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSPredicateEditorRowTemplate New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_MatchForPredicate { internal static nint Value; }
@@ -36840,13 +37028,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPathCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPathCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPathCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPathCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPathCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSPathCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSActionCell AsNSActionCell => new(Handle);
         public AppKit.NSMenuItemValidationProtocol AsNSMenuItemValidationProtocol => new(Handle);
         public AppKit.NSOpenSavePanelDelegateProtocol AsNSOpenSavePanelDelegateProtocol => new(Handle);
@@ -36964,13 +37153,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPathComponentCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPathComponentCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPathComponentCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPathComponentCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPathComponentCell New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSPathComponentCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextFieldCell AsNSTextFieldCell => new(Handle);
         private static class Cache_Image { internal static nint Value; }
         public AppKit.NSImage Image() =>
@@ -36998,13 +37188,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPathControl value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPathControl"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPathControl Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPathControl Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPathControl New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSPathControl New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         private static class Cache_SetDraggingSourceOperationMaskForLocal { internal static nint Value; }
         public void SetDraggingSourceOperationMaskForLocal(AppKit.NSDragOperation mask, bool isLocal) =>
@@ -37101,14 +37292,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPathControlItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPathControlItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPathControlItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPathControlItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPathControlItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSPathControlItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
             new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
@@ -37189,13 +37380,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPageController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPageController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPageController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSPageController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSPageController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSPageController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSViewController AsNSViewController => new(Handle);
         public AppKit.NSAnimatablePropertyContainerProtocol AsNSAnimatablePropertyContainerProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
@@ -37354,14 +37546,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextAlternatives value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextAlternatives"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextAlternatives Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextAlternatives Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextAlternatives New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSTextAlternatives New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithPrimaryStringAlternativeStrings { internal static nint Value; }
         public NSTextAlternatives InitWithPrimaryStringAlternativeStrings(Foundation.NSString primaryString, Foundation.NSArray alternativeStrings) =>
@@ -37389,13 +37581,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSVisualEffectView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSVisualEffectView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSVisualEffectView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSVisualEffectView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSVisualEffectView New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSVisualEffectView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_ViewDidMoveToWindow { internal static nint Value; }
         public void ViewDidMoveToWindow() =>
@@ -37450,9 +37643,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSDataAsset value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSDataAsset"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSDataAsset Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithName { internal static nint Value; }
         public NSDataAsset InitWithName(Foundation.NSString name) =>
@@ -37501,14 +37695,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSHapticFeedbackManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSHapticFeedbackManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSHapticFeedbackManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSHapticFeedbackManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSHapticFeedbackManager New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSHapticFeedbackManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DefaultPerformer { internal static nint Value; }
         public static AppKit.NSHapticFeedbackPerformerProtocol DefaultPerformer() =>
             new AppKit.NSHapticFeedbackPerformerProtocol(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultPerformer.Value, Native.Library, "defaultPerformer"u8)));
@@ -37541,14 +37735,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSAlignmentFeedbackFilter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSAlignmentFeedbackFilter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSAlignmentFeedbackFilter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSAlignmentFeedbackFilter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSAlignmentFeedbackFilter New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSAlignmentFeedbackFilter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_UpdateWithEvent { internal static nint Value; }
         public void UpdateWithEvent(AppKit.NSEvent @event) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateWithEvent.Value, Native.Library, "updateWithEvent:"u8), @event.Handle);
@@ -37584,6 +37778,8 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSButtonTouchBarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSButtonTouchBarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSButtonTouchBarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSTouchBarItem AsNSTouchBarItem => new(Handle);
@@ -37652,6 +37848,8 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSPickerTouchBarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPickerTouchBarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSPickerTouchBarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSTouchBarItem AsNSTouchBarItem => new(Handle);
@@ -37759,6 +37957,8 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSStepperTouchBarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSStepperTouchBarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSStepperTouchBarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSTouchBarItem AsNSTouchBarItem => new(Handle);
@@ -37824,13 +38024,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSSearchToolbarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSSearchToolbarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSSearchToolbarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSSearchToolbarItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSSearchToolbarItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSSearchToolbarItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSToolbarItem AsNSToolbarItem => new(Handle);
         private static class Cache_BeginSearchInteraction { internal static nint Value; }
         public void BeginSearchInteraction() =>
@@ -37870,13 +38071,14 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextListElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextListElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextListElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSTextListElement Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSTextListElement New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static NSTextListElement New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTextParagraph AsNSTextParagraph => new(Handle);
         private static class Cache_InitWithParentElementTextListContentsMarkerAttributesChildElements { internal static nint Value; }
         public NSTextListElement InitWithParentElementTextListContentsMarkerAttributesChildElements(AppKit.NSTextListElement parent, AppKit.NSTextList textList, Foundation.NSAttributedString contents, Foundation.NSDictionary markerAttributes, Foundation.NSArray children) =>
@@ -37919,9 +38121,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSWritingToolsCoordinatorAnimationParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSWritingToolsCoordinatorAnimationParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSWritingToolsCoordinatorAnimationParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Duration { internal static nint Value; }
         public double Duration() =>
             PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
@@ -37954,9 +38157,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSWritingToolsCoordinatorContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSWritingToolsCoordinatorContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSWritingToolsCoordinatorContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithAttributedStringRange { internal static nint Value; }
         public NSWritingToolsCoordinatorContext InitWithAttributedStringRange(Foundation.NSAttributedString attributedString, Foundation.NSRange range) =>
             new NSWritingToolsCoordinatorContext(PommeAppKitDispatch.msg_nint_nint_nint_Foundation_NSRange_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedStringRange.Value, Native.Library, "initWithAttributedString:range:"u8), attributedString.Handle, range));
@@ -37986,9 +38190,10 @@ public static unsafe partial class AppKit
         public static implicit operator ObjCRuntime.ObjCObject(NSTextPreview value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSTextPreview"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSTextPreview Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithSnapshotImagePresentationFrameCandidateRects { internal static nint Value; }
         public NSTextPreview InitWithSnapshotImagePresentationFrameCandidateRects(CoreGraphics.CGImageRef snapshotImage, CoreFoundation.CGRect presentationFrame, Foundation.NSArray candidateRects) =>
             new NSTextPreview(PommeAppKitDispatch.msg_nint_nint_ptr_CoreFoundation_CGRect_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSnapshotImagePresentationFrameCandidateRects.Value, Native.Library, "initWithSnapshotImage:presentationFrame:candidateRects:"u8), snapshotImage, presentationFrame, candidateRects.Handle));

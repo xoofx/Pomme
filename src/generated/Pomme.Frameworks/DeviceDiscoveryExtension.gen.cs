@@ -21,9 +21,10 @@ public static unsafe partial class DeviceDiscoveryExtension
         public static implicit operator ObjCRuntime.ObjCObject(DDDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DDDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DDDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithDisplayNameCategoryProtocolTypeIdentifier { internal static nint Value; }
         public DDDevice InitWithDisplayNameCategoryProtocolTypeIdentifier(Foundation.NSString displayName, DeviceDiscoveryExtension.DDDeviceCategory category, UniformTypeIdentifiers.UTType protocolType, Foundation.NSString identifier) =>
             new DDDevice(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDisplayNameCategoryProtocolTypeIdentifier.Value, Native.Library, "initWithDisplayName:category:protocolType:identifier:"u8), displayName.Handle, (long)category, protocolType.Handle, identifier.Handle));
@@ -167,14 +168,14 @@ public static unsafe partial class DeviceDiscoveryExtension
         public static implicit operator ObjCRuntime.ObjCObject(DDDeviceEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DDDeviceEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DDDeviceEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public DDDeviceEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static DDDeviceEvent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static DDDeviceEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithEventTypeDevice { internal static nint Value; }
         public DDDeviceEvent InitWithEventTypeDevice(DeviceDiscoveryExtension.DDEventType type, DeviceDiscoveryExtension.DDDevice device) =>
             new DDDeviceEvent(PommeFrameworksDispatch.msg_nint_nint_long_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEventTypeDevice.Value, Native.Library, "initWithEventType:device:"u8), (long)type, device.Handle));
@@ -198,14 +199,14 @@ public static unsafe partial class DeviceDiscoveryExtension
         public static implicit operator ObjCRuntime.ObjCObject(DDDiscoverySession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DDDiscoverySession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DDDiscoverySession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public DDDiscoverySession Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static DDDiscoverySession New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static DDDiscoverySession New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ReportEvent { internal static nint Value; }
         public void ReportEvent(DeviceDiscoveryExtension.DDDeviceEvent inEvent) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReportEvent.Value, Native.Library, "reportEvent:"u8), inEvent.Handle);

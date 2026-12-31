@@ -21,9 +21,10 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCTensor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCTensor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCTensor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_TensorWithDescriptor { internal static nint Value; }
         public static MLCTensor TensorWithDescriptor(MLCompute.MLCTensorDescriptor tensorDescriptor) =>
@@ -153,9 +154,10 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCTensorDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCTensorDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCTensorDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithShapeDataType { internal static nint Value; }
         public static MLCTensorDescriptor DescriptorWithShapeDataType(Foundation.NSArray shape, MLCompute.MLCDataType dataType) =>
@@ -219,14 +221,14 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MLCDevice Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MLCDevice New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MLCDevice New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_CpuDevice { internal static nint Value; }
         public static MLCDevice CpuDevice() =>
@@ -269,9 +271,10 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCTensorData value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCTensorData"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCTensorData Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DataWithBytesNoCopyLength { internal static nint Value; }
         public static MLCTensorData DataWithBytesNoCopyLength(void* bytes, nuint length) =>
             new MLCTensorData(PommeFrameworksDispatch.msg_nint_nint_ptr_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DataWithBytesNoCopyLength.Value, Native.Library, "dataWithBytesNoCopy:length:"u8), bytes, length));
@@ -301,11 +304,12 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCTensorOptimizerDeviceData value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCTensorOptimizerDeviceData"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCTensorOptimizerDeviceData Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MLCTensorOptimizerDeviceData Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct MLCTensorParameter(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MLCTensorParameter>
@@ -321,9 +325,10 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCTensorParameter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCTensorParameter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCTensorParameter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ParameterWithTensor { internal static nint Value; }
         public static MLCTensorParameter ParameterWithTensor(MLCompute.MLCTensor tensor) =>
             new MLCTensorParameter(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ParameterWithTensor.Value, Native.Library, "parameterWithTensor:"u8), tensor.Handle));
@@ -353,14 +358,14 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCGraph value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCGraph"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCGraph Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MLCGraph Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MLCGraph New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MLCGraph New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Graph { internal static nint Value; }
         public static MLCGraph Graph() =>
             new MLCGraph(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Graph.Value, Native.Library, "graph"u8)));
@@ -435,9 +440,10 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SupportsDataTypeOnDevice { internal static nint Value; }
         public static bool SupportsDataTypeOnDevice(MLCompute.MLCDataType dataType, MLCompute.MLCDevice device) =>
             PommeFrameworksDispatch.msg_nint_nint_int_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsDataTypeOnDevice.Value, Native.Library, "supportsDataType:onDevice:"u8), (int)dataType, device.Handle);
@@ -473,13 +479,14 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCTrainingGraph value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCTrainingGraph"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCTrainingGraph Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MLCTrainingGraph Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MLCTrainingGraph New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MLCTrainingGraph New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MLCompute.MLCGraph AsMLCGraph => new(Handle);
         private static class Cache_GraphWithGraphObjectsLossLayerOptimizer { internal static nint Value; }
         public static MLCTrainingGraph GraphWithGraphObjectsLossLayerOptimizer(Foundation.NSArray graphObjects, MLCompute.MLCLayer lossLayer, MLCompute.MLCOptimizer optimizer) =>
@@ -573,9 +580,10 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCOptimizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCOptimizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCOptimizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_LearningRate { internal static nint Value; }
         public float LearningRate() =>
@@ -627,6 +635,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCInferenceGraph value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCInferenceGraph"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCInferenceGraph Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCGraph AsMLCGraph => new(Handle);
@@ -680,14 +690,14 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCPlatform value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCPlatform"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCPlatform Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MLCPlatform Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MLCPlatform New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MLCPlatform New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SetRNGSeedTo { internal static nint Value; }
         public static void SetRNGSeedTo(Foundation.NSNumber seed) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetRNGSeedTo.Value, Native.Library, "setRNGSeedTo:"u8), seed.Handle);
@@ -708,9 +718,10 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCActivationDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCActivationDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCActivationDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithType { internal static nint Value; }
         public static MLCActivationDescriptor DescriptorWithType(MLCompute.MLCActivationType activationType) =>
@@ -750,9 +761,10 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCPoolingDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCPoolingDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCPoolingDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_PoolingDescriptorWithTypeKernelSizeStride { internal static nint Value; }
         public static MLCPoolingDescriptor PoolingDescriptorWithTypeKernelSizeStride(MLCompute.MLCPoolingType poolingType, nuint kernelSize, nuint stride) =>
@@ -822,14 +834,14 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCConvolutionDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCConvolutionDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCConvolutionDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MLCConvolutionDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MLCConvolutionDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MLCConvolutionDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithTypeKernelSizesInputFeatureChannelCountOutputFeatureChannelCountGroupCountStridesDilationRatesPaddingPolicyPaddingSizes { internal static nint Value; }
         public static MLCConvolutionDescriptor DescriptorWithTypeKernelSizesInputFeatureChannelCountOutputFeatureChannelCountGroupCountStridesDilationRatesPaddingPolicyPaddingSizes(MLCompute.MLCConvolutionType convolutionType, Foundation.NSArray kernelSizes, nuint inputFeatureChannelCount, nuint outputFeatureChannelCount, nuint groupCount, Foundation.NSArray strides, Foundation.NSArray dilationRates, MLCompute.MLCPaddingPolicy paddingPolicy, Foundation.NSArray paddingSizes) =>
@@ -920,9 +932,10 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCLossDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCLossDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCLossDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithTypeReductionType { internal static nint Value; }
         public static MLCLossDescriptor DescriptorWithTypeReductionType(MLCompute.MLCLossType lossType, MLCompute.MLCReductionType reductionType) =>
@@ -971,9 +984,10 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCYOLOLossDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCYOLOLossDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCYOLOLossDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithAnchorBoxesAnchorBoxCount { internal static nint Value; }
         public static MLCYOLOLossDescriptor DescriptorWithAnchorBoxesAnchorBoxCount(Foundation.NSData anchorBoxes, nuint anchorBoxCount) =>
@@ -1046,9 +1060,10 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCLSTMDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCLSTMDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCLSTMDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithInputSizeHiddenSizeLayerCount { internal static nint Value; }
         public static MLCLSTMDescriptor DescriptorWithInputSizeHiddenSizeLayerCount(nuint inputSize, nuint hiddenSize, nuint layerCount) =>
@@ -1106,14 +1121,14 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCOptimizerDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCOptimizerDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCOptimizerDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MLCOptimizerDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MLCOptimizerDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MLCOptimizerDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithLearningRateGradientRescaleRegularizationTypeRegularizationScale { internal static nint Value; }
         public static MLCOptimizerDescriptor DescriptorWithLearningRateGradientRescaleRegularizationTypeRegularizationScale(float learningRate, float gradientRescale, MLCompute.MLCRegularizationType regularizationType, float regularizationScale) =>
@@ -1168,9 +1183,10 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCMatMulDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCMatMulDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCMatMulDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithAlphaTransposesXTransposesY { internal static nint Value; }
         public static MLCMatMulDescriptor DescriptorWithAlphaTransposesXTransposesY(float alpha, bool transposesX, bool transposesY) =>
@@ -1201,9 +1217,10 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCMultiheadAttentionDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCMultiheadAttentionDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCMultiheadAttentionDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithModelDimensionKeyDimensionValueDimensionHeadCountDropoutHasBiasesHasAttentionBiasesAddsZeroAttention { internal static nint Value; }
         public static MLCMultiheadAttentionDescriptor DescriptorWithModelDimensionKeyDimensionValueDimensionHeadCountDropoutHasBiasesHasAttentionBiasesAddsZeroAttention(nuint modelDimension, nuint keyDimension, nuint valueDimension, nuint headCount, float dropout, bool hasBiases, bool hasAttentionBiases, bool addsZeroAttention) =>
@@ -1249,9 +1266,10 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCEmbeddingDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCEmbeddingDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCEmbeddingDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithEmbeddingCountEmbeddingDimension { internal static nint Value; }
         public static MLCEmbeddingDescriptor DescriptorWithEmbeddingCountEmbeddingDimension(Foundation.NSNumber embeddingCount, Foundation.NSNumber embeddingDimension) =>
@@ -1291,6 +1309,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCArithmeticLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCArithmeticLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCArithmeticLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1314,6 +1334,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCComparisonLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCComparisonLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCComparisonLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1337,6 +1359,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCConvolutionLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCConvolutionLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCConvolutionLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1372,6 +1396,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCFullyConnectedLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCFullyConnectedLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCFullyConnectedLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1407,6 +1433,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCDropoutLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCDropoutLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCDropoutLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1433,6 +1461,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCGramMatrixLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCGramMatrixLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCGramMatrixLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1456,6 +1486,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCActivationLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCActivationLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCActivationLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1563,6 +1595,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCPoolingLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCPoolingLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCPoolingLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1586,6 +1620,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCBatchNormalizationLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCBatchNormalizationLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCBatchNormalizationLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1636,6 +1672,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCInstanceNormalizationLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCInstanceNormalizationLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCInstanceNormalizationLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1689,6 +1727,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCConcatenationLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCConcatenationLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCConcatenationLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1715,6 +1755,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCLayerNormalizationLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCLayerNormalizationLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCLayerNormalizationLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1753,6 +1795,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCGroupNormalizationLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCGroupNormalizationLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCGroupNormalizationLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1794,6 +1838,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCReshapeLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCReshapeLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCReshapeLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1817,6 +1863,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCSoftmaxLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCSoftmaxLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCSoftmaxLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1846,6 +1894,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCLossLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCLossLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCLossLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -1929,6 +1979,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCYOLOLossLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCYOLOLossLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCYOLOLossLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLossLayer AsMLCLossLayer => new(Handle);
@@ -1952,6 +2004,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCLSTMLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCLSTMLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCLSTMLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -2011,6 +2065,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCUpsampleLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCUpsampleLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCUpsampleLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -2043,6 +2099,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCPaddingLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCPaddingLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCPaddingLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -2091,6 +2149,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCTransposeLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCTransposeLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCTransposeLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -2114,6 +2174,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCReductionLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCReductionLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCReductionLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -2146,6 +2208,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCMultiheadAttentionLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCMultiheadAttentionLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCMultiheadAttentionLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -2184,6 +2248,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCSplitLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCSplitLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCSplitLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -2216,6 +2282,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCMatMulLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCMatMulLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCMatMulLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -2239,6 +2307,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCSliceLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCSliceLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCSliceLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -2268,6 +2338,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCEmbeddingLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCEmbeddingLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCEmbeddingLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -2297,6 +2369,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCSelectionLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCSelectionLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCSelectionLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -2317,6 +2391,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCGatherLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCGatherLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCGatherLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -2340,6 +2416,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCScatterLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCScatterLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCScatterLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCLayer AsMLCLayer => new(Handle);
@@ -2366,6 +2444,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCSGDOptimizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCSGDOptimizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCSGDOptimizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCOptimizer AsMLCOptimizer => new(Handle);
@@ -2396,6 +2476,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCAdamOptimizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCAdamOptimizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCAdamOptimizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCOptimizer AsMLCOptimizer => new(Handle);
@@ -2438,6 +2520,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCAdamWOptimizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCAdamWOptimizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCAdamWOptimizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCOptimizer AsMLCOptimizer => new(Handle);
@@ -2477,6 +2561,8 @@ public static unsafe partial class MLCompute
         public static implicit operator ObjCRuntime.ObjCObject(MLCRMSPropOptimizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCRMSPropOptimizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLCRMSPropOptimizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MLCompute.MLCOptimizer AsMLCOptimizer => new(Handle);

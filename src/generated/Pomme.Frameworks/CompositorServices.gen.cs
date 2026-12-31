@@ -26,9 +26,10 @@ public static unsafe partial class CompositorServices
         public static implicit operator ObjCRuntime.ObjCObject(CP_OBJECT_cp_layer_renderer_capabilities value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CP_OBJECT_cp_layer_renderer_capabilities"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CP_OBJECT_cp_layer_renderer_capabilities Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct CP_OBJECT_cp_layer_renderer_configuration(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CP_OBJECT_cp_layer_renderer_configuration>
     {
@@ -43,9 +44,10 @@ public static unsafe partial class CompositorServices
         public static implicit operator ObjCRuntime.ObjCObject(CP_OBJECT_cp_layer_renderer_configuration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CP_OBJECT_cp_layer_renderer_configuration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CP_OBJECT_cp_layer_renderer_configuration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct CP_OBJECT_cp_layer_renderer_properties(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CP_OBJECT_cp_layer_renderer_properties>
     {
@@ -60,9 +62,10 @@ public static unsafe partial class CompositorServices
         public static implicit operator ObjCRuntime.ObjCObject(CP_OBJECT_cp_layer_renderer_properties value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CP_OBJECT_cp_layer_renderer_properties"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CP_OBJECT_cp_layer_renderer_properties Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct CP_OBJECT_cp_layer_renderer(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CP_OBJECT_cp_layer_renderer>
     {
@@ -77,9 +80,10 @@ public static unsafe partial class CompositorServices
         public static implicit operator ObjCRuntime.ObjCObject(CP_OBJECT_cp_layer_renderer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CP_OBJECT_cp_layer_renderer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CP_OBJECT_cp_layer_renderer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public enum cp_layer_renderer_configuration_error_code : long
     {

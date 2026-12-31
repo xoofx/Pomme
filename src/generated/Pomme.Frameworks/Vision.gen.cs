@@ -38,9 +38,10 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNFaceLandmarkRegion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNFaceLandmarkRegion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNFaceLandmarkRegion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Vision.VNRequestRevisionProvidingProtocol AsVNRequestRevisionProvidingProtocol => new(Handle);
@@ -61,6 +62,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNFaceLandmarkRegion2D value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNFaceLandmarkRegion2D"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNFaceLandmarkRegion2D Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNFaceLandmarkRegion AsVNFaceLandmarkRegion => new(Handle);
@@ -90,9 +93,10 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNFaceLandmarks value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNFaceLandmarks"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNFaceLandmarks Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Vision.VNRequestRevisionProvidingProtocol AsVNRequestRevisionProvidingProtocol => new(Handle);
@@ -113,6 +117,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNFaceLandmarks2D value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNFaceLandmarks2D"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNFaceLandmarks2D Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNFaceLandmarks AsVNFaceLandmarks => new(Handle);
@@ -169,14 +175,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNPoint value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNPoint"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNPoint Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNPoint Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNPoint New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VNPoint New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_PointByApplyingVectorToPoint { internal static nint Value; }
@@ -220,14 +226,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNVector value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNVector"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNVector Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNVector Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNVector New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VNVector New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_UnitVectorForVector { internal static nint Value; }
@@ -289,9 +295,10 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNPoint3D value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNPoint3D"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNPoint3D Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
     }
@@ -308,14 +315,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNCircle value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNCircle"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNCircle Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNCircle Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNCircle New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VNCircle New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithCenterRadius { internal static nint Value; }
@@ -356,9 +363,10 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNContour value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNContour"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNContour Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Vision.VNRequestRevisionProvidingProtocol AsVNRequestRevisionProvidingProtocol => new(Handle);
         private static class Cache_ChildContourAtIndexError { internal static nint Value; }
@@ -402,6 +410,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectedPoint value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectedPoint"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectedPoint Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNPoint AsVNPoint => new(Handle);
@@ -422,6 +432,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNRecognizedPoint value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNRecognizedPoint"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNRecognizedPoint Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNDetectedPoint AsVNDetectedPoint => new(Handle);
@@ -442,14 +454,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VNObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Vision.VNRequestRevisionProvidingProtocol AsVNRequestRevisionProvidingProtocol => new(Handle);
@@ -476,13 +488,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectedObjectObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectedObjectObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectedObjectObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNDetectedObjectObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNDetectedObjectObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNDetectedObjectObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNObservation AsVNObservation => new(Handle);
         private static class Cache_ObservationWithBoundingBox { internal static nint Value; }
         public static VNDetectedObjectObservation ObservationWithBoundingBox(CoreFoundation.CGRect boundingBox) =>
@@ -510,13 +523,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNPixelBufferObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNPixelBufferObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNPixelBufferObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNPixelBufferObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNPixelBufferObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNPixelBufferObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNObservation AsVNObservation => new(Handle);
         private static class Cache_PixelBuffer { internal static nint Value; }
         public void* PixelBuffer() =>
@@ -538,13 +552,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNFaceObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNFaceObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNFaceObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNFaceObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNFaceObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNFaceObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNDetectedObjectObservation AsVNDetectedObjectObservation => new(Handle);
         private static class Cache_FaceObservationWithRequestRevisionBoundingBoxRollYaw { internal static nint Value; }
         public static VNFaceObservation FaceObservationWithRequestRevisionBoundingBoxRollYaw(nuint requestRevision, CoreFoundation.CGRect boundingBox, Foundation.NSNumber roll, Foundation.NSNumber yaw) =>
@@ -581,13 +596,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNClassificationObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNClassificationObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNClassificationObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNClassificationObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNClassificationObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNClassificationObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNObservation AsVNObservation => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
@@ -615,13 +631,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNRecognizedObjectObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNRecognizedObjectObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNRecognizedObjectObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNRecognizedObjectObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNRecognizedObjectObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNRecognizedObjectObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNDetectedObjectObservation AsVNDetectedObjectObservation => new(Handle);
         private static class Cache_Labels { internal static nint Value; }
         public Foundation.NSArray Labels() =>
@@ -640,13 +657,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNCoreMLFeatureValueObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNCoreMLFeatureValueObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNCoreMLFeatureValueObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNCoreMLFeatureValueObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNCoreMLFeatureValueObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNCoreMLFeatureValueObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNObservation AsVNObservation => new(Handle);
         private static class Cache_FeatureValue { internal static nint Value; }
         public CoreML.MLFeatureValue FeatureValue() =>
@@ -668,13 +686,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNRectangleObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNRectangleObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNRectangleObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNRectangleObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNRectangleObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNRectangleObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNDetectedObjectObservation AsVNDetectedObjectObservation => new(Handle);
         private static class Cache_RectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight { internal static nint Value; }
         public static VNRectangleObservation RectangleObservationWithRequestRevisionTopLeftBottomLeftBottomRightTopRight(nuint requestRevision, CoreFoundation.CGPoint topLeft, CoreFoundation.CGPoint bottomLeft, CoreFoundation.CGPoint bottomRight, CoreFoundation.CGPoint topRight) =>
@@ -708,13 +727,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNTrajectoryObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNTrajectoryObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNTrajectoryObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNTrajectoryObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNTrajectoryObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNTrajectoryObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNObservation AsVNObservation => new(Handle);
         private static class Cache_DetectedPoints { internal static nint Value; }
         public Foundation.NSArray DetectedPoints() =>
@@ -739,13 +759,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNTextObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNTextObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNTextObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNTextObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNTextObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNTextObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNRectangleObservation AsVNRectangleObservation => new(Handle);
         private static class Cache_CharacterBoxes { internal static nint Value; }
         public Foundation.NSArray CharacterBoxes() =>
@@ -764,14 +785,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNRecognizedText value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNRecognizedText"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNRecognizedText Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNRecognizedText Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNRecognizedText New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VNRecognizedText New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Vision.VNRequestRevisionProvidingProtocol AsVNRequestRevisionProvidingProtocol => new(Handle);
@@ -798,13 +819,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNRecognizedTextObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNRecognizedTextObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNRecognizedTextObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNRecognizedTextObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNRecognizedTextObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNRecognizedTextObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNRectangleObservation AsVNRectangleObservation => new(Handle);
         private static class Cache_TopCandidates { internal static nint Value; }
         public Foundation.NSArray TopCandidates(nuint maxCandidateCount) =>
@@ -823,13 +845,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNBarcodeObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNBarcodeObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNBarcodeObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNBarcodeObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNBarcodeObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNBarcodeObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNRectangleObservation AsVNRectangleObservation => new(Handle);
         private static class Cache_Symbology { internal static nint Value; }
         public Foundation.NSString Symbology() =>
@@ -872,13 +895,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNHorizonObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNHorizonObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNHorizonObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNHorizonObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNHorizonObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNHorizonObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNObservation AsVNObservation => new(Handle);
         private static class Cache_TransformForImageWidthHeight { internal static nint Value; }
         public CoreFoundation.CGAffineTransform TransformForImageWidthHeight(nuint width, nuint height) =>
@@ -903,13 +927,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNImageAlignmentObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNImageAlignmentObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNImageAlignmentObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNImageAlignmentObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNImageAlignmentObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNImageAlignmentObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNObservation AsVNObservation => new(Handle);
     }
     public readonly partial struct VNImageTranslationAlignmentObservation(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VNImageTranslationAlignmentObservation>
@@ -925,13 +950,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNImageTranslationAlignmentObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNImageTranslationAlignmentObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNImageTranslationAlignmentObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNImageTranslationAlignmentObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNImageTranslationAlignmentObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNImageTranslationAlignmentObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageAlignmentObservation AsVNImageAlignmentObservation => new(Handle);
         private static class Cache_AlignmentTransform { internal static nint Value; }
         public CoreFoundation.CGAffineTransform AlignmentTransform() =>
@@ -950,13 +976,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNImageHomographicAlignmentObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNImageHomographicAlignmentObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNImageHomographicAlignmentObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNImageHomographicAlignmentObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNImageHomographicAlignmentObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNImageHomographicAlignmentObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageAlignmentObservation AsVNImageAlignmentObservation => new(Handle);
     }
     public readonly partial struct VNSaliencyImageObservation(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VNSaliencyImageObservation>
@@ -972,13 +999,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNSaliencyImageObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNSaliencyImageObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNSaliencyImageObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNSaliencyImageObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNSaliencyImageObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNSaliencyImageObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNPixelBufferObservation AsVNPixelBufferObservation => new(Handle);
         private static class Cache_SalientObjects { internal static nint Value; }
         public Foundation.NSArray SalientObjects() =>
@@ -997,13 +1025,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNFeaturePrintObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNFeaturePrintObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNFeaturePrintObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNFeaturePrintObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNFeaturePrintObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNFeaturePrintObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNObservation AsVNObservation => new(Handle);
         private static class Cache_ComputeDistanceToFeaturePrintObservationError { internal static nint Value; }
         public bool ComputeDistanceToFeaturePrintObservationError(float* outDistance, Vision.VNFeaturePrintObservation featurePrint, Foundation.NSError* error) =>
@@ -1031,13 +1060,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNContoursObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNContoursObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNContoursObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNContoursObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNContoursObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNContoursObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNObservation AsVNObservation => new(Handle);
         private static class Cache_ContourAtIndexError { internal static nint Value; }
         public Vision.VNContour ContourAtIndexError(nint contourIndex, Foundation.NSError* error) =>
@@ -1071,6 +1101,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNRecognizedPointsObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNRecognizedPointsObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNRecognizedPointsObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNObservation AsVNObservation => new(Handle);
@@ -1103,13 +1135,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNHumanObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNHumanObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNHumanObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNHumanObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNHumanObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNHumanObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNDetectedObjectObservation AsVNDetectedObjectObservation => new(Handle);
         private static class Cache_UpperBodyOnly { internal static nint Value; }
         public bool UpperBodyOnly() =>
@@ -1128,13 +1161,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNInstanceMaskObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNInstanceMaskObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNInstanceMaskObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNInstanceMaskObservation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNInstanceMaskObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNInstanceMaskObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNObservation AsVNObservation => new(Handle);
         private static class Cache_GenerateMaskForInstancesError { internal static nint Value; }
         public CoreVideo.CVBufferRef GenerateMaskForInstancesError(Foundation.NSIndexSet instances, Foundation.NSError* error) =>
@@ -1165,9 +1199,10 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNImageRequestHandler value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNImageRequestHandler"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNImageRequestHandler Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithCVPixelBufferOptions { internal static nint Value; }
         public VNImageRequestHandler InitWithCVPixelBufferOptions(CoreVideo.CVBufferRef pixelBuffer, Foundation.NSDictionary options) =>
             new VNImageRequestHandler(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCVPixelBufferOptions.Value, Native.Library, "initWithCVPixelBuffer:options:"u8), pixelBuffer, options.Handle));
@@ -1227,12 +1262,12 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VNRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VNRequest Init() =>
@@ -1299,6 +1334,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNAnimalBodyPoseObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNAnimalBodyPoseObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNAnimalBodyPoseObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNRecognizedPointsObservation AsVNRecognizedPointsObservation => new(Handle);
@@ -1328,6 +1365,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNRecognizedPoints3DObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNRecognizedPoints3DObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNRecognizedPoints3DObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNObservation AsVNObservation => new(Handle);
@@ -1357,6 +1396,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNRecognizedPoint3D value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNRecognizedPoint3D"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNRecognizedPoint3D Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNPoint3D AsVNPoint3D => new(Handle);
@@ -1377,6 +1418,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNHumanBodyPose3DObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNHumanBodyPose3DObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNHumanBodyPose3DObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNRecognizedPoints3DObservation AsVNRecognizedPoints3DObservation => new(Handle);
@@ -1421,6 +1464,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNHumanBodyRecognizedPoint3D value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNHumanBodyRecognizedPoint3D"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNHumanBodyRecognizedPoint3D Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNRecognizedPoint3D AsVNRecognizedPoint3D => new(Handle);
@@ -1441,6 +1486,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNImageAestheticsScoresObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNImageAestheticsScoresObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNImageAestheticsScoresObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNObservation AsVNObservation => new(Handle);
@@ -1464,13 +1511,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNImageBasedRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNImageBasedRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNImageBasedRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNImageBasedRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNImageBasedRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNImageBasedRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNRequest AsVNRequest => new(Handle);
         private static class Cache_RegionOfInterest { internal static nint Value; }
         public CoreFoundation.CGRect RegionOfInterest() =>
@@ -1537,13 +1585,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNClassifyImageRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNClassifyImageRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNClassifyImageRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNClassifyImageRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNClassifyImageRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNClassifyImageRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_KnownClassificationsForRevisionError { internal static nint Value; }
         public static Foundation.NSArray KnownClassificationsForRevisionError(nuint requestRevision, Foundation.NSError* error) =>
@@ -1568,13 +1617,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectBarcodesRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectBarcodesRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectBarcodesRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNDetectBarcodesRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNDetectBarcodesRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNDetectBarcodesRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_SupportedSymbologiesAndReturnError { internal static nint Value; }
         public Foundation.NSArray SupportedSymbologiesAndReturnError(Foundation.NSError* error) =>
@@ -1611,13 +1661,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectFaceRectanglesRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectFaceRectanglesRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectFaceRectanglesRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNDetectFaceRectanglesRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNDetectFaceRectanglesRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNDetectFaceRectanglesRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_Results { internal static nint Value; }
         public Foundation.NSArray Results() =>
@@ -1636,13 +1687,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectFaceLandmarksRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectFaceLandmarksRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectFaceLandmarksRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNDetectFaceLandmarksRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNDetectFaceLandmarksRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNDetectFaceLandmarksRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         public Vision.VNFaceObservationAcceptingProtocol AsVNFaceObservationAcceptingProtocol => new(Handle);
         private static class Cache_RevisionSupportsConstellation { internal static nint Value; }
@@ -1671,13 +1723,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectFaceCaptureQualityRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectFaceCaptureQualityRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectFaceCaptureQualityRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNDetectFaceCaptureQualityRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNDetectFaceCaptureQualityRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNDetectFaceCaptureQualityRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         public Vision.VNFaceObservationAcceptingProtocol AsVNFaceObservationAcceptingProtocol => new(Handle);
         private static class Cache_Results { internal static nint Value; }
@@ -1697,13 +1750,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectHorizonRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectHorizonRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectHorizonRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNDetectHorizonRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNDetectHorizonRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNDetectHorizonRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_Results { internal static nint Value; }
         public Foundation.NSArray Results() =>
@@ -1722,13 +1776,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectRectanglesRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectRectanglesRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectRectanglesRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNDetectRectanglesRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNDetectRectanglesRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNDetectRectanglesRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_MinimumAspectRatio { internal static nint Value; }
         public float MinimumAspectRatio() =>
@@ -1783,13 +1838,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectTextRectanglesRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectTextRectanglesRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectTextRectanglesRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNDetectTextRectanglesRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNDetectTextRectanglesRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNDetectTextRectanglesRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_ReportCharacterBoxes { internal static nint Value; }
         public bool ReportCharacterBoxes() =>
@@ -1814,13 +1870,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNRecognizeTextRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNRecognizeTextRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNRecognizeTextRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNRecognizeTextRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNRecognizeTextRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNRecognizeTextRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         public Vision.VNRequestProgressProvidingProtocol AsVNRequestProgressProvidingProtocol => new(Handle);
         private static class Cache_SupportedRecognitionLanguagesForTextRecognitionLevelRevisionError { internal static nint Value; }
@@ -1882,13 +1939,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNGenerateAttentionBasedSaliencyImageRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNGenerateAttentionBasedSaliencyImageRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNGenerateAttentionBasedSaliencyImageRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNGenerateAttentionBasedSaliencyImageRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNGenerateAttentionBasedSaliencyImageRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNGenerateAttentionBasedSaliencyImageRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_Results { internal static nint Value; }
         public Foundation.NSArray Results() =>
@@ -1907,13 +1965,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNGenerateObjectnessBasedSaliencyImageRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNGenerateObjectnessBasedSaliencyImageRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNGenerateObjectnessBasedSaliencyImageRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNGenerateObjectnessBasedSaliencyImageRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNGenerateObjectnessBasedSaliencyImageRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNGenerateObjectnessBasedSaliencyImageRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_Results { internal static nint Value; }
         public Foundation.NSArray Results() =>
@@ -1932,13 +1991,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNGenerateImageFeaturePrintRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNGenerateImageFeaturePrintRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNGenerateImageFeaturePrintRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNGenerateImageFeaturePrintRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNGenerateImageFeaturePrintRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNGenerateImageFeaturePrintRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_ImageCropAndScaleOption { internal static nint Value; }
         public Vision.VNImageCropAndScaleOption ImageCropAndScaleOption() =>
@@ -1963,9 +2023,10 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNCoreMLModel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNCoreMLModel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNCoreMLModel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ModelForMLModelError { internal static nint Value; }
         public static VNCoreMLModel ModelForMLModelError(CoreML.MLModel model, Foundation.NSError* error) =>
             new VNCoreMLModel(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ModelForMLModelError.Value, Native.Library, "modelForMLModel:error:"u8), model.Handle, error));
@@ -1995,6 +2056,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNCoreMLRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNCoreMLRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNCoreMLRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
@@ -2027,12 +2090,12 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNSequenceRequestHandler value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNSequenceRequestHandler"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNSequenceRequestHandler Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNSequenceRequestHandler New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VNSequenceRequestHandler New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public VNSequenceRequestHandler Init() =>
             new VNSequenceRequestHandler(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -2086,6 +2149,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNTargetedImageRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNTargetedImageRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNTargetedImageRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
@@ -2175,6 +2240,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNImageRegistrationRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNImageRegistrationRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNImageRegistrationRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNTargetedImageRequest AsVNTargetedImageRequest => new(Handle);
@@ -2192,6 +2259,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNTranslationalImageRegistrationRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNTranslationalImageRegistrationRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNTranslationalImageRegistrationRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNImageRegistrationRequest AsVNImageRegistrationRequest => new(Handle);
@@ -2212,6 +2281,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNHomographicImageRegistrationRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNHomographicImageRegistrationRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNHomographicImageRegistrationRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNImageRegistrationRequest AsVNImageRegistrationRequest => new(Handle);
@@ -2232,6 +2303,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNTrackingRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNTrackingRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNTrackingRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
@@ -2270,6 +2343,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNTrackObjectRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNTrackObjectRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNTrackObjectRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNTrackingRequest AsVNTrackingRequest => new(Handle);
@@ -2293,6 +2368,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNTrackRectangleRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNTrackRectangleRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNTrackRectangleRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNTrackingRequest AsVNTrackingRequest => new(Handle);
@@ -2316,13 +2393,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectHumanRectanglesRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectHumanRectanglesRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectHumanRectanglesRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNDetectHumanRectanglesRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNDetectHumanRectanglesRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNDetectHumanRectanglesRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_UpperBodyOnly { internal static nint Value; }
         public bool UpperBodyOnly() =>
@@ -2347,13 +2425,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNRecognizeAnimalsRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNRecognizeAnimalsRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNRecognizeAnimalsRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNRecognizeAnimalsRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNRecognizeAnimalsRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNRecognizeAnimalsRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_KnownAnimalIdentifiersForRevisionError { internal static nint Value; }
         public static Foundation.NSArray KnownAnimalIdentifiersForRevisionError(nuint requestRevision, Foundation.NSError* error) =>
@@ -2378,6 +2457,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNGenerateOpticalFlowRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNGenerateOpticalFlowRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNGenerateOpticalFlowRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNTargetedImageRequest AsVNTargetedImageRequest => new(Handle);
@@ -2416,14 +2497,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNVideoProcessorCadence value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNVideoProcessorCadence"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNVideoProcessorCadence Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNVideoProcessorCadence Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNVideoProcessorCadence New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VNVideoProcessorCadence New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct VNVideoProcessorFrameRateCadence(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VNVideoProcessorFrameRateCadence>
@@ -2439,6 +2520,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNVideoProcessorFrameRateCadence value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNVideoProcessorFrameRateCadence"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNVideoProcessorFrameRateCadence Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNVideoProcessorCadence AsVNVideoProcessorCadence => new(Handle);
@@ -2462,6 +2545,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNVideoProcessorTimeIntervalCadence value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNVideoProcessorTimeIntervalCadence"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNVideoProcessorTimeIntervalCadence Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNVideoProcessorCadence AsVNVideoProcessorCadence => new(Handle);
@@ -2485,14 +2570,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNVideoProcessorRequestProcessingOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNVideoProcessorRequestProcessingOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNVideoProcessorRequestProcessingOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNVideoProcessorRequestProcessingOptions Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNVideoProcessorRequestProcessingOptions New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VNVideoProcessorRequestProcessingOptions New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Cadence { internal static nint Value; }
         public Vision.VNVideoProcessorCadence Cadence() =>
@@ -2514,9 +2599,10 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNVideoProcessor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNVideoProcessor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNVideoProcessor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithURL { internal static nint Value; }
         public VNVideoProcessor InitWithURL(Foundation.NSURL videoURL) =>
             new VNVideoProcessor(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), videoURL.Handle));
@@ -2552,6 +2638,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNHumanHandPoseObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNHumanHandPoseObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNHumanHandPoseObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNRecognizedPointsObservation AsVNRecognizedPointsObservation => new(Handle);
@@ -2584,13 +2672,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectHumanHandPoseRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectHumanHandPoseRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectHumanHandPoseRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNDetectHumanHandPoseRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNDetectHumanHandPoseRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNDetectHumanHandPoseRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_SupportedJointNamesForRevisionError { internal static nint Value; }
         public static Foundation.NSArray SupportedJointNamesForRevisionError(nuint revision, Foundation.NSError* error) =>
@@ -2627,6 +2716,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNHumanBodyPoseObservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNHumanBodyPoseObservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNHumanBodyPoseObservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNRecognizedPointsObservation AsVNRecognizedPointsObservation => new(Handle);
@@ -2656,13 +2747,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectHumanBodyPoseRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectHumanBodyPoseRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectHumanBodyPoseRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNDetectHumanBodyPoseRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNDetectHumanBodyPoseRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNDetectHumanBodyPoseRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_SupportedJointNamesForRevisionError { internal static nint Value; }
         public static Foundation.NSArray SupportedJointNamesForRevisionError(nuint revision, Foundation.NSError* error) =>
@@ -2693,13 +2785,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectContoursRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectContoursRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectContoursRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNDetectContoursRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNDetectContoursRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNDetectContoursRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_ContrastAdjustment { internal static nint Value; }
         public float ContrastAdjustment() =>
@@ -2748,14 +2841,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNGeometryUtils value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNGeometryUtils"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNGeometryUtils Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNGeometryUtils Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNGeometryUtils New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VNGeometryUtils New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_BoundingCircleForContourError { internal static nint Value; }
         public static Vision.VNCircle BoundingCircleForContourError(Vision.VNContour contour, Foundation.NSError* error) =>
             new Vision.VNCircle(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BoundingCircleForContourError.Value, Native.Library, "boundingCircleForContour:error:"u8), contour.Handle, error));
@@ -2785,6 +2878,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNStatefulRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNStatefulRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNStatefulRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
@@ -2811,6 +2906,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectTrajectoriesRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectTrajectoriesRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectTrajectoriesRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNStatefulRequest AsVNStatefulRequest => new(Handle);
@@ -2867,6 +2964,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNGeneratePersonSegmentationRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNGeneratePersonSegmentationRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNGeneratePersonSegmentationRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNStatefulRequest AsVNStatefulRequest => new(Handle);
@@ -2911,13 +3010,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectDocumentSegmentationRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectDocumentSegmentationRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectDocumentSegmentationRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNDetectDocumentSegmentationRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNDetectDocumentSegmentationRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNDetectDocumentSegmentationRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_Results { internal static nint Value; }
         public Foundation.NSArray Results() =>
@@ -2936,13 +3036,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNGenerateForegroundInstanceMaskRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNGenerateForegroundInstanceMaskRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNGenerateForegroundInstanceMaskRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNGenerateForegroundInstanceMaskRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNGenerateForegroundInstanceMaskRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNGenerateForegroundInstanceMaskRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_Results { internal static nint Value; }
         public Foundation.NSArray Results() =>
@@ -2961,13 +3062,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNGeneratePersonInstanceMaskRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNGeneratePersonInstanceMaskRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNGeneratePersonInstanceMaskRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNGeneratePersonInstanceMaskRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNGeneratePersonInstanceMaskRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNGeneratePersonInstanceMaskRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_Results { internal static nint Value; }
         public Foundation.NSArray Results() =>
@@ -2986,6 +3088,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNTrackTranslationalImageRegistrationRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNTrackTranslationalImageRegistrationRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNTrackTranslationalImageRegistrationRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNStatefulRequest AsVNStatefulRequest => new(Handle);
@@ -3012,6 +3116,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNTrackHomographicImageRegistrationRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNTrackHomographicImageRegistrationRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNTrackHomographicImageRegistrationRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNStatefulRequest AsVNStatefulRequest => new(Handle);
@@ -3038,6 +3144,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNTrackOpticalFlowRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNTrackOpticalFlowRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNTrackOpticalFlowRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNStatefulRequest AsVNStatefulRequest => new(Handle);
@@ -3082,13 +3190,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectAnimalBodyPoseRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectAnimalBodyPoseRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectAnimalBodyPoseRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNDetectAnimalBodyPoseRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNDetectAnimalBodyPoseRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNDetectAnimalBodyPoseRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_SupportedJointNamesAndReturnError { internal static nint Value; }
         public Foundation.NSArray SupportedJointNamesAndReturnError(Foundation.NSError* error) =>
@@ -3113,6 +3222,8 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNDetectHumanBodyPose3DRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNDetectHumanBodyPose3DRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNDetectHumanBodyPose3DRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNStatefulRequest AsVNStatefulRequest => new(Handle);
@@ -3145,13 +3256,14 @@ public static unsafe partial class Vision
         public static implicit operator ObjCRuntime.ObjCObject(VNCalculateImageAestheticsScoresRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VNCalculateImageAestheticsScoresRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VNCalculateImageAestheticsScoresRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VNCalculateImageAestheticsScoresRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VNCalculateImageAestheticsScoresRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VNCalculateImageAestheticsScoresRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_Results { internal static nint Value; }
         public Foundation.NSArray Results() =>

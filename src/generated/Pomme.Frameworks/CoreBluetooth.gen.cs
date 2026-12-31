@@ -21,9 +21,10 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_State { internal static nint Value; }
         public CoreBluetooth.CBManagerState State() =>
             (CoreBluetooth.CBManagerState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
@@ -47,8 +48,12 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBCentralManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBCentralManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBCentralManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
+        /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
+        public static CBCentralManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CoreBluetooth.CBManager AsCBManager => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CBCentralManager Init() =>
@@ -148,6 +153,8 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBPeripheral value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBPeripheral"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBPeripheral Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CoreBluetooth.CBPeer AsCBPeer => new(Handle);
@@ -222,9 +229,10 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBPeer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBPeer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBPeer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSUUID Identifier() =>
@@ -333,6 +341,8 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBService value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBService"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBService Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CoreBluetooth.CBAttribute AsCBAttribute => new(Handle);
@@ -362,9 +372,10 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBAttribute value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBAttribute"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBAttribute Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_UUID { internal static nint Value; }
         public CoreBluetooth.CBUUID UUID() =>
             new CoreBluetooth.CBUUID(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8)));
@@ -382,14 +393,14 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBUUID value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBUUID"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBUUID Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CBUUID Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CBUUID New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static CBUUID New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_UUIDWithString { internal static nint Value; }
         public static CoreBluetooth.CBUUID UUIDWithString(Foundation.NSString theString) =>
@@ -423,6 +434,8 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBCharacteristic value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBCharacteristic"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBCharacteristic Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CoreBluetooth.CBAttribute AsCBAttribute => new(Handle);
@@ -458,6 +471,8 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CoreBluetooth.CBAttribute AsCBAttribute => new(Handle);
@@ -481,14 +496,14 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBL2CAPChannel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBL2CAPChannel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBL2CAPChannel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CBL2CAPChannel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CBL2CAPChannel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static CBL2CAPChannel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Peer { internal static nint Value; }
         public CoreBluetooth.CBPeer Peer() =>
             new CoreBluetooth.CBPeer(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Peer.Value, Native.Library, "peer"u8)));
@@ -515,8 +530,12 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBPeripheralManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBPeripheralManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBPeripheralManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
+        /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
+        public static CBPeripheralManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CoreBluetooth.CBManager AsCBManager => new(Handle);
         private static class Cache_AuthorizationStatus { internal static nint Value; }
         public static CoreBluetooth.CBPeripheralManagerAuthorizationStatus AuthorizationStatus() =>
@@ -656,6 +675,8 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBCentral value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBCentral"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBCentral Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CoreBluetooth.CBPeer AsCBPeer => new(Handle);
@@ -676,6 +697,8 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBMutableService value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBMutableService"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBMutableService Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CoreBluetooth.CBService AsCBService => new(Handle);
@@ -708,9 +731,10 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBATTRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBATTRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBATTRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Central { internal static nint Value; }
         public CoreBluetooth.CBCentral Central() =>
             new CoreBluetooth.CBCentral(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Central.Value, Native.Library, "central"u8)));
@@ -740,6 +764,8 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBMutableCharacteristic value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBMutableCharacteristic"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBMutableCharacteristic Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CoreBluetooth.CBCharacteristic AsCBCharacteristic => new(Handle);
@@ -787,6 +813,8 @@ public static unsafe partial class CoreBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(CBMutableDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBMutableDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CBMutableDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CoreBluetooth.CBDescriptor AsCBDescriptor => new(Handle);

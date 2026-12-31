@@ -21,9 +21,10 @@ public static unsafe partial class PencilKit
         public static implicit operator ObjCRuntime.ObjCObject(PKTool value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKTool"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKTool Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct PKLassoTool(nint handle) : ObjCRuntime.IObjCObject, IEquatable<PKLassoTool>
@@ -39,8 +40,12 @@ public static unsafe partial class PencilKit
         public static implicit operator ObjCRuntime.ObjCObject(PKLassoTool value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKLassoTool"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKLassoTool Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
+        /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
+        public static PKLassoTool New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PencilKit.PKTool AsPKTool => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public PKLassoTool Init() =>
@@ -59,6 +64,8 @@ public static unsafe partial class PencilKit
         public static implicit operator ObjCRuntime.ObjCObject(PKEraserTool value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKEraserTool"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKEraserTool Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PencilKit.PKTool AsPKTool => new(Handle);
@@ -97,6 +104,8 @@ public static unsafe partial class PencilKit
         public static implicit operator ObjCRuntime.ObjCObject(PKInkingTool value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKInkingTool"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKInkingTool Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PencilKit.PKTool AsPKTool => new(Handle);
@@ -156,14 +165,14 @@ public static unsafe partial class PencilKit
         public static implicit operator ObjCRuntime.ObjCObject(PKInk value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKInk"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKInk Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKInk Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKInk New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKInk New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithInkTypeColor { internal static nint Value; }
         public PKInk InitWithInkTypeColor(Foundation.NSString type, AppKit.NSColor color) =>
@@ -191,9 +200,10 @@ public static unsafe partial class PencilKit
         public static implicit operator ObjCRuntime.ObjCObject(PKToolPickerItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKToolPickerItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKToolPickerItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
@@ -215,6 +225,8 @@ public static unsafe partial class PencilKit
         public static implicit operator ObjCRuntime.ObjCObject(PKToolPickerEraserItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKToolPickerEraserItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKToolPickerEraserItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PencilKit.PKToolPickerItem AsPKToolPickerItem => new(Handle);
@@ -241,6 +253,8 @@ public static unsafe partial class PencilKit
         public static implicit operator ObjCRuntime.ObjCObject(PKToolPickerInkingItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKToolPickerInkingItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKToolPickerInkingItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PencilKit.PKToolPickerItem AsPKToolPickerItem => new(Handle);
@@ -285,12 +299,12 @@ public static unsafe partial class PencilKit
         public static implicit operator ObjCRuntime.ObjCObject(PKDrawing value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKDrawing"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKDrawing Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKDrawing New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKDrawing New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
@@ -340,14 +354,14 @@ public static unsafe partial class PencilKit
         public static implicit operator ObjCRuntime.ObjCObject(PKStroke value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKStroke"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKStroke Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKStroke Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKStroke New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKStroke New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithInkStrokePathTransformMask { internal static nint Value; }
         public PKStroke InitWithInkStrokePathTransformMask(PencilKit.PKInk ink, PencilKit.PKStrokePath strokePath, CoreFoundation.CGAffineTransform transform, AppKit.NSBezierPath mask) =>
@@ -393,14 +407,14 @@ public static unsafe partial class PencilKit
         public static implicit operator ObjCRuntime.ObjCObject(PKStrokePath value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKStrokePath"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKStrokePath Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKStrokePath Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKStrokePath New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKStrokePath New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithControlPointsCreationDate { internal static nint Value; }
         public PKStrokePath InitWithControlPointsCreationDate(Foundation.NSArray controlPoints, Foundation.NSDate creationDate) =>
@@ -452,9 +466,10 @@ public static unsafe partial class PencilKit
         public static implicit operator ObjCRuntime.ObjCObject(PKStrokePoint value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKStrokePoint"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKStrokePoint Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitude { internal static nint Value; }
         public PKStrokePoint InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitude(CoreFoundation.CGPoint location, double timeOffset, CoreFoundation.CGSize size, double opacity, double force, double azimuth, double altitude) =>
@@ -506,14 +521,14 @@ public static unsafe partial class PencilKit
         public static implicit operator ObjCRuntime.ObjCObject(PKFloatRange value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKFloatRange"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKFloatRange Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKFloatRange Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKFloatRange New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKFloatRange New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithLowerBoundUpperBound { internal static nint Value; }
         public PKFloatRange InitWithLowerBoundUpperBound(double lowerBound, double upperBound) =>

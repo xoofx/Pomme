@@ -21,13 +21,14 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHLivePhotoView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHLivePhotoView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHLivePhotoView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PHLivePhotoView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PHLivePhotoView New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PHLivePhotoView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_StartPlaybackWithStyle { internal static nint Value; }
         public void StartPlaybackWithStyle(PhotosUI.PHLivePhotoViewPlaybackStyle playbackStyle) =>
@@ -121,9 +122,10 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHPickerFilter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHPickerFilter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHPickerFilter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_PlaybackStyleFilter { internal static nint Value; }
         public static PhotosUI.PHPickerFilter PlaybackStyleFilter(Photos.PHAssetPlaybackStyle playbackStyle) =>
@@ -187,14 +189,14 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHPickerUpdateConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHPickerUpdateConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHPickerUpdateConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PHPickerUpdateConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PHPickerUpdateConfiguration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PHPickerUpdateConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SelectionLimit { internal static nint Value; }
         public nint SelectionLimit() =>
@@ -222,12 +224,12 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHPickerConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHPickerConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHPickerConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PHPickerConfiguration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PHPickerConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithPhotoLibrary { internal static nint Value; }
         public PHPickerConfiguration InitWithPhotoLibrary(Photos.PHPhotoLibrary photoLibrary) =>
@@ -297,9 +299,10 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHPickerResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHPickerResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHPickerResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ItemProvider { internal static nint Value; }
         public Foundation.NSItemProvider ItemProvider() =>
             new Foundation.NSItemProvider(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ItemProvider.Value, Native.Library, "itemProvider"u8)));
@@ -338,6 +341,8 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHPickerViewController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHPickerViewController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHPickerViewController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSViewController AsNSViewController => new(Handle);
@@ -415,13 +420,14 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHProjectExtensionContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectExtensionContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHProjectExtensionContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PHProjectExtensionContext Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PHProjectExtensionContext New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PHProjectExtensionContext New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSExtensionContext AsNSExtensionContext => new(Handle);
         private static class Cache_ShowEditorForAsset { internal static nint Value; }
         public void ShowEditorForAsset(Photos.PHAsset asset) =>
@@ -449,9 +455,10 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHProjectInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHProjectInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_CreationSource { internal static nint Value; }
         public PhotosUI.PHProjectCreationSource CreationSource() =>
@@ -488,9 +495,10 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHProjectSection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectSection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHProjectSection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SectionContents { internal static nint Value; }
         public Foundation.NSArray SectionContents() =>
@@ -515,9 +523,10 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHProjectSectionContent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectSectionContent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHProjectSectionContent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Elements { internal static nint Value; }
         public Foundation.NSArray Elements() =>
@@ -548,9 +557,10 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHProjectElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHProjectElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Weight { internal static nint Value; }
         public double Weight() =>
@@ -572,9 +582,10 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHProjectTypeDescription value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectTypeDescription"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHProjectTypeDescription Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithProjectTypeTitleDescriptionImageSubtypeDescriptions { internal static nint Value; }
         public PHProjectTypeDescription InitWithProjectTypeTitleDescriptionImageSubtypeDescriptions(Foundation.NSString projectType, Foundation.NSString localizedTitle, Foundation.NSString localizedDescription, AppKit.NSImage image, Foundation.NSArray subtypeDescriptions) =>
@@ -710,9 +721,10 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHProjectRegionOfInterest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectRegionOfInterest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHProjectRegionOfInterest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Rect { internal static nint Value; }
         public CoreFoundation.CGRect Rect() =>
@@ -740,6 +752,8 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHProjectAssetElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectAssetElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHProjectAssetElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PhotosUI.PHProjectElement AsPHProjectElement => new(Handle);
@@ -776,6 +790,8 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHProjectTextElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectTextElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHProjectTextElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PhotosUI.PHProjectElement AsPHProjectElement => new(Handle);
@@ -803,6 +819,8 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHProjectJournalEntryElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectJournalEntryElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHProjectJournalEntryElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PhotosUI.PHProjectElement AsPHProjectElement => new(Handle);
@@ -830,6 +848,8 @@ public static unsafe partial class PhotosUI
         public static implicit operator ObjCRuntime.ObjCObject(PHProjectMapElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectMapElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHProjectMapElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PhotosUI.PHProjectElement AsPHProjectElement => new(Handle);

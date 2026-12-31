@@ -21,9 +21,10 @@ public static unsafe partial class VideoSubscriberAccount
         public static implicit operator ObjCRuntime.ObjCObject(VSAccountApplicationProvider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSAccountApplicationProvider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VSAccountApplicationProvider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithLocalizedDisplayNameIdentifier { internal static nint Value; }
         public VSAccountApplicationProvider InitWithLocalizedDisplayNameIdentifier(Foundation.NSString localizedDisplayName, Foundation.NSString identifier) =>
             new VSAccountApplicationProvider(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocalizedDisplayNameIdentifier.Value, Native.Library, "initWithLocalizedDisplayName:identifier:"u8), localizedDisplayName.Handle, identifier.Handle));
@@ -47,14 +48,14 @@ public static unsafe partial class VideoSubscriberAccount
         public static implicit operator ObjCRuntime.ObjCObject(VSAccountManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSAccountManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VSAccountManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VSAccountManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VSAccountManager New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VSAccountManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Delegate { internal static nint Value; }
         public VideoSubscriberAccount.VSAccountManagerDelegateProtocol Delegate() =>
             new VideoSubscriberAccount.VSAccountManagerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
@@ -95,9 +96,10 @@ public static unsafe partial class VideoSubscriberAccount
         public static implicit operator ObjCRuntime.ObjCObject(VSAccountManagerResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSAccountManagerResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VSAccountManagerResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Cancel { internal static nint Value; }
         public void Cancel() =>
             PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
@@ -115,14 +117,14 @@ public static unsafe partial class VideoSubscriberAccount
         public static implicit operator ObjCRuntime.ObjCObject(VSAccountMetadataRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSAccountMetadataRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VSAccountMetadataRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VSAccountMetadataRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VSAccountMetadataRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VSAccountMetadataRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ChannelIdentifier { internal static nint Value; }
         public Foundation.NSString ChannelIdentifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChannelIdentifier.Value, Native.Library, "channelIdentifier"u8)));
@@ -215,14 +217,14 @@ public static unsafe partial class VideoSubscriberAccount
         public static implicit operator ObjCRuntime.ObjCObject(VSAccountMetadata value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSAccountMetadata"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VSAccountMetadata Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VSAccountMetadata Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VSAccountMetadata New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VSAccountMetadata New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AccountProviderIdentifier { internal static nint Value; }
         public Foundation.NSString AccountProviderIdentifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AccountProviderIdentifier.Value, Native.Library, "accountProviderIdentifier"u8)));
@@ -252,14 +254,14 @@ public static unsafe partial class VideoSubscriberAccount
         public static implicit operator ObjCRuntime.ObjCObject(VSAccountProviderResponse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSAccountProviderResponse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VSAccountProviderResponse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VSAccountProviderResponse Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VSAccountProviderResponse New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VSAccountProviderResponse New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AuthenticationScheme { internal static nint Value; }
         public Foundation.NSString AuthenticationScheme() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AuthenticationScheme.Value, Native.Library, "authenticationScheme"u8)));
@@ -283,9 +285,10 @@ public static unsafe partial class VideoSubscriberAccount
         public static implicit operator ObjCRuntime.ObjCObject(VSAppleSubscription value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSAppleSubscription"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VSAppleSubscription Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithCustomerIDProductCodes { internal static nint Value; }
         public VSAppleSubscription InitWithCustomerIDProductCodes(Foundation.NSString customerID, Foundation.NSArray productCodes) =>
             new VSAppleSubscription(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCustomerIDProductCodes.Value, Native.Library, "initWithCustomerID:productCodes:"u8), customerID.Handle, productCodes.Handle));
@@ -315,9 +318,10 @@ public static unsafe partial class VideoSubscriberAccount
         public static implicit operator ObjCRuntime.ObjCObject(VSAutoSignInToken value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSAutoSignInToken"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VSAutoSignInToken Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Authorization { internal static nint Value; }
         public VideoSubscriberAccount.VSAutoSignInAuthorization Authorization() =>
@@ -357,14 +361,14 @@ public static unsafe partial class VideoSubscriberAccount
         public static implicit operator ObjCRuntime.ObjCObject(VSSubscription value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSSubscription"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VSSubscription Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VSSubscription Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VSSubscription New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VSSubscription New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ExpirationDate { internal static nint Value; }
         public Foundation.NSDate ExpirationDate() =>
             new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ExpirationDate.Value, Native.Library, "expirationDate"u8)));
@@ -403,14 +407,14 @@ public static unsafe partial class VideoSubscriberAccount
         public static implicit operator ObjCRuntime.ObjCObject(VSSubscriptionRegistrationCenter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSSubscriptionRegistrationCenter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VSSubscriptionRegistrationCenter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VSSubscriptionRegistrationCenter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VSSubscriptionRegistrationCenter New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VSSubscriptionRegistrationCenter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DefaultSubscriptionRegistrationCenter { internal static nint Value; }
         public static VideoSubscriberAccount.VSSubscriptionRegistrationCenter DefaultSubscriptionRegistrationCenter() =>
             new VideoSubscriberAccount.VSSubscriptionRegistrationCenter(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultSubscriptionRegistrationCenter.Value, Native.Library, "defaultSubscriptionRegistrationCenter"u8)));
@@ -431,9 +435,10 @@ public static unsafe partial class VideoSubscriberAccount
         public static implicit operator ObjCRuntime.ObjCObject(VSUserAccount value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSUserAccount"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VSUserAccount Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithAccountTypeUpdateURL { internal static nint Value; }
         public VSUserAccount InitWithAccountTypeUpdateURL(VideoSubscriberAccount.VSUserAccountType accountType, Foundation.NSURL url) =>
             new VSUserAccount(PommeFrameworksDispatch.msg_nint_nint_long_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAccountTypeUpdateURL.Value, Native.Library, "initWithAccountType:updateURL:"u8), (long)accountType, url.Handle));
@@ -523,14 +528,14 @@ public static unsafe partial class VideoSubscriberAccount
         public static implicit operator ObjCRuntime.ObjCObject(VSUserAccountManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSUserAccountManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VSUserAccountManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VSUserAccountManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VSUserAccountManager New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VSUserAccountManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_UpdateUserAccountCompletion { internal static nint Value; }
         public void UpdateUserAccountCompletion(VideoSubscriberAccount.VSUserAccount account, nint completion) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UpdateUserAccountCompletion.Value, Native.Library, "updateUserAccount:completion:"u8), account.Handle, completion);

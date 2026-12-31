@@ -42,14 +42,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLRelativeAssetResolver value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLRelativeAssetResolver"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLRelativeAssetResolver Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLRelativeAssetResolver Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLRelativeAssetResolver New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLRelativeAssetResolver New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLAssetResolverProtocol AsMDLAssetResolverProtocol => new(Handle);
         private static class Cache_InitWithAsset { internal static nint Value; }
         public MDLRelativeAssetResolver InitWithAsset(ModelIO.MDLAsset asset) =>
@@ -74,14 +74,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLAsset value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLAsset"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLAsset Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLAsset Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLAsset New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLAsset New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSFastEnumerationProtocol AsNSFastEnumerationProtocol => new(Handle);
         private static class Cache_InitWithURL { internal static nint Value; }
@@ -200,14 +200,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLVertexDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLVertexDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLVertexDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLVertexDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLVertexDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLVertexDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithVertexDescriptor { internal static nint Value; }
         public MDLVertexDescriptor InitWithVertexDescriptor(ModelIO.MDLVertexDescriptor vertexDescriptor) =>
@@ -256,14 +256,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLVertexAttribute value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLVertexAttribute"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLVertexAttribute Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLVertexAttribute Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLVertexAttribute New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLVertexAttribute New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithNameFormatOffsetBufferIndex { internal static nint Value; }
         public MDLVertexAttribute InitWithNameFormatOffsetBufferIndex(Foundation.NSString name, ModelIO.MDLVertexFormat format, nuint offset, nuint bufferIndex) =>
@@ -312,14 +312,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLVertexBufferLayout value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLVertexBufferLayout"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLVertexBufferLayout Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLVertexBufferLayout Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLVertexBufferLayout New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLVertexBufferLayout New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithStride { internal static nint Value; }
         public MDLVertexBufferLayout InitWithStride(nuint stride) =>
@@ -432,14 +432,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLMeshBufferMap value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLMeshBufferMap"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLMeshBufferMap Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLMeshBufferMap Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLMeshBufferMap New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLMeshBufferMap New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithBytesDeallocator { internal static nint Value; }
         public MDLMeshBufferMap InitWithBytesDeallocator(void* bytes, nint deallocator) =>
             new MDLMeshBufferMap(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBytesDeallocator.Value, Native.Library, "initWithBytes:deallocator:"u8), bytes, deallocator));
@@ -460,14 +460,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLObject Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLObject New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLObject New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLNamedProtocol AsMDLNamedProtocol => new(Handle);
         private static class Cache_SetComponentForProtocol { internal static nint Value; }
         public void SetComponentForProtocol(ModelIO.MDLComponentProtocol component, ObjCRuntime.ObjCProtocol protocol) =>
@@ -636,14 +636,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLPathAssetResolver value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLPathAssetResolver"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLPathAssetResolver Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLPathAssetResolver Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLPathAssetResolver New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLPathAssetResolver New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLAssetResolverProtocol AsMDLAssetResolverProtocol => new(Handle);
         private static class Cache_InitWithPath { internal static nint Value; }
         public MDLPathAssetResolver InitWithPath(Foundation.NSString path) =>
@@ -668,14 +668,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLBundleAssetResolver value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLBundleAssetResolver"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLBundleAssetResolver Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLBundleAssetResolver Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLBundleAssetResolver New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLBundleAssetResolver New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLAssetResolverProtocol AsMDLAssetResolverProtocol => new(Handle);
         private static class Cache_InitWithBundle { internal static nint Value; }
         public MDLBundleAssetResolver InitWithBundle(Foundation.NSString path) =>
@@ -700,12 +700,12 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLTransform value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLTransform"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLTransform Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLTransform New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLTransform New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public ModelIO.MDLTransformComponentProtocol AsMDLTransformComponentProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
@@ -737,14 +737,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLObjectContainer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLObjectContainer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLObjectContainer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLObjectContainer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLObjectContainer New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLObjectContainer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLObjectContainerComponentProtocol AsMDLObjectContainerComponentProtocol => new(Handle);
     }
     public readonly partial struct MDLMeshBufferData(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MDLMeshBufferData>
@@ -760,14 +760,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLMeshBufferData value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLMeshBufferData"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLMeshBufferData Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLMeshBufferData Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLMeshBufferData New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLMeshBufferData New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLMeshBufferProtocol AsMDLMeshBufferProtocol => new(Handle);
         private static class Cache_InitWithTypeLength { internal static nint Value; }
         public MDLMeshBufferData InitWithTypeLength(ModelIO.MDLMeshBufferType type, nuint length) =>
@@ -792,14 +792,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLMeshBufferDataAllocator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLMeshBufferDataAllocator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLMeshBufferDataAllocator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLMeshBufferDataAllocator Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLMeshBufferDataAllocator New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLMeshBufferDataAllocator New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLMeshBufferAllocatorProtocol AsMDLMeshBufferAllocatorProtocol => new(Handle);
     }
     public readonly partial struct MDLMeshBufferZoneDefault(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MDLMeshBufferZoneDefault>
@@ -815,14 +815,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLMeshBufferZoneDefault value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLMeshBufferZoneDefault"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLMeshBufferZoneDefault Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLMeshBufferZoneDefault Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLMeshBufferZoneDefault New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLMeshBufferZoneDefault New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLMeshBufferZoneProtocol AsMDLMeshBufferZoneProtocol => new(Handle);
         private static class Cache_Capacity { internal static nint Value; }
         public nuint Capacity() =>
@@ -844,14 +844,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLMatrix4x4Array value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLMatrix4x4Array"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLMatrix4x4Array Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLMatrix4x4Array Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLMatrix4x4Array New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLMatrix4x4Array New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Clear { internal static nint Value; }
         public void Clear() =>
@@ -891,14 +891,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLAnimatedValue value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLAnimatedValue"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLAnimatedValue Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLAnimatedValue Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLAnimatedValue New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLAnimatedValue New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_IsAnimated { internal static nint Value; }
         public bool IsAnimated() =>
@@ -944,13 +944,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLAnimatedScalarArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLAnimatedScalarArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLAnimatedScalarArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLAnimatedScalarArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLAnimatedScalarArray New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLAnimatedScalarArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLAnimatedValue AsMDLAnimatedValue => new(Handle);
         private static class Cache_InitWithElementCount { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithElementCount(nuint arrayElementCount) =>
@@ -996,13 +997,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLAnimatedVector3Array value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLAnimatedVector3Array"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLAnimatedVector3Array Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLAnimatedVector3Array Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLAnimatedVector3Array New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLAnimatedVector3Array New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLAnimatedValue AsMDLAnimatedValue => new(Handle);
         private static class Cache_InitWithElementCount { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithElementCount(nuint arrayElementCount) =>
@@ -1048,13 +1050,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLAnimatedQuaternionArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLAnimatedQuaternionArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLAnimatedQuaternionArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLAnimatedQuaternionArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLAnimatedQuaternionArray New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLAnimatedQuaternionArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLAnimatedValue AsMDLAnimatedValue => new(Handle);
         private static class Cache_InitWithElementCount { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithElementCount(nuint arrayElementCount) =>
@@ -1100,13 +1103,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLAnimatedScalar value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLAnimatedScalar"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLAnimatedScalar Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLAnimatedScalar Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLAnimatedScalar New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLAnimatedScalar New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLAnimatedValue AsMDLAnimatedValue => new(Handle);
         private static class Cache_SetFloatAtTime { internal static nint Value; }
         public void SetFloatAtTime(float value, double time) =>
@@ -1146,13 +1150,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLAnimatedVector2 value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLAnimatedVector2"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLAnimatedVector2 Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLAnimatedVector2 Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLAnimatedVector2 New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLAnimatedVector2 New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLAnimatedValue AsMDLAnimatedValue => new(Handle);
         private static class Cache_ResetWithFloat2ArrayAtTimesCount { internal static nint Value; }
         public void ResetWithFloat2ArrayAtTimesCount(void* valuesArray, double* timesArray, nuint count) =>
@@ -1180,13 +1185,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLAnimatedVector3 value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLAnimatedVector3"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLAnimatedVector3 Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLAnimatedVector3 Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLAnimatedVector3 New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLAnimatedVector3 New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLAnimatedValue AsMDLAnimatedValue => new(Handle);
         private static class Cache_ResetWithFloat3ArrayAtTimesCount { internal static nint Value; }
         public void ResetWithFloat3ArrayAtTimesCount(void* valuesArray, double* timesArray, nuint count) =>
@@ -1214,13 +1220,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLAnimatedVector4 value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLAnimatedVector4"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLAnimatedVector4 Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLAnimatedVector4 Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLAnimatedVector4 New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLAnimatedVector4 New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLAnimatedValue AsMDLAnimatedValue => new(Handle);
         private static class Cache_ResetWithFloat4ArrayAtTimesCount { internal static nint Value; }
         public void ResetWithFloat4ArrayAtTimesCount(void* valuesArray, double* timesArray, nuint count) =>
@@ -1248,13 +1255,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLAnimatedQuaternion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLAnimatedQuaternion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLAnimatedQuaternion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLAnimatedQuaternion Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLAnimatedQuaternion New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLAnimatedQuaternion New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLAnimatedValue AsMDLAnimatedValue => new(Handle);
         private static class Cache_ResetWithFloatQuaternionArrayAtTimesCount { internal static nint Value; }
         public void ResetWithFloatQuaternionArrayAtTimesCount(void* valuesArray, double* timesArray, nuint count) =>
@@ -1282,13 +1290,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLAnimatedMatrix4x4 value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLAnimatedMatrix4x4"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLAnimatedMatrix4x4 Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLAnimatedMatrix4x4 Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLAnimatedMatrix4x4 New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLAnimatedMatrix4x4 New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLAnimatedValue AsMDLAnimatedValue => new(Handle);
         private static class Cache_ResetWithFloat4x4ArrayAtTimesCount { internal static nint Value; }
         public void ResetWithFloat4x4ArrayAtTimesCount(void* valuesArray, double* timesArray, nuint count) =>
@@ -1316,13 +1325,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLSkeleton value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLSkeleton"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLSkeleton Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLSkeleton Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLSkeleton New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLSkeleton New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLObject AsMDLObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithNameJointPaths { internal static nint Value; }
@@ -1365,13 +1375,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLPackedJointAnimation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLPackedJointAnimation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLPackedJointAnimation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLPackedJointAnimation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLPackedJointAnimation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLPackedJointAnimation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLObject AsMDLObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public ModelIO.MDLJointAnimationProtocol AsMDLJointAnimationProtocol => new(Handle);
@@ -1404,14 +1415,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLAnimationBindComponent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLAnimationBindComponent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLAnimationBindComponent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLAnimationBindComponent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLAnimationBindComponent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLAnimationBindComponent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public ModelIO.MDLComponentProtocol AsMDLComponentProtocol => new(Handle);
         private static class Cache_Skeleton { internal static nint Value; }
@@ -1471,13 +1482,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLLightProbe value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLLightProbe"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLLightProbe Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLLightProbe Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLLightProbe New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLLightProbe New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLLight AsMDLLight => new(Handle);
         private static class Cache_InitWithReflectiveTextureIrradianceTexture { internal static nint Value; }
         public MDLLightProbe InitWithReflectiveTextureIrradianceTexture(ModelIO.MDLTexture reflectiveTexture, ModelIO.MDLTexture irradianceTexture) =>
@@ -1514,13 +1526,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLLight value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLLight"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLLight Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLLight Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLLight New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLLight New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLObject AsMDLObject => new(Handle);
         private static class Cache_LightType { internal static nint Value; }
         public ModelIO.MDLLightType LightType() =>
@@ -1548,12 +1561,12 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLTexture value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLTexture"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLTexture Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLTexture New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLTexture New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLNamedProtocol AsMDLNamedProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public MDLTexture Init() =>
@@ -1641,13 +1654,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLCamera value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLCamera"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLCamera Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLCamera Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLCamera New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLCamera New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLObject AsMDLObject => new(Handle);
         private static class Cache_Projection { internal static nint Value; }
         public ModelIO.MDLCameraProjection Projection() =>
@@ -1765,13 +1779,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLStereoscopicCamera value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLStereoscopicCamera"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLStereoscopicCamera Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLStereoscopicCamera Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLStereoscopicCamera New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLStereoscopicCamera New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLCamera AsMDLCamera => new(Handle);
         private static class Cache_InterPupillaryDistance { internal static nint Value; }
         public float InterPupillaryDistance() =>
@@ -1811,13 +1826,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLPhysicallyPlausibleLight value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLPhysicallyPlausibleLight"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLPhysicallyPlausibleLight Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLPhysicallyPlausibleLight Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLPhysicallyPlausibleLight New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLPhysicallyPlausibleLight New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLLight AsMDLLight => new(Handle);
         private static class Cache_SetColorByTemperature { internal static nint Value; }
         public void SetColorByTemperature(float temperature) =>
@@ -1872,13 +1888,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLAreaLight value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLAreaLight"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLAreaLight Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLAreaLight Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLAreaLight New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLAreaLight New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLPhysicallyPlausibleLight AsMDLPhysicallyPlausibleLight => new(Handle);
         private static class Cache_AreaRadius { internal static nint Value; }
         public float AreaRadius() =>
@@ -1906,13 +1923,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLPhotometricLight value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLPhotometricLight"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLPhotometricLight Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLPhotometricLight Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLPhotometricLight New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLPhotometricLight New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLPhysicallyPlausibleLight AsMDLPhysicallyPlausibleLight => new(Handle);
         private static class Cache_InitWithIESProfile { internal static nint Value; }
         public MDLPhotometricLight InitWithIESProfile(Foundation.NSURL URL) =>
@@ -1949,14 +1967,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLTextureFilter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLTextureFilter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLTextureFilter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLTextureFilter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLTextureFilter New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLTextureFilter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SWrapMode { internal static nint Value; }
         public ModelIO.MDLMaterialTextureWrapMode SWrapMode() =>
             (ModelIO.MDLMaterialTextureWrapMode)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_SWrapMode.Value, Native.Library, "sWrapMode"u8));
@@ -2007,14 +2025,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLTextureSampler value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLTextureSampler"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLTextureSampler Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLTextureSampler Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLTextureSampler New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLTextureSampler New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Texture { internal static nint Value; }
         public ModelIO.MDLTexture Texture() =>
             new ModelIO.MDLTexture(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Texture.Value, Native.Library, "texture"u8)));
@@ -2047,9 +2065,10 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLMaterialProperty value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLMaterialProperty"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLMaterialProperty Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public ModelIO.MDLNamedProtocol AsMDLNamedProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithNameSemantic { internal static nint Value; }
@@ -2141,9 +2160,10 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLMaterialPropertyConnection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLMaterialPropertyConnection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLMaterialPropertyConnection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public ModelIO.MDLNamedProtocol AsMDLNamedProtocol => new(Handle);
         private static class Cache_InitWithOutputInput { internal static nint Value; }
         public MDLMaterialPropertyConnection InitWithOutputInput(ModelIO.MDLMaterialProperty output, ModelIO.MDLMaterialProperty input) =>
@@ -2168,9 +2188,10 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLMaterialPropertyNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLMaterialPropertyNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLMaterialPropertyNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public ModelIO.MDLNamedProtocol AsMDLNamedProtocol => new(Handle);
         private static class Cache_InitWithInputsOutputsEvaluationFunction { internal static nint Value; }
         public MDLMaterialPropertyNode InitWithInputsOutputsEvaluationFunction(Foundation.NSArray inputs, Foundation.NSArray outputs, nint function) =>
@@ -2201,6 +2222,8 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLMaterialPropertyGraph value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLMaterialPropertyGraph"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLMaterialPropertyGraph Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public ModelIO.MDLMaterialPropertyNode AsMDLMaterialPropertyNode => new(Handle);
@@ -2230,14 +2253,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLScatteringFunction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLScatteringFunction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLScatteringFunction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLScatteringFunction Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLScatteringFunction New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLScatteringFunction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLNamedProtocol AsMDLNamedProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -2283,13 +2306,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLPhysicallyPlausibleScatteringFunction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLPhysicallyPlausibleScatteringFunction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLPhysicallyPlausibleScatteringFunction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLPhysicallyPlausibleScatteringFunction Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLPhysicallyPlausibleScatteringFunction New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLPhysicallyPlausibleScatteringFunction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLScatteringFunction AsMDLScatteringFunction => new(Handle);
         private static class Cache_Version { internal static nint Value; }
         public nint Version() =>
@@ -2341,14 +2365,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLMaterial value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLMaterial"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLMaterial Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLMaterial Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLMaterial New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLMaterial New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLNamedProtocol AsMDLNamedProtocol => new(Handle);
         public Foundation.NSFastEnumerationProtocol AsNSFastEnumerationProtocol => new(Handle);
         private static class Cache_InitWithNameScatteringFunction { internal static nint Value; }
@@ -2422,14 +2446,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLSubmeshTopology value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLSubmeshTopology"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLSubmeshTopology Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLSubmeshTopology Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLSubmeshTopology New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLSubmeshTopology New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithSubmesh { internal static nint Value; }
         public MDLSubmeshTopology InitWithSubmesh(ModelIO.MDLSubmesh submesh) =>
             new MDLSubmeshTopology(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSubmesh.Value, Native.Library, "initWithSubmesh:"u8), submesh.Handle));
@@ -2507,14 +2531,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLSubmesh value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLSubmesh"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLSubmesh Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLSubmesh Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLSubmesh New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLSubmesh New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLNamedProtocol AsMDLNamedProtocol => new(Handle);
         private static class Cache_InitWithNameIndexBufferIndexCountIndexTypeGeometryTypeMaterial { internal static nint Value; }
         public MDLSubmesh InitWithNameIndexBufferIndexCountIndexTypeGeometryTypeMaterial(Foundation.NSString name, ModelIO.MDLMeshBufferProtocol indexBuffer, nuint indexCount, ModelIO.MDLIndexBitDepth indexType, ModelIO.MDLGeometryType geometryType, ModelIO.MDLMaterial material) =>
@@ -2575,14 +2599,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLVertexAttributeData value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLVertexAttributeData"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLVertexAttributeData Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLVertexAttributeData Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLVertexAttributeData New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLVertexAttributeData New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Map { internal static nint Value; }
         public ModelIO.MDLMeshBufferMap Map() =>
             new ModelIO.MDLMeshBufferMap(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Map.Value, Native.Library, "map"u8)));
@@ -2627,13 +2651,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLMesh value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLMesh"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLMesh Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLMesh Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLMesh New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLMesh New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLObject AsMDLObject => new(Handle);
         private static class Cache_InitWithBufferAllocator { internal static nint Value; }
         public MDLMesh InitWithBufferAllocator(ModelIO.MDLMeshBufferAllocatorProtocol bufferAllocator) =>
@@ -2760,13 +2785,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLURLTexture value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLURLTexture"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLURLTexture Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLURLTexture Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLURLTexture New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLURLTexture New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLTexture AsMDLTexture => new(Handle);
         private static class Cache_InitWithURLName { internal static nint Value; }
         public MDLURLTexture InitWithURLName(Foundation.NSURL URL, Foundation.NSString name) =>
@@ -2791,13 +2817,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLCheckerboardTexture value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLCheckerboardTexture"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLCheckerboardTexture Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLCheckerboardTexture Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLCheckerboardTexture New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLCheckerboardTexture New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLTexture AsMDLTexture => new(Handle);
         private static class Cache_Divisions { internal static nint Value; }
         public float Divisions() =>
@@ -2831,13 +2858,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLSkyCubeTexture value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLSkyCubeTexture"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLSkyCubeTexture Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLSkyCubeTexture Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLSkyCubeTexture New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLSkyCubeTexture New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLTexture AsMDLTexture => new(Handle);
         private static class Cache_UpdateTexture { internal static nint Value; }
         public void UpdateTexture() =>
@@ -2928,13 +2956,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLColorSwatchTexture value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLColorSwatchTexture"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLColorSwatchTexture Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLColorSwatchTexture Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLColorSwatchTexture New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLColorSwatchTexture New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLTexture AsMDLTexture => new(Handle);
     }
     public readonly partial struct MDLNoiseTexture(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MDLNoiseTexture>
@@ -2950,13 +2979,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLNoiseTexture value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLNoiseTexture"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLNoiseTexture Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLNoiseTexture Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLNoiseTexture New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLNoiseTexture New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLTexture AsMDLTexture => new(Handle);
     }
     public readonly partial struct MDLNormalMapTexture(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MDLNormalMapTexture>
@@ -2972,13 +3002,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLNormalMapTexture value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLNormalMapTexture"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLNormalMapTexture Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLNormalMapTexture Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLNormalMapTexture New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLNormalMapTexture New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLTexture AsMDLTexture => new(Handle);
         private static class Cache_InitByGeneratingNormalMapWithTextureNameSmoothnessContrast { internal static nint Value; }
         public MDLNormalMapTexture InitByGeneratingNormalMapWithTextureNameSmoothnessContrast(ModelIO.MDLTexture sourceTexture, Foundation.NSString name, float smoothness, float contrast) =>
@@ -3017,14 +3048,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLTransformRotateXOp value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLTransformRotateXOp"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLTransformRotateXOp Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLTransformRotateXOp Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLTransformRotateXOp New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLTransformRotateXOp New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLTransformOpProtocol AsMDLTransformOpProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -3046,14 +3077,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLTransformRotateYOp value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLTransformRotateYOp"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLTransformRotateYOp Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLTransformRotateYOp Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLTransformRotateYOp New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLTransformRotateYOp New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLTransformOpProtocol AsMDLTransformOpProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -3075,14 +3106,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLTransformRotateZOp value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLTransformRotateZOp"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLTransformRotateZOp Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLTransformRotateZOp Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLTransformRotateZOp New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLTransformRotateZOp New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLTransformOpProtocol AsMDLTransformOpProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -3104,14 +3135,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLTransformRotateOp value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLTransformRotateOp"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLTransformRotateOp Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLTransformRotateOp Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLTransformRotateOp New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLTransformRotateOp New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLTransformOpProtocol AsMDLTransformOpProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -3133,14 +3164,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLTransformTranslateOp value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLTransformTranslateOp"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLTransformTranslateOp Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLTransformTranslateOp Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLTransformTranslateOp New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLTransformTranslateOp New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLTransformOpProtocol AsMDLTransformOpProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -3162,14 +3193,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLTransformScaleOp value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLTransformScaleOp"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLTransformScaleOp Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLTransformScaleOp Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLTransformScaleOp New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLTransformScaleOp New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLTransformOpProtocol AsMDLTransformOpProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -3191,14 +3222,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLTransformMatrixOp value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLTransformMatrixOp"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLTransformMatrixOp Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLTransformMatrixOp Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLTransformMatrixOp New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLTransformMatrixOp New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLTransformOpProtocol AsMDLTransformOpProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -3220,14 +3251,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLTransformOrientOp value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLTransformOrientOp"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLTransformOrientOp Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLTransformOrientOp Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLTransformOrientOp New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLTransformOrientOp New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLTransformOpProtocol AsMDLTransformOpProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -3249,12 +3280,12 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLTransformStack value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLTransformStack"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLTransformStack Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLTransformStack New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLTransformStack New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public ModelIO.MDLTransformComponentProtocol AsMDLTransformComponentProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
@@ -3310,13 +3341,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLVoxelArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLVoxelArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLVoxelArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLVoxelArray Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLVoxelArray New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MDLVoxelArray New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLObject AsMDLObject => new(Handle);
         private static class Cache_InitWithAssetDivisionsPatchRadius { internal static nint Value; }
         public MDLVoxelArray InitWithAssetDivisionsPatchRadius(ModelIO.MDLAsset asset, int divisions, float patchRadius) =>
@@ -3392,14 +3424,14 @@ public static unsafe partial class ModelIO
         public static implicit operator ObjCRuntime.ObjCObject(MDLUtility value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLUtility"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MDLUtility Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MDLUtility Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MDLUtility New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MDLUtility New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ConvertToUSDZWriteToURL { internal static nint Value; }
         public static void ConvertToUSDZWriteToURL(Foundation.NSURL inputURL, Foundation.NSURL outputURL) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConvertToUSDZWriteToURL.Value, Native.Library, "convertToUSDZ:writeToURL:"u8), inputURL.Handle, outputURL.Handle);

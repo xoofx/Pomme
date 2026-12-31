@@ -79,9 +79,10 @@ public static unsafe partial class SoundAnalysis
         public static implicit operator ObjCRuntime.ObjCObject(SNAudioStreamAnalyzer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SNAudioStreamAnalyzer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SNAudioStreamAnalyzer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithFormat { internal static nint Value; }
         public SNAudioStreamAnalyzer InitWithFormat(AVFAudio.AVAudioFormat format) =>
             new SNAudioStreamAnalyzer(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFormat.Value, Native.Library, "initWithFormat:"u8), format.Handle));
@@ -114,9 +115,10 @@ public static unsafe partial class SoundAnalysis
         public static implicit operator ObjCRuntime.ObjCObject(SNAudioFileAnalyzer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SNAudioFileAnalyzer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SNAudioFileAnalyzer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithURLError { internal static nint Value; }
         public SNAudioFileAnalyzer InitWithURLError(Foundation.NSURL url, Foundation.NSError* error) =>
             new SNAudioFileAnalyzer(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLError.Value, Native.Library, "initWithURL:error:"u8), url.Handle, error));
@@ -152,9 +154,10 @@ public static unsafe partial class SoundAnalysis
         public static implicit operator ObjCRuntime.ObjCObject(SNTimeDurationConstraint value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SNTimeDurationConstraint"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SNTimeDurationConstraint Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithEnumeratedDurations { internal static nint Value; }
         public SNTimeDurationConstraint InitWithEnumeratedDurations(Foundation.NSArray enumeratedDurations) =>
             new SNTimeDurationConstraint(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEnumeratedDurations.Value, Native.Library, "initWithEnumeratedDurations:"u8), enumeratedDurations.Handle));
@@ -184,9 +187,10 @@ public static unsafe partial class SoundAnalysis
         public static implicit operator ObjCRuntime.ObjCObject(SNClassifySoundRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SNClassifySoundRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SNClassifySoundRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public SoundAnalysis.SNRequestProtocol AsSNRequestProtocol => new(Handle);
         private static class Cache_InitWithMLModelError { internal static nint Value; }
         public SNClassifySoundRequest InitWithMLModelError(CoreML.MLModel mlModel, Foundation.NSError* error) =>
@@ -226,9 +230,10 @@ public static unsafe partial class SoundAnalysis
         public static implicit operator ObjCRuntime.ObjCObject(SNClassification value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SNClassification"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SNClassification Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
@@ -249,9 +254,10 @@ public static unsafe partial class SoundAnalysis
         public static implicit operator ObjCRuntime.ObjCObject(SNClassificationResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SNClassificationResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SNClassificationResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public SoundAnalysis.SNResultProtocol AsSNResultProtocol => new(Handle);
         private static class Cache_ClassificationForIdentifier { internal static nint Value; }
         public SoundAnalysis.SNClassification ClassificationForIdentifier(Foundation.NSString identifier) =>

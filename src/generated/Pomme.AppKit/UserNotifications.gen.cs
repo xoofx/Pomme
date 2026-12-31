@@ -36,14 +36,14 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNNotificationContent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNNotificationContent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNNotificationContent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public UNNotificationContent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static UNNotificationContent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static UNNotificationContent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
@@ -109,9 +109,10 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNNotificationAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNNotificationAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNNotificationAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_AttachmentWithIdentifierURLOptionsError { internal static nint Value; }
@@ -140,9 +141,10 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNNotificationSound value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNNotificationSound"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNNotificationSound Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_DefaultCriticalSoundWithAudioVolume { internal static nint Value; }
@@ -177,13 +179,14 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNMutableNotificationContent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNMutableNotificationContent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNMutableNotificationContent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public UNMutableNotificationContent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static UNMutableNotificationContent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static UNMutableNotificationContent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public UserNotifications.UNNotificationContent AsUNNotificationContent => new(Handle);
         private static class Cache_Attachments { internal static nint Value; }
         public Foundation.NSArray Attachments() =>
@@ -289,9 +292,10 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNNotification value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNNotification"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNNotification Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Date { internal static nint Value; }
@@ -314,9 +318,10 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNNotificationRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNNotificationRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNNotificationRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_RequestWithIdentifierContentTrigger { internal static nint Value; }
@@ -345,9 +350,10 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNNotificationTrigger value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNNotificationTrigger"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNNotificationTrigger Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Repeats { internal static nint Value; }
@@ -367,9 +373,10 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNNotificationAction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNNotificationAction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNNotificationAction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ActionWithIdentifierTitleOptions { internal static nint Value; }
@@ -404,9 +411,10 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNNotificationActionIcon value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNNotificationActionIcon"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNNotificationActionIcon Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_IconWithTemplateImageName { internal static nint Value; }
@@ -429,6 +437,8 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNTextInputNotificationAction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNTextInputNotificationAction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNTextInputNotificationAction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public UserNotifications.UNNotificationAction AsUNNotificationAction => new(Handle);
@@ -458,9 +468,10 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNNotificationAttributedMessageContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNNotificationAttributedMessageContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNNotificationAttributedMessageContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public UserNotifications.UNNotificationContentProvidingProtocol AsUNNotificationContentProvidingProtocol => new(Handle);
         private static class Cache_ContextWithSendMessageIntentAttributedContent { internal static nint Value; }
         public static UNNotificationAttributedMessageContext ContextWithSendMessageIntentAttributedContent(Intents.INSendMessageIntent sendMessageIntent, Foundation.NSAttributedString attributedContent) =>
@@ -479,9 +490,10 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNNotificationCategory value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNNotificationCategory"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNNotificationCategory Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_CategoryWithIdentifierActionsIntentIdentifiersOptions { internal static nint Value; }
@@ -525,9 +537,10 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNNotificationResponse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNNotificationResponse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNNotificationResponse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Notification { internal static nint Value; }
@@ -550,6 +563,8 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNTextInputNotificationResponse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNTextInputNotificationResponse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNTextInputNotificationResponse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public UserNotifications.UNNotificationResponse AsUNNotificationResponse => new(Handle);
@@ -570,14 +585,14 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNNotificationServiceExtension value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNNotificationServiceExtension"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNNotificationServiceExtension Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public UNNotificationServiceExtension Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static UNNotificationServiceExtension New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static UNNotificationServiceExtension New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DidReceiveNotificationRequestWithContentHandler { internal static nint Value; }
         public void DidReceiveNotificationRequestWithContentHandler(UserNotifications.UNNotificationRequest request, nint contentHandler) =>
             PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveNotificationRequestWithContentHandler.Value, Native.Library, "didReceiveNotificationRequest:withContentHandler:"u8), request.Handle, contentHandler);
@@ -598,9 +613,10 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNNotificationSettings value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNNotificationSettings"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNNotificationSettings Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_AuthorizationStatus { internal static nint Value; }
@@ -656,6 +672,8 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNPushNotificationTrigger value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNPushNotificationTrigger"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNPushNotificationTrigger Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public UserNotifications.UNNotificationTrigger AsUNNotificationTrigger => new(Handle);
@@ -673,6 +691,8 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNTimeIntervalNotificationTrigger value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNTimeIntervalNotificationTrigger"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNTimeIntervalNotificationTrigger Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public UserNotifications.UNNotificationTrigger AsUNNotificationTrigger => new(Handle);
@@ -699,6 +719,8 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNCalendarNotificationTrigger value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNCalendarNotificationTrigger"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNCalendarNotificationTrigger Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public UserNotifications.UNNotificationTrigger AsUNNotificationTrigger => new(Handle);
@@ -746,9 +768,10 @@ public static unsafe partial class UserNotifications
         public static implicit operator ObjCRuntime.ObjCObject(UNUserNotificationCenter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "UNUserNotificationCenter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static UNUserNotificationCenter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CurrentNotificationCenter { internal static nint Value; }
         public static UserNotifications.UNUserNotificationCenter CurrentNotificationCenter() =>
             new UserNotifications.UNUserNotificationCenter(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentNotificationCenter.Value, Native.Library, "currentNotificationCenter"u8)));

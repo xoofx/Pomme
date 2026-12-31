@@ -86,9 +86,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTFrameProcessorFrame value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTFrameProcessorFrame"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTFrameProcessorFrame Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithBufferPresentationTimeStamp { internal static nint Value; }
         public VTFrameProcessorFrame InitWithBufferPresentationTimeStamp(CoreVideo.CVBufferRef buffer, CoreMedia.CMTime presentationTimeStamp) =>
             new VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_ptr_CoreMedia_CMTime_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBufferPresentationTimeStamp.Value, Native.Library, "initWithBuffer:presentationTimeStamp:"u8), buffer, presentationTimeStamp));
@@ -112,9 +113,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTFrameProcessorOpticalFlow value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTFrameProcessorOpticalFlow"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTFrameProcessorOpticalFlow Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithForwardFlowBackwardFlow { internal static nint Value; }
         public VTFrameProcessorOpticalFlow InitWithForwardFlowBackwardFlow(CoreVideo.CVBufferRef forwardFlow, CoreVideo.CVBufferRef backwardFlow) =>
             new VTFrameProcessorOpticalFlow(PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithForwardFlowBackwardFlow.Value, Native.Library, "initWithForwardFlow:backwardFlow:"u8), forwardFlow, backwardFlow));
@@ -166,9 +168,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTMotionBlurConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTMotionBlurConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTMotionBlurConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public VideoToolbox.VTFrameProcessorConfigurationProtocol AsVTFrameProcessorConfigurationProtocol => new(Handle);
         private static class Cache_InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision { internal static nint Value; }
         public VTMotionBlurConfiguration InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision(nint frameWidth, nint frameHeight, bool usePrecomputedFlow, VideoToolbox.VTMotionBlurConfigurationQualityPrioritization qualityPrioritization, VideoToolbox.VTMotionBlurConfigurationRevision revision) =>
@@ -223,9 +226,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTMotionBlurParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTMotionBlurParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTMotionBlurParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public VideoToolbox.VTFrameProcessorParametersProtocol AsVTFrameProcessorParametersProtocol => new(Handle);
         private static class Cache_InitWithSourceFrameNextFramePreviousFrameNextOpticalFlowPreviousOpticalFlowMotionBlurStrengthSubmissionModeDestinationFrame { internal static nint Value; }
         public VTMotionBlurParameters InitWithSourceFrameNextFramePreviousFrameNextOpticalFlowPreviousOpticalFlowMotionBlurStrengthSubmissionModeDestinationFrame(VideoToolbox.VTFrameProcessorFrame sourceFrame, VideoToolbox.VTFrameProcessorFrame nextFrame, VideoToolbox.VTFrameProcessorFrame previousFrame, VideoToolbox.VTFrameProcessorOpticalFlow nextOpticalFlow, VideoToolbox.VTFrameProcessorOpticalFlow previousOpticalFlow, nint motionBlurStrength, VideoToolbox.VTMotionBlurParametersSubmissionMode submissionMode, VideoToolbox.VTFrameProcessorFrame destinationFrame) =>
@@ -268,9 +272,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTFrameRateConversionConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTFrameRateConversionConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTFrameRateConversionConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public VideoToolbox.VTFrameProcessorConfigurationProtocol AsVTFrameProcessorConfigurationProtocol => new(Handle);
         private static class Cache_InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision { internal static nint Value; }
         public VTFrameRateConversionConfiguration InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision(nint frameWidth, nint frameHeight, bool usePrecomputedFlow, VideoToolbox.VTFrameRateConversionConfigurationQualityPrioritization qualityPrioritization, VideoToolbox.VTFrameRateConversionConfigurationRevision revision) =>
@@ -325,9 +330,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTFrameRateConversionParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTFrameRateConversionParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTFrameRateConversionParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public VideoToolbox.VTFrameProcessorParametersProtocol AsVTFrameProcessorParametersProtocol => new(Handle);
         private static class Cache_InitWithSourceFrameNextFrameOpticalFlowInterpolationPhaseSubmissionModeDestinationFrames { internal static nint Value; }
         public VTFrameRateConversionParameters InitWithSourceFrameNextFrameOpticalFlowInterpolationPhaseSubmissionModeDestinationFrames(VideoToolbox.VTFrameProcessorFrame sourceFrame, VideoToolbox.VTFrameProcessorFrame nextFrame, VideoToolbox.VTFrameProcessorOpticalFlow opticalFlow, Foundation.NSArray interpolationPhase, VideoToolbox.VTFrameRateConversionParametersSubmissionMode submissionMode, Foundation.NSArray destinationFrame) =>
@@ -364,9 +370,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTOpticalFlowConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTOpticalFlowConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTOpticalFlowConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public VideoToolbox.VTFrameProcessorConfigurationProtocol AsVTFrameProcessorConfigurationProtocol => new(Handle);
         private static class Cache_InitWithFrameWidthFrameHeightQualityPrioritizationRevision { internal static nint Value; }
         public VTOpticalFlowConfiguration InitWithFrameWidthFrameHeightQualityPrioritizationRevision(nint frameWidth, nint frameHeight, VideoToolbox.VTOpticalFlowConfigurationQualityPrioritization qualityPrioritization, VideoToolbox.VTOpticalFlowConfigurationRevision revision) =>
@@ -418,9 +425,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTOpticalFlowParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTOpticalFlowParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTOpticalFlowParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public VideoToolbox.VTFrameProcessorParametersProtocol AsVTFrameProcessorParametersProtocol => new(Handle);
         private static class Cache_InitWithSourceFrameNextFrameSubmissionModeDestinationOpticalFlow { internal static nint Value; }
         public VTOpticalFlowParameters InitWithSourceFrameNextFrameSubmissionModeDestinationOpticalFlow(VideoToolbox.VTFrameProcessorFrame sourceFrame, VideoToolbox.VTFrameProcessorFrame nextFrame, VideoToolbox.VTOpticalFlowParametersSubmissionMode submissionMode, VideoToolbox.VTFrameProcessorOpticalFlow destinationOpticalFlow) =>
@@ -451,9 +459,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTTemporalNoiseFilterConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTTemporalNoiseFilterConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTTemporalNoiseFilterConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public VideoToolbox.VTFrameProcessorConfigurationProtocol AsVTFrameProcessorConfigurationProtocol => new(Handle);
         private static class Cache_InitWithFrameWidthFrameHeightSourcePixelFormat { internal static nint Value; }
         public VTTemporalNoiseFilterConfiguration InitWithFrameWidthFrameHeightSourcePixelFormat(nint frameWidth, nint frameHeight, uint sourcePixelFormat) =>
@@ -505,9 +514,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTTemporalNoiseFilterParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTTemporalNoiseFilterParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTTemporalNoiseFilterParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public VideoToolbox.VTFrameProcessorParametersProtocol AsVTFrameProcessorParametersProtocol => new(Handle);
         private static class Cache_InitWithSourceFrameNextFramesPreviousFramesDestinationFrameFilterStrengthHasDiscontinuity { internal static nint Value; }
         public VTTemporalNoiseFilterParameters InitWithSourceFrameNextFramesPreviousFramesDestinationFrameFilterStrengthHasDiscontinuity(VideoToolbox.VTFrameProcessorFrame sourceFrame, Foundation.NSArray nextFrames, Foundation.NSArray previousFrames, VideoToolbox.VTFrameProcessorFrame destinationFrame, float filterStrength, byte hasDiscontinuity) =>
@@ -550,12 +560,12 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTFrameProcessor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTFrameProcessor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTFrameProcessor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VTFrameProcessor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VTFrameProcessor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public VTFrameProcessor Init() =>
             new VTFrameProcessor(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -591,9 +601,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTSuperResolutionScalerConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTSuperResolutionScalerConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTSuperResolutionScalerConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public VideoToolbox.VTFrameProcessorConfigurationProtocol AsVTFrameProcessorConfigurationProtocol => new(Handle);
         private static class Cache_InitWithFrameWidthFrameHeightScaleFactorInputTypeUsePrecomputedFlowQualityPrioritizationRevision { internal static nint Value; }
         public VTSuperResolutionScalerConfiguration InitWithFrameWidthFrameHeightScaleFactorInputTypeUsePrecomputedFlowQualityPrioritizationRevision(nint frameWidth, nint frameHeight, nint scaleFactor, VideoToolbox.VTSuperResolutionScalerConfigurationInputType inputType, bool usePrecomputedFlow, VideoToolbox.VTSuperResolutionScalerConfigurationQualityPrioritization qualityPrioritization, VideoToolbox.VTSuperResolutionScalerConfigurationRevision revision) =>
@@ -663,9 +674,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTSuperResolutionScalerParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTSuperResolutionScalerParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTSuperResolutionScalerParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public VideoToolbox.VTFrameProcessorParametersProtocol AsVTFrameProcessorParametersProtocol => new(Handle);
         private static class Cache_InitWithSourceFramePreviousFramePreviousOutputFrameOpticalFlowSubmissionModeDestinationFrame { internal static nint Value; }
         public VTSuperResolutionScalerParameters InitWithSourceFramePreviousFramePreviousOutputFrameOpticalFlowSubmissionModeDestinationFrame(VideoToolbox.VTFrameProcessorFrame sourceFrame, VideoToolbox.VTFrameProcessorFrame previousFrame, VideoToolbox.VTFrameProcessorFrame previousOutputFrame, VideoToolbox.VTFrameProcessorOpticalFlow opticalFlow, VideoToolbox.VTSuperResolutionScalerParametersSubmissionMode submissionMode, VideoToolbox.VTFrameProcessorFrame destinationFrame) =>
@@ -702,9 +714,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTLowLatencySuperResolutionScalerConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTLowLatencySuperResolutionScalerConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTLowLatencySuperResolutionScalerConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public VideoToolbox.VTFrameProcessorConfigurationProtocol AsVTFrameProcessorConfigurationProtocol => new(Handle);
         private static class Cache_InitWithFrameWidthFrameHeightScaleFactor { internal static nint Value; }
         public VTLowLatencySuperResolutionScalerConfiguration InitWithFrameWidthFrameHeightScaleFactor(nint frameWidth, nint frameHeight, float scaleFactor) =>
@@ -753,9 +766,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTLowLatencySuperResolutionScalerParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTLowLatencySuperResolutionScalerParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTLowLatencySuperResolutionScalerParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public VideoToolbox.VTFrameProcessorParametersProtocol AsVTFrameProcessorParametersProtocol => new(Handle);
         private static class Cache_InitWithSourceFrameDestinationFrame { internal static nint Value; }
         public VTLowLatencySuperResolutionScalerParameters InitWithSourceFrameDestinationFrame(VideoToolbox.VTFrameProcessorFrame sourceFrame, VideoToolbox.VTFrameProcessorFrame destinationFrame) =>
@@ -780,9 +794,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTLowLatencyFrameInterpolationConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTLowLatencyFrameInterpolationConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTLowLatencyFrameInterpolationConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public VideoToolbox.VTFrameProcessorConfigurationProtocol AsVTFrameProcessorConfigurationProtocol => new(Handle);
         private static class Cache_InitWithFrameWidthFrameHeightNumberOfInterpolatedFrames { internal static nint Value; }
         public VTLowLatencyFrameInterpolationConfiguration InitWithFrameWidthFrameHeightNumberOfInterpolatedFrames(nint frameWidth, nint frameHeight, nint numberOfInterpolatedFrames) =>
@@ -828,9 +843,10 @@ public static unsafe partial class VideoToolbox
         public static implicit operator ObjCRuntime.ObjCObject(VTLowLatencyFrameInterpolationParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VTLowLatencyFrameInterpolationParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VTLowLatencyFrameInterpolationParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public VideoToolbox.VTFrameProcessorParametersProtocol AsVTFrameProcessorParametersProtocol => new(Handle);
         private static class Cache_InitWithSourceFramePreviousFrameInterpolationPhaseDestinationFrames { internal static nint Value; }
         public VTLowLatencyFrameInterpolationParameters InitWithSourceFramePreviousFrameInterpolationPhaseDestinationFrames(VideoToolbox.VTFrameProcessorFrame sourceFrame, VideoToolbox.VTFrameProcessorFrame previousFrame, Foundation.NSArray interpolationPhase, Foundation.NSArray destinationFrames) =>

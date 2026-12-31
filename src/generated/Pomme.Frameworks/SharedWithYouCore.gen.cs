@@ -21,14 +21,14 @@ public static unsafe partial class SharedWithYouCore
         public static implicit operator ObjCRuntime.ObjCObject(SWAction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWAction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWAction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SWAction Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SWAction New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static SWAction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Fulfill { internal static nint Value; }
@@ -78,14 +78,14 @@ public static unsafe partial class SharedWithYouCore
         public static implicit operator ObjCRuntime.ObjCObject(SWCollaborationCoordinator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWCollaborationCoordinator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWCollaborationCoordinator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SWCollaborationCoordinator Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SWCollaborationCoordinator New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static SWCollaborationCoordinator New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SharedCoordinator { internal static nint Value; }
         public static SharedWithYouCore.SWCollaborationCoordinator SharedCoordinator() =>
             new SharedWithYouCore.SWCollaborationCoordinator(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCoordinator.Value, Native.Library, "sharedCoordinator"u8)));
@@ -109,6 +109,8 @@ public static unsafe partial class SharedWithYouCore
         public static implicit operator ObjCRuntime.ObjCObject(SWStartCollaborationAction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWStartCollaborationAction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWStartCollaborationAction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public SharedWithYouCore.SWAction AsSWAction => new(Handle);
@@ -134,9 +136,10 @@ public static unsafe partial class SharedWithYouCore
         public static implicit operator ObjCRuntime.ObjCObject(SWCollaborationMetadata value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWCollaborationMetadata"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWCollaborationMetadata Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
@@ -196,9 +199,10 @@ public static unsafe partial class SharedWithYouCore
         public static implicit operator ObjCRuntime.ObjCObject(SWCollaborationShareOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWCollaborationShareOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWCollaborationShareOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithOptionsGroupsSummary { internal static nint Value; }
@@ -242,9 +246,10 @@ public static unsafe partial class SharedWithYouCore
         public static implicit operator ObjCRuntime.ObjCObject(SWCollaborationOptionsGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWCollaborationOptionsGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWCollaborationOptionsGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithIdentifierOptions { internal static nint Value; }
@@ -288,9 +293,10 @@ public static unsafe partial class SharedWithYouCore
         public static implicit operator ObjCRuntime.ObjCObject(SWCollaborationOption value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWCollaborationOption"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWCollaborationOption Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithTitleIdentifier { internal static nint Value; }
@@ -340,6 +346,8 @@ public static unsafe partial class SharedWithYouCore
         public static implicit operator ObjCRuntime.ObjCObject(SWUpdateCollaborationParticipantsAction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWUpdateCollaborationParticipantsAction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWUpdateCollaborationParticipantsAction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public SharedWithYouCore.SWAction AsSWAction => new(Handle);
@@ -368,9 +376,10 @@ public static unsafe partial class SharedWithYouCore
         public static implicit operator ObjCRuntime.ObjCObject(SWPersonIdentity value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWPersonIdentity"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWPersonIdentity Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithRootHash { internal static nint Value; }
@@ -393,6 +402,8 @@ public static unsafe partial class SharedWithYouCore
         public static implicit operator ObjCRuntime.ObjCObject(SWCollaborationOptionsPickerGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWCollaborationOptionsPickerGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWCollaborationOptionsPickerGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public SharedWithYouCore.SWCollaborationOptionsGroup AsSWCollaborationOptionsGroup => new(Handle);
@@ -416,9 +427,10 @@ public static unsafe partial class SharedWithYouCore
         public static implicit operator ObjCRuntime.ObjCObject(SWPerson value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWPerson"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWPerson Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithHandleIdentityDisplayNameThumbnailImageData { internal static nint Value; }
         public SWPerson InitWithHandleIdentityDisplayNameThumbnailImageData(Foundation.NSString handle, SharedWithYouCore.SWPersonIdentity identity, Foundation.NSString displayName, Foundation.NSData thumbnailImageData) =>
@@ -437,9 +449,10 @@ public static unsafe partial class SharedWithYouCore
         public static implicit operator ObjCRuntime.ObjCObject(SWPersonIdentityProof value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWPersonIdentityProof"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWPersonIdentityProof Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InclusionHashes { internal static nint Value; }
@@ -465,6 +478,8 @@ public static unsafe partial class SharedWithYouCore
         public static implicit operator ObjCRuntime.ObjCObject(SWSignedPersonIdentityProof value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SWSignedPersonIdentityProof"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SWSignedPersonIdentityProof Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public SharedWithYouCore.SWPersonIdentityProof AsSWPersonIdentityProof => new(Handle);

@@ -21,14 +21,14 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVBCentralManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVBCentralManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVBCentralManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVBCentralManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVBCentralManager New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVBCentralManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_StartControllerMatching { internal static nint Value; }
         public void StartControllerMatching() =>
             PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartControllerMatching.Value, Native.Library, "startControllerMatching"u8));
@@ -67,9 +67,10 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVBInterface value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVBInterface"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVBInterface Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MacAddressForInterfaceNamed { internal static nint Value; }
         public static AudioVideoBridging.AVBMACAddress MacAddressForInterfaceNamed(Foundation.NSString anInterfaceName) =>
             new AudioVideoBridging.AVBMACAddress(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MacAddressForInterfaceNamed.Value, Native.Library, "macAddressForInterfaceNamed:"u8), anInterfaceName.Handle));
@@ -114,14 +115,14 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVB17221EntityDiscovery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVB17221EntityDiscovery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVB17221EntityDiscovery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVB17221EntityDiscovery Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVB17221EntityDiscovery New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVB17221EntityDiscovery New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithInterfaceName { internal static nint Value; }
         public AVB17221EntityDiscovery InitWithInterfaceName(Foundation.NSString anInterfaceName) =>
             new AVB17221EntityDiscovery(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceName.Value, Native.Library, "initWithInterfaceName:"u8), anInterfaceName.Handle));
@@ -210,14 +211,14 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVB17221Entity value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVB17221Entity"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVB17221Entity Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVB17221Entity Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVB17221Entity New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVB17221Entity New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_IsLocalEntity { internal static nint Value; }
         public bool IsLocalEntity() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsLocalEntity.Value, Native.Library, "isLocalEntity"u8));
@@ -346,14 +347,14 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVBMACAddress value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVBMACAddress"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVBMACAddress Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVBMACAddress Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVBMACAddress New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVBMACAddress New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithBytes { internal static nint Value; }
         public AVBMACAddress InitWithBytes(byte* bytes) =>
@@ -393,6 +394,8 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVB17221AECPInterface value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVB17221AECPInterface"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVB17221AECPInterface Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AudioVideoBridging.AVB1722ControlInterface AsAVB1722ControlInterface => new(Handle);
@@ -437,9 +440,10 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVB1722ControlInterface value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVB1722ControlInterface"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVB1722ControlInterface Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithInterfaceName { internal static nint Value; }
         public AVB1722ControlInterface InitWithInterfaceName(Foundation.NSString anInterfaceName) =>
             new AVB1722ControlInterface(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceName.Value, Native.Library, "initWithInterfaceName:"u8), anInterfaceName.Handle));
@@ -486,14 +490,14 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVB17221AECPMessage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVB17221AECPMessage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVB17221AECPMessage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVB17221AECPMessage Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVB17221AECPMessage New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVB17221AECPMessage New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ErrorForStatusCode { internal static nint Value; }
         public static Foundation.NSError ErrorForStatusCode(AudioVideoBridging.AVB17221AECPStatusCode statusCode) =>
@@ -551,13 +555,14 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVB17221AECPVendorMessage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVB17221AECPVendorMessage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVB17221AECPVendorMessage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVB17221AECPVendorMessage Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVB17221AECPVendorMessage New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVB17221AECPVendorMessage New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AudioVideoBridging.AVB17221AECPMessage AsAVB17221AECPMessage => new(Handle);
         private static class Cache_ProtocolID { internal static nint Value; }
         public ulong ProtocolID() =>
@@ -585,6 +590,8 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVB17221ACMPInterface value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVB17221ACMPInterface"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVB17221ACMPInterface Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AudioVideoBridging.AVB1722ControlInterface AsAVB1722ControlInterface => new(Handle);
@@ -643,14 +650,14 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVB17221ACMPMessage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVB17221ACMPMessage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVB17221ACMPMessage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVB17221ACMPMessage Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVB17221ACMPMessage New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVB17221ACMPMessage New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ErrorForStatusCode { internal static nint Value; }
         public static Foundation.NSError ErrorForStatusCode(AudioVideoBridging.AVB17221ACMPStatusCode statusCode) =>
@@ -798,14 +805,14 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVBIPAddress value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVBIPAddress"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVBIPAddress Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVBIPAddress Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVBIPAddress New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVBIPAddress New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithIPv6Address { internal static nint Value; }
         public AVBIPAddress InitWithIPv6Address(byte* ipv6Address) =>
@@ -854,6 +861,8 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVBEthernetInterface value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVBEthernetInterface"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVBEthernetInterface Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AudioVideoBridging.AVBInterface AsAVBInterface => new(Handle);
@@ -871,13 +880,14 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVB17221AECPAEMMessage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVB17221AECPAEMMessage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVB17221AECPAEMMessage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVB17221AECPAEMMessage Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVB17221AECPAEMMessage New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVB17221AECPAEMMessage New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AudioVideoBridging.AVB17221AECPMessage AsAVB17221AECPMessage => new(Handle);
         private static class Cache_CommandMessage { internal static nint Value; }
         public static AudioVideoBridging.AVB17221AECPAEMMessage CommandMessage() =>
@@ -926,13 +936,14 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVB17221AECPAddressAccessMessage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVB17221AECPAddressAccessMessage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVB17221AECPAddressAccessMessage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVB17221AECPAddressAccessMessage Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVB17221AECPAddressAccessMessage New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVB17221AECPAddressAccessMessage New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AudioVideoBridging.AVB17221AECPMessage AsAVB17221AECPMessage => new(Handle);
         private static class Cache_CommandMessage { internal static nint Value; }
         public static AudioVideoBridging.AVB17221AECPAddressAccessMessage CommandMessage() =>
@@ -960,14 +971,14 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVB17221AECPAddressAccessTLV value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVB17221AECPAddressAccessTLV"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVB17221AECPAddressAccessTLV Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVB17221AECPAddressAccessTLV Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVB17221AECPAddressAccessTLV New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVB17221AECPAddressAccessTLV New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Mode { internal static nint Value; }
         public AudioVideoBridging.AVB17221AECPAddressAccessTLVMode Mode() =>
             (AudioVideoBridging.AVB17221AECPAddressAccessTLVMode)PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
@@ -1000,13 +1011,14 @@ public static unsafe partial class AudioVideoBridging
         public static implicit operator ObjCRuntime.ObjCObject(AVB17221AECPAVCMessage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVB17221AECPAVCMessage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVB17221AECPAVCMessage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVB17221AECPAVCMessage Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVB17221AECPAVCMessage New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVB17221AECPAVCMessage New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AudioVideoBridging.AVB17221AECPMessage AsAVB17221AECPMessage => new(Handle);
         private static class Cache_CommandResponse { internal static nint Value; }
         public Foundation.NSData CommandResponse() =>

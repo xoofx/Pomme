@@ -42,9 +42,10 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXChartDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXChartDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXChartDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithTitleSummaryXAxisDescriptorYAxisDescriptorSeries { internal static nint Value; }
         public AXChartDescriptor InitWithTitleSummaryXAxisDescriptorYAxisDescriptorSeries(Foundation.NSString title, Foundation.NSString summary, Accessibility.AXDataAxisDescriptorProtocol xAxis, Accessibility.AXNumericDataAxisDescriptor yAxis, Foundation.NSArray series) =>
@@ -126,9 +127,10 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXDataSeriesDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXDataSeriesDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXDataSeriesDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithNameIsContinuousDataPoints { internal static nint Value; }
         public AXDataSeriesDescriptor InitWithNameIsContinuousDataPoints(Foundation.NSString name, bool isContinuous, Foundation.NSArray dataPoints) =>
@@ -174,9 +176,10 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXDataPoint value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXDataPoint"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXDataPoint Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithXY { internal static nint Value; }
         public AXDataPoint InitWithXY(Accessibility.AXDataPointValue xValue, Accessibility.AXDataPointValue yValue) =>
@@ -231,9 +234,10 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXDataPointValue value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXDataPointValue"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXDataPointValue Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ValueWithNumber { internal static nint Value; }
         public static AXDataPointValue ValueWithNumber(double number) =>
@@ -294,9 +298,10 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXNumericDataAxisDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXNumericDataAxisDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXNumericDataAxisDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Accessibility.AXDataAxisDescriptorProtocol AsAXDataAxisDescriptorProtocol => new(Handle);
         private static class Cache_InitWithTitleLowerBoundUpperBoundGridlinePositionsValueDescriptionProvider { internal static nint Value; }
         public AXNumericDataAxisDescriptor InitWithTitleLowerBoundUpperBoundGridlinePositionsValueDescriptionProvider(Foundation.NSString title, double lowerbound, double upperBound, Foundation.NSArray gridlinePositions, nint valueDescriptionProvider) =>
@@ -348,9 +353,10 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXCategoricalDataAxisDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXCategoricalDataAxisDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXCategoricalDataAxisDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Accessibility.AXDataAxisDescriptorProtocol AsAXDataAxisDescriptorProtocol => new(Handle);
         private static class Cache_InitWithTitleCategoryOrder { internal static nint Value; }
         public AXCategoricalDataAxisDescriptor InitWithTitleCategoryOrder(Foundation.NSString title, Foundation.NSArray categoryOrder) =>
@@ -378,14 +384,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXLiveAudioGraph value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXLiveAudioGraph"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXLiveAudioGraph Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXLiveAudioGraph Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXLiveAudioGraph New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AXLiveAudioGraph New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Start { internal static nint Value; }
         public static void Start() =>
             PommeFrameworksDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
@@ -409,9 +415,10 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXBrailleMap value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXBrailleMap"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXBrailleMap Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SetHeightAtPoint { internal static nint Value; }
@@ -475,9 +482,10 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXCustomContent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXCustomContent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXCustomContent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_CustomContentWithLabelValue { internal static nint Value; }
@@ -549,9 +557,10 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_CurrentRequest { internal static nint Value; }
@@ -574,14 +583,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXMathExpression value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXMathExpression"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXMathExpression Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXMathExpression Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXMathExpression New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AXMathExpression New() => new(ObjCRuntime.NewInstance(ClassStatic));
     }
     public readonly partial struct AXMathExpressionNumber(nint handle) : ObjCRuntime.IObjCObject, IEquatable<AXMathExpressionNumber>
     {
@@ -596,13 +605,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXMathExpressionNumber value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXMathExpressionNumber"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXMathExpressionNumber Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXMathExpressionNumber Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXMathExpressionNumber New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AXMathExpressionNumber New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithContent { internal static nint Value; }
         public AXMathExpressionNumber InitWithContent(Foundation.NSString content) =>
@@ -624,13 +634,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXMathExpressionIdentifier value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXMathExpressionIdentifier"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXMathExpressionIdentifier Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXMathExpressionIdentifier Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXMathExpressionIdentifier New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AXMathExpressionIdentifier New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithContent { internal static nint Value; }
         public AXMathExpressionIdentifier InitWithContent(Foundation.NSString content) =>
@@ -652,13 +663,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXMathExpressionOperator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXMathExpressionOperator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXMathExpressionOperator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXMathExpressionOperator Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXMathExpressionOperator New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AXMathExpressionOperator New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithContent { internal static nint Value; }
         public AXMathExpressionOperator InitWithContent(Foundation.NSString content) =>
@@ -680,13 +692,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXMathExpressionText value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXMathExpressionText"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXMathExpressionText Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXMathExpressionText Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXMathExpressionText New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AXMathExpressionText New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithContent { internal static nint Value; }
         public AXMathExpressionText InitWithContent(Foundation.NSString content) =>
@@ -708,13 +721,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXMathExpressionFenced value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXMathExpressionFenced"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXMathExpressionFenced Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXMathExpressionFenced Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXMathExpressionFenced New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AXMathExpressionFenced New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithExpressionsOpenStringCloseString { internal static nint Value; }
         public AXMathExpressionFenced InitWithExpressionsOpenStringCloseString(Foundation.NSArray expressions, Foundation.NSString openString, Foundation.NSString closeString) =>
@@ -742,13 +756,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXMathExpressionRow value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXMathExpressionRow"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXMathExpressionRow Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXMathExpressionRow Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXMathExpressionRow New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AXMathExpressionRow New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithExpressions { internal static nint Value; }
         public AXMathExpressionRow InitWithExpressions(Foundation.NSArray expressions) =>
@@ -770,13 +785,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXMathExpressionTable value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXMathExpressionTable"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXMathExpressionTable Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXMathExpressionTable Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXMathExpressionTable New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AXMathExpressionTable New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithExpressions { internal static nint Value; }
         public AXMathExpressionTable InitWithExpressions(Foundation.NSArray expressions) =>
@@ -798,13 +814,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXMathExpressionTableRow value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXMathExpressionTableRow"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXMathExpressionTableRow Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXMathExpressionTableRow Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXMathExpressionTableRow New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AXMathExpressionTableRow New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithExpressions { internal static nint Value; }
         public AXMathExpressionTableRow InitWithExpressions(Foundation.NSArray expressions) =>
@@ -826,13 +843,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXMathExpressionTableCell value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXMathExpressionTableCell"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXMathExpressionTableCell Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXMathExpressionTableCell Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXMathExpressionTableCell New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AXMathExpressionTableCell New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithExpressions { internal static nint Value; }
         public AXMathExpressionTableCell InitWithExpressions(Foundation.NSArray expressions) =>
@@ -854,13 +872,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXMathExpressionUnderOver value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXMathExpressionUnderOver"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXMathExpressionUnderOver Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXMathExpressionUnderOver Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXMathExpressionUnderOver New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AXMathExpressionUnderOver New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithBaseExpressionUnderExpressionOverExpression { internal static nint Value; }
         public AXMathExpressionUnderOver InitWithBaseExpressionUnderExpressionOverExpression(Accessibility.AXMathExpression baseExpression, Accessibility.AXMathExpression underExpression, Accessibility.AXMathExpression overExpression) =>
@@ -888,13 +907,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXMathExpressionSubSuperscript value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXMathExpressionSubSuperscript"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXMathExpressionSubSuperscript Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXMathExpressionSubSuperscript Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXMathExpressionSubSuperscript New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AXMathExpressionSubSuperscript New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithBaseExpressionSubscriptExpressionsSuperscriptExpressions { internal static nint Value; }
         public AXMathExpressionSubSuperscript InitWithBaseExpressionSubscriptExpressionsSuperscriptExpressions(Foundation.NSArray baseExpression, Foundation.NSArray subscriptExpressions, Foundation.NSArray superscriptExpressions) =>
@@ -922,13 +942,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXMathExpressionFraction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXMathExpressionFraction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXMathExpressionFraction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXMathExpressionFraction Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXMathExpressionFraction New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AXMathExpressionFraction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithNumeratorExpressionDenimonatorExpression { internal static nint Value; }
         public AXMathExpressionFraction InitWithNumeratorExpressionDenimonatorExpression(Accessibility.AXMathExpression numeratorExpression, Accessibility.AXMathExpression denimonatorExpression) =>
@@ -953,13 +974,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXMathExpressionMultiscript value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXMathExpressionMultiscript"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXMathExpressionMultiscript Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXMathExpressionMultiscript Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXMathExpressionMultiscript New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AXMathExpressionMultiscript New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithBaseExpressionPrescriptExpressionsPostscriptExpressions { internal static nint Value; }
         public AXMathExpressionMultiscript InitWithBaseExpressionPrescriptExpressionsPostscriptExpressions(Accessibility.AXMathExpression baseExpression, Foundation.NSArray prescriptExpressions, Foundation.NSArray postscriptExpressions) =>
@@ -987,13 +1009,14 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXMathExpressionRoot value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXMathExpressionRoot"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXMathExpressionRoot Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AXMathExpressionRoot Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AXMathExpressionRoot New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AXMathExpressionRoot New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Accessibility.AXMathExpression AsAXMathExpression => new(Handle);
         private static class Cache_InitWithRadicandExpressionsRootIndexExpression { internal static nint Value; }
         public AXMathExpressionRoot InitWithRadicandExpressionsRootIndexExpression(Foundation.NSArray radicandExpressions, Accessibility.AXMathExpression rootIndexExpression) =>
@@ -1036,9 +1059,10 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXBrailleTable value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXBrailleTable"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXBrailleTable Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_SupportedLocales { internal static nint Value; }
@@ -1091,9 +1115,10 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXBrailleTranslationResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXBrailleTranslationResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXBrailleTranslationResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_ResultString { internal static nint Value; }
@@ -1116,9 +1141,10 @@ public static unsafe partial class Accessibility
         public static implicit operator ObjCRuntime.ObjCObject(AXBrailleTranslator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AXBrailleTranslator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AXBrailleTranslator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithBrailleTable { internal static nint Value; }
         public AXBrailleTranslator InitWithBrailleTable(Accessibility.AXBrailleTable brailleTable) =>
             new AXBrailleTranslator(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBrailleTable.Value, Native.Library, "initWithBrailleTable:"u8), brailleTable.Handle));

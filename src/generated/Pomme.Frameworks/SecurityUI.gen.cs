@@ -21,9 +21,10 @@ public static unsafe partial class SecurityUI
         public static implicit operator ObjCRuntime.ObjCObject(SFCertificatePresentation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SFCertificatePresentation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SFCertificatePresentation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithTrust { internal static nint Value; }
         public SFCertificatePresentation InitWithTrust(Security.SecTrustRef trust) =>
             new SFCertificatePresentation(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTrust.Value, Native.Library, "initWithTrust:"u8), trust));

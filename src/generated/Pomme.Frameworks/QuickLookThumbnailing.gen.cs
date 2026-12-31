@@ -21,14 +21,14 @@ public static unsafe partial class QuickLookThumbnailing
         public static implicit operator ObjCRuntime.ObjCObject(QLThumbnailRepresentation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "QLThumbnailRepresentation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static QLThumbnailRepresentation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public QLThumbnailRepresentation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static QLThumbnailRepresentation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static QLThumbnailRepresentation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Type { internal static nint Value; }
         public QuickLookThumbnailing.QLThumbnailRepresentationType Type() =>
             (QuickLookThumbnailing.QLThumbnailRepresentationType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
@@ -55,14 +55,14 @@ public static unsafe partial class QuickLookThumbnailing
         public static implicit operator ObjCRuntime.ObjCObject(QLThumbnailProvider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "QLThumbnailProvider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static QLThumbnailProvider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public QLThumbnailProvider Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static QLThumbnailProvider New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static QLThumbnailProvider New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ProvideThumbnailForFileRequestCompletionHandler { internal static nint Value; }
         public void ProvideThumbnailForFileRequestCompletionHandler(QuickLookThumbnailing.QLFileThumbnailRequest request, nint handler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProvideThumbnailForFileRequestCompletionHandler.Value, Native.Library, "provideThumbnailForFileRequest:completionHandler:"u8), request.Handle, handler);
@@ -80,14 +80,14 @@ public static unsafe partial class QuickLookThumbnailing
         public static implicit operator ObjCRuntime.ObjCObject(QLFileThumbnailRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "QLFileThumbnailRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static QLFileThumbnailRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public QLFileThumbnailRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static QLFileThumbnailRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static QLFileThumbnailRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_MaximumSize { internal static nint Value; }
         public CoreFoundation.CGSize MaximumSize() =>
             PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_MaximumSize.Value, Native.Library, "maximumSize"u8));
@@ -114,9 +114,10 @@ public static unsafe partial class QuickLookThumbnailing
         public static implicit operator ObjCRuntime.ObjCObject(QLThumbnailReply value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "QLThumbnailReply"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static QLThumbnailReply Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ReplyWithContextSizeDrawingBlock { internal static nint Value; }
         public static QLThumbnailReply ReplyWithContextSizeDrawingBlock(CoreFoundation.CGSize contextSize, nint drawingBlock) =>
             new QLThumbnailReply(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReplyWithContextSizeDrawingBlock.Value, Native.Library, "replyWithContextSize:drawingBlock:"u8), contextSize, drawingBlock));
@@ -146,9 +147,10 @@ public static unsafe partial class QuickLookThumbnailing
         public static implicit operator ObjCRuntime.ObjCObject(QLThumbnailGenerationRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "QLThumbnailGenerationRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static QLThumbnailGenerationRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithFileAtURLSizeScaleRepresentationTypes { internal static nint Value; }
@@ -195,14 +197,14 @@ public static unsafe partial class QuickLookThumbnailing
         public static implicit operator ObjCRuntime.ObjCObject(QLThumbnailGenerator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "QLThumbnailGenerator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static QLThumbnailGenerator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public QLThumbnailGenerator Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static QLThumbnailGenerator New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static QLThumbnailGenerator New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_GenerateBestRepresentationForRequestCompletionHandler { internal static nint Value; }
         public void GenerateBestRepresentationForRequestCompletionHandler(QuickLookThumbnailing.QLThumbnailGenerationRequest request, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GenerateBestRepresentationForRequestCompletionHandler.Value, Native.Library, "generateBestRepresentationForRequest:completionHandler:"u8), request.Handle, completionHandler);

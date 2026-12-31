@@ -80,13 +80,14 @@ public static unsafe partial class DiscRecordingUI
         public static implicit operator ObjCRuntime.ObjCObject(DRSetupPanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DRSetupPanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DRSetupPanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public DRSetupPanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static DRSetupPanel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static DRSetupPanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_InitWithNibName { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithNibName(Foundation.NSString nibName) =>
@@ -135,13 +136,14 @@ public static unsafe partial class DiscRecordingUI
         public static implicit operator ObjCRuntime.ObjCObject(DRBurnSetupPanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DRBurnSetupPanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DRBurnSetupPanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public DRBurnSetupPanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static DRBurnSetupPanel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static DRBurnSetupPanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public DiscRecordingUI.DRSetupPanel AsDRSetupPanel => new(Handle);
         private static class Cache_SetupPanel { internal static nint Value; }
         public static DiscRecordingUI.DRBurnSetupPanel SetupPanel() =>
@@ -190,13 +192,14 @@ public static unsafe partial class DiscRecordingUI
         public static implicit operator ObjCRuntime.ObjCObject(DREraseSetupPanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DREraseSetupPanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DREraseSetupPanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public DREraseSetupPanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static DREraseSetupPanel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static DREraseSetupPanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public DiscRecordingUI.DRSetupPanel AsDRSetupPanel => new(Handle);
         private static class Cache_SetupPanel { internal static nint Value; }
         public static DiscRecordingUI.DREraseSetupPanel SetupPanel() =>
@@ -221,13 +224,14 @@ public static unsafe partial class DiscRecordingUI
         public static implicit operator ObjCRuntime.ObjCObject(DRBurnProgressPanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DRBurnProgressPanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DRBurnProgressPanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public DRBurnProgressPanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static DRBurnProgressPanel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static DRBurnProgressPanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_ProgressPanel { internal static nint Value; }
         public static DiscRecordingUI.DRBurnProgressPanel ProgressPanel() =>
@@ -267,13 +271,14 @@ public static unsafe partial class DiscRecordingUI
         public static implicit operator ObjCRuntime.ObjCObject(DREraseProgressPanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DREraseProgressPanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DREraseProgressPanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public DREraseProgressPanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static DREraseProgressPanel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static DREraseProgressPanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_ProgressPanel { internal static nint Value; }
         public static DiscRecordingUI.DREraseProgressPanel ProgressPanel() =>

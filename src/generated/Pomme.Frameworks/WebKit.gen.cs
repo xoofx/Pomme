@@ -21,9 +21,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKBackForwardListItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKBackForwardListItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKBackForwardListItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
             new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8)));
@@ -47,14 +48,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKBackForwardList value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKBackForwardList"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKBackForwardList Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKBackForwardList Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKBackForwardList New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKBackForwardList New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ItemAtIndex { internal static nint Value; }
         public WebKit.WKBackForwardListItem ItemAtIndex(nint index) =>
             new WebKit.WKBackForwardListItem(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ItemAtIndex.Value, Native.Library, "itemAtIndex:"u8), index));
@@ -87,14 +88,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKContentRuleList value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKContentRuleList"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKContentRuleList Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKContentRuleList Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKContentRuleList New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKContentRuleList New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
@@ -112,14 +113,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKContentRuleListStore value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKContentRuleListStore"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKContentRuleListStore Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKContentRuleListStore Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKContentRuleListStore New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKContentRuleListStore New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DefaultStore { internal static nint Value; }
         public static WKContentRuleListStore DefaultStore() =>
             new WKContentRuleListStore(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultStore.Value, Native.Library, "defaultStore"u8)));
@@ -152,9 +153,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKContentWorld value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKContentWorld"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKContentWorld Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_WorldWithName { internal static nint Value; }
         public static WebKit.WKContentWorld WorldWithName(Foundation.NSString name) =>
             new WebKit.WKContentWorld(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorldWithName.Value, Native.Library, "worldWithName:"u8), name.Handle));
@@ -181,14 +183,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKDownload value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKDownload"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKDownload Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKDownload Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKDownload New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKDownload New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSProgressReportingProtocol AsNSProgressReportingProtocol => new(Handle);
         private static class Cache_Cancel { internal static nint Value; }
         public void Cancel(nint completionHandler) =>
@@ -225,13 +227,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKWebView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKWebView New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static WKWebView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         public AppKit.NSUserInterfaceValidationsProtocol AsNSUserInterfaceValidationsProtocol => new(Handle);
         public AppKit.NSTextFinderClientProtocol AsNSTextFinderClientProtocol => new(Handle);
@@ -528,14 +531,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebViewConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebViewConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebViewConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKWebViewConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKWebViewConfiguration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKWebViewConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SetURLSchemeHandlerForURLScheme { internal static nint Value; }
@@ -660,14 +663,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKProcessPool value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKProcessPool"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKProcessPool Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKProcessPool Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKProcessPool New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKProcessPool New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
     }
     public readonly partial struct WKPreferences(nint handle) : ObjCRuntime.IObjCObject, IEquatable<WKPreferences>
@@ -683,14 +686,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKPreferences value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKPreferences"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKPreferences Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKPreferences Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKPreferences New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKPreferences New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_MinimumFontSize { internal static nint Value; }
         public double MinimumFontSize() =>
@@ -778,14 +781,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKUserContentController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKUserContentController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKUserContentController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKUserContentController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKUserContentController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKUserContentController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_AddUserScript { internal static nint Value; }
         public void AddUserScript(WebKit.WKUserScript userScript) =>
@@ -840,14 +843,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKUserScript value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKUserScript"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKUserScript Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKUserScript Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKUserScript New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKUserScript New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithSourceInjectionTimeForMainFrameOnly { internal static nint Value; }
         public WKUserScript InitWithSourceInjectionTimeForMainFrameOnly(Foundation.NSString source, WebKit.WKUserScriptInjectionTime injectionTime, bool forMainFrameOnly) =>
@@ -896,14 +899,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKScriptMessage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKScriptMessage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKScriptMessage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKScriptMessage Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKScriptMessage New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKScriptMessage New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Body { internal static nint Value; }
         public ObjCRuntime.ObjCObject Body() =>
             new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Body.Value, Native.Library, "body"u8)));
@@ -933,14 +936,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKFrameInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKFrameInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKFrameInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKFrameInfo Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKFrameInfo New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKFrameInfo New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_IsMainFrame { internal static nint Value; }
         public bool IsMainFrame() =>
@@ -968,9 +971,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKSecurityOrigin value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKSecurityOrigin"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKSecurityOrigin Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InstanceProtocol { internal static nint Value; }
         public Foundation.NSString InstanceProtocol() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceProtocol.Value, Native.Library, "protocol"u8)));
@@ -1012,12 +1016,12 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebExtensionController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebExtensionController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKWebExtensionController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKWebExtensionController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public WKWebExtensionController Init() =>
             new WKWebExtensionController(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -1110,9 +1114,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebExtensionControllerConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionControllerConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebExtensionControllerConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DefaultConfiguration { internal static nint Value; }
@@ -1156,9 +1161,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebsiteDataStore value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebsiteDataStore"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebsiteDataStore Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_DefaultDataStore { internal static nint Value; }
         public static WebKit.WKWebsiteDataStore DefaultDataStore() =>
@@ -1222,14 +1228,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebsiteDataRecord value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebsiteDataRecord"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebsiteDataRecord Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKWebsiteDataRecord Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKWebsiteDataRecord New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKWebsiteDataRecord New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DisplayName { internal static nint Value; }
         public Foundation.NSString DisplayName() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8)));
@@ -1250,9 +1256,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKHTTPCookieStore value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKHTTPCookieStore"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKHTTPCookieStore Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GetAllCookies { internal static nint Value; }
         public void GetAllCookies(nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetAllCookies.Value, Native.Library, "getAllCookies:"u8), completionHandler);
@@ -1456,9 +1463,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebExtensionContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebExtensionContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ContextForExtension { internal static nint Value; }
         public static WKWebExtensionContext ContextForExtension(WebKit.WKWebExtension extension) =>
             new WKWebExtensionContext(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextForExtension.Value, Native.Library, "contextForExtension:"u8), extension.Handle));
@@ -1710,9 +1718,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebExtension value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtension"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebExtension Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ExtensionWithAppExtensionBundleCompletionHandler { internal static nint Value; }
         public static void ExtensionWithAppExtensionBundleCompletionHandler(Foundation.NSBundle appExtensionBundle, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExtensionWithAppExtensionBundleCompletionHandler.Value, Native.Library, "extensionWithAppExtensionBundle:completionHandler:"u8), appExtensionBundle.Handle, completionHandler);
@@ -1808,9 +1817,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebExtensionMatchPattern value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionMatchPattern"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebExtensionMatchPattern Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_RegisterCustomURLScheme { internal static nint Value; }
@@ -2058,14 +2068,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKSnapshotConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKSnapshotConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKSnapshotConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKSnapshotConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKSnapshotConfiguration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKSnapshotConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Rect { internal static nint Value; }
         public CoreFoundation.CGRect Rect() =>
@@ -2099,9 +2109,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebExtensionTabConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionTabConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebExtensionTabConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Window { internal static nint Value; }
         public WebKit.WKWebExtensionWindowProtocol Window() =>
             new WebKit.WKWebExtensionWindowProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Window.Value, Native.Library, "window"u8)));
@@ -2143,9 +2154,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebExtensionAction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionAction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebExtensionAction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IconForSize { internal static nint Value; }
         public AppKit.NSImage IconForSize(CoreFoundation.CGSize size) =>
             new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint(Handle, ObjCRuntime.Selector(ref Cache_IconForSize.Value, Native.Library, "iconForSize:"u8), size));
@@ -2205,9 +2217,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebExtensionCommand value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionCommand"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebExtensionCommand Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_WebExtensionContext { internal static nint Value; }
         public WebKit.WKWebExtensionContext WebExtensionContext() =>
             new WebKit.WKWebExtensionContext(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WebExtensionContext.Value, Native.Library, "webExtensionContext"u8)));
@@ -2246,9 +2259,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebExtensionWindowConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionWindowConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebExtensionWindowConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_WindowType { internal static nint Value; }
         public WebKit.WKWebExtensionWindowType WindowType() =>
             (WebKit.WKWebExtensionWindowType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_WindowType.Value, Native.Library, "windowType"u8));
@@ -2284,9 +2298,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebExtensionMessagePort value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionMessagePort"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebExtensionMessagePort Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SendMessageCompletionHandler { internal static nint Value; }
         public void SendMessageCompletionHandler(ObjCRuntime.ObjCObject message, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SendMessageCompletionHandler.Value, Native.Library, "sendMessage:completionHandler:"u8), message.Handle, completionHandler);
@@ -2328,9 +2343,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebExtensionDataRecord value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionDataRecord"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebExtensionDataRecord Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SizeInBytesOfTypes { internal static nint Value; }
         public nuint SizeInBytesOfTypes(Foundation.NSSet dataTypes) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_SizeInBytesOfTypes.Value, Native.Library, "sizeInBytesOfTypes:"u8), dataTypes.Handle);
@@ -2363,14 +2379,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWebpagePreferences value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebpagePreferences"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWebpagePreferences Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKWebpagePreferences Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKWebpagePreferences New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKWebpagePreferences New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_PreferredContentMode { internal static nint Value; }
         public WebKit.WKContentMode PreferredContentMode() =>
             (WebKit.WKContentMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_PreferredContentMode.Value, Native.Library, "preferredContentMode"u8));
@@ -2606,14 +2622,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKNavigation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKNavigation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKNavigation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKNavigation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKNavigation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKNavigation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_EffectiveContentMode { internal static nint Value; }
         public WebKit.WKContentMode EffectiveContentMode() =>
             (WebKit.WKContentMode)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_EffectiveContentMode.Value, Native.Library, "effectiveContentMode"u8));
@@ -2631,14 +2647,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKPDFConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKPDFConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKPDFConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKPDFConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKPDFConfiguration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKPDFConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Rect { internal static nint Value; }
         public CoreFoundation.CGRect Rect() =>
@@ -2666,14 +2682,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKFindConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKFindConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKFindConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKFindConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKFindConfiguration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKFindConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Backwards { internal static nint Value; }
         public bool Backwards() =>
@@ -2707,9 +2723,10 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKFindResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKFindResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKFindResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_MatchFound { internal static nint Value; }
         public bool MatchFound() =>
@@ -2781,14 +2798,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKNavigationAction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKNavigationAction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKNavigationAction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKNavigationAction Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKNavigationAction New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKNavigationAction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SourceFrame { internal static nint Value; }
         public WebKit.WKFrameInfo SourceFrame() =>
             new WebKit.WKFrameInfo(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8)));
@@ -2827,14 +2844,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKNavigationResponse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKNavigationResponse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKNavigationResponse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKNavigationResponse Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKNavigationResponse New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKNavigationResponse New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_IsForMainFrame { internal static nint Value; }
         public bool IsForMainFrame() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsForMainFrame.Value, Native.Library, "isForMainFrame"u8));
@@ -2858,14 +2875,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKOpenPanelParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKOpenPanelParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKOpenPanelParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKOpenPanelParameters Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKOpenPanelParameters New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKOpenPanelParameters New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AllowsMultipleSelection { internal static nint Value; }
         public bool AllowsMultipleSelection() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsMultipleSelection.Value, Native.Library, "allowsMultipleSelection"u8));
@@ -2886,14 +2903,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WKWindowFeatures value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWindowFeatures"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WKWindowFeatures Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WKWindowFeatures Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WKWindowFeatures New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WKWindowFeatures New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_MenuBarVisibility { internal static nint Value; }
         public Foundation.NSNumber MenuBarVisibility() =>
             new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MenuBarVisibility.Value, Native.Library, "menuBarVisibility"u8)));
@@ -2932,14 +2949,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WebScriptObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WebScriptObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WebScriptObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WebScriptObject Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WebScriptObject New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WebScriptObject New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ThrowException { internal static nint Value; }
         public static bool ThrowException(Foundation.NSString exceptionMessage) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ThrowException.Value, Native.Library, "throwException:"u8), exceptionMessage.Handle);
@@ -2984,14 +3001,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WebUndefined value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WebUndefined"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WebUndefined Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WebUndefined Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WebUndefined New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WebUndefined New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Undefined { internal static nint Value; }
@@ -3011,6 +3028,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.WebScriptObject AsWebScriptObject => new(Handle);
@@ -3032,6 +3051,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMStyleSheet value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMStyleSheet"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMStyleSheet Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -3073,6 +3094,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -3251,6 +3274,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMNodeList value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMNodeList"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMNodeList Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -3274,6 +3299,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMDocument value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMDocument"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMDocument Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMNode AsDOMNode => new(Handle);
@@ -3567,6 +3594,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMDocumentType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMDocumentType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMDocumentType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMNode AsDOMNode => new(Handle);
@@ -3602,6 +3631,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMNamedNodeMap value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMNamedNodeMap"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMNamedNodeMap Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -3649,6 +3680,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMImplementation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMImplementation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMImplementation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -3693,6 +3726,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCSSStyleSheet value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCSSStyleSheet"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCSSStyleSheet Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMStyleSheet AsDOMStyleSheet => new(Handle);
@@ -3734,6 +3769,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCSSRule value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCSSRule"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCSSRule Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -3766,6 +3803,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCSSRuleList value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCSSRuleList"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCSSRuleList Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -3789,6 +3828,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLDocument value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLDocument"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLDocument Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMDocument AsDOMDocument => new(Handle);
@@ -3893,6 +3934,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLCollection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLCollection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLCollection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -3922,6 +3965,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMNode AsDOMNode => new(Handle);
@@ -4125,6 +4170,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCSSStyleDeclaration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCSSStyleDeclaration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCSSStyleDeclaration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -4913,6 +4960,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCSSValue value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCSSValue"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCSSValue Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -4939,6 +4988,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMAttr value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMAttr"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMAttr Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMNode AsDOMNode => new(Handle);
@@ -4974,6 +5025,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMAbstractView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMAbstractView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMAbstractView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -4994,6 +5047,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMStyleSheetList value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMStyleSheetList"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMStyleSheetList Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -5017,6 +5072,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMElement AsDOMElement => new(Handle);
@@ -5100,6 +5157,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMDocumentFragment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMDocumentFragment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMDocumentFragment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMNode AsDOMNode => new(Handle);
@@ -5117,6 +5176,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMText value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMText"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMText Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMCharacterData AsDOMCharacterData => new(Handle);
@@ -5143,6 +5204,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCharacterData value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCharacterData"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCharacterData Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMNode AsDOMNode => new(Handle);
@@ -5196,6 +5259,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMComment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMComment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMComment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMCharacterData AsDOMCharacterData => new(Handle);
@@ -5213,6 +5278,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCDATASection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCDATASection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCDATASection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMText AsDOMText => new(Handle);
@@ -5230,6 +5297,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMProcessingInstruction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMProcessingInstruction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMProcessingInstruction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMCharacterData AsDOMCharacterData => new(Handle);
@@ -5253,6 +5322,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMEntityReference value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMEntityReference"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMEntityReference Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMNode AsDOMNode => new(Handle);
@@ -5270,6 +5341,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -5353,6 +5426,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMRange value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMRange"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMRange Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -5475,6 +5550,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMNodeIterator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMNodeIterator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMNodeIterator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -5537,6 +5614,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMTreeWalker value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMTreeWalker"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMTreeWalker Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -5593,6 +5672,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMXPathExpression value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMXPathExpression"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMXPathExpression Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -5616,6 +5697,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMXPathResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMXPathResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMXPathResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -5678,6 +5761,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMMediaList value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMMediaList"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMMediaList Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -5713,6 +5798,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMEntity value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMEntity"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMEntity Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMNode AsDOMNode => new(Handle);
@@ -5739,6 +5826,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCSSCharsetRule value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCSSCharsetRule"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCSSCharsetRule Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMCSSRule AsDOMCSSRule => new(Handle);
@@ -5759,6 +5848,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCSSFontFaceRule value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCSSFontFaceRule"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCSSFontFaceRule Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMCSSRule AsDOMCSSRule => new(Handle);
@@ -5779,6 +5870,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCSSImportRule value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCSSImportRule"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCSSImportRule Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMCSSRule AsDOMCSSRule => new(Handle);
@@ -5805,6 +5898,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCSSMediaRule value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCSSMediaRule"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCSSMediaRule Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMCSSRule AsDOMCSSRule => new(Handle);
@@ -5837,6 +5932,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCSSPageRule value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCSSPageRule"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCSSPageRule Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMCSSRule AsDOMCSSRule => new(Handle);
@@ -5863,6 +5960,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCSSPrimitiveValue value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCSSPrimitiveValue"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCSSPrimitiveValue Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMCSSValue AsDOMCSSValue => new(Handle);
@@ -5910,6 +6009,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCounter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCounter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCounter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -5936,6 +6037,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMRect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMRect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMRect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -5965,6 +6068,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMRGBColor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMRGBColor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMRGBColor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -5997,6 +6102,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCSSStyleRule value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCSSStyleRule"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCSSStyleRule Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMCSSRule AsDOMCSSRule => new(Handle);
@@ -6023,6 +6130,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCSSUnknownRule value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCSSUnknownRule"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCSSUnknownRule Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMCSSRule AsDOMCSSRule => new(Handle);
@@ -6040,6 +6149,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMCSSValueList value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMCSSValueList"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMCSSValueList Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMCSSValue AsDOMCSSValue => new(Handle);
@@ -6063,6 +6174,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMBlob value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMBlob"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMBlob Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -6083,6 +6196,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMFile value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMFile"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMFile Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMBlob AsDOMBlob => new(Handle);
@@ -6103,6 +6218,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMFileList value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMFileList"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMFileList Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -6126,6 +6243,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLAnchorElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLAnchorElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLAnchorElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6236,6 +6355,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLAppletElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLAppletElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLAppletElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6319,6 +6440,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLAreaElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLAreaElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLAreaElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6402,6 +6525,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLBRElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLBRElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLBRElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6425,6 +6550,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLBaseElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLBaseElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLBaseElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6454,6 +6581,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLBaseFontElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLBaseFontElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLBaseFontElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6489,6 +6618,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLBodyElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLBodyElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLBodyElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6542,6 +6673,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLButtonElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLButtonElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLButtonElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6604,6 +6737,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLFormElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLFormElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLFormElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6675,6 +6810,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLDListElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLDListElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLDListElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6698,6 +6835,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLDirectoryElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLDirectoryElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLDirectoryElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6721,6 +6860,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLDivElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLDivElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLDivElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6744,6 +6885,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLEmbedElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLEmbedElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLEmbedElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6797,6 +6940,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLFieldSetElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLFieldSetElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLFieldSetElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6817,6 +6962,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLFontElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLFontElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLFontElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6852,6 +6999,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLFrameElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLFrameElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLFrameElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6938,6 +7087,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLFrameSetElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLFrameSetElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLFrameSetElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -6967,6 +7118,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLHRElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLHRElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLHRElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7008,6 +7161,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLHeadElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLHeadElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLHeadElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7031,6 +7186,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLHeadingElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLHeadingElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLHeadingElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7054,6 +7211,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLHtmlElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLHtmlElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLHtmlElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7077,6 +7236,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLIFrameElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLIFrameElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLIFrameElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7163,6 +7324,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLImageElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLImageElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLImageElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7279,6 +7442,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLInputElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLInputElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLInputElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7449,6 +7614,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLLIElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLLIElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLLIElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7478,6 +7645,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLLabelElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLLabelElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLLabelElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7510,6 +7679,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLLegendElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLLegendElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLLegendElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7542,6 +7713,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLLinkElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLLinkElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLLinkElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7619,6 +7792,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLMapElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLMapElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLMapElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7645,6 +7820,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLMarqueeElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLMarqueeElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLMarqueeElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7668,6 +7845,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLMenuElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLMenuElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLMenuElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7691,6 +7870,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLMetaElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLMetaElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLMetaElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7732,6 +7913,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLModElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLModElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLModElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7761,6 +7944,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLOListElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLOListElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLOListElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7796,6 +7981,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLObjectElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLObjectElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLObjectElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7921,6 +8108,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLOptGroupElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLOptGroupElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLOptGroupElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -7950,6 +8139,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLOptionElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLOptionElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLOptionElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8006,6 +8197,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLOptionsCollection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLOptionsCollection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLOptionsCollection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMObject AsDOMObject => new(Handle);
@@ -8047,6 +8240,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLParagraphElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLParagraphElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLParagraphElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8070,6 +8265,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLParamElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLParamElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLParamElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8111,6 +8308,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLPreElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLPreElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLPreElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8140,6 +8339,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLQuoteElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLQuoteElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLQuoteElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8163,6 +8364,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLScriptElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLScriptElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLScriptElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8222,6 +8425,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLSelectElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLSelectElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLSelectElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8311,6 +8516,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLStyleElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLStyleElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLStyleElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8349,6 +8556,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLTableCaptionElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLTableCaptionElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLTableCaptionElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8372,6 +8581,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLTableCellElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLTableCellElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLTableCellElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8476,6 +8687,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLTableColElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLTableColElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLTableColElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8529,6 +8742,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLTableElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLTableElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLTableElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8648,6 +8863,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLTableSectionElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLTableSectionElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLTableSectionElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8698,6 +8915,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLTableRowElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLTableRowElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLTableRowElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8760,6 +8979,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLTextAreaElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLTextAreaElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLTextAreaElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8858,6 +9079,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLTitleElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLTitleElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLTitleElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8881,6 +9104,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMHTMLUListElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMHTMLUListElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMHTMLUListElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMHTMLElement AsDOMHTMLElement => new(Handle);
@@ -8910,6 +9135,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMUIEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMUIEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMUIEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMEvent AsDOMEvent => new(Handle);
@@ -8960,6 +9187,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMKeyboardEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMKeyboardEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMKeyboardEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMUIEvent AsDOMUIEvent => new(Handle);
@@ -9022,6 +9251,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMMouseEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMMouseEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMMouseEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMUIEvent AsDOMUIEvent => new(Handle);
@@ -9093,6 +9324,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMMutationEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMMutationEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMMutationEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMEvent AsDOMEvent => new(Handle);
@@ -9131,6 +9364,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMOverflowEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMOverflowEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMOverflowEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMEvent AsDOMEvent => new(Handle);
@@ -9160,6 +9395,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMProgressEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMProgressEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMProgressEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMEvent AsDOMEvent => new(Handle);
@@ -9186,6 +9423,8 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(DOMWheelEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMWheelEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DOMWheelEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public WebKit.DOMMouseEvent AsDOMMouseEvent => new(Handle);
@@ -9218,14 +9457,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WebArchive value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WebArchive"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WebArchive Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WebArchive Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WebArchive New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WebArchive New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithMainResourceSubresourcesSubframeArchives { internal static nint Value; }
@@ -9260,14 +9499,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WebResource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WebResource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WebResource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WebResource Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WebResource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WebResource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithDataURLMIMETypeTextEncodingNameFrameName { internal static nint Value; }
@@ -9302,14 +9541,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WebBackForwardList value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WebBackForwardList"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WebBackForwardList Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WebBackForwardList Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WebBackForwardList New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WebBackForwardList New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AddItem { internal static nint Value; }
         public void AddItem(WebKit.WebHistoryItem item) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddItem.Value, Native.Library, "addItem:"u8), item.Handle);
@@ -9375,14 +9614,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WebHistoryItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WebHistoryItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WebHistoryItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WebHistoryItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WebHistoryItem New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WebHistoryItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithURLStringTitleLastVisitedTimeInterval { internal static nint Value; }
         public WebHistoryItem InitWithURLStringTitleLastVisitedTimeInterval(Foundation.NSString URLString, Foundation.NSString title, double time) =>
@@ -9422,14 +9661,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WebFrame value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WebFrame"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WebFrame Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WebFrame Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WebFrame New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WebFrame New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithNameWebFrameViewWebView { internal static nint Value; }
         public WebFrame InitWithNameWebFrameViewWebView(Foundation.NSString name, WebKit.WebFrameView view, WebKit.WebView webView) =>
             new WebFrame(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameWebFrameViewWebView.Value, Native.Library, "initWithName:webFrameView:webView:"u8), name.Handle, view.Handle, webView.Handle));
@@ -9510,13 +9749,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WebFrameView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WebFrameView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WebFrameView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WebFrameView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WebFrameView New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static WebFrameView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_PrintOperationWithPrintInfo { internal static nint Value; }
         public AppKit.NSPrintOperation PrintOperationWithPrintInfo(AppKit.NSPrintInfo printInfo) =>
@@ -9589,14 +9829,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WebDataSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WebDataSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WebDataSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WebDataSource Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WebDataSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WebDataSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithRequest { internal static nint Value; }
         public WebDataSource InitWithRequest(Foundation.NSURLRequest request) =>
             new WebDataSource(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRequest.Value, Native.Library, "initWithRequest:"u8), request.Handle));
@@ -9695,13 +9935,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WebView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WebView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WebView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WebView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WebView New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static WebView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         public AppKit.NSUserInterfaceValidationsProtocol AsNSUserInterfaceValidationsProtocol => new(Handle);
         private static class Cache_CanShowMIMEType { internal static nint Value; }
@@ -10466,13 +10707,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WebDownload value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WebDownload"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WebDownload Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WebDownload Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WebDownload New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static WebDownload New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSURLDownload AsNSURLDownload => new(Handle);
     }
     public readonly partial struct WebFrameLoadDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<WebFrameLoadDelegateProtocol>
@@ -10637,14 +10879,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WebPreferences value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WebPreferences"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WebPreferences Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WebPreferences Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WebPreferences New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WebPreferences New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_StandardPreferences { internal static nint Value; }
         public static WebKit.WebPreferences StandardPreferences() =>
@@ -10981,14 +11223,14 @@ public static unsafe partial class WebKit
         public static implicit operator ObjCRuntime.ObjCObject(WebHistory value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WebHistory"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static WebHistory Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public WebHistory Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static WebHistory New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static WebHistory New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_OptionalSharedHistory { internal static nint Value; }
         public static WebKit.WebHistory OptionalSharedHistory() =>
             new WebKit.WebHistory(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionalSharedHistory.Value, Native.Library, "optionalSharedHistory"u8)));

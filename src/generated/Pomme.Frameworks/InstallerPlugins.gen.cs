@@ -21,14 +21,14 @@ public static unsafe partial class InstallerPlugins
         public static implicit operator ObjCRuntime.ObjCObject(InstallerPane value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "InstallerPane"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static InstallerPane Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public InstallerPane Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static InstallerPane New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static InstallerPane New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithSection { internal static nint Value; }
         public InstallerPane InitWithSection(ObjCRuntime.ObjCObject parent) =>
             new InstallerPane(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSection.Value, Native.Library, "initWithSection:"u8), parent.Handle));
@@ -115,14 +115,14 @@ public static unsafe partial class InstallerPlugins
         public static implicit operator ObjCRuntime.ObjCObject(InstallerSection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "InstallerSection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static InstallerSection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public InstallerSection Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static InstallerSection New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static InstallerSection New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_WillLoadMainNib { internal static nint Value; }
         public void WillLoadMainNib() =>
             PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_WillLoadMainNib.Value, Native.Library, "willLoadMainNib"u8));
@@ -167,14 +167,14 @@ public static unsafe partial class InstallerPlugins
         public static implicit operator ObjCRuntime.ObjCObject(InstallerState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "InstallerState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static InstallerState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public InstallerState Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static InstallerState New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static InstallerState New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ChoiceDictionaryForIdentifier { internal static nint Value; }
         public Foundation.NSDictionary ChoiceDictionaryForIdentifier(Foundation.NSString choiceIdentifier) =>
             new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChoiceDictionaryForIdentifier.Value, Native.Library, "choiceDictionaryForIdentifier:"u8), choiceIdentifier.Handle));

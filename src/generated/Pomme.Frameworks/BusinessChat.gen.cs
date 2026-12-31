@@ -21,14 +21,14 @@ public static unsafe partial class BusinessChat
         public static implicit operator ObjCRuntime.ObjCObject(BCChatAction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BCChatAction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BCChatAction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public BCChatAction Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static BCChatAction New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static BCChatAction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_OpenTranscriptIntentParameters { internal static nint Value; }
         public static void OpenTranscriptIntentParameters(Foundation.NSString businessIdentifier, Foundation.NSDictionary intentParameters) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OpenTranscriptIntentParameters.Value, Native.Library, "openTranscript:intentParameters:"u8), businessIdentifier.Handle, intentParameters.Handle);
@@ -46,13 +46,14 @@ public static unsafe partial class BusinessChat
         public static implicit operator ObjCRuntime.ObjCObject(BCChatButton value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BCChatButton"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BCChatButton Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public BCChatButton Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static BCChatButton New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static BCChatButton New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         private static class Cache_InitWithStyle { internal static nint Value; }
         public BCChatButton InitWithStyle(BusinessChat.BCChatButtonStyle style) =>

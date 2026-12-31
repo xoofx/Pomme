@@ -21,14 +21,14 @@ public static unsafe partial class OpenDirectory
         public static implicit operator ObjCRuntime.ObjCObject(ODSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ODSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ODSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ODSession Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ODSession New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ODSession New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DefaultSession { internal static nint Value; }
         public static OpenDirectory.ODSession DefaultSession() =>
             new OpenDirectory.ODSession(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultSession.Value, Native.Library, "defaultSession"u8)));
@@ -76,14 +76,14 @@ public static unsafe partial class OpenDirectory
         public static implicit operator ObjCRuntime.ObjCObject(ODConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ODConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ODConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ODConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ODConfiguration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ODConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Configuration { internal static nint Value; }
         public static ODConfiguration Configuration() =>
             new ODConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8)));
@@ -245,14 +245,14 @@ public static unsafe partial class OpenDirectory
         public static implicit operator ObjCRuntime.ObjCObject(ODMappings value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ODMappings"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ODMappings Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ODMappings Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ODMappings New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ODMappings New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Mappings { internal static nint Value; }
         public static ODMappings Mappings() =>
             new ODMappings(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Mappings.Value, Native.Library, "mappings"u8)));
@@ -309,14 +309,14 @@ public static unsafe partial class OpenDirectory
         public static implicit operator ObjCRuntime.ObjCObject(ODRecordMap value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ODRecordMap"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ODRecordMap Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ODRecordMap Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ODRecordMap New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ODRecordMap New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_RecordMap { internal static nint Value; }
         public static ODRecordMap RecordMap() =>
             new ODRecordMap(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RecordMap.Value, Native.Library, "recordMap"u8)));
@@ -358,14 +358,14 @@ public static unsafe partial class OpenDirectory
         public static implicit operator ObjCRuntime.ObjCObject(ODAttributeMap value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ODAttributeMap"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ODAttributeMap Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ODAttributeMap Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ODAttributeMap New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ODAttributeMap New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AttributeMapWithValue { internal static nint Value; }
         public static ODAttributeMap AttributeMapWithValue(Foundation.NSString value) =>
             new ODAttributeMap(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AttributeMapWithValue.Value, Native.Library, "attributeMapWithValue:"u8), value.Handle));
@@ -416,14 +416,14 @@ public static unsafe partial class OpenDirectory
         public static implicit operator ObjCRuntime.ObjCObject(ODRecord value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ODRecord"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ODRecord Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ODRecord Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ODRecord New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ODRecord New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SetNodeCredentialsPasswordError { internal static nint Value; }
         public bool SetNodeCredentialsPasswordError(Foundation.NSString inUsername, Foundation.NSString inPassword, Foundation.NSError* outError) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetNodeCredentialsPasswordError.Value, Native.Library, "setNodeCredentials:password:error:"u8), inUsername.Handle, inPassword.Handle, outError);
@@ -546,14 +546,14 @@ public static unsafe partial class OpenDirectory
         public static implicit operator ObjCRuntime.ObjCObject(ODNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ODNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ODNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ODNode Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ODNode New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ODNode New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_NodeWithSessionTypeError { internal static nint Value; }
         public static ODNode NodeWithSessionTypeError(OpenDirectory.ODSession inSession, uint inType, Foundation.NSError* outError) =>
             new ODNode(PommeFrameworksDispatch.msg_nint_nint_nint_uint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NodeWithSessionTypeError.Value, Native.Library, "nodeWithSession:type:error:"u8), inSession.Handle, inType, outError));
@@ -670,14 +670,14 @@ public static unsafe partial class OpenDirectory
         public static implicit operator ObjCRuntime.ObjCObject(ODQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ODQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ODQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ODQuery Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ODQuery New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ODQuery New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_QueryWithNodeForRecordTypesAttributeMatchTypeQueryValuesReturnAttributesMaximumResultsError { internal static nint Value; }
         public static OpenDirectory.ODQuery QueryWithNodeForRecordTypesAttributeMatchTypeQueryValuesReturnAttributesMaximumResultsError(OpenDirectory.ODNode inNode, ObjCRuntime.ObjCObject inRecordTypeOrList, Foundation.NSString inAttribute, uint inMatchType, ObjCRuntime.ObjCObject inQueryValueOrList, ObjCRuntime.ObjCObject inReturnAttributeOrList, nint inMaximumResults, Foundation.NSError* outError) =>
@@ -723,14 +723,14 @@ public static unsafe partial class OpenDirectory
         public static implicit operator ObjCRuntime.ObjCObject(ODModuleEntry value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ODModuleEntry"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ODModuleEntry Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ODModuleEntry Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ODModuleEntry New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ODModuleEntry New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ModuleEntryWithNameXpcServiceName { internal static nint Value; }
         public static ODModuleEntry ModuleEntryWithNameXpcServiceName(Foundation.NSString name, Foundation.NSString xpcServiceName) =>
             new ODModuleEntry(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ModuleEntryWithNameXpcServiceName.Value, Native.Library, "moduleEntryWithName:xpcServiceName:"u8), name.Handle, xpcServiceName.Handle));

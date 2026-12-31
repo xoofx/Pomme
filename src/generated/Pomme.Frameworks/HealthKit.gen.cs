@@ -21,14 +21,14 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKActivitySummary value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKActivitySummary"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKActivitySummary Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public HKActivitySummary Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static HKActivitySummary New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static HKActivitySummary New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DateComponentsForCalendar { internal static nint Value; }
@@ -120,9 +120,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKQuantity value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKQuantity"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKQuantity Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_QuantityWithUnitDoubleValue { internal static nint Value; }
@@ -151,9 +152,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKUnit value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKUnit"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKUnit Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_UnitFromString { internal static nint Value; }
@@ -395,9 +397,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_UUID { internal static nint Value; }
         public Foundation.NSUUID UUID() =>
@@ -428,9 +431,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DefaultSource { internal static nint Value; }
@@ -456,9 +460,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKSourceRevision value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKSourceRevision"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKSourceRevision Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithSourceVersionProductTypeOperatingSystemVersion { internal static nint Value; }
@@ -493,9 +498,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithNameManufacturerModelHardwareVersionFirmwareVersionSoftwareVersionLocalIdentifierUDIDeviceIdentifier { internal static nint Value; }
@@ -542,6 +548,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKSample value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKSample"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKSample Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKObject AsHKObject => new(Handle);
@@ -571,6 +579,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKSampleType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKSampleType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKSampleType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKObjectType AsHKObjectType => new(Handle);
@@ -603,9 +613,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKObjectType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKObjectType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKObjectType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_QuantityTypeForIdentifier { internal static nint Value; }
@@ -676,6 +687,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKQuantityType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKQuantityType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKQuantityType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSampleType AsHKSampleType => new(Handle);
@@ -699,6 +712,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKCategoryType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKCategoryType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKCategoryType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSampleType AsHKSampleType => new(Handle);
@@ -716,6 +731,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKCharacteristicType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKCharacteristicType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKCharacteristicType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKObjectType AsHKObjectType => new(Handle);
@@ -733,6 +750,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKCorrelationType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKCorrelationType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKCorrelationType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSampleType AsHKSampleType => new(Handle);
@@ -750,6 +769,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKDocumentType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKDocumentType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKDocumentType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSampleType AsHKSampleType => new(Handle);
@@ -767,6 +788,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKScoredAssessmentType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKScoredAssessmentType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKScoredAssessmentType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSampleType AsHKSampleType => new(Handle);
@@ -784,6 +807,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKSeriesType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKSeriesType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKSeriesType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSampleType AsHKSampleType => new(Handle);
@@ -807,6 +832,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKWorkoutType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKWorkoutType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKWorkoutType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSampleType AsHKSampleType => new(Handle);
@@ -824,6 +851,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKActivitySummaryType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKActivitySummaryType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKActivitySummaryType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKObjectType AsHKObjectType => new(Handle);
@@ -841,6 +870,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKAudiogramSampleType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKAudiogramSampleType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKAudiogramSampleType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSampleType AsHKSampleType => new(Handle);
@@ -858,6 +889,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKElectrocardiogramType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKElectrocardiogramType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKElectrocardiogramType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSampleType AsHKSampleType => new(Handle);
@@ -875,6 +908,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKMedicationDoseEventType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKMedicationDoseEventType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKMedicationDoseEventType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSampleType AsHKSampleType => new(Handle);
@@ -892,6 +927,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKPrescriptionType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKPrescriptionType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKPrescriptionType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSampleType AsHKSampleType => new(Handle);
@@ -909,6 +946,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKStateOfMindType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKStateOfMindType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKStateOfMindType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSampleType AsHKSampleType => new(Handle);
@@ -926,6 +965,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKUserAnnotatedMedicationType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKUserAnnotatedMedicationType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKUserAnnotatedMedicationType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKObjectType AsHKObjectType => new(Handle);
@@ -943,6 +984,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKElectrocardiogram value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKElectrocardiogram"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKElectrocardiogram Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSample AsHKSample => new(Handle);
@@ -975,9 +1018,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKFHIRResource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKFHIRResource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKFHIRResource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_FHIRVersion { internal static nint Value; }
@@ -1009,9 +1053,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKFHIRVersion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKFHIRVersion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKFHIRVersion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_VersionFromVersionStringError { internal static nint Value; }
@@ -1052,6 +1097,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKMedicationDoseEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKMedicationDoseEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKMedicationDoseEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSample AsHKSample => new(Handle);
@@ -1095,9 +1142,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKHealthConceptIdentifier value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKHealthConceptIdentifier"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKHealthConceptIdentifier Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Domain { internal static nint Value; }
@@ -1117,6 +1165,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKStateOfMind value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKStateOfMind"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKStateOfMind Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSample AsHKSample => new(Handle);
@@ -1157,9 +1207,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKWorkoutEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKWorkoutEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKWorkoutEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_WorkoutEventWithTypeDate { internal static nint Value; }
@@ -1197,6 +1248,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKWorkout value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKWorkout"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKWorkout Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSample AsHKSample => new(Handle);
@@ -1265,9 +1318,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKWorkoutActivity value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKWorkoutActivity"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKWorkoutActivity Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_StatisticsForType { internal static nint Value; }
@@ -1314,14 +1368,14 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKWorkoutConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKWorkoutConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKWorkoutConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public HKWorkoutConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static HKWorkoutConfiguration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static HKWorkoutConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ActivityType { internal static nint Value; }
@@ -1362,9 +1416,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKStatistics value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKStatistics"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKStatistics Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_AverageQuantityForSource { internal static nint Value; }
@@ -1435,9 +1490,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ObjectType { internal static nint Value; }
         public HealthKit.HKObjectType ObjectType() =>
             new HealthKit.HKObjectType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectType.Value, Native.Library, "objectType"u8)));
@@ -1629,6 +1685,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKActivitySummaryQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKActivitySummaryQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKActivitySummaryQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);
@@ -1655,9 +1713,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKQueryAnchor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKQueryAnchor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKQueryAnchor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_AnchorFromValue { internal static nint Value; }
@@ -1677,9 +1736,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKQueryDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKQueryDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKQueryDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithSampleTypePredicate { internal static nint Value; }
@@ -1705,6 +1765,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKAnchoredObjectQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKAnchoredObjectQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKAnchoredObjectQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);
@@ -1737,9 +1799,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKDeletedObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKDeletedObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKDeletedObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_UUID { internal static nint Value; }
         public Foundation.NSUUID UUID() =>
@@ -1761,9 +1824,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
@@ -1798,14 +1862,14 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKAttachmentStore value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKAttachmentStore"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKAttachmentStore Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public HKAttachmentStore Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static HKAttachmentStore New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static HKAttachmentStore New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithHealthStore { internal static nint Value; }
         public HKAttachmentStore InitWithHealthStore(HealthKit.HKHealthStore healthStore) =>
             new HKAttachmentStore(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStore.Value, Native.Library, "initWithHealthStore:"u8), healthStore.Handle));
@@ -1838,14 +1902,14 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKHealthStore value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKHealthStore"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKHealthStore Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public HKHealthStore Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static HKHealthStore New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static HKHealthStore New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_IsHealthDataAvailable { internal static nint Value; }
         public static bool IsHealthDataAvailable() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsHealthDataAvailable.Value, Native.Library, "isHealthDataAvailable"u8));
@@ -1968,14 +2032,14 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKBiologicalSexObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKBiologicalSexObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKBiologicalSexObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public HKBiologicalSexObject Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static HKBiologicalSexObject New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static HKBiologicalSexObject New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_BiologicalSex { internal static nint Value; }
@@ -1995,14 +2059,14 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKBloodTypeObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKBloodTypeObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKBloodTypeObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public HKBloodTypeObject Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static HKBloodTypeObject New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static HKBloodTypeObject New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_BloodType { internal static nint Value; }
@@ -2022,14 +2086,14 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKFitzpatrickSkinTypeObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKFitzpatrickSkinTypeObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKFitzpatrickSkinTypeObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public HKFitzpatrickSkinTypeObject Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static HKFitzpatrickSkinTypeObject New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static HKFitzpatrickSkinTypeObject New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SkinType { internal static nint Value; }
@@ -2049,14 +2113,14 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKWheelchairUseObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKWheelchairUseObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKWheelchairUseObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public HKWheelchairUseObject Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static HKWheelchairUseObject New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static HKWheelchairUseObject New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_WheelchairUse { internal static nint Value; }
@@ -2076,14 +2140,14 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKActivityMoveModeObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKActivityMoveModeObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKActivityMoveModeObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public HKActivityMoveModeObject Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static HKActivityMoveModeObject New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static HKActivityMoveModeObject New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ActivityMoveMode { internal static nint Value; }
@@ -2103,6 +2167,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKAudiogramSample value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKAudiogramSample"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKAudiogramSample Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSample AsHKSample => new(Handle);
@@ -2129,9 +2195,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKAudiogramSensitivityPoint value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKAudiogramSensitivityPoint"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKAudiogramSensitivityPoint Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SensitivityPointWithFrequencyLeftEarSensitivityRightEarSensitivityError { internal static nint Value; }
         public static HKAudiogramSensitivityPoint SensitivityPointWithFrequencyLeftEarSensitivityRightEarSensitivityError(HealthKit.HKQuantity frequency, HealthKit.HKQuantity leftEarSensitivity, HealthKit.HKQuantity rightEarSensitivity, Foundation.NSError* error) =>
@@ -2165,9 +2232,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKAudiogramSensitivityTest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKAudiogramSensitivityTest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKAudiogramSensitivityTest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithSensitivityTypeMaskedSideClampingRangeError { internal static nint Value; }
@@ -2202,9 +2270,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKAudiogramSensitivityPointClampingRange value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKAudiogramSensitivityPointClampingRange"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKAudiogramSensitivityPointClampingRange Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ClampingRangeWithLowerBoundUpperBoundError { internal static nint Value; }
@@ -2230,6 +2299,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKCategorySample value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKCategorySample"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKCategorySample Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSample AsHKSample => new(Handle);
@@ -2262,6 +2333,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKDocumentSample value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKDocumentSample"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKDocumentSample Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSample AsHKSample => new(Handle);
@@ -2282,6 +2355,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKCDADocumentSample value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKCDADocumentSample"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKCDADocumentSample Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKDocumentSample AsHKDocumentSample => new(Handle);
@@ -2305,14 +2380,14 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKCDADocument value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKCDADocument"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKCDADocument Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public HKCDADocument Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static HKCDADocument New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static HKCDADocument New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DocumentData { internal static nint Value; }
         public Foundation.NSData DocumentData() =>
             new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DocumentData.Value, Native.Library, "documentData"u8)));
@@ -2342,9 +2417,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKClinicalCoding value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKClinicalCoding"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKClinicalCoding Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithSystemVersionCode { internal static nint Value; }
@@ -2373,6 +2449,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKClinicalRecord value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKClinicalRecord"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKClinicalRecord Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSample AsHKSample => new(Handle);
@@ -2401,6 +2479,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKClinicalType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKClinicalType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKClinicalType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSampleType AsHKSampleType => new(Handle);
@@ -2418,9 +2498,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKLensSpecification value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKLensSpecification"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKLensSpecification Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Sphere { internal static nint Value; }
         public HealthKit.HKQuantity Sphere() =>
             new HealthKit.HKQuantity(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sphere.Value, Native.Library, "sphere"u8)));
@@ -2447,6 +2528,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKContactsLensSpecification value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKContactsLensSpecification"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKContactsLensSpecification Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKLensSpecification AsHKLensSpecification => new(Handle);
@@ -2475,6 +2558,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKVisionPrescription value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKVisionPrescription"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKVisionPrescription Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSample AsHKSample => new(Handle);
@@ -2506,6 +2591,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKContactsPrescription value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKContactsPrescription"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKContactsPrescription Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKVisionPrescription AsHKVisionPrescription => new(Handle);
@@ -2537,6 +2624,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKCorrelation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKCorrelation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKCorrelation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSample AsHKSample => new(Handle);
@@ -2572,6 +2661,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKCorrelationQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKCorrelationQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKCorrelationQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);
@@ -2598,6 +2689,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKQuantitySample value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKQuantitySample"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKQuantitySample Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSample AsHKSample => new(Handle);
@@ -2633,6 +2726,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKCumulativeQuantitySample value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKCumulativeQuantitySample"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKCumulativeQuantitySample Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuantitySample AsHKQuantitySample => new(Handle);
@@ -2653,6 +2748,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKCumulativeQuantitySeriesSample value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKCumulativeQuantitySeriesSample"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKCumulativeQuantitySeriesSample Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKCumulativeQuantitySample AsHKCumulativeQuantitySample => new(Handle);
@@ -2673,6 +2770,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKDiscreteQuantitySample value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKDiscreteQuantitySample"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKDiscreteQuantitySample Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuantitySample AsHKQuantitySample => new(Handle);
@@ -2705,6 +2804,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKDocumentQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKDocumentQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKDocumentQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);
@@ -2734,14 +2835,14 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKElectrocardiogramVoltageMeasurement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKElectrocardiogramVoltageMeasurement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKElectrocardiogramVoltageMeasurement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public HKElectrocardiogramVoltageMeasurement Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static HKElectrocardiogramVoltageMeasurement New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static HKElectrocardiogramVoltageMeasurement New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_QuantityForLead { internal static nint Value; }
         public HealthKit.HKQuantity QuantityForLead(HealthKit.HKElectrocardiogramLead lead) =>
@@ -2763,6 +2864,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKElectrocardiogramQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKElectrocardiogramQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKElectrocardiogramQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);
@@ -2783,6 +2886,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKScoredAssessment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKScoredAssessment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKScoredAssessment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSample AsHKSample => new(Handle);
@@ -2805,6 +2910,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKGAD7Assessment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKGAD7Assessment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKGAD7Assessment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKScoredAssessment AsHKScoredAssessment => new(Handle);
@@ -2834,6 +2941,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKGlassesLensSpecification value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKGlassesLensSpecification"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKGlassesLensSpecification Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKLensSpecification AsHKLensSpecification => new(Handle);
@@ -2868,9 +2977,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKVisionPrism value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKVisionPrism"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKVisionPrism Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithAmountAngleEye { internal static nint Value; }
@@ -2914,6 +3024,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKGlassesPrescription value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKGlassesPrescription"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKGlassesPrescription Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKVisionPrescription AsHKVisionPrescription => new(Handle);
@@ -2942,9 +3054,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKWorkoutSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKWorkoutSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKWorkoutSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Prepare { internal static nint Value; }
         public void Prepare() =>
@@ -3060,6 +3173,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKLiveWorkoutBuilder value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKLiveWorkoutBuilder"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKLiveWorkoutBuilder Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKWorkoutBuilder AsHKWorkoutBuilder => new(Handle);
@@ -3104,9 +3219,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKWorkoutBuilder value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKWorkoutBuilder"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKWorkoutBuilder Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithHealthStoreConfigurationDevice { internal static nint Value; }
         public HKWorkoutBuilder InitWithHealthStoreConfigurationDevice(HealthKit.HKHealthStore healthStore, HealthKit.HKWorkoutConfiguration configuration, HealthKit.HKDevice device) =>
             new HKWorkoutBuilder(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStoreConfigurationDevice.Value, Native.Library, "initWithHealthStore:configuration:device:"u8), healthStore.Handle, configuration.Handle, device.Handle));
@@ -3187,9 +3303,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKSeriesBuilder value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKSeriesBuilder"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKSeriesBuilder Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Discard { internal static nint Value; }
         public void Discard() =>
             PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Discard.Value, Native.Library, "discard"u8));
@@ -3238,9 +3355,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKLiveWorkoutDataSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKLiveWorkoutDataSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKLiveWorkoutDataSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithHealthStoreWorkoutConfiguration { internal static nint Value; }
         public HKLiveWorkoutDataSource InitWithHealthStoreWorkoutConfiguration(HealthKit.HKHealthStore healthStore, HealthKit.HKWorkoutConfiguration configuration) =>
             new HKLiveWorkoutDataSource(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStoreWorkoutConfiguration.Value, Native.Library, "initWithHealthStore:workoutConfiguration:"u8), healthStore.Handle, configuration.Handle));
@@ -3267,6 +3385,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKHeartbeatSeriesBuilder value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKHeartbeatSeriesBuilder"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKHeartbeatSeriesBuilder Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSeriesBuilder AsHKSeriesBuilder => new(Handle);
@@ -3299,6 +3419,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKHeartbeatSeriesSample value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKHeartbeatSeriesSample"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKHeartbeatSeriesSample Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSeriesSample AsHKSeriesSample => new(Handle);
@@ -3316,6 +3438,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKSeriesSample value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKSeriesSample"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKSeriesSample Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSample AsHKSample => new(Handle);
@@ -3336,6 +3460,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKHeartbeatSeriesQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKHeartbeatSeriesQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKHeartbeatSeriesQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);
@@ -3356,9 +3482,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKMedicationConcept value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKMedicationConcept"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKMedicationConcept Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
@@ -3387,6 +3514,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKObserverQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKObserverQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKObserverQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);
@@ -3410,6 +3539,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKPHQ9Assessment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKPHQ9Assessment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKPHQ9Assessment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKScoredAssessment AsHKScoredAssessment => new(Handle);
@@ -3439,9 +3570,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKQuantitySeriesSampleBuilder value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKQuantitySeriesSampleBuilder"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKQuantitySeriesSampleBuilder Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithHealthStoreQuantityTypeStartDateDevice { internal static nint Value; }
         public HKQuantitySeriesSampleBuilder InitWithHealthStoreQuantityTypeStartDateDevice(HealthKit.HKHealthStore healthStore, HealthKit.HKQuantityType quantityType, Foundation.NSDate startDate, HealthKit.HKDevice device) =>
             new HKQuantitySeriesSampleBuilder(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHealthStoreQuantityTypeStartDateDevice.Value, Native.Library, "initWithHealthStore:quantityType:startDate:device:"u8), healthStore.Handle, quantityType.Handle, startDate.Handle, device.Handle));
@@ -3483,6 +3615,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKQuantitySeriesSampleQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKQuantitySeriesSampleQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKQuantitySeriesSampleQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);
@@ -3518,6 +3652,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKSampleQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKSampleQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKSampleQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);
@@ -3550,6 +3686,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKSourceQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKSourceQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKSourceQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);
@@ -3570,9 +3708,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKStatisticsCollection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKStatisticsCollection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKStatisticsCollection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StatisticsForDate { internal static nint Value; }
         public HealthKit.HKStatistics StatisticsForDate(Foundation.NSDate date) =>
             new HealthKit.HKStatistics(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_StatisticsForDate.Value, Native.Library, "statisticsForDate:"u8), date.Handle));
@@ -3599,6 +3738,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKStatisticsCollectionQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKStatisticsCollectionQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKStatisticsCollectionQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);
@@ -3640,6 +3781,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKStatisticsQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKStatisticsQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKStatisticsQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);
@@ -3660,9 +3803,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKUserAnnotatedMedication value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKUserAnnotatedMedication"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKUserAnnotatedMedication Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Nickname { internal static nint Value; }
@@ -3691,6 +3835,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKUserAnnotatedMedicationQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKUserAnnotatedMedicationQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKUserAnnotatedMedicationQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);
@@ -3711,6 +3857,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKVerifiableClinicalRecord value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKVerifiableClinicalRecord"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKVerifiableClinicalRecord Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSample AsHKSample => new(Handle);
@@ -3758,9 +3906,10 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKVerifiableClinicalRecordSubject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKVerifiableClinicalRecordSubject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKVerifiableClinicalRecordSubject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_FullName { internal static nint Value; }
@@ -3783,6 +3932,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKVerifiableClinicalRecordQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKVerifiableClinicalRecordQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKVerifiableClinicalRecordQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);
@@ -3812,14 +3963,14 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKWorkoutEffortRelationship value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKWorkoutEffortRelationship"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKWorkoutEffortRelationship Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public HKWorkoutEffortRelationship Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static HKWorkoutEffortRelationship New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static HKWorkoutEffortRelationship New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Workout { internal static nint Value; }
@@ -3845,6 +3996,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKWorkoutEffortRelationshipQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKWorkoutEffortRelationshipQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKWorkoutEffortRelationshipQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);
@@ -3865,6 +4018,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKWorkoutRoute value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKWorkoutRoute"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKWorkoutRoute Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSeriesSample AsHKSeriesSample => new(Handle);
@@ -3882,6 +4037,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKWorkoutRouteBuilder value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKWorkoutRouteBuilder"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKWorkoutRouteBuilder Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKSeriesBuilder AsHKSeriesBuilder => new(Handle);
@@ -3911,6 +4068,8 @@ public static unsafe partial class HealthKit
         public static implicit operator ObjCRuntime.ObjCObject(HKWorkoutRouteQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "HKWorkoutRouteQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static HKWorkoutRouteQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public HealthKit.HKQuery AsHKQuery => new(Handle);

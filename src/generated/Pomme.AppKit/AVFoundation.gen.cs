@@ -41,9 +41,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVContentKeySession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVContentKeySession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVContentKeySession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ContentKeySessionWithKeySystem { internal static nint Value; }
         public static AVContentKeySession ContentKeySessionWithKeySystem(Foundation.NSString keySystem) =>
             new AVContentKeySession(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContentKeySessionWithKeySystem.Value, Native.Library, "contentKeySessionWithKeySystem:"u8), keySystem.Handle));
@@ -183,14 +184,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVContentKeyRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVContentKeyRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVContentKeyRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVContentKeyRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVContentKeyRequest New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVContentKeyRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_MakeStreamingContentKeyRequestDataForAppContentIdentifierOptionsCompletionHandler { internal static nint Value; }
         public void MakeStreamingContentKeyRequestDataForAppContentIdentifierOptionsCompletionHandler(Foundation.NSData appIdentifier, Foundation.NSData contentIdentifier, Foundation.NSDictionary options, nint handler) =>
             PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MakeStreamingContentKeyRequestDataForAppContentIdentifierOptionsCompletionHandler.Value, Native.Library, "makeStreamingContentKeyRequestDataForApp:contentIdentifier:options:completionHandler:"u8), appIdentifier.Handle, contentIdentifier.Handle, options.Handle, handler);
@@ -247,14 +248,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVContentKeySpecifier value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVContentKeySpecifier"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVContentKeySpecifier Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVContentKeySpecifier Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVContentKeySpecifier New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVContentKeySpecifier New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ContentKeySpecifierForKeySystemIdentifierOptions { internal static nint Value; }
         public static AVContentKeySpecifier ContentKeySpecifierForKeySystemIdentifierOptions(Foundation.NSString keySystem, ObjCRuntime.ObjCObject contentKeyIdentifier, Foundation.NSDictionary options) =>
             new AVContentKeySpecifier(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContentKeySpecifierForKeySystemIdentifierOptions.Value, Native.Library, "contentKeySpecifierForKeySystem:identifier:options:"u8), keySystem.Handle, contentKeyIdentifier.Handle, options.Handle));
@@ -284,14 +285,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVContentKey value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVContentKey"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVContentKey Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVContentKey Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVContentKey New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVContentKey New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Revoke { internal static nint Value; }
         public void Revoke() =>
             PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Revoke.Value, Native.Library, "revoke"u8));
@@ -337,14 +338,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVContentKeyResponse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVContentKeyResponse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVContentKeyResponse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVContentKeyResponse Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVContentKeyResponse New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVContentKeyResponse New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ContentKeyResponseWithFairPlayStreamingKeyResponseData { internal static nint Value; }
         public static AVContentKeyResponse ContentKeyResponseWithFairPlayStreamingKeyResponseData(Foundation.NSData keyResponseData) =>
             new AVContentKeyResponse(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContentKeyResponseWithFairPlayStreamingKeyResponseData.Value, Native.Library, "contentKeyResponseWithFairPlayStreamingKeyResponseData:"u8), keyResponseData.Handle));
@@ -368,13 +369,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPersistableContentKeyRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPersistableContentKeyRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPersistableContentKeyRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVPersistableContentKeyRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVPersistableContentKeyRequest New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVPersistableContentKeyRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVContentKeyRequest AsAVContentKeyRequest => new(Handle);
         private static class Cache_PersistableContentKeyFromKeyVendorResponseOptionsError { internal static nint Value; }
         public Foundation.NSData PersistableContentKeyFromKeyVendorResponseOptionsError(Foundation.NSData keyVendorResponse, Foundation.NSDictionary options, Foundation.NSError* outError) =>
@@ -393,9 +395,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetVariant value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetVariant"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetVariant Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_PeakBitRate { internal static nint Value; }
         public double PeakBitRate() =>
             PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_PeakBitRate.Value, Native.Library, "peakBitRate"u8));
@@ -425,9 +428,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetVariantVideoAttributes value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetVariantVideoAttributes"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetVariantVideoAttributes Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_VideoRange { internal static nint Value; }
         public Foundation.NSString VideoRange() =>
             new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_VideoRange.Value, Native.Library, "videoRange"u8)));
@@ -457,9 +461,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetVariantVideoLayoutAttributes value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetVariantVideoLayoutAttributes"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetVariantVideoLayoutAttributes Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StereoViewComponents { internal static nint Value; }
         public CoreMedia.CMStereoViewComponents StereoViewComponents() =>
             (CoreMedia.CMStereoViewComponents)PommeAppKitDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_StereoViewComponents.Value, Native.Library, "stereoViewComponents"u8));
@@ -480,9 +485,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetVariantAudioAttributes value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetVariantAudioAttributes"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetVariantAudioAttributes Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RenditionSpecificAttributesForMediaOption { internal static nint Value; }
         public AVFoundation.AVAssetVariantAudioRenditionSpecificAttributes RenditionSpecificAttributesForMediaOption(AVFoundation.AVMediaSelectionOption mediaSelectionOption) =>
             new AVFoundation.AVAssetVariantAudioRenditionSpecificAttributes(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RenditionSpecificAttributesForMediaOption.Value, Native.Library, "renditionSpecificAttributesForMediaOption:"u8), mediaSelectionOption.Handle));
@@ -503,14 +509,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetVariantAudioRenditionSpecificAttributes value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetVariantAudioRenditionSpecificAttributes"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetVariantAudioRenditionSpecificAttributes Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAssetVariantAudioRenditionSpecificAttributes Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAssetVariantAudioRenditionSpecificAttributes New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAssetVariantAudioRenditionSpecificAttributes New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ChannelCount { internal static nint Value; }
         public nint ChannelCount() =>
             PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ChannelCount.Value, Native.Library, "channelCount"u8));
@@ -537,14 +543,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMediaSelectionOption value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMediaSelectionOption"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMediaSelectionOption Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMediaSelectionOption Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMediaSelectionOption New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVMediaSelectionOption New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_HasMediaCharacteristic { internal static nint Value; }
         public bool HasMediaCharacteristic(Foundation.NSString mediaCharacteristic) =>
@@ -599,14 +605,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetadataItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetadataItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMetadataItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMetadataItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVMetadataItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVAsynchronousKeyValueLoadingProtocol AsAVAsynchronousKeyValueLoadingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
@@ -705,14 +711,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMediaSelectionGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMediaSelectionGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMediaSelectionGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMediaSelectionGroup Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMediaSelectionGroup New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVMediaSelectionGroup New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_MediaSelectionOptionWithPropertyList { internal static nint Value; }
         public AVFoundation.AVMediaSelectionOption MediaSelectionOptionWithPropertyList(ObjCRuntime.ObjCObject plist) =>
@@ -758,9 +764,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetVariantQualifier value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetVariantQualifier"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetVariantQualifier Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_AssetVariantQualifierWithPredicate { internal static nint Value; }
         public static AVAssetVariantQualifier AssetVariantQualifierWithPredicate(Foundation.NSPredicate predicate) =>
@@ -818,14 +825,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAsset value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAsset"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAsset Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAsset Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAsset New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAsset New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public AVFoundation.AVAsynchronousKeyValueLoadingProtocol AsAVAsynchronousKeyValueLoadingProtocol => new(Handle);
         private static class Cache_AssetWithURL { internal static nint Value; }
@@ -994,9 +1001,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetTrack value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetTrack"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetTrack Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public AVFoundation.AVAsynchronousKeyValueLoadingProtocol AsAVAsynchronousKeyValueLoadingProtocol => new(Handle);
         private static class Cache_Asset { internal static nint Value; }
@@ -1130,14 +1138,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetTrackGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetTrackGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetTrackGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAssetTrackGroup Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAssetTrackGroup New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAssetTrackGroup New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_TrackIDs { internal static nint Value; }
         public Foundation.NSArray TrackIDs() =>
@@ -1156,13 +1164,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVTimedMetadataGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVTimedMetadataGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVTimedMetadataGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVTimedMetadataGroup Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVTimedMetadataGroup New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVTimedMetadataGroup New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVMetadataGroup AsAVMetadataGroup => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
@@ -1195,14 +1204,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetadataGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetadataGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMetadataGroup Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMetadataGroup New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVMetadataGroup New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Items { internal static nint Value; }
         public Foundation.NSArray Items() =>
             new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Items.Value, Native.Library, "items"u8)));
@@ -1226,14 +1235,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMediaSelection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMediaSelection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMediaSelection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMediaSelection Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMediaSelection New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVMediaSelection New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         private static class Cache_SelectedMediaOptionInMediaSelectionGroup { internal static nint Value; }
@@ -1259,6 +1268,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVURLAsset value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVURLAsset"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVURLAsset Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVAsset AsAVAsset => new(Handle);
@@ -1327,9 +1338,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetResourceLoader value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetResourceLoader"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetResourceLoader Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SetDelegateQueue { internal static nint Value; }
         public void SetDelegateQueue(AVFoundation.AVAssetResourceLoaderDelegateProtocol @delegate, ObjCRuntime.NSObject delegateQueue) =>
             PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegateQueue.Value, Native.Library, "setDelegate:queue:"u8), @delegate.Handle, delegateQueue.Handle);
@@ -1405,9 +1417,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetCache value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetCache"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetCache Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MediaSelectionOptionsInMediaSelectionGroup { internal static nint Value; }
         public Foundation.NSArray MediaSelectionOptionsInMediaSelectionGroup(AVFoundation.AVMediaSelectionGroup mediaSelectionGroup) =>
             new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaSelectionOptionsInMediaSelectionGroup.Value, Native.Library, "mediaSelectionOptionsInMediaSelectionGroup:"u8), mediaSelectionGroup.Handle));
@@ -1434,6 +1447,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCompositionTrack value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCompositionTrack"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCompositionTrack Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVAssetTrack AsAVAssetTrack => new(Handle);
@@ -1472,6 +1487,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCompositionTrackSegment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCompositionTrackSegment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCompositionTrackSegment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVAssetTrackSegment AsAVAssetTrackSegment => new(Handle);
@@ -1510,9 +1527,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetTrackSegment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetTrackSegment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetTrackSegment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_TimeMapping { internal static nint Value; }
         public CoreMedia.CMTimeMapping TimeMapping() =>
             PommeAppKitDispatch.msg_nint_nint_CoreMedia_CMTimeMapping(Handle, ObjCRuntime.Selector(ref Cache_TimeMapping.Value, Native.Library, "timeMapping"u8));
@@ -1533,14 +1551,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCompositionTrackFormatDescriptionReplacement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCompositionTrackFormatDescriptionReplacement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCompositionTrackFormatDescriptionReplacement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVCompositionTrackFormatDescriptionReplacement Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCompositionTrackFormatDescriptionReplacement New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVCompositionTrackFormatDescriptionReplacement New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_OriginalFormatDescription { internal static nint Value; }
         public CoreMedia.CMFormatDescriptionRef OriginalFormatDescription() =>
@@ -1562,9 +1580,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMediaExtensionProperties value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMediaExtensionProperties"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMediaExtensionProperties Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ExtensionIdentifier { internal static nint Value; }
         public Foundation.NSString ExtensionIdentifier() =>
@@ -1612,6 +1631,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVFragmentedAsset value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVFragmentedAsset"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVFragmentedAsset Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVURLAsset AsAVURLAsset => new(Handle);
@@ -1654,6 +1675,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVFragmentedAssetTrack value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVFragmentedAssetTrack"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVFragmentedAssetTrack Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVAssetTrack AsAVAssetTrack => new(Handle);
@@ -1671,14 +1694,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVFragmentedAssetMinder value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVFragmentedAssetMinder"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVFragmentedAssetMinder Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVFragmentedAssetMinder Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVFragmentedAssetMinder New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVFragmentedAssetMinder New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_FragmentedAssetMinderWithAssetMindingInterval { internal static nint Value; }
         public static AVFragmentedAssetMinder FragmentedAssetMinderWithAssetMindingInterval(AVFoundation.AVAsset asset, double mindingInterval) =>
             new AVFragmentedAssetMinder(PommeAppKitDispatch.msg_nint_nint_nint_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FragmentedAssetMinderWithAssetMindingInterval.Value, Native.Library, "fragmentedAssetMinderWithAsset:mindingInterval:"u8), asset.Handle, mindingInterval));
@@ -1714,14 +1737,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMediaPresentationSelector value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMediaPresentationSelector"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMediaPresentationSelector Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMediaPresentationSelector Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMediaPresentationSelector New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVMediaPresentationSelector New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DisplayNameForLocaleIdentifier { internal static nint Value; }
         public Foundation.NSString DisplayNameForLocaleIdentifier(Foundation.NSString localeIdentifier) =>
@@ -1746,14 +1769,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMediaPresentationSetting value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMediaPresentationSetting"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMediaPresentationSetting Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMediaPresentationSetting Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMediaPresentationSetting New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVMediaPresentationSetting New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DisplayNameForLocaleIdentifier { internal static nint Value; }
         public Foundation.NSString DisplayNameForLocaleIdentifier(Foundation.NSString localeIdentifier) =>
@@ -1775,9 +1798,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetExportSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetExportSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetExportSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ExportSessionWithAssetPresetName { internal static nint Value; }
         public static AVAssetExportSession ExportSessionWithAssetPresetName(AVFoundation.AVAsset asset, Foundation.NSString presetName) =>
             new AVAssetExportSession(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExportSessionWithAssetPresetName.Value, Native.Library, "exportSessionWithAsset:presetName:"u8), asset.Handle, presetName.Handle));
@@ -1933,14 +1957,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetadataItemFilter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataItemFilter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetadataItemFilter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMetadataItemFilter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMetadataItemFilter New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVMetadataItemFilter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_MetadataItemFilterForSharing { internal static nint Value; }
         public static AVFoundation.AVMetadataItemFilter MetadataItemFilterForSharing() =>
             new AVFoundation.AVMetadataItemFilter(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MetadataItemFilterForSharing.Value, Native.Library, "metadataItemFilterForSharing"u8)));
@@ -1958,14 +1982,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioMix value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioMix"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioMix Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioMix Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioMix New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAudioMix New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         private static class Cache_InputParameters { internal static nint Value; }
@@ -1985,14 +2009,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioMixInputParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioMixInputParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAudioMixInputParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAudioMixInputParameters Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAudioMixInputParameters New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAudioMixInputParameters New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         private static class Cache_GetVolumeRampForTimeStartVolumeEndVolumeTimeRange { internal static nint Value; }
@@ -2021,14 +2045,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVVideoComposition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVVideoComposition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVVideoComposition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVVideoComposition Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVVideoComposition New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVVideoComposition New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         private static class Cache_VideoCompositionWithPropertiesOfAsset { internal static nint Value; }
@@ -2205,14 +2229,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVVideoCompositionCoreAnimationTool value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVVideoCompositionCoreAnimationTool"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVVideoCompositionCoreAnimationTool Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVVideoCompositionCoreAnimationTool Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVVideoCompositionCoreAnimationTool New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVVideoCompositionCoreAnimationTool New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_VideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID { internal static nint Value; }
         public static AVVideoCompositionCoreAnimationTool VideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID(QuartzCore.CALayer layer, int trackID) =>
             new AVVideoCompositionCoreAnimationTool(PommeAppKitDispatch.msg_nint_nint_nint_int_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID.Value, Native.Library, "videoCompositionCoreAnimationToolWithAdditionalLayer:asTrackID:"u8), layer.Handle, trackID));
@@ -2236,12 +2260,12 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVSpatialVideoConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSpatialVideoConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSpatialVideoConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVSpatialVideoConfiguration New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVSpatialVideoConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public AVSpatialVideoConfiguration Init() =>
             new AVSpatialVideoConfiguration(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -2286,9 +2310,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetImageGenerator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetImageGenerator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetImageGenerator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AssetImageGeneratorWithAsset { internal static nint Value; }
         public static AVAssetImageGenerator AssetImageGeneratorWithAsset(AVFoundation.AVAsset asset) =>
             new AVAssetImageGenerator(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetImageGeneratorWithAsset.Value, Native.Library, "assetImageGeneratorWithAsset:"u8), asset.Handle));
@@ -2369,9 +2394,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetReader value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetReader"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetReader Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AssetReaderWithAssetError { internal static nint Value; }
         public static AVAssetReader AssetReaderWithAssetError(AVFoundation.AVAsset asset, Foundation.NSError* outError) =>
             new AVAssetReader(PommeAppKitDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetReaderWithAssetError.Value, Native.Library, "assetReaderWithAsset:error:"u8), asset.Handle, outError));
@@ -2422,14 +2448,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetReaderOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetReaderOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetReaderOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAssetReaderOutput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAssetReaderOutput New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAssetReaderOutput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_CopyNextSampleBuffer { internal static nint Value; }
         public CoreMedia.CMSampleBufferRef CopyNextSampleBuffer() =>
             (CoreMedia.CMSampleBufferRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CopyNextSampleBuffer.Value, Native.Library, "copyNextSampleBuffer"u8));
@@ -2468,13 +2494,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableTimedMetadataGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableTimedMetadataGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableTimedMetadataGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMutableTimedMetadataGroup Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMutableTimedMetadataGroup New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMutableTimedMetadataGroup New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVTimedMetadataGroup AsAVTimedMetadataGroup => new(Handle);
         private static class Cache_TimeRange { internal static nint Value; }
         public CoreMedia.CMTimeRange TimeRange() =>
@@ -2502,13 +2529,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVDateRangeMetadataGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVDateRangeMetadataGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVDateRangeMetadataGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVDateRangeMetadataGroup Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVDateRangeMetadataGroup New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVDateRangeMetadataGroup New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVMetadataGroup AsAVMetadataGroup => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
@@ -2538,13 +2566,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableDateRangeMetadataGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableDateRangeMetadataGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableDateRangeMetadataGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMutableDateRangeMetadataGroup Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMutableDateRangeMetadataGroup New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMutableDateRangeMetadataGroup New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVDateRangeMetadataGroup AsAVDateRangeMetadataGroup => new(Handle);
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
@@ -2592,14 +2621,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVVideoCompositionRenderContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVVideoCompositionRenderContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVVideoCompositionRenderContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVVideoCompositionRenderContext Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVVideoCompositionRenderContext New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVVideoCompositionRenderContext New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_NewPixelBuffer { internal static nint Value; }
         public CoreVideo.CVBufferRef NewPixelBuffer() =>
             (CoreVideo.CVBufferRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_NewPixelBuffer.Value, Native.Library, "newPixelBuffer"u8));
@@ -2638,14 +2667,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVVideoCompositionRenderHint value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVVideoCompositionRenderHint"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVVideoCompositionRenderHint Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVVideoCompositionRenderHint Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVVideoCompositionRenderHint New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVVideoCompositionRenderHint New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_StartCompositionTime { internal static nint Value; }
         public CoreMedia.CMTime StartCompositionTime() =>
             PommeAppKitDispatch.msg_nint_nint_CoreMedia_CMTime(Handle, ObjCRuntime.Selector(ref Cache_StartCompositionTime.Value, Native.Library, "startCompositionTime"u8));
@@ -2666,14 +2695,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAsynchronousVideoCompositionRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAsynchronousVideoCompositionRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAsynchronousVideoCompositionRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAsynchronousVideoCompositionRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAsynchronousVideoCompositionRequest New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAsynchronousVideoCompositionRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SourceFrameByTrackID { internal static nint Value; }
         public CoreVideo.CVBufferRef SourceFrameByTrackID(int trackID) =>
@@ -2731,14 +2760,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAsynchronousCIImageFilteringRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAsynchronousCIImageFilteringRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAsynchronousCIImageFilteringRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAsynchronousCIImageFilteringRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAsynchronousCIImageFilteringRequest New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAsynchronousCIImageFilteringRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_FinishWithImageContext { internal static nint Value; }
         public void FinishWithImageContext(CoreImage.CIImage filteredImage, CoreImage.CIContext context) =>
@@ -2769,13 +2798,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableVideoComposition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableVideoComposition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableVideoComposition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMutableVideoComposition Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMutableVideoComposition New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMutableVideoComposition New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVVideoComposition AsAVVideoComposition => new(Handle);
         private static class Cache_VideoComposition { internal static nint Value; }
         public static AVFoundation.AVMutableVideoComposition VideoComposition() =>
@@ -2890,14 +2920,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVVideoCompositionInstruction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVVideoCompositionInstruction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVVideoCompositionInstruction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVVideoCompositionInstruction Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVVideoCompositionInstruction New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVVideoCompositionInstruction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
@@ -2937,14 +2967,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVVideoCompositionLayerInstruction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVVideoCompositionLayerInstruction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVVideoCompositionLayerInstruction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVVideoCompositionLayerInstruction Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVVideoCompositionLayerInstruction New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVVideoCompositionLayerInstruction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
@@ -2974,13 +3004,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableVideoCompositionInstruction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableVideoCompositionInstruction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableVideoCompositionInstruction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMutableVideoCompositionInstruction Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMutableVideoCompositionInstruction New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMutableVideoCompositionInstruction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVVideoCompositionInstruction AsAVVideoCompositionInstruction => new(Handle);
         private static class Cache_VideoCompositionInstruction { internal static nint Value; }
         public static AVMutableVideoCompositionInstruction VideoCompositionInstruction() =>
@@ -3029,13 +3060,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableVideoCompositionLayerInstruction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableVideoCompositionLayerInstruction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableVideoCompositionLayerInstruction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMutableVideoCompositionLayerInstruction Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMutableVideoCompositionLayerInstruction New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMutableVideoCompositionLayerInstruction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVVideoCompositionLayerInstruction AsAVVideoCompositionLayerInstruction => new(Handle);
         private static class Cache_VideoCompositionLayerInstructionWithAssetTrack { internal static nint Value; }
         public static AVMutableVideoCompositionLayerInstruction VideoCompositionLayerInstructionWithAssetTrack(AVFoundation.AVAssetTrack track) =>
@@ -3116,6 +3148,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetReaderTrackOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetReaderTrackOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetReaderTrackOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVAssetReaderOutput AsAVAssetReaderOutput => new(Handle);
@@ -3151,6 +3185,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetReaderAudioMixOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetReaderAudioMixOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetReaderAudioMixOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVAssetReaderOutput AsAVAssetReaderOutput => new(Handle);
@@ -3192,6 +3228,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetReaderVideoCompositionOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetReaderVideoCompositionOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetReaderVideoCompositionOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVAssetReaderOutput AsAVAssetReaderOutput => new(Handle);
@@ -3230,9 +3268,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetReaderOutputMetadataAdaptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetReaderOutputMetadataAdaptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetReaderOutputMetadataAdaptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AssetReaderOutputMetadataAdaptorWithAssetReaderTrackOutput { internal static nint Value; }
         public static AVAssetReaderOutputMetadataAdaptor AssetReaderOutputMetadataAdaptorWithAssetReaderTrackOutput(AVFoundation.AVAssetReaderTrackOutput trackOutput) =>
             new AVAssetReaderOutputMetadataAdaptor(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetReaderOutputMetadataAdaptorWithAssetReaderTrackOutput.Value, Native.Library, "assetReaderOutputMetadataAdaptorWithAssetReaderTrackOutput:"u8), trackOutput.Handle));
@@ -3259,9 +3298,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetReaderOutputCaptionAdaptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetReaderOutputCaptionAdaptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetReaderOutputCaptionAdaptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AssetReaderOutputCaptionAdaptorWithAssetReaderTrackOutput { internal static nint Value; }
         public static AVAssetReaderOutputCaptionAdaptor AssetReaderOutputCaptionAdaptorWithAssetReaderTrackOutput(AVFoundation.AVAssetReaderTrackOutput trackOutput) =>
             new AVAssetReaderOutputCaptionAdaptor(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetReaderOutputCaptionAdaptorWithAssetReaderTrackOutput.Value, Native.Library, "assetReaderOutputCaptionAdaptorWithAssetReaderTrackOutput:"u8), trackOutput.Handle));
@@ -3297,14 +3337,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptionGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptionGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVCaptionGroup Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCaptionGroup New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVCaptionGroup New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithCaptionsTimeRange { internal static nint Value; }
         public AVCaptionGroup InitWithCaptionsTimeRange(Foundation.NSArray captions, CoreMedia.CMTimeRange timeRange) =>
             new AVCaptionGroup(PommeAppKitDispatch.msg_nint_nint_nint_CoreMedia_CMTimeRange_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCaptionsTimeRange.Value, Native.Library, "initWithCaptions:timeRange:"u8), captions.Handle, timeRange));
@@ -3331,9 +3371,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaption value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaption"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaption Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
@@ -3410,6 +3451,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetReaderSampleReferenceOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetReaderSampleReferenceOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetReaderSampleReferenceOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVAssetReaderOutput AsAVAssetReaderOutput => new(Handle);
@@ -3436,9 +3479,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetResourceLoadingRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetResourceLoadingRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetResourceLoadingRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_FinishLoading { internal static nint Value; }
         public void FinishLoading() =>
             PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FinishLoading.Value, Native.Library, "finishLoading"u8));
@@ -3498,9 +3542,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetResourceLoadingContentInformationRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetResourceLoadingContentInformationRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetResourceLoadingContentInformationRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ContentType { internal static nint Value; }
         public Foundation.NSString ContentType() =>
             new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentType.Value, Native.Library, "contentType"u8)));
@@ -3548,9 +3593,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetResourceLoadingDataRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetResourceLoadingDataRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetResourceLoadingDataRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RespondWithData { internal static nint Value; }
         public void RespondWithData(Foundation.NSData data) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RespondWithData.Value, Native.Library, "respondWithData:"u8), data.Handle);
@@ -3580,9 +3626,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetResourceLoadingRequestor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetResourceLoadingRequestor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetResourceLoadingRequestor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ProvidesExpiredSessionReports { internal static nint Value; }
         public bool ProvidesExpiredSessionReports() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ProvidesExpiredSessionReports.Value, Native.Library, "providesExpiredSessionReports"u8));
@@ -3600,6 +3647,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetResourceRenewalRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetResourceRenewalRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetResourceRenewalRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVAssetResourceLoadingRequest AsAVAssetResourceLoadingRequest => new(Handle);
@@ -3617,9 +3666,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVSampleCursor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSampleCursor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSampleCursor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_StepInDecodeOrderByCount { internal static nint Value; }
         public long StepInDecodeOrderByCount(long stepCount) =>
@@ -3698,14 +3748,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCustomMediaSelectionScheme value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCustomMediaSelectionScheme"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCustomMediaSelectionScheme Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVCustomMediaSelectionScheme Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCustomMediaSelectionScheme New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVCustomMediaSelectionScheme New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_MediaPresentationSettingsForSelectorComplementaryToLanguageSettings { internal static nint Value; }
         public Foundation.NSArray MediaPresentationSettingsForSelectorComplementaryToLanguageSettings(AVFoundation.AVMediaPresentationSelector selector, Foundation.NSString language, Foundation.NSArray settings) =>
@@ -3733,9 +3783,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetSegmentReport value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetSegmentReport"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetSegmentReport Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SegmentType { internal static nint Value; }
         public AVFoundation.AVAssetSegmentType SegmentType() =>
             (AVFoundation.AVAssetSegmentType)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SegmentType.Value, Native.Library, "segmentType"u8));
@@ -3756,9 +3807,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetSegmentTrackReport value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetSegmentTrackReport"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetSegmentTrackReport Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_TrackID { internal static nint Value; }
         public int TrackID() =>
             PommeAppKitDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_TrackID.Value, Native.Library, "trackID"u8));
@@ -3788,9 +3840,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetSegmentReportSampleInformation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetSegmentReportSampleInformation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetSegmentReportSampleInformation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_PresentationTimeStamp { internal static nint Value; }
         public CoreMedia.CMTime PresentationTimeStamp() =>
             PommeAppKitDispatch.msg_nint_nint_CoreMedia_CMTime(Handle, ObjCRuntime.Selector(ref Cache_PresentationTimeStamp.Value, Native.Library, "presentationTimeStamp"u8));
@@ -3817,9 +3870,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetWriter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetWriter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AssetWriterWithURLFileTypeError { internal static nint Value; }
         public static AVAssetWriter AssetWriterWithURLFileTypeError(Foundation.NSURL outputURL, Foundation.NSString outputFileType, Foundation.NSError* outError) =>
             new AVAssetWriter(PommeAppKitDispatch.msg_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetWriterWithURLFileTypeError.Value, Native.Library, "assetWriterWithURL:fileType:error:"u8), outputURL.Handle, outputFileType.Handle, outError));
@@ -3978,9 +4032,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetWriterInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriterInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetWriterInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AssetWriterInputWithMediaTypeOutputSettings { internal static nint Value; }
         public static AVAssetWriterInput AssetWriterInputWithMediaTypeOutputSettings(Foundation.NSString mediaType, Foundation.NSDictionary outputSettings) =>
             new AVAssetWriterInput(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetWriterInputWithMediaTypeOutputSettings.Value, Native.Library, "assetWriterInputWithMediaType:outputSettings:"u8), mediaType.Handle, outputSettings.Handle));
@@ -4130,6 +4185,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetWriterInputGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriterInputGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetWriterInputGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMediaSelectionGroup AsAVMediaSelectionGroup => new(Handle);
@@ -4184,9 +4241,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetWriterInputPassDescription value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriterInputPassDescription"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetWriterInputPassDescription Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SourceTimeRanges { internal static nint Value; }
         public Foundation.NSArray SourceTimeRanges() =>
             new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceTimeRanges.Value, Native.Library, "sourceTimeRanges"u8)));
@@ -4204,9 +4262,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetWriterInputPixelBufferAdaptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriterInputPixelBufferAdaptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetWriterInputPixelBufferAdaptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AssetWriterInputPixelBufferAdaptorWithAssetWriterInputSourcePixelBufferAttributes { internal static nint Value; }
         public static AVAssetWriterInputPixelBufferAdaptor AssetWriterInputPixelBufferAdaptorWithAssetWriterInputSourcePixelBufferAttributes(AVFoundation.AVAssetWriterInput input, Foundation.NSDictionary sourcePixelBufferAttributes) =>
             new AVAssetWriterInputPixelBufferAdaptor(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetWriterInputPixelBufferAdaptorWithAssetWriterInputSourcePixelBufferAttributes.Value, Native.Library, "assetWriterInputPixelBufferAdaptorWithAssetWriterInput:sourcePixelBufferAttributes:"u8), input.Handle, sourcePixelBufferAttributes.Handle));
@@ -4239,9 +4298,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetWriterInputTaggedPixelBufferGroupAdaptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriterInputTaggedPixelBufferGroupAdaptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetWriterInputTaggedPixelBufferGroupAdaptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourcePixelBufferAttributes { internal static nint Value; }
         public static AVAssetWriterInputTaggedPixelBufferGroupAdaptor AssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourcePixelBufferAttributes(AVFoundation.AVAssetWriterInput input, Foundation.NSDictionary sourcePixelBufferAttributes) =>
             new AVAssetWriterInputTaggedPixelBufferGroupAdaptor(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourcePixelBufferAttributes.Value, Native.Library, "assetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInput:sourcePixelBufferAttributes:"u8), input.Handle, sourcePixelBufferAttributes.Handle));
@@ -4274,9 +4334,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetWriterInputMetadataAdaptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriterInputMetadataAdaptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetWriterInputMetadataAdaptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AssetWriterInputMetadataAdaptorWithAssetWriterInput { internal static nint Value; }
         public static AVAssetWriterInputMetadataAdaptor AssetWriterInputMetadataAdaptorWithAssetWriterInput(AVFoundation.AVAssetWriterInput input) =>
             new AVAssetWriterInputMetadataAdaptor(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetWriterInputMetadataAdaptorWithAssetWriterInput.Value, Native.Library, "assetWriterInputMetadataAdaptorWithAssetWriterInput:"u8), input.Handle));
@@ -4303,9 +4364,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetWriterInputCaptionAdaptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriterInputCaptionAdaptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetWriterInputCaptionAdaptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AssetWriterInputCaptionAdaptorWithAssetWriterInput { internal static nint Value; }
         public static AVAssetWriterInputCaptionAdaptor AssetWriterInputCaptionAdaptorWithAssetWriterInput(AVFoundation.AVAssetWriterInput input) =>
             new AVAssetWriterInputCaptionAdaptor(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetWriterInputCaptionAdaptorWithAssetWriterInput.Value, Native.Library, "assetWriterInputCaptionAdaptorWithAssetWriterInput:"u8), input.Handle));
@@ -4335,9 +4397,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetPlaybackAssistant value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetPlaybackAssistant"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetPlaybackAssistant Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AssetPlaybackAssistantWithAsset { internal static nint Value; }
         public static AVAssetPlaybackAssistant AssetPlaybackAssistantWithAsset(AVFoundation.AVAsset asset) =>
             new AVAssetPlaybackAssistant(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetPlaybackAssistantWithAsset.Value, Native.Library, "assetPlaybackAssistantWithAsset:"u8), asset.Handle));
@@ -4358,13 +4421,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableAudioMix value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableAudioMix"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableAudioMix Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMutableAudioMix Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMutableAudioMix New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMutableAudioMix New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVAudioMix AsAVAudioMix => new(Handle);
         private static class Cache_AudioMix { internal static nint Value; }
         public static AVMutableAudioMix AudioMix() =>
@@ -4389,13 +4453,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableAudioMixInputParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableAudioMixInputParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableAudioMixInputParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMutableAudioMixInputParameters Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMutableAudioMixInputParameters New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMutableAudioMixInputParameters New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVAudioMixInputParameters AsAVAudioMixInputParameters => new(Handle);
         private static class Cache_AudioMixInputParametersWithTrack { internal static nint Value; }
         public static AVMutableAudioMixInputParameters AudioMixInputParametersWithTrack(AVFoundation.AVAssetTrack track) =>
@@ -4441,13 +4506,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableMediaSelection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableMediaSelection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableMediaSelection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMutableMediaSelection Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMutableMediaSelection New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMutableMediaSelection New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVMediaSelection AsAVMediaSelection => new(Handle);
         private static class Cache_SelectMediaOptionInMediaSelectionGroup { internal static nint Value; }
         public void SelectMediaOptionInMediaSelectionGroup(AVFoundation.AVMediaSelectionOption mediaSelectionOption, AVFoundation.AVMediaSelectionGroup mediaSelectionGroup) =>
@@ -4497,9 +4563,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
@@ -4524,9 +4591,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricEventStream value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricEventStream"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricEventStream Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_EventStream { internal static nint Value; }
         public static AVMetricEventStream EventStream() =>
             new AVMetricEventStream(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EventStream.Value, Native.Library, "eventStream"u8)));
@@ -4559,6 +4627,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricErrorEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricErrorEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricErrorEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
@@ -4582,6 +4652,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricMediaResourceRequestEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricMediaResourceRequestEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricMediaResourceRequestEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
@@ -4629,6 +4701,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricHLSPlaylistRequestEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricHLSPlaylistRequestEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricHLSPlaylistRequestEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
@@ -4658,6 +4732,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricHLSMediaSegmentRequestEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricHLSMediaSegmentRequestEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricHLSMediaSegmentRequestEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
@@ -4696,6 +4772,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricContentKeyRequestEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricContentKeyRequestEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricContentKeyRequestEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
@@ -4725,6 +4803,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricPlayerItemLikelyToKeepUpEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemLikelyToKeepUpEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricPlayerItemLikelyToKeepUpEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
@@ -4751,6 +4831,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricPlayerItemInitialLikelyToKeepUpEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemInitialLikelyToKeepUpEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricPlayerItemInitialLikelyToKeepUpEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetricPlayerItemLikelyToKeepUpEvent AsAVMetricPlayerItemLikelyToKeepUpEvent => new(Handle);
@@ -4777,6 +4859,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricPlayerItemRateChangeEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemRateChangeEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricPlayerItemRateChangeEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
@@ -4803,6 +4887,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricPlayerItemStallEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemStallEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricPlayerItemStallEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetricPlayerItemRateChangeEvent AsAVMetricPlayerItemRateChangeEvent => new(Handle);
@@ -4820,6 +4906,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricPlayerItemSeekEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemSeekEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricPlayerItemSeekEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetricPlayerItemRateChangeEvent AsAVMetricPlayerItemRateChangeEvent => new(Handle);
@@ -4837,6 +4925,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricPlayerItemSeekDidCompleteEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemSeekDidCompleteEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricPlayerItemSeekDidCompleteEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetricPlayerItemRateChangeEvent AsAVMetricPlayerItemRateChangeEvent => new(Handle);
@@ -4857,9 +4947,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricMediaRendition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricMediaRendition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricMediaRendition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_StableID { internal static nint Value; }
         public Foundation.NSString StableID() =>
@@ -4881,6 +4972,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricPlayerItemVariantSwitchEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemVariantSwitchEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricPlayerItemVariantSwitchEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
@@ -4919,6 +5012,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricPlayerItemVariantSwitchStartEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemVariantSwitchStartEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricPlayerItemVariantSwitchStartEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
@@ -4954,6 +5049,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricPlayerItemPlaybackSummaryEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemPlaybackSummaryEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricPlayerItemPlaybackSummaryEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
@@ -5001,6 +5098,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricDownloadSummaryEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricDownloadSummaryEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetricDownloadSummaryEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
@@ -5036,14 +5135,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerMediaSelectionCriteria value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerMediaSelectionCriteria"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerMediaSelectionCriteria Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVPlayerMediaSelectionCriteria Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVPlayerMediaSelectionCriteria New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVPlayerMediaSelectionCriteria New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithPreferredLanguagesPreferredMediaCharacteristics { internal static nint Value; }
         public AVPlayerMediaSelectionCriteria InitWithPreferredLanguagesPreferredMediaCharacteristics(Foundation.NSArray preferredLanguages, Foundation.NSArray preferredMediaCharacteristics) =>
             new AVPlayerMediaSelectionCriteria(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPreferredLanguagesPreferredMediaCharacteristics.Value, Native.Library, "initWithPreferredLanguages:preferredMediaCharacteristics:"u8), preferredLanguages.Handle, preferredMediaCharacteristics.Handle));
@@ -5073,6 +5172,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetDownloadTask value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetDownloadTask"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetDownloadTask Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Foundation.NSURLSessionTask AsNSURLSessionTask => new(Handle);
@@ -5099,9 +5200,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetDownloadConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetDownloadConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetDownloadConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DownloadConfigurationWithAssetTitle { internal static nint Value; }
         public static AVAssetDownloadConfiguration DownloadConfigurationWithAssetTitle(AVFoundation.AVURLAsset asset, Foundation.NSString title) =>
             new AVAssetDownloadConfiguration(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DownloadConfigurationWithAssetTitle.Value, Native.Library, "downloadConfigurationWithAsset:title:"u8), asset.Handle, title.Handle));
@@ -5149,14 +5251,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetDownloadContentConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetDownloadContentConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetDownloadContentConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAssetDownloadContentConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAssetDownloadContentConfiguration New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAssetDownloadContentConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_VariantQualifiers { internal static nint Value; }
         public Foundation.NSArray VariantQualifiers() =>
@@ -5184,6 +5286,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAggregateAssetDownloadTask value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAggregateAssetDownloadTask"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAggregateAssetDownloadTask Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Foundation.NSURLSessionTask AsNSURLSessionTask => new(Handle);
@@ -5264,6 +5368,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetDownloadURLSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetDownloadURLSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetDownloadURLSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Foundation.NSURLSession AsNSURLSession => new(Handle);
@@ -5293,14 +5399,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetDownloadStorageManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetDownloadStorageManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetDownloadStorageManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAssetDownloadStorageManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAssetDownloadStorageManager New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAssetDownloadStorageManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SharedDownloadStorageManager { internal static nint Value; }
         public static AVFoundation.AVAssetDownloadStorageManager SharedDownloadStorageManager() =>
             new AVFoundation.AVAssetDownloadStorageManager(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedDownloadStorageManager.Value, Native.Library, "sharedDownloadStorageManager"u8)));
@@ -5324,14 +5430,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetDownloadStorageManagementPolicy value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetDownloadStorageManagementPolicy"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVAssetDownloadStorageManagementPolicy Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVAssetDownloadStorageManagementPolicy Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVAssetDownloadStorageManagementPolicy New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVAssetDownloadStorageManagementPolicy New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         private static class Cache_Priority { internal static nint Value; }
@@ -5354,13 +5460,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableAssetDownloadStorageManagementPolicy value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableAssetDownloadStorageManagementPolicy"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableAssetDownloadStorageManagementPolicy Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMutableAssetDownloadStorageManagementPolicy Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMutableAssetDownloadStorageManagementPolicy New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMutableAssetDownloadStorageManagementPolicy New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVAssetDownloadStorageManagementPolicy AsAVAssetDownloadStorageManagementPolicy => new(Handle);
         private static class Cache_Priority { internal static nint Value; }
         public Foundation.NSString Priority() =>
@@ -5406,14 +5513,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptionRegion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionRegion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptionRegion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVCaptionRegion Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCaptionRegion New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVCaptionRegion New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
@@ -5473,11 +5580,12 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableCaptionRegion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableCaptionRegion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableCaptionRegion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMutableCaptionRegion New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMutableCaptionRegion New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVCaptionRegion AsAVCaptionRegion => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public AVMutableCaptionRegion Init() =>
@@ -5529,6 +5637,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableCaption value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableCaption"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableCaption Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaption AsAVCaption => new(Handle);
@@ -5618,9 +5728,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptionRuby value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionRuby"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptionRuby Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithText { internal static nint Value; }
@@ -5652,14 +5763,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptionGrouper value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionGrouper"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptionGrouper Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVCaptionGrouper Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCaptionGrouper New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVCaptionGrouper New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AddCaption { internal static nint Value; }
         public void AddCaption(AVFoundation.AVCaption input) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddCaption.Value, Native.Library, "addCaption:"u8), input.Handle);
@@ -5680,9 +5791,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptionConversionValidator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionConversionValidator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptionConversionValidator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CaptionConversionValidatorWithCaptionsTimeRangeConversionSettings { internal static nint Value; }
         public static AVCaptionConversionValidator CaptionConversionValidatorWithCaptionsTimeRangeConversionSettings(Foundation.NSArray captions, CoreMedia.CMTimeRange timeRange, Foundation.NSDictionary conversionSettings) =>
             new AVCaptionConversionValidator(PommeAppKitDispatch.msg_nint_nint_nint_CoreMedia_CMTimeRange_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CaptionConversionValidatorWithCaptionsTimeRangeConversionSettings.Value, Native.Library, "captionConversionValidatorWithCaptions:timeRange:conversionSettings:"u8), captions.Handle, timeRange, conversionSettings.Handle));
@@ -5721,9 +5833,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptionConversionWarning value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionConversionWarning"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptionConversionWarning Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_WarningType { internal static nint Value; }
         public Foundation.NSString WarningType() =>
             new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WarningType.Value, Native.Library, "warningType"u8)));
@@ -5747,9 +5860,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptionConversionAdjustment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionConversionAdjustment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptionConversionAdjustment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AdjustmentType { internal static nint Value; }
         public Foundation.NSString AdjustmentType() =>
             new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AdjustmentType.Value, Native.Library, "adjustmentType"u8)));
@@ -5767,6 +5881,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptionConversionTimeRangeAdjustment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionConversionTimeRangeAdjustment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptionConversionTimeRangeAdjustment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptionConversionAdjustment AsAVCaptionConversionAdjustment => new(Handle);
@@ -5790,9 +5906,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptionFormatConformer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionFormatConformer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptionFormatConformer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CaptionFormatConformerWithConversionSettings { internal static nint Value; }
         public static AVCaptionFormatConformer CaptionFormatConformerWithConversionSettings(Foundation.NSDictionary conversionSettings) =>
             new AVCaptionFormatConformer(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CaptionFormatConformerWithConversionSettings.Value, Native.Library, "captionFormatConformerWithConversionSettings:"u8), conversionSettings.Handle));
@@ -5822,9 +5939,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVDepthData value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVDepthData"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVDepthData Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DepthDataFromDictionaryRepresentationError { internal static nint Value; }
         public static AVDepthData DepthDataFromDictionaryRepresentationError(Foundation.NSDictionary imageSourceAuxDataInfoDictionary, Foundation.NSError* outError) =>
             new AVDepthData(PommeAppKitDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DepthDataFromDictionaryRepresentationError.Value, Native.Library, "depthDataFromDictionaryRepresentation:error:"u8), imageSourceAuxDataInfoDictionary.Handle, outError));
@@ -5875,9 +5993,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCameraCalibrationData value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCameraCalibrationData"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCameraCalibrationData Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IntrinsicMatrixReferenceDimensions { internal static nint Value; }
         public CoreFoundation.CGSize IntrinsicMatrixReferenceDimensions() =>
             PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_IntrinsicMatrixReferenceDimensions.Value, Native.Library, "intrinsicMatrixReferenceDimensions"u8));
@@ -5907,9 +6026,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPortraitEffectsMatte value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPortraitEffectsMatte"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPortraitEffectsMatte Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_PortraitEffectsMatteFromDictionaryRepresentationError { internal static nint Value; }
         public static AVPortraitEffectsMatte PortraitEffectsMatteFromDictionaryRepresentationError(Foundation.NSDictionary imageSourceAuxDataInfoDictionary, Foundation.NSError* outError) =>
             new AVPortraitEffectsMatte(PommeAppKitDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PortraitEffectsMatteFromDictionaryRepresentationError.Value, Native.Library, "portraitEffectsMatteFromDictionaryRepresentation:error:"u8), imageSourceAuxDataInfoDictionary.Handle, outError));
@@ -5942,9 +6062,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVSemanticSegmentationMatte value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSemanticSegmentationMatte"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSemanticSegmentationMatte Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError { internal static nint Value; }
         public static AVSemanticSegmentationMatte SemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError(CoreFoundation.CFStringRef imageSourceAuxiliaryDataType, Foundation.NSDictionary imageSourceAuxiliaryDataInfoDictionary, Foundation.NSError* outError) =>
             new AVSemanticSegmentationMatte(PommeAppKitDispatch.msg_nint_nint_ptr_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError.Value, Native.Library, "semanticSegmentationMatteFromImageSourceAuxiliaryDataType:dictionaryRepresentation:error:"u8), imageSourceAuxiliaryDataType, imageSourceAuxiliaryDataInfoDictionary.Handle, outError));
@@ -5980,9 +6101,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVTextStyleRule value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVTextStyleRule"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVTextStyleRule Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_PropertyListForTextStyleRules { internal static nint Value; }
         public static ObjCRuntime.ObjCObject PropertyListForTextStyleRules(Foundation.NSArray textStyleRules) =>
@@ -6022,12 +6144,12 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptionRenderer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionRenderer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptionRenderer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCaptionRenderer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVCaptionRenderer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public AVCaptionRenderer Init() =>
             new AVCaptionRenderer(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -6066,9 +6188,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptionRendererScene value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionRendererScene"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptionRendererScene Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_TimeRange { internal static nint Value; }
         public CoreMedia.CMTimeRange TimeRange() =>
@@ -6093,6 +6216,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableCompositionTrack value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableCompositionTrack"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableCompositionTrack Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCompositionTrack AsAVCompositionTrack => new(Handle);
@@ -6179,13 +6304,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVComposition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVComposition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVComposition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVComposition Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVComposition New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVComposition New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVAsset AsAVAsset => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         private static class Cache_Tracks { internal static nint Value; }
@@ -6244,13 +6370,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableComposition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableComposition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableComposition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMutableComposition Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMutableComposition New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMutableComposition New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVComposition AsAVComposition => new(Handle);
         private static class Cache_Composition { internal static nint Value; }
         public static AVMutableComposition Composition() =>
@@ -6323,13 +6450,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableMetadataItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableMetadataItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableMetadataItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMutableMetadataItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMutableMetadataItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMutableMetadataItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVMetadataItem AsAVMetadataItem => new(Handle);
         private static class Cache_MetadataItem { internal static nint Value; }
         public static AVFoundation.AVMutableMetadataItem MetadataItem() =>
@@ -6414,14 +6542,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetadataItemValueRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataItemValueRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetadataItemValueRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMetadataItemValueRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMetadataItemValueRequest New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVMetadataItemValueRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_RespondWithValue { internal static nint Value; }
         public void RespondWithValue(ObjCRuntime.ObjCObject value) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RespondWithValue.Value, Native.Library, "respondWithValue:"u8), value.Handle);
@@ -6445,6 +6573,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMovieTrack value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMovieTrack"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMovieTrack Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVAssetTrack AsAVAssetTrack => new(Handle);
@@ -6474,9 +6604,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMediaDataStorage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMediaDataStorage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMediaDataStorage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithURLOptions { internal static nint Value; }
         public AVMediaDataStorage InitWithURLOptions(Foundation.NSURL URL, Foundation.NSDictionary options) =>
             new AVMediaDataStorage(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLOptions.Value, Native.Library, "initWithURL:options:"u8), URL.Handle, options.Handle));
@@ -6497,6 +6628,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableMovieTrack value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableMovieTrack"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableMovieTrack Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMovieTrack AsAVMovieTrack => new(Handle);
@@ -6673,6 +6806,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVFragmentedMovieTrack value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVFragmentedMovieTrack"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVFragmentedMovieTrack Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMovieTrack AsAVMovieTrack => new(Handle);
@@ -6690,13 +6825,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMovie value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMovie"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMovie Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMovie Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMovie New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMovie New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVAsset AsAVAsset => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
@@ -6774,13 +6910,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMutableMovie value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMutableMovie"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMutableMovie Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVMutableMovie Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVMutableMovie New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVMutableMovie New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVMovie AsAVMovie => new(Handle);
         private static class Cache_MovieWithURLOptionsError { internal static nint Value; }
         public static AVMutableMovie MovieWithURLOptionsError(Foundation.NSURL URL, Foundation.NSDictionary options, Foundation.NSError* outError) =>
@@ -6922,13 +7059,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVFragmentedMovie value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVFragmentedMovie"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVFragmentedMovie Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVFragmentedMovie Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVFragmentedMovie New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVFragmentedMovie New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVMovie AsAVMovie => new(Handle);
         public AVFoundation.AVFragmentMindingProtocol AsAVFragmentMindingProtocol => new(Handle);
         private static class Cache_Tracks { internal static nint Value; }
@@ -6966,13 +7104,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVFragmentedMovieMinder value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVFragmentedMovieMinder"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVFragmentedMovieMinder Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVFragmentedMovieMinder Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVFragmentedMovieMinder New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVFragmentedMovieMinder New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVFragmentedAssetMinder AsAVFragmentedAssetMinder => new(Handle);
         private static class Cache_FragmentedMovieMinderWithMovieMindingInterval { internal static nint Value; }
         public static AVFragmentedMovieMinder FragmentedMovieMinderWithMovieMindingInterval(AVFoundation.AVFragmentedMovie movie, double mindingInterval) =>
@@ -7009,9 +7148,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVOutputSettingsAssistant value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVOutputSettingsAssistant"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVOutputSettingsAssistant Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AvailableOutputSettingsPresets { internal static nint Value; }
         public static Foundation.NSArray AvailableOutputSettingsPresets() =>
             new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AvailableOutputSettingsPresets.Value, Native.Library, "availableOutputSettingsPresets"u8)));
@@ -7065,12 +7205,12 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVPlayer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVPlayer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public AVPlayer Init() =>
             new AVPlayer(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -7304,9 +7444,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public AVFoundation.AVMetricEventStreamPublisherProtocol AsAVMetricEventStreamPublisherProtocol => new(Handle);
         private static class Cache_PlayerItemWithURL { internal static nint Value; }
@@ -7662,6 +7803,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerPlaybackCoordinator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerPlaybackCoordinator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerPlaybackCoordinator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVPlaybackCoordinator AsAVPlaybackCoordinator => new(Handle);
@@ -7694,9 +7837,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlaybackCoordinator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlaybackCoordinator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlaybackCoordinator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_BeginSuspensionForReason { internal static nint Value; }
         public AVFoundation.AVCoordinatedPlaybackSuspension BeginSuspensionForReason(Foundation.NSString suspensionReason) =>
             new AVFoundation.AVCoordinatedPlaybackSuspension(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BeginSuspensionForReason.Value, Native.Library, "beginSuspensionForReason:"u8), suspensionReason.Handle));
@@ -7741,14 +7885,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCoordinatedPlaybackParticipant value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCoordinatedPlaybackParticipant"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCoordinatedPlaybackParticipant Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVCoordinatedPlaybackParticipant Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCoordinatedPlaybackParticipant New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVCoordinatedPlaybackParticipant New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SuspensionReasons { internal static nint Value; }
         public Foundation.NSArray SuspensionReasons() =>
             new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SuspensionReasons.Value, Native.Library, "suspensionReasons"u8)));
@@ -7772,9 +7916,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCoordinatedPlaybackSuspension value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCoordinatedPlaybackSuspension"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCoordinatedPlaybackSuspension Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_End { internal static nint Value; }
         public void End() =>
             PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_End.Value, Native.Library, "end"u8));
@@ -7826,9 +7971,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerVideoOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerVideoOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerVideoOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithSpecification { internal static nint Value; }
         public AVPlayerVideoOutput InitWithSpecification(AVFoundation.AVVideoOutputSpecification specification) =>
             new AVPlayerVideoOutput(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSpecification.Value, Native.Library, "initWithSpecification:"u8), specification.Handle));
@@ -7849,9 +7995,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVVideoOutputSpecification value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVVideoOutputSpecification"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVVideoOutputSpecification Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithTagCollections { internal static nint Value; }
         public AVVideoOutputSpecification InitWithTagCollections(Foundation.NSArray tagCollections) =>
@@ -7891,9 +8038,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerVideoOutputConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerVideoOutputConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerVideoOutputConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SourcePlayerItem { internal static nint Value; }
         public AVFoundation.AVPlayerItem SourcePlayerItem() =>
             new AVFoundation.AVPlayerItem(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourcePlayerItem.Value, Native.Library, "sourcePlayerItem"u8)));
@@ -7920,13 +8068,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVQueuePlayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVQueuePlayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVQueuePlayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVQueuePlayer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVQueuePlayer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVQueuePlayer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVPlayer AsAVPlayer => new(Handle);
         private static class Cache_QueuePlayerWithItems { internal static nint Value; }
         public static AVQueuePlayer QueuePlayerWithItems(Foundation.NSArray items) =>
@@ -7966,12 +8115,12 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlaybackCoordinationMedium value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlaybackCoordinationMedium"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlaybackCoordinationMedium Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVPlaybackCoordinationMedium New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVPlaybackCoordinationMedium New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public AVPlaybackCoordinationMedium Init() =>
             new AVPlaybackCoordinationMedium(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -7992,6 +8141,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVDelegatingPlaybackCoordinator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVDelegatingPlaybackCoordinator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVDelegatingPlaybackCoordinator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVPlaybackCoordinator AsAVPlaybackCoordinator => new(Handle);
@@ -8057,6 +8208,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVDelegatingPlaybackCoordinatorPlayCommand value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVDelegatingPlaybackCoordinatorPlayCommand"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVDelegatingPlaybackCoordinatorPlayCommand Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVDelegatingPlaybackCoordinatorPlaybackControlCommand AsAVDelegatingPlaybackCoordinatorPlaybackControlCommand => new(Handle);
@@ -8083,9 +8236,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVDelegatingPlaybackCoordinatorPlaybackControlCommand value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVDelegatingPlaybackCoordinatorPlaybackControlCommand"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVDelegatingPlaybackCoordinatorPlaybackControlCommand Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Originator { internal static nint Value; }
         public AVFoundation.AVCoordinatedPlaybackParticipant Originator() =>
             new AVFoundation.AVCoordinatedPlaybackParticipant(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Originator.Value, Native.Library, "originator"u8)));
@@ -8106,6 +8260,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVDelegatingPlaybackCoordinatorPauseCommand value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVDelegatingPlaybackCoordinatorPauseCommand"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVDelegatingPlaybackCoordinatorPauseCommand Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVDelegatingPlaybackCoordinatorPlaybackControlCommand AsAVDelegatingPlaybackCoordinatorPlaybackControlCommand => new(Handle);
@@ -8129,6 +8285,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVDelegatingPlaybackCoordinatorSeekCommand value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVDelegatingPlaybackCoordinatorSeekCommand"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVDelegatingPlaybackCoordinatorSeekCommand Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVDelegatingPlaybackCoordinatorPlaybackControlCommand AsAVDelegatingPlaybackCoordinatorPlaybackControlCommand => new(Handle);
@@ -8158,6 +8316,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVDelegatingPlaybackCoordinatorBufferingCommand value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVDelegatingPlaybackCoordinatorBufferingCommand"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVDelegatingPlaybackCoordinatorBufferingCommand Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVDelegatingPlaybackCoordinatorPlaybackControlCommand AsAVDelegatingPlaybackCoordinatorPlaybackControlCommand => new(Handle);
@@ -8181,14 +8341,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemTrack value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemTrack"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItemTrack Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVPlayerItemTrack Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVPlayerItemTrack New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVPlayerItemTrack New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AssetTrack { internal static nint Value; }
         public AVFoundation.AVAssetTrack AssetTrack() =>
             new AVFoundation.AVAssetTrack(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AssetTrack.Value, Native.Library, "assetTrack"u8)));
@@ -8221,9 +8381,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemAccessLog value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemAccessLog"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItemAccessLog Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ExtendedLogData { internal static nint Value; }
         public Foundation.NSData ExtendedLogData() =>
@@ -8248,9 +8409,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemAccessLogEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemAccessLogEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItemAccessLogEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_NumberOfSegmentsDownloaded { internal static nint Value; }
         public nint NumberOfSegmentsDownloaded() =>
@@ -8347,9 +8509,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemErrorLog value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemErrorLog"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItemErrorLog Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ExtendedLogData { internal static nint Value; }
         public Foundation.NSData ExtendedLogData() =>
@@ -8374,9 +8537,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemErrorLogEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemErrorLogEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItemErrorLogEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
@@ -8416,14 +8580,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItemOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVPlayerItemOutput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVPlayerItemOutput New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVPlayerItemOutput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ItemTimeForHostTime { internal static nint Value; }
         public CoreMedia.CMTime ItemTimeForHostTime(double hostTimeInSeconds) =>
             PommeAppKitDispatch.msg_nint_nint_double_CoreMedia_CMTime(Handle, ObjCRuntime.Selector(ref Cache_ItemTimeForHostTime.Value, Native.Library, "itemTimeForHostTime:"u8), hostTimeInSeconds);
@@ -8453,14 +8617,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemMediaDataCollector value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemMediaDataCollector"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItemMediaDataCollector Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVPlayerItemMediaDataCollector Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVPlayerItemMediaDataCollector New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVPlayerItemMediaDataCollector New() => new(ObjCRuntime.NewInstance(ClassStatic));
     }
     public readonly partial struct AVPlayerItemMetadataCollector(nint handle) : ObjCRuntime.IObjCObject, IEquatable<AVPlayerItemMetadataCollector>
     {
@@ -8475,13 +8639,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemMetadataCollector value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemMetadataCollector"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItemMetadataCollector Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVPlayerItemMetadataCollector Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVPlayerItemMetadataCollector New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVPlayerItemMetadataCollector New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVPlayerItemMediaDataCollector AsAVPlayerItemMediaDataCollector => new(Handle);
         private static class Cache_InitWithIdentifiersClassifyingLabels { internal static nint Value; }
         public AVPlayerItemMetadataCollector InitWithIdentifiersClassifyingLabels(Foundation.NSArray identifiers, Foundation.NSArray classifyingLabels) =>
@@ -8527,13 +8692,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemVideoOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemVideoOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItemVideoOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVPlayerItemVideoOutput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVPlayerItemVideoOutput New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVPlayerItemVideoOutput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVPlayerItemOutput AsAVPlayerItemOutput => new(Handle);
         private static class Cache_InitWithPixelBufferAttributes { internal static nint Value; }
         public AVPlayerItemVideoOutput InitWithPixelBufferAttributes(Foundation.NSDictionary pixelBufferAttributes) =>
@@ -8598,13 +8764,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemLegibleOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemLegibleOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItemLegibleOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVPlayerItemLegibleOutput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVPlayerItemLegibleOutput New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVPlayerItemLegibleOutput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVPlayerItemOutput AsAVPlayerItemOutput => new(Handle);
         private static class Cache_SetDelegateQueue { internal static nint Value; }
         public void SetDelegateQueue(AVFoundation.AVPlayerItemLegibleOutputPushDelegateProtocol @delegate, ObjCRuntime.NSObject delegateQueue) =>
@@ -8684,13 +8851,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemMetadataOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemMetadataOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItemMetadataOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVPlayerItemMetadataOutput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVPlayerItemMetadataOutput New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVPlayerItemMetadataOutput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVPlayerItemOutput AsAVPlayerItemOutput => new(Handle);
         private static class Cache_InitWithIdentifiers { internal static nint Value; }
         public AVPlayerItemMetadataOutput InitWithIdentifiers(Foundation.NSArray identifiers) =>
@@ -8744,6 +8912,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemRenderedLegibleOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemRenderedLegibleOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItemRenderedLegibleOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVPlayerItemOutput AsAVPlayerItemOutput => new(Handle);
@@ -8805,9 +8975,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVRenderedCaptionImage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVRenderedCaptionImage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVRenderedCaptionImage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_PixelBuffer { internal static nint Value; }
         public CoreVideo.CVBufferRef PixelBuffer() =>
             (CoreVideo.CVBufferRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PixelBuffer.Value, Native.Library, "pixelBuffer"u8));
@@ -8828,13 +8999,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVPlayerLayer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVPlayerLayer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVPlayerLayer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public QuartzCore.CALayer AsCALayer => new(Handle);
         private static class Cache_PlayerLayerWithPlayer { internal static nint Value; }
         public static AVFoundation.AVPlayerLayer PlayerLayerWithPlayer(AVFoundation.AVPlayer player) =>
@@ -8886,9 +9058,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerLooper value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerLooper"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerLooper Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_PlayerLooperWithPlayerTemplateItemTimeRange { internal static nint Value; }
         public static AVPlayerLooper PlayerLooperWithPlayerTemplateItemTimeRange(AVFoundation.AVQueuePlayer player, AVFoundation.AVPlayerItem itemToLoop, CoreMedia.CMTimeRange loopRange) =>
             new AVPlayerLooper(PommeAppKitDispatch.msg_nint_nint_nint_nint_CoreMedia_CMTimeRange_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PlayerLooperWithPlayerTemplateItemTimeRange.Value, Native.Library, "playerLooperWithPlayer:templateItem:timeRange:"u8), player.Handle, itemToLoop.Handle, loopRange));
@@ -8930,9 +9103,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerInterstitialEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerInterstitialEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerInterstitialEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InterstitialEventWithPrimaryItemIdentifierTimeTemplateItemsRestrictionsResumptionOffsetPlayoutLimitUserDefinedAttributes { internal static nint Value; }
         public static AVPlayerInterstitialEvent InterstitialEventWithPrimaryItemIdentifierTimeTemplateItemsRestrictionsResumptionOffsetPlayoutLimitUserDefinedAttributes(AVFoundation.AVPlayerItem primaryItem, Foundation.NSString identifier, CoreMedia.CMTime time, Foundation.NSArray templateItems, AVFoundation.AVPlayerInterstitialEventRestrictions restrictions, CoreMedia.CMTime resumptionOffset, CoreMedia.CMTime playoutLimit, Foundation.NSDictionary userDefinedAttributes) =>
@@ -9080,14 +9254,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerInterstitialEventMonitor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerInterstitialEventMonitor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerInterstitialEventMonitor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVPlayerInterstitialEventMonitor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVPlayerInterstitialEventMonitor New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVPlayerInterstitialEventMonitor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InterstitialEventMonitorWithPrimaryPlayer { internal static nint Value; }
         public static AVPlayerInterstitialEventMonitor InterstitialEventMonitorWithPrimaryPlayer(AVFoundation.AVPlayer primaryPlayer) =>
             new AVPlayerInterstitialEventMonitor(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InterstitialEventMonitorWithPrimaryPlayer.Value, Native.Library, "interstitialEventMonitorWithPrimaryPlayer:"u8), primaryPlayer.Handle));
@@ -9126,13 +9300,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerInterstitialEventController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerInterstitialEventController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerInterstitialEventController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVPlayerInterstitialEventController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVPlayerInterstitialEventController New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVPlayerInterstitialEventController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVPlayerInterstitialEventMonitor AsAVPlayerInterstitialEventMonitor => new(Handle);
         private static class Cache_InterstitialEventControllerWithPrimaryPlayer { internal static nint Value; }
         public static AVPlayerInterstitialEventController InterstitialEventControllerWithPrimaryPlayer(AVFoundation.AVPlayer primaryPlayer) =>
@@ -9178,9 +9353,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemSegment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemSegment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItemSegment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SegmentType { internal static nint Value; }
         public AVFoundation.AVPlayerItemSegmentType SegmentType() =>
             (AVFoundation.AVPlayerItemSegmentType)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_SegmentType.Value, Native.Library, "segmentType"u8));
@@ -9210,9 +9386,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemIntegratedTimelineSnapshot value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemIntegratedTimelineSnapshot"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItemIntegratedTimelineSnapshot Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MapTimeToSegmentAtSegmentOffset { internal static nint Value; }
         public void MapTimeToSegmentAtSegmentOffset(CoreMedia.CMTime time, AVFoundation.AVPlayerItemSegment* timeSegmentOut, CoreMedia.CMTime* segmentOffsetOut) =>
             PommeAppKitDispatch.msg_nint_nint_CoreMedia_CMTime_ptr_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_MapTimeToSegmentAtSegmentOffset.Value, Native.Library, "mapTime:toSegment:atSegmentOffset:"u8), time, timeSegmentOut, segmentOffsetOut);
@@ -9245,9 +9422,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemIntegratedTimeline value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemIntegratedTimeline"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVPlayerItemIntegratedTimeline Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CurrentSnapshot { internal static nint Value; }
         public AVFoundation.AVPlayerItemIntegratedTimelineSnapshot CurrentSnapshot() =>
             new AVFoundation.AVPlayerItemIntegratedTimelineSnapshot(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CurrentSnapshot.Value, Native.Library, "currentSnapshot"u8)));
@@ -9337,14 +9515,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVRouteDetector value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVRouteDetector"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVRouteDetector Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVRouteDetector Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVRouteDetector New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVRouteDetector New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_IsRouteDetectionEnabled { internal static nint Value; }
         public bool IsRouteDetectionEnabled() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsRouteDetectionEnabled.Value, Native.Library, "isRouteDetectionEnabled"u8));
@@ -9368,14 +9546,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVSampleBufferAudioRenderer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSampleBufferAudioRenderer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSampleBufferAudioRenderer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVSampleBufferAudioRenderer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVSampleBufferAudioRenderer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVSampleBufferAudioRenderer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVQueuedSampleBufferRenderingProtocol AsAVQueuedSampleBufferRenderingProtocol => new(Handle);
         private static class Cache_Status { internal static nint Value; }
         public AVFoundation.AVQueuedSampleBufferRenderingStatus Status() =>
@@ -9430,13 +9608,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVSampleBufferDisplayLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSampleBufferDisplayLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSampleBufferDisplayLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVSampleBufferDisplayLayer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVSampleBufferDisplayLayer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVSampleBufferDisplayLayer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public QuartzCore.CALayer AsCALayer => new(Handle);
         public AVFoundation.AVQueuedSampleBufferRenderingProtocol AsAVQueuedSampleBufferRenderingProtocol => new(Handle);
         private static class Cache_ControlTimebase { internal static nint Value; }
@@ -9519,14 +9698,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVSampleBufferVideoRenderer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSampleBufferVideoRenderer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSampleBufferVideoRenderer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVSampleBufferVideoRenderer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVSampleBufferVideoRenderer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVSampleBufferVideoRenderer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AVFoundation.AVQueuedSampleBufferRenderingProtocol AsAVQueuedSampleBufferRenderingProtocol => new(Handle);
         private static class Cache_FlushWithRemovalOfDisplayedImageCompletionHandler { internal static nint Value; }
         public void FlushWithRemovalOfDisplayedImageCompletionHandler(bool removeDisplayedImage, nint handler) =>
@@ -9572,14 +9751,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVSampleBufferRenderSynchronizer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSampleBufferRenderSynchronizer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSampleBufferRenderSynchronizer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVSampleBufferRenderSynchronizer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVSampleBufferRenderSynchronizer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVSampleBufferRenderSynchronizer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_CurrentTime { internal static nint Value; }
         public CoreMedia.CMTime CurrentTime() =>
             PommeAppKitDispatch.msg_nint_nint_CoreMedia_CMTime(Handle, ObjCRuntime.Selector(ref Cache_CurrentTime.Value, Native.Library, "currentTime"u8));
@@ -9679,9 +9858,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVSampleBufferGenerator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSampleBufferGenerator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSampleBufferGenerator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithAssetTimebase { internal static nint Value; }
         public AVSampleBufferGenerator InitWithAssetTimebase(AVFoundation.AVAsset asset, CoreMedia.CMTimebaseRef timebase) =>
             new AVSampleBufferGenerator(PommeAppKitDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAssetTimebase.Value, Native.Library, "initWithAsset:timebase:"u8), asset.Handle, timebase));
@@ -9714,9 +9894,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVSampleBufferRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSampleBufferRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSampleBufferRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithStartCursor { internal static nint Value; }
         public AVSampleBufferRequest InitWithStartCursor(AVFoundation.AVSampleCursor startCursor) =>
             new AVSampleBufferRequest(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithStartCursor.Value, Native.Library, "initWithStartCursor:"u8), startCursor.Handle));
@@ -9773,9 +9954,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVSampleBufferGeneratorBatch value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSampleBufferGeneratorBatch"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSampleBufferGeneratorBatch Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MakeDataReadyWithCompletionHandler { internal static nint Value; }
         public void MakeDataReadyWithCompletionHandler(nint completionHandler) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MakeDataReadyWithCompletionHandler.Value, Native.Library, "makeDataReadyWithCompletionHandler:"u8), completionHandler);
@@ -9796,9 +9978,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVVideoPerformanceMetrics value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVVideoPerformanceMetrics"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVVideoPerformanceMetrics Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_TotalNumberOfFrames { internal static nint Value; }
         public nint TotalNumberOfFrames() =>
             PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TotalNumberOfFrames.Value, Native.Library, "totalNumberOfFrames"u8));
@@ -9828,13 +10011,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVSynchronizedLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSynchronizedLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVSynchronizedLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVSynchronizedLayer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVSynchronizedLayer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVSynchronizedLayer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public QuartzCore.CALayer AsCALayer => new(Handle);
         private static class Cache_SynchronizedLayerWithPlayerItem { internal static nint Value; }
         public static AVFoundation.AVSynchronizedLayer SynchronizedLayerWithPlayerItem(AVFoundation.AVPlayerItem playerItem) =>
@@ -9859,14 +10043,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureReactionEffectState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureReactionEffectState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureReactionEffectState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVCaptureReactionEffectState Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCaptureReactionEffectState New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVCaptureReactionEffectState New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ReactionType { internal static nint Value; }
         public Foundation.NSString ReactionType() =>
             new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReactionType.Value, Native.Library, "reactionType"u8)));
@@ -9890,9 +10074,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Devices { internal static nint Value; }
         public static Foundation.NSArray Devices() =>
             new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Devices.Value, Native.Library, "devices"u8)));
@@ -10321,9 +10506,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureDeviceFormat value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureDeviceFormat"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureDeviceFormat Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MediaType { internal static nint Value; }
         public Foundation.NSString MediaType() =>
             new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaType.Value, Native.Library, "mediaType"u8)));
@@ -10452,9 +10638,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVFrameRateRange value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVFrameRateRange"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVFrameRateRange Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MinFrameRate { internal static nint Value; }
         public double MinFrameRate() =>
             PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MinFrameRate.Value, Native.Library, "minFrameRate"u8));
@@ -10481,9 +10668,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVZoomRange value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVZoomRange"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVZoomRange Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ContainsZoomFactor { internal static nint Value; }
         public bool ContainsZoomFactor(double zoomFactor) =>
             PommeAppKitDispatch.msg_nint_nint_double_bool(Handle, ObjCRuntime.Selector(ref Cache_ContainsZoomFactor.Value, Native.Library, "containsZoomFactor:"u8), zoomFactor);
@@ -10507,9 +10695,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVExposureBiasRange value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVExposureBiasRange"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVExposureBiasRange Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ContainsExposureBias { internal static nint Value; }
         public bool ContainsExposureBias(float exposureBias) =>
             PommeAppKitDispatch.msg_nint_nint_float_bool(Handle, ObjCRuntime.Selector(ref Cache_ContainsExposureBias.Value, Native.Library, "containsExposureBias:"u8), exposureBias);
@@ -10533,9 +10722,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureDeviceInputSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureDeviceInputSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureDeviceInputSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InputSourceID { internal static nint Value; }
         public Foundation.NSString InputSourceID() =>
             new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InputSourceID.Value, Native.Library, "inputSourceID"u8)));
@@ -10653,9 +10843,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureDeviceDiscoverySession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureDeviceDiscoverySession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureDeviceDiscoverySession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DiscoverySessionWithDeviceTypesMediaTypePosition { internal static nint Value; }
         public static AVCaptureDeviceDiscoverySession DiscoverySessionWithDeviceTypesMediaTypePosition(Foundation.NSArray deviceTypes, Foundation.NSString mediaType, AVFoundation.AVCaptureDevicePosition position) =>
             new AVCaptureDeviceDiscoverySession(PommeAppKitDispatch.msg_nint_nint_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DiscoverySessionWithDeviceTypesMediaTypePosition.Value, Native.Library, "discoverySessionWithDeviceTypes:mediaType:position:"u8), deviceTypes.Handle, mediaType.Handle, (long)position));
@@ -10676,9 +10867,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureDeviceRotationCoordinator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureDeviceRotationCoordinator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureDeviceRotationCoordinator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithDevicePreviewLayer { internal static nint Value; }
         public AVCaptureDeviceRotationCoordinator InitWithDevicePreviewLayer(AVFoundation.AVCaptureDevice device, QuartzCore.CALayer previewLayer) =>
             new AVCaptureDeviceRotationCoordinator(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDevicePreviewLayer.Value, Native.Library, "initWithDevice:previewLayer:"u8), device.Handle, previewLayer.Handle));
@@ -10708,14 +10900,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVCaptureSession Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCaptureSession New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVCaptureSession New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_CanSetSessionPreset { internal static nint Value; }
         public bool CanSetSessionPreset(Foundation.NSString preset) =>
             PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanSetSessionPreset.Value, Native.Library, "canSetSessionPreset:"u8), preset.Handle);
@@ -10850,9 +11042,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Ports { internal static nint Value; }
         public Foundation.NSArray Ports() =>
             new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Ports.Value, Native.Library, "ports"u8)));
@@ -10870,9 +11063,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureInputPort value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureInputPort"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureInputPort Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Input { internal static nint Value; }
         public AVFoundation.AVCaptureInput Input() =>
             new AVFoundation.AVCaptureInput(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Input.Value, Native.Library, "input"u8)));
@@ -10905,9 +11099,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ConnectionWithMediaType { internal static nint Value; }
         public AVFoundation.AVCaptureConnection ConnectionWithMediaType(Foundation.NSString mediaType) =>
             new AVFoundation.AVCaptureConnection(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ConnectionWithMediaType.Value, Native.Library, "connectionWithMediaType:"u8), mediaType.Handle));
@@ -10946,9 +11141,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureConnection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureConnection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureConnection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ConnectionWithInputPortsOutput { internal static nint Value; }
         public static AVCaptureConnection ConnectionWithInputPortsOutput(Foundation.NSArray ports, AVFoundation.AVCaptureOutput output) =>
             new AVCaptureConnection(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConnectionWithInputPortsOutput.Value, Native.Library, "connectionWithInputPorts:output:"u8), ports.Handle, output.Handle));
@@ -11056,13 +11252,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureVideoPreviewLayer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureVideoPreviewLayer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureVideoPreviewLayer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVCaptureVideoPreviewLayer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCaptureVideoPreviewLayer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static AVCaptureVideoPreviewLayer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public QuartzCore.CALayer AsCALayer => new(Handle);
         private static class Cache_LayerWithSession { internal static nint Value; }
         public static AVCaptureVideoPreviewLayer LayerWithSession(AVFoundation.AVCaptureSession session) =>
@@ -11132,9 +11329,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetadataObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetadataObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Time { internal static nint Value; }
         public CoreMedia.CMTime Time() =>
             PommeAppKitDispatch.msg_nint_nint_CoreMedia_CMTime(Handle, ObjCRuntime.Selector(ref Cache_Time.Value, Native.Library, "time"u8));
@@ -11173,9 +11371,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureAudioChannel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureAudioChannel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureAudioChannel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AveragePowerLevel { internal static nint Value; }
         public float AveragePowerLevel() =>
             PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_AveragePowerLevel.Value, Native.Library, "averagePowerLevel"u8));
@@ -11235,9 +11434,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureControl value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureControl"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureControl Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
@@ -11303,6 +11503,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureAudioDataOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureAudioDataOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureAudioDataOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptureOutput AsAVCaptureOutput => new(Handle);
@@ -11370,6 +11572,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureAudioPreviewOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureAudioPreviewOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureAudioPreviewOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptureOutput AsAVCaptureOutput => new(Handle);
@@ -11472,6 +11676,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureFileOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureFileOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureFileOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptureOutput AsAVCaptureOutput => new(Handle);
@@ -11606,6 +11812,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureMovieFileOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureMovieFileOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureMovieFileOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptureFileOutput AsAVCaptureFileOutput => new(Handle);
@@ -11671,6 +11879,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureAudioFileOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureAudioFileOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureAudioFileOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptureFileOutput AsAVCaptureFileOutput => new(Handle);
@@ -11712,6 +11922,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetadataBodyObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataBodyObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetadataBodyObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetadataObject AsAVMetadataObject => new(Handle);
@@ -11733,6 +11945,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetadataHumanBodyObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataHumanBodyObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetadataHumanBodyObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetadataBodyObject AsAVMetadataBodyObject => new(Handle);
@@ -11751,6 +11965,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetadataHumanFullBodyObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataHumanFullBodyObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetadataHumanFullBodyObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetadataBodyObject AsAVMetadataBodyObject => new(Handle);
@@ -11769,6 +11985,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetadataCatHeadObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataCatHeadObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetadataCatHeadObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetadataObject AsAVMetadataObject => new(Handle);
@@ -11787,6 +12005,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetadataCatBodyObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataCatBodyObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetadataCatBodyObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetadataBodyObject AsAVMetadataBodyObject => new(Handle);
@@ -11805,6 +12025,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetadataDogHeadObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataDogHeadObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetadataDogHeadObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetadataObject AsAVMetadataObject => new(Handle);
@@ -11823,6 +12045,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetadataDogBodyObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataDogBodyObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetadataDogBodyObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetadataBodyObject AsAVMetadataBodyObject => new(Handle);
@@ -11841,6 +12065,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetadataSalientObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataSalientObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetadataSalientObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetadataObject AsAVMetadataObject => new(Handle);
@@ -11862,6 +12088,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetadataFaceObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataFaceObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetadataFaceObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetadataObject AsAVMetadataObject => new(Handle);
@@ -11895,6 +12123,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVMetadataMachineReadableCodeObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataMachineReadableCodeObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVMetadataMachineReadableCodeObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVMetadataObject AsAVMetadataObject => new(Handle);
@@ -11921,6 +12151,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureMetadataOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureMetadataOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureMetadataOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptureOutput AsAVCaptureOutput => new(Handle);
@@ -11991,6 +12223,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCapturePhotoOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCapturePhotoOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCapturePhotoOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptureOutput AsAVCaptureOutput => new(Handle);
@@ -12104,14 +12338,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCapturePhotoSettings value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCapturePhotoSettings"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCapturePhotoSettings Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVCapturePhotoSettings Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCapturePhotoSettings New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVCapturePhotoSettings New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_PhotoSettings { internal static nint Value; }
         public static AVCapturePhotoSettings PhotoSettings() =>
@@ -12227,9 +12461,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCapturePhotoOutputReadinessCoordinator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCapturePhotoOutputReadinessCoordinator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCapturePhotoOutputReadinessCoordinator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithPhotoOutput { internal static nint Value; }
         public AVCapturePhotoOutputReadinessCoordinator InitWithPhotoOutput(AVFoundation.AVCapturePhotoOutput photoOutput) =>
             new AVCapturePhotoOutputReadinessCoordinator(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPhotoOutput.Value, Native.Library, "initWithPhotoOutput:"u8), photoOutput.Handle));
@@ -12282,9 +12517,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureResolvedPhotoSettings value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureResolvedPhotoSettings"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureResolvedPhotoSettings Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_UniqueID { internal static nint Value; }
         public long UniqueID() =>
             PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_UniqueID.Value, Native.Library, "uniqueID"u8));
@@ -12311,9 +12547,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCapturePhoto value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCapturePhoto"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCapturePhoto Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Timestamp { internal static nint Value; }
         public CoreMedia.CMTime Timestamp() =>
             PommeAppKitDispatch.msg_nint_nint_CoreMedia_CMTime(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
@@ -12455,6 +12692,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureStillImageOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureStillImageOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureStillImageOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptureOutput AsAVCaptureOutput => new(Handle);
@@ -12550,6 +12789,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureVideoDataOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureVideoDataOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureVideoDataOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptureOutput AsAVCaptureOutput => new(Handle);
@@ -12806,14 +13047,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureDeskViewApplication value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureDeskViewApplication"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureDeskViewApplication Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVCaptureDeskViewApplication Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCaptureDeskViewApplication New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVCaptureDeskViewApplication New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_PresentWithCompletionHandler { internal static nint Value; }
         public void PresentWithCompletionHandler(nint completionHandler) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_PresentWithCompletionHandler.Value, Native.Library, "presentWithCompletionHandler:"u8), completionHandler);
@@ -12834,14 +13075,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureDeskViewApplicationLaunchConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureDeskViewApplicationLaunchConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureDeskViewApplicationLaunchConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVCaptureDeskViewApplicationLaunchConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCaptureDeskViewApplicationLaunchConfiguration New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVCaptureDeskViewApplicationLaunchConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_MainWindowFrame { internal static nint Value; }
         public CoreFoundation.CGRect MainWindowFrame() =>
             PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_MainWindowFrame.Value, Native.Library, "mainWindowFrame"u8));
@@ -12868,14 +13109,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureExternalDisplayConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureExternalDisplayConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureExternalDisplayConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVCaptureExternalDisplayConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCaptureExternalDisplayConfiguration New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVCaptureExternalDisplayConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ShouldMatchFrameRate { internal static nint Value; }
         public bool ShouldMatchFrameRate() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldMatchFrameRate.Value, Native.Library, "shouldMatchFrameRate"u8));
@@ -12908,9 +13149,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureExternalDisplayConfigurator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureExternalDisplayConfigurator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureExternalDisplayConfigurator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithDevicePreviewLayerConfiguration { internal static nint Value; }
         public AVCaptureExternalDisplayConfigurator InitWithDevicePreviewLayerConfiguration(AVFoundation.AVCaptureDevice device, QuartzCore.CALayer previewLayer, AVFoundation.AVCaptureExternalDisplayConfiguration configuration) =>
             new AVCaptureExternalDisplayConfigurator(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDevicePreviewLayerConfiguration.Value, Native.Library, "initWithDevice:previewLayer:configuration:"u8), device.Handle, previewLayer.Handle, configuration.Handle));
@@ -12952,6 +13194,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureIndexPicker value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureIndexPicker"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureIndexPicker Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptureControl AsAVCaptureControl => new(Handle);
@@ -13005,9 +13249,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVExternalSyncDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVExternalSyncDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVExternalSyncDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Status { internal static nint Value; }
         public AVFoundation.AVExternalSyncDeviceStatus Status() =>
             (AVFoundation.AVExternalSyncDeviceStatus)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
@@ -13043,9 +13288,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVExternalSyncDeviceDiscoverySession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVExternalSyncDeviceDiscoverySession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVExternalSyncDeviceDiscoverySession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedSession { internal static nint Value; }
         public static AVFoundation.AVExternalSyncDeviceDiscoverySession SharedSession() =>
             new AVFoundation.AVExternalSyncDeviceDiscoverySession(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedSession.Value, Native.Library, "sharedSession"u8)));
@@ -13094,6 +13340,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureDeviceInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureDeviceInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureDeviceInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptureInput AsAVCaptureInput => new(Handle);
@@ -13186,6 +13434,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureScreenInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureScreenInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureScreenInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptureInput AsAVCaptureInput => new(Handle);
@@ -13272,6 +13522,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureSlider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureSlider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureSlider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptureControl AsAVCaptureControl => new(Handle);
@@ -13331,6 +13583,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureSystemExposureBiasSlider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureSystemExposureBiasSlider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureSystemExposureBiasSlider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptureControl AsAVCaptureControl => new(Handle);
@@ -13354,6 +13608,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureSystemZoomSlider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureSystemZoomSlider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureSystemZoomSlider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AVFoundation.AVCaptureControl AsAVCaptureControl => new(Handle);
@@ -13377,14 +13633,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureTimecodeSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureTimecodeSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureTimecodeSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVCaptureTimecodeSource Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCaptureTimecodeSource New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVCaptureTimecodeSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DisplayName { internal static nint Value; }
         public Foundation.NSString DisplayName() =>
@@ -13444,14 +13700,14 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureTimecodeGenerator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureTimecodeGenerator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVCaptureTimecodeGenerator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public AVCaptureTimecodeGenerator Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static AVCaptureTimecodeGenerator New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static AVCaptureTimecodeGenerator New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SetDelegateQueue { internal static nint Value; }
         public void SetDelegateQueue(AVFoundation.AVCaptureTimecodeGeneratorDelegateProtocol @delegate, ObjCRuntime.NSObject callbackQueue) =>
             PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegateQueue.Value, Native.Library, "setDelegate:queue:"u8), @delegate.Handle, callbackQueue.Handle);
@@ -13538,9 +13794,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVExternalStorageDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVExternalStorageDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVExternalStorageDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_NextAvailableURLsWithPathExtensionsError { internal static nint Value; }
         public Foundation.NSArray NextAvailableURLsWithPathExtensionsError(Foundation.NSArray extensionArray, Foundation.NSError* outError) =>
             new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_NextAvailableURLsWithPathExtensionsError.Value, Native.Library, "nextAvailableURLsWithPathExtensions:error:"u8), extensionArray.Handle, outError));
@@ -13582,9 +13839,10 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVExternalStorageDeviceDiscoverySession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVExternalStorageDeviceDiscoverySession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static AVExternalStorageDeviceDiscoverySession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedSession { internal static nint Value; }
         public static AVFoundation.AVExternalStorageDeviceDiscoverySession SharedSession() =>
             new AVFoundation.AVExternalStorageDeviceDiscoverySession(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedSession.Value, Native.Library, "sharedSession"u8)));

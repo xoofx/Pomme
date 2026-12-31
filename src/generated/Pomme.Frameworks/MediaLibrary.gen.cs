@@ -21,14 +21,14 @@ public static unsafe partial class MediaLibrary
         public static implicit operator ObjCRuntime.ObjCObject(MLMediaLibrary value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLMediaLibrary"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLMediaLibrary Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MLMediaLibrary Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MLMediaLibrary New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MLMediaLibrary New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithOptions { internal static nint Value; }
         public MLMediaLibrary InitWithOptions(Foundation.NSDictionary options) =>
             new MLMediaLibrary(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithOptions.Value, Native.Library, "initWithOptions:"u8), options.Handle));
@@ -49,14 +49,14 @@ public static unsafe partial class MediaLibrary
         public static implicit operator ObjCRuntime.ObjCObject(MLMediaSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLMediaSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLMediaSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MLMediaSource Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MLMediaSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MLMediaSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_MediaGroupForIdentifier { internal static nint Value; }
         public MediaLibrary.MLMediaGroup MediaGroupForIdentifier(Foundation.NSString mediaGroupIdentifier) =>
             new MediaLibrary.MLMediaGroup(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaGroupForIdentifier.Value, Native.Library, "mediaGroupForIdentifier:"u8), mediaGroupIdentifier.Handle));
@@ -95,14 +95,14 @@ public static unsafe partial class MediaLibrary
         public static implicit operator ObjCRuntime.ObjCObject(MLMediaGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLMediaGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLMediaGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MLMediaGroup Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MLMediaGroup New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MLMediaGroup New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_MediaLibrary { internal static nint Value; }
         public MediaLibrary.MLMediaLibrary MediaLibrary() =>
             new MediaLibrary.MLMediaLibrary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaLibrary.Value, Native.Library, "mediaLibrary"u8)));
@@ -153,14 +153,14 @@ public static unsafe partial class MediaLibrary
         public static implicit operator ObjCRuntime.ObjCObject(MLMediaObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLMediaObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MLMediaObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MLMediaObject Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MLMediaObject New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MLMediaObject New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_MediaLibrary { internal static nint Value; }
         public MediaLibrary.MLMediaLibrary MediaLibrary() =>
             new MediaLibrary.MLMediaLibrary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MediaLibrary.Value, Native.Library, "mediaLibrary"u8)));

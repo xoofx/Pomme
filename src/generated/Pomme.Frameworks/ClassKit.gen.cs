@@ -21,9 +21,10 @@ public static unsafe partial class ClassKit
         public static implicit operator ObjCRuntime.ObjCObject(CLSObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLSObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CLSObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_DateCreated { internal static nint Value; }
         public Foundation.NSDate DateCreated() =>
@@ -45,6 +46,8 @@ public static unsafe partial class ClassKit
         public static implicit operator ObjCRuntime.ObjCObject(CLSProgressReportingCapability value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLSProgressReportingCapability"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CLSProgressReportingCapability Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public ClassKit.CLSObject AsCLSObject => new(Handle);
@@ -71,6 +74,8 @@ public static unsafe partial class ClassKit
         public static implicit operator ObjCRuntime.ObjCObject(CLSContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLSContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CLSContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public ClassKit.CLSObject AsCLSObject => new(Handle);
@@ -208,6 +213,8 @@ public static unsafe partial class ClassKit
         public static implicit operator ObjCRuntime.ObjCObject(CLSActivityItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLSActivityItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CLSActivityItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public ClassKit.CLSObject AsCLSObject => new(Handle);
@@ -234,6 +241,8 @@ public static unsafe partial class ClassKit
         public static implicit operator ObjCRuntime.ObjCObject(CLSActivity value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLSActivity"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CLSActivity Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public ClassKit.CLSObject AsCLSObject => new(Handle);
@@ -287,6 +296,8 @@ public static unsafe partial class ClassKit
         public static implicit operator ObjCRuntime.ObjCObject(CLSScoreItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLSScoreItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CLSScoreItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public ClassKit.CLSActivityItem AsCLSActivityItem => new(Handle);
@@ -319,6 +330,8 @@ public static unsafe partial class ClassKit
         public static implicit operator ObjCRuntime.ObjCObject(CLSBinaryItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLSBinaryItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CLSBinaryItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public ClassKit.CLSActivityItem AsCLSActivityItem => new(Handle);
@@ -348,6 +361,8 @@ public static unsafe partial class ClassKit
         public static implicit operator ObjCRuntime.ObjCObject(CLSQuantityItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLSQuantityItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CLSQuantityItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public ClassKit.CLSActivityItem AsCLSActivityItem => new(Handle);
@@ -392,9 +407,10 @@ public static unsafe partial class ClassKit
         public static implicit operator ObjCRuntime.ObjCObject(CLSDataStore value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLSDataStore"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CLSDataStore Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SaveWithCompletion { internal static nint Value; }
         public void SaveWithCompletion(nint completion) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveWithCompletion.Value, Native.Library, "saveWithCompletion:"u8), completion);

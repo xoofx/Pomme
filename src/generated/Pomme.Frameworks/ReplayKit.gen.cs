@@ -21,13 +21,14 @@ public static unsafe partial class ReplayKit
         public static implicit operator ObjCRuntime.ObjCObject(RPPreviewViewController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "RPPreviewViewController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static RPPreviewViewController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public RPPreviewViewController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static RPPreviewViewController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static RPPreviewViewController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSViewController AsNSViewController => new(Handle);
         private static class Cache_PreviewControllerDelegate { internal static nint Value; }
         public ReplayKit.RPPreviewViewControllerDelegateProtocol PreviewControllerDelegate() =>
@@ -74,14 +75,14 @@ public static unsafe partial class ReplayKit
         public static implicit operator ObjCRuntime.ObjCObject(RPBroadcastHandler value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "RPBroadcastHandler"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static RPBroadcastHandler Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public RPBroadcastHandler Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static RPBroadcastHandler New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static RPBroadcastHandler New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSExtensionRequestHandlingProtocol AsNSExtensionRequestHandlingProtocol => new(Handle);
         private static class Cache_UpdateServiceInfo { internal static nint Value; }
         public void UpdateServiceInfo(Foundation.NSDictionary serviceInfo) =>
@@ -103,13 +104,14 @@ public static unsafe partial class ReplayKit
         public static implicit operator ObjCRuntime.ObjCObject(RPBroadcastSampleHandler value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "RPBroadcastSampleHandler"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static RPBroadcastSampleHandler Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public RPBroadcastSampleHandler Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static RPBroadcastSampleHandler New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static RPBroadcastSampleHandler New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ReplayKit.RPBroadcastHandler AsRPBroadcastHandler => new(Handle);
         private static class Cache_BroadcastStartedWithSetupInfo { internal static nint Value; }
         public void BroadcastStartedWithSetupInfo(Foundation.NSDictionary setupInfo) =>
@@ -146,9 +148,10 @@ public static unsafe partial class ReplayKit
         public static implicit operator ObjCRuntime.ObjCObject(RPScreenRecorder value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "RPScreenRecorder"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static RPScreenRecorder Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SharedRecorder { internal static nint Value; }
         public static ReplayKit.RPScreenRecorder SharedRecorder() =>
             new ReplayKit.RPScreenRecorder(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedRecorder.Value, Native.Library, "sharedRecorder"u8)));
@@ -251,14 +254,14 @@ public static unsafe partial class ReplayKit
         public static implicit operator ObjCRuntime.ObjCObject(RPBroadcastActivityController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "RPBroadcastActivityController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static RPBroadcastActivityController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public RPBroadcastActivityController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static RPBroadcastActivityController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static RPBroadcastActivityController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ShowBroadcastPickerAtPointFromWindowPreferredExtensionIdentifierCompletionHandler { internal static nint Value; }
         public static void ShowBroadcastPickerAtPointFromWindowPreferredExtensionIdentifierCompletionHandler(CoreFoundation.CGPoint point, AppKit.NSWindow window, Foundation.NSString preferredExtension, nint handler) =>
             PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShowBroadcastPickerAtPointFromWindowPreferredExtensionIdentifierCompletionHandler.Value, Native.Library, "showBroadcastPickerAtPoint:fromWindow:preferredExtensionIdentifier:completionHandler:"u8), point, window.Handle, preferredExtension.Handle, handler);
@@ -300,14 +303,14 @@ public static unsafe partial class ReplayKit
         public static implicit operator ObjCRuntime.ObjCObject(RPBroadcastController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "RPBroadcastController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static RPBroadcastController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public RPBroadcastController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static RPBroadcastController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static RPBroadcastController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_StartBroadcastWithHandler { internal static nint Value; }
         public void StartBroadcastWithHandler(nint handler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StartBroadcastWithHandler.Value, Native.Library, "startBroadcastWithHandler:"u8), handler);

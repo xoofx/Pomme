@@ -21,14 +21,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphObject Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphObject New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MPSGraphObject New() => new(ObjCRuntime.NewInstance(ClassStatic));
     }
     public readonly partial struct MPSGraphType(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MPSGraphType>
     {
@@ -43,13 +43,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphType Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphType New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphType New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
@@ -66,13 +67,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphShapedType value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphShapedType"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphShapedType Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphShapedType Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphShapedType New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphShapedType New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphType AsMPSGraphType => new(Handle);
         private static class Cache_InitWithShapeDataType { internal static nint Value; }
         public MPSGraphShapedType InitWithShapeDataType(Foundation.NSArray shape, MetalPerformanceShaders.MPSDataType dataType) =>
@@ -106,13 +108,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphDevice Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphDevice New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphDevice New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         private static class Cache_DeviceWithMTLDevice { internal static nint Value; }
         public static MPSGraphDevice DeviceWithMTLDevice(Metal.MTLDeviceProtocol metalDevice) =>
@@ -137,6 +140,8 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphTensor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphTensor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphTensor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
@@ -164,6 +169,8 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
@@ -197,6 +204,8 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraph value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraph"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraph Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
@@ -1390,13 +1399,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphExecutable value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphExecutable"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphExecutable Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphExecutable Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphExecutable New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphExecutable New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         private static class Cache_SpecializeWithDeviceInputTypesCompilationDescriptor { internal static nint Value; }
         public void SpecializeWithDeviceInputTypesCompilationDescriptor(MetalPerformanceShadersGraph.MPSGraphDevice device, Foundation.NSArray inputTypes, MetalPerformanceShadersGraph.MPSGraphCompilationDescriptor compilationDescriptor) =>
@@ -1448,13 +1458,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphCompilationDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphCompilationDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphCompilationDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphCompilationDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphCompilationDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphCompilationDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DisableTypeInference { internal static nint Value; }
@@ -1519,13 +1530,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphTensorData value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphTensorData"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphTensorData Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphTensorData Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphTensorData New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphTensorData New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         private static class Cache_InitWithDeviceDataShapeDataType { internal static nint Value; }
         public MPSGraphTensorData InitWithDeviceDataShapeDataType(MetalPerformanceShadersGraph.MPSGraphDevice device, Foundation.NSData data, Foundation.NSArray shape, MetalPerformanceShaders.MPSDataType dataType) =>
@@ -1583,13 +1595,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphExecutableExecutionDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphExecutableExecutionDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphExecutableExecutionDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphExecutableExecutionDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphExecutableExecutionDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphExecutableExecutionDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_WaitForEventValue { internal static nint Value; }
@@ -1630,13 +1643,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphExecutableSerializationDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphExecutableSerializationDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphExecutableSerializationDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphExecutableSerializationDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphExecutableSerializationDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphExecutableSerializationDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         private static class Cache_Append { internal static nint Value; }
         public bool Append() =>
@@ -1670,13 +1684,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphExecutionDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphExecutionDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphExecutionDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphExecutionDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphExecutionDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphExecutionDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         private static class Cache_WaitForEventValue { internal static nint Value; }
         public void WaitForEventValue(Metal.MTLSharedEventProtocol @event, ulong value) =>
@@ -1722,13 +1737,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphConvolution2DOpDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphConvolution2DOpDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphConvolution2DOpDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphConvolution2DOpDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphConvolution2DOpDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphConvolution2DOpDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithStrideInXStrideInYDilationRateInXDilationRateInYGroupsPaddingLeftPaddingRightPaddingTopPaddingBottomPaddingStyleDataLayoutWeightsLayout { internal static nint Value; }
@@ -1826,13 +1842,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphConvolution3DOpDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphConvolution3DOpDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphConvolution3DOpDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphConvolution3DOpDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphConvolution3DOpDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphConvolution3DOpDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithStrideInXStrideInYStrideInZDilationRateInXDilationRateInYDilationRateInZGroupsPaddingLeftPaddingRightPaddingTopPaddingBottomPaddingFrontPaddingBackPaddingStyleDataLayoutWeightsLayout { internal static nint Value; }
@@ -1954,13 +1971,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphDepthwiseConvolution2DOpDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphDepthwiseConvolution2DOpDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphDepthwiseConvolution2DOpDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphDepthwiseConvolution2DOpDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphDepthwiseConvolution2DOpDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphDepthwiseConvolution2DOpDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithStrideInXStrideInYDilationRateInXDilationRateInYPaddingLeftPaddingRightPaddingTopPaddingBottomPaddingStyleDataLayoutWeightsLayout { internal static nint Value; }
@@ -2052,13 +2070,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphDepthwiseConvolution3DOpDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphDepthwiseConvolution3DOpDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphDepthwiseConvolution3DOpDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphDepthwiseConvolution3DOpDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphDepthwiseConvolution3DOpDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphDepthwiseConvolution3DOpDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithStridesDilationRatesPaddingValuesPaddingStyle { internal static nint Value; }
@@ -2111,13 +2130,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphFFTDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphFFTDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphFFTDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphFFTDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphFFTDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphFFTDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Descriptor { internal static nint Value; }
@@ -2155,13 +2175,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphImToColOpDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphImToColOpDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphImToColOpDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphImToColOpDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphImToColOpDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphImToColOpDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithKernelWidthKernelHeightStrideInXStrideInYDilationRateInXDilationRateInYPaddingLeftPaddingRightPaddingTopPaddingBottomDataLayout { internal static nint Value; }
@@ -2253,6 +2274,8 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphVariableOp value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphVariableOp"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphVariableOp Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public MetalPerformanceShadersGraph.MPSGraphOperation AsMPSGraphOperation => new(Handle);
@@ -2276,13 +2299,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphPooling2DOpDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphPooling2DOpDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphPooling2DOpDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphPooling2DOpDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphPooling2DOpDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphPooling2DOpDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithKernelWidthKernelHeightStrideInXStrideInYDilationRateInXDilationRateInYPaddingLeftPaddingRightPaddingTopPaddingBottomPaddingStyleDataLayout { internal static nint Value; }
@@ -2404,13 +2428,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphPooling4DOpDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphPooling4DOpDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphPooling4DOpDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphPooling4DOpDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphPooling4DOpDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphPooling4DOpDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithKernelSizesStridesDilationRatesPaddingValuesPaddingStyle { internal static nint Value; }
@@ -2487,13 +2512,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphRandomOpDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphRandomOpDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphRandomOpDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphRandomOpDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphRandomOpDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphRandomOpDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithDistributionDataType { internal static nint Value; }
@@ -2567,13 +2593,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphSingleGateRNNDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphSingleGateRNNDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphSingleGateRNNDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphSingleGateRNNDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphSingleGateRNNDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphSingleGateRNNDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Descriptor { internal static nint Value; }
@@ -2617,13 +2644,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphLSTMDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphLSTMDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphLSTMDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphLSTMDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphLSTMDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphLSTMDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Descriptor { internal static nint Value; }
@@ -2703,13 +2731,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphGRUDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphGRUDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphGRUDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphGRUDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphGRUDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphGRUDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Descriptor { internal static nint Value; }
@@ -2783,13 +2812,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphCreateSparseOpDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphCreateSparseOpDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphCreateSparseOpDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphCreateSparseOpDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphCreateSparseOpDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphCreateSparseOpDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithStorageTypeDataType { internal static nint Value; }
@@ -2821,13 +2851,14 @@ public static unsafe partial class MetalPerformanceShadersGraph
         public static implicit operator ObjCRuntime.ObjCObject(MPSGraphStencilOpDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSGraphStencilOpDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MPSGraphStencilOpDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MPSGraphStencilOpDescriptor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MPSGraphStencilOpDescriptor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MPSGraphStencilOpDescriptor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public MetalPerformanceShadersGraph.MPSGraphObject AsMPSGraphObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DescriptorWithReductionModeOffsetsStridesDilationRatesExplicitPaddingBoundaryModePaddingStylePaddingConstant { internal static nint Value; }

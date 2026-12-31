@@ -21,9 +21,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZAudioDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZAudioDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZAudioDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct VZAudioInputStreamSource(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZAudioInputStreamSource>
@@ -39,9 +40,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZAudioInputStreamSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZAudioInputStreamSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZAudioInputStreamSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct VZAudioOutputStreamSink(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZAudioOutputStreamSink>
     {
@@ -56,9 +58,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZAudioOutputStreamSink value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZAudioOutputStreamSink"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZAudioOutputStreamSink Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct VZBootLoader(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZBootLoader>
     {
@@ -73,9 +76,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZBootLoader value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZBootLoader"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZBootLoader Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct VZNetworkDeviceAttachment(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZNetworkDeviceAttachment>
@@ -91,9 +95,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZNetworkDeviceAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZNetworkDeviceAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZNetworkDeviceAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct VZBridgedNetworkDeviceAttachment(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZBridgedNetworkDeviceAttachment>
     {
@@ -108,6 +113,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZBridgedNetworkDeviceAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZBridgedNetworkDeviceAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZBridgedNetworkDeviceAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZNetworkDeviceAttachment AsVZNetworkDeviceAttachment => new(Handle);
@@ -131,9 +138,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZBridgedNetworkInterface value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZBridgedNetworkInterface"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZBridgedNetworkInterface Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_NetworkInterfaces { internal static nint Value; }
         public static Foundation.NSArray NetworkInterfaces() =>
             new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NetworkInterfaces.Value, Native.Library, "networkInterfaces"u8)));
@@ -157,9 +165,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZConsoleDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZConsoleDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZConsoleDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct VZConsoleDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZConsoleDeviceConfiguration>
     {
@@ -174,9 +183,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZConsoleDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZConsoleDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZConsoleDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct VZConsolePortConfiguration(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZConsolePortConfiguration>
@@ -192,9 +202,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZConsolePortConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZConsolePortConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZConsolePortConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Attachment { internal static nint Value; }
         public Virtualization.VZSerialPortAttachment Attachment() =>
@@ -216,9 +227,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZSerialPortAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZSerialPortAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZSerialPortAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct VZDirectoryShare(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZDirectoryShare>
     {
@@ -233,9 +245,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZDirectoryShare value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZDirectoryShare"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZDirectoryShare Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct VZDirectorySharingDevice(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZDirectorySharingDevice>
     {
@@ -250,9 +263,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZDirectorySharingDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZDirectorySharingDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZDirectorySharingDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct VZDirectorySharingDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZDirectorySharingDeviceConfiguration>
     {
@@ -267,9 +281,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZDirectorySharingDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZDirectorySharingDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZDirectorySharingDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct VZStorageDeviceAttachment(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZStorageDeviceAttachment>
@@ -285,9 +300,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZStorageDeviceAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZStorageDeviceAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZStorageDeviceAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct VZDiskBlockDeviceStorageDeviceAttachment(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZDiskBlockDeviceStorageDeviceAttachment>
     {
@@ -302,6 +318,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZDiskBlockDeviceStorageDeviceAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZDiskBlockDeviceStorageDeviceAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZDiskBlockDeviceStorageDeviceAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZStorageDeviceAttachment AsVZStorageDeviceAttachment => new(Handle);
@@ -331,6 +349,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZDiskImageStorageDeviceAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZDiskImageStorageDeviceAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZDiskImageStorageDeviceAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZStorageDeviceAttachment AsVZStorageDeviceAttachment => new(Handle);
@@ -366,9 +386,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZEFIVariableStore value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZEFIVariableStore"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZEFIVariableStore Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithURL { internal static nint Value; }
         public VZEFIVariableStore InitWithURL(Foundation.NSURL URL) =>
             new VZEFIVariableStore(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), URL.Handle));
@@ -392,6 +413,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZEFIBootLoader value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZEFIBootLoader"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZEFIBootLoader Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZBootLoader AsVZBootLoader => new(Handle);
@@ -418,9 +441,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZEntropyDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZEntropyDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZEntropyDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct VZFileHandleNetworkDeviceAttachment(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZFileHandleNetworkDeviceAttachment>
@@ -436,6 +460,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZFileHandleNetworkDeviceAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZFileHandleNetworkDeviceAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZFileHandleNetworkDeviceAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZNetworkDeviceAttachment AsVZNetworkDeviceAttachment => new(Handle);
@@ -465,6 +491,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZFileHandleSerialPortAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZFileHandleSerialPortAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZFileHandleSerialPortAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZSerialPortAttachment AsVZSerialPortAttachment => new(Handle);
@@ -491,6 +519,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZFileSerialPortAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZFileSerialPortAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZFileSerialPortAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZSerialPortAttachment AsVZSerialPortAttachment => new(Handle);
@@ -517,12 +547,12 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZGenericMachineIdentifier value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZGenericMachineIdentifier"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZGenericMachineIdentifier Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VZGenericMachineIdentifier New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VZGenericMachineIdentifier New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZGenericMachineIdentifier Init() =>
@@ -547,9 +577,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZPlatformConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZPlatformConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZPlatformConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct VZGenericPlatformConfiguration(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZGenericPlatformConfiguration>
@@ -565,6 +596,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZGenericPlatformConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZGenericPlatformConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZGenericPlatformConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZPlatformConfiguration AsVZPlatformConfiguration => new(Handle);
@@ -600,9 +633,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZGraphicsDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZGraphicsDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZGraphicsDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Displays { internal static nint Value; }
         public Foundation.NSArray Displays() =>
             new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Displays.Value, Native.Library, "displays"u8)));
@@ -620,9 +654,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZGraphicsDisplay value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZGraphicsDisplay"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZGraphicsDisplay Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ReconfigureWithSizeInPixelsError { internal static nint Value; }
         public bool ReconfigureWithSizeInPixelsError(CoreFoundation.CGSize sizeInPixels, Foundation.NSError* error) =>
             PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ReconfigureWithSizeInPixelsError.Value, Native.Library, "reconfigureWithSizeInPixels:error:"u8), sizeInPixels, error);
@@ -652,9 +687,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZGraphicsDisplayConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZGraphicsDisplayConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZGraphicsDisplayConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct VZGraphicsDisplayObserverProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZGraphicsDisplayObserverProtocol>
@@ -695,9 +731,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZGraphicsDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZGraphicsDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZGraphicsDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct VZHostAudioInputStreamSource(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZHostAudioInputStreamSource>
@@ -713,6 +750,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZHostAudioInputStreamSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZHostAudioInputStreamSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZHostAudioInputStreamSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZAudioInputStreamSource AsVZAudioInputStreamSource => new(Handle);
@@ -733,6 +772,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZHostAudioOutputStreamSink value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZHostAudioOutputStreamSink"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZHostAudioOutputStreamSink Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZAudioOutputStreamSink AsVZAudioOutputStreamSink => new(Handle);
@@ -753,9 +794,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZKeyboardConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZKeyboardConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZKeyboardConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct VZLinuxBootLoader(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZLinuxBootLoader>
@@ -771,6 +813,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZLinuxBootLoader value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZLinuxBootLoader"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZLinuxBootLoader Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZBootLoader AsVZBootLoader => new(Handle);
@@ -809,9 +853,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZLinuxRosettaCachingOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZLinuxRosettaCachingOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZLinuxRosettaCachingOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct VZLinuxRosettaAbstractSocketCachingOptions(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZLinuxRosettaAbstractSocketCachingOptions>
     {
@@ -826,6 +871,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZLinuxRosettaAbstractSocketCachingOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZLinuxRosettaAbstractSocketCachingOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZLinuxRosettaAbstractSocketCachingOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZLinuxRosettaCachingOptions AsVZLinuxRosettaCachingOptions => new(Handle);
@@ -852,6 +899,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZLinuxRosettaDirectoryShare value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZLinuxRosettaDirectoryShare"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZLinuxRosettaDirectoryShare Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZDirectoryShare AsVZDirectoryShare => new(Handle);
@@ -884,6 +933,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZLinuxRosettaUnixSocketCachingOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZLinuxRosettaUnixSocketCachingOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZLinuxRosettaUnixSocketCachingOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZLinuxRosettaCachingOptions AsVZLinuxRosettaCachingOptions => new(Handle);
@@ -913,9 +964,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMACAddress value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMACAddress"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMACAddress Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithString { internal static nint Value; }
         public VZMACAddress InitWithString(Foundation.NSString @string) =>
@@ -955,9 +1007,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMacAuxiliaryStorage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacAuxiliaryStorage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMacAuxiliaryStorage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithURL { internal static nint Value; }
         public VZMacAuxiliaryStorage InitWithURL(Foundation.NSURL URL) =>
             new VZMacAuxiliaryStorage(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), URL.Handle));
@@ -984,9 +1037,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMacHardwareModel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacHardwareModel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMacHardwareModel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithDataRepresentation { internal static nint Value; }
         public VZMacHardwareModel InitWithDataRepresentation(Foundation.NSData dataRepresentation) =>
@@ -1011,6 +1065,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMacGraphicsDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacGraphicsDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMacGraphicsDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZGraphicsDevice AsVZGraphicsDevice => new(Handle);
@@ -1028,6 +1084,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMacGraphicsDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacGraphicsDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMacGraphicsDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZGraphicsDeviceConfiguration AsVZGraphicsDeviceConfiguration => new(Handle);
@@ -1054,6 +1112,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMacGraphicsDisplayConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacGraphicsDisplayConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMacGraphicsDisplayConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZGraphicsDisplayConfiguration AsVZGraphicsDisplayConfiguration => new(Handle);
@@ -1095,6 +1155,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMacGraphicsDisplay value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacGraphicsDisplay"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMacGraphicsDisplay Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZGraphicsDisplay AsVZGraphicsDisplay => new(Handle);
@@ -1115,6 +1177,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMacKeyboardConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacKeyboardConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMacKeyboardConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZKeyboardConfiguration AsVZKeyboardConfiguration => new(Handle);
@@ -1135,12 +1199,12 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMacMachineIdentifier value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacMachineIdentifier"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMacMachineIdentifier Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VZMacMachineIdentifier New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VZMacMachineIdentifier New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public VZMacMachineIdentifier Init() =>
@@ -1165,6 +1229,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMacOSBootLoader value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacOSBootLoader"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMacOSBootLoader Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZBootLoader AsVZBootLoader => new(Handle);
@@ -1185,9 +1251,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMacOSConfigurationRequirements value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacOSConfigurationRequirements"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMacOSConfigurationRequirements Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_HardwareModel { internal static nint Value; }
         public Virtualization.VZMacHardwareModel HardwareModel() =>
             new Virtualization.VZMacHardwareModel(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HardwareModel.Value, Native.Library, "hardwareModel"u8)));
@@ -1211,9 +1278,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMacOSInstaller value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacOSInstaller"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMacOSInstaller Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithVirtualMachineRestoreImageURL { internal static nint Value; }
         public VZMacOSInstaller InitWithVirtualMachineRestoreImageURL(Virtualization.VZVirtualMachine virtualMachine, Foundation.NSURL restoreImageFileURL) =>
             new VZMacOSInstaller(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithVirtualMachineRestoreImageURL.Value, Native.Library, "initWithVirtualMachine:restoreImageURL:"u8), virtualMachine.Handle, restoreImageFileURL.Handle));
@@ -1243,9 +1311,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtualMachine value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtualMachine"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtualMachine Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithConfiguration { internal static nint Value; }
         public VZVirtualMachine InitWithConfiguration(Virtualization.VZVirtualMachineConfiguration configuration) =>
             new VZVirtualMachine(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), configuration.Handle));
@@ -1341,14 +1410,14 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtualMachineConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtualMachineConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtualMachineConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VZVirtualMachineConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VZVirtualMachineConfiguration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VZVirtualMachineConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_BootLoader { internal static nint Value; }
         public Virtualization.VZBootLoader BootLoader() =>
@@ -1484,9 +1553,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMemoryBalloonDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMemoryBalloonDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMemoryBalloonDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct VZNetworkDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZNetworkDeviceConfiguration>
@@ -1502,9 +1572,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZNetworkDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZNetworkDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZNetworkDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_MACAddress { internal static nint Value; }
         public Virtualization.VZMACAddress MACAddress() =>
@@ -1532,9 +1603,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZSerialPortConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZSerialPortConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZSerialPortConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Attachment { internal static nint Value; }
         public Virtualization.VZSerialPortAttachment Attachment() =>
@@ -1556,9 +1628,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZSocketDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZSocketDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZSocketDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct VZStorageDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZStorageDeviceConfiguration>
@@ -1574,9 +1647,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZStorageDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZStorageDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZStorageDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Attachment { internal static nint Value; }
         public Virtualization.VZStorageDeviceAttachment Attachment() =>
@@ -1595,9 +1669,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZPointingDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZPointingDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZPointingDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct VZUSBControllerConfiguration(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZUSBControllerConfiguration>
@@ -1613,9 +1688,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZUSBControllerConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZUSBControllerConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZUSBControllerConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_UsbDevices { internal static nint Value; }
         public Foundation.NSArray UsbDevices() =>
@@ -1688,9 +1764,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMemoryBalloonDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMemoryBalloonDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMemoryBalloonDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct VZNetworkDevice(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZNetworkDevice>
     {
@@ -1705,9 +1782,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZNetworkDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZNetworkDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZNetworkDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Attachment { internal static nint Value; }
         public Virtualization.VZNetworkDeviceAttachment Attachment() =>
             new Virtualization.VZNetworkDeviceAttachment(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8)));
@@ -1728,9 +1806,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZSocketDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZSocketDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZSocketDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct VZUSBController(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZUSBController>
     {
@@ -1745,9 +1824,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZUSBController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZUSBController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZUSBController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AttachDeviceCompletionHandler { internal static nint Value; }
         public void AttachDeviceCompletionHandler(Virtualization.VZUSBDeviceProtocol device, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AttachDeviceCompletionHandler.Value, Native.Library, "attachDevice:completionHandler:"u8), device.Handle, completionHandler);
@@ -1792,14 +1872,14 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtualMachineStartOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtualMachineStartOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtualMachineStartOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VZVirtualMachineStartOptions Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VZVirtualMachineStartOptions New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VZVirtualMachineStartOptions New() => new(ObjCRuntime.NewInstance(ClassStatic));
     }
     public readonly partial struct VZMacOSRestoreImage(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZMacOSRestoreImage>
     {
@@ -1814,9 +1894,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMacOSRestoreImage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacOSRestoreImage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMacOSRestoreImage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LoadFileURLCompletionHandler { internal static nint Value; }
         public static void LoadFileURLCompletionHandler(Foundation.NSURL fileURL, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadFileURLCompletionHandler.Value, Native.Library, "loadFileURL:completionHandler:"u8), fileURL.Handle, completionHandler);
@@ -1852,13 +1933,14 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMacOSVirtualMachineStartOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacOSVirtualMachineStartOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMacOSVirtualMachineStartOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VZMacOSVirtualMachineStartOptions Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VZMacOSVirtualMachineStartOptions New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VZMacOSVirtualMachineStartOptions New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Virtualization.VZVirtualMachineStartOptions AsVZVirtualMachineStartOptions => new(Handle);
         private static class Cache_StartUpFromMacOSRecovery { internal static nint Value; }
         public bool StartUpFromMacOSRecovery() =>
@@ -1880,6 +1962,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMacPlatformConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacPlatformConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMacPlatformConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZPlatformConfiguration AsVZPlatformConfiguration => new(Handle);
@@ -1918,6 +2002,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMacTrackpadConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacTrackpadConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMacTrackpadConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZPointingDeviceConfiguration AsVZPointingDeviceConfiguration => new(Handle);
@@ -1938,6 +2024,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZMultipleDirectoryShare value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMultipleDirectoryShare"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZMultipleDirectoryShare Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZDirectoryShare AsVZDirectoryShare => new(Handle);
@@ -1970,9 +2058,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZSharedDirectory value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZSharedDirectory"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZSharedDirectory Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithURLReadOnly { internal static nint Value; }
         public VZSharedDirectory InitWithURLReadOnly(Foundation.NSURL url, bool readOnly) =>
             new VZSharedDirectory(PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLReadOnly.Value, Native.Library, "initWithURL:readOnly:"u8), url.Handle, readOnly));
@@ -1996,6 +2085,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZNATNetworkDeviceAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZNATNetworkDeviceAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZNATNetworkDeviceAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZNetworkDeviceAttachment AsVZNetworkDeviceAttachment => new(Handle);
@@ -2016,6 +2107,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZNVMExpressControllerDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZNVMExpressControllerDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZNVMExpressControllerDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZStorageDeviceConfiguration AsVZStorageDeviceConfiguration => new(Handle);
@@ -2036,6 +2129,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZNetworkBlockDeviceStorageDeviceAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZNetworkBlockDeviceStorageDeviceAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZNetworkBlockDeviceStorageDeviceAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZStorageDeviceAttachment AsVZStorageDeviceAttachment => new(Handle);
@@ -2105,6 +2200,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZSingleDirectoryShare value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZSingleDirectoryShare"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZSingleDirectoryShare Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZDirectoryShare AsVZDirectoryShare => new(Handle);
@@ -2128,6 +2225,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZSpiceAgentPortAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZSpiceAgentPortAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZSpiceAgentPortAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZSerialPortAttachment AsVZSerialPortAttachment => new(Handle);
@@ -2157,9 +2256,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZStorageDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZStorageDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZStorageDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct VZUSBKeyboardConfiguration(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZUSBKeyboardConfiguration>
     {
@@ -2174,6 +2274,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZUSBKeyboardConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZUSBKeyboardConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZUSBKeyboardConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZKeyboardConfiguration AsVZKeyboardConfiguration => new(Handle);
@@ -2194,6 +2296,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZUSBMassStorageDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZUSBMassStorageDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZUSBMassStorageDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZStorageDevice AsVZStorageDevice => new(Handle);
@@ -2215,6 +2319,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZUSBMassStorageDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZUSBMassStorageDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZUSBMassStorageDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZStorageDeviceConfiguration AsVZStorageDeviceConfiguration => new(Handle);
@@ -2236,6 +2342,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZUSBScreenCoordinatePointingDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZUSBScreenCoordinatePointingDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZUSBScreenCoordinatePointingDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZPointingDeviceConfiguration AsVZPointingDeviceConfiguration => new(Handle);
@@ -2256,6 +2364,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioBlockDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioBlockDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioBlockDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZStorageDeviceConfiguration AsVZStorageDeviceConfiguration => new(Handle);
@@ -2285,9 +2395,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioConsolePort value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioConsolePort"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioConsolePort Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
@@ -2311,9 +2422,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioConsolePortArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioConsolePortArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioConsolePortArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Virtualization.VZVirtioConsolePort ObjectAtIndexedSubscript(nuint portIndex) =>
             new Virtualization.VZVirtioConsolePort(PommeFrameworksDispatch.msg_nint_nint_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), portIndex));
@@ -2359,6 +2471,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioConsoleDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioConsoleDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioConsoleDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZConsoleDevice AsVZConsoleDevice => new(Handle);
@@ -2385,6 +2499,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioConsolePortConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioConsolePortConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioConsolePortConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZConsolePortConfiguration AsVZConsolePortConfiguration => new(Handle);
@@ -2417,9 +2533,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioConsolePortConfigurationArray value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioConsolePortConfigurationArray"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioConsolePortConfigurationArray Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Virtualization.VZVirtioConsolePortConfiguration ObjectAtIndexedSubscript(nuint portIndex) =>
@@ -2447,6 +2564,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioConsoleDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioConsoleDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioConsoleDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZConsoleDeviceConfiguration AsVZConsoleDeviceConfiguration => new(Handle);
@@ -2470,6 +2589,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioConsoleDeviceSerialPortConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioConsoleDeviceSerialPortConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioConsoleDeviceSerialPortConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZSerialPortConfiguration AsVZSerialPortConfiguration => new(Handle);
@@ -2490,6 +2611,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioEntropyDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioEntropyDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioEntropyDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZEntropyDeviceConfiguration AsVZEntropyDeviceConfiguration => new(Handle);
@@ -2510,6 +2633,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioFileSystemDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioFileSystemDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioFileSystemDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZDirectorySharingDevice AsVZDirectorySharingDevice => new(Handle);
@@ -2536,6 +2661,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioFileSystemDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioFileSystemDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioFileSystemDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZDirectorySharingDeviceConfiguration AsVZDirectorySharingDeviceConfiguration => new(Handle);
@@ -2574,6 +2701,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioGraphicsDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioGraphicsDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioGraphicsDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZGraphicsDevice AsVZGraphicsDevice => new(Handle);
@@ -2591,6 +2720,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioGraphicsDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioGraphicsDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioGraphicsDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZGraphicsDeviceConfiguration AsVZGraphicsDeviceConfiguration => new(Handle);
@@ -2617,6 +2748,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioGraphicsScanoutConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioGraphicsScanoutConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioGraphicsScanoutConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZGraphicsDisplayConfiguration AsVZGraphicsDisplayConfiguration => new(Handle);
@@ -2649,6 +2782,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioGraphicsScanout value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioGraphicsScanout"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioGraphicsScanout Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZGraphicsDisplay AsVZGraphicsDisplay => new(Handle);
@@ -2666,6 +2801,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioNetworkDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioNetworkDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioNetworkDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZNetworkDeviceConfiguration AsVZNetworkDeviceConfiguration => new(Handle);
@@ -2686,9 +2823,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioSocketConnection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioSocketConnection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioSocketConnection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Close { internal static nint Value; }
         public void Close() =>
             PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Close.Value, Native.Library, "close"u8));
@@ -2715,6 +2853,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioSocketDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioSocketDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioSocketDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZSocketDevice AsVZSocketDevice => new(Handle);
@@ -2741,14 +2881,14 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioSocketListener value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioSocketListener"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioSocketListener Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VZVirtioSocketListener Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VZVirtioSocketListener New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static VZVirtioSocketListener New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Delegate { internal static nint Value; }
         public Virtualization.VZVirtioSocketListenerDelegateProtocol Delegate() =>
             new Virtualization.VZVirtioSocketListenerDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
@@ -2789,6 +2929,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioSocketDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioSocketDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioSocketDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZSocketDeviceConfiguration AsVZSocketDeviceConfiguration => new(Handle);
@@ -2809,6 +2951,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioSoundDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioSoundDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioSoundDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZAudioDeviceConfiguration AsVZAudioDeviceConfiguration => new(Handle);
@@ -2835,9 +2979,10 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioSoundDeviceStreamConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioSoundDeviceStreamConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioSoundDeviceStreamConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
     public readonly partial struct VZVirtioSoundDeviceInputStreamConfiguration(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VZVirtioSoundDeviceInputStreamConfiguration>
@@ -2853,6 +2998,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioSoundDeviceInputStreamConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioSoundDeviceInputStreamConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioSoundDeviceInputStreamConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZVirtioSoundDeviceStreamConfiguration AsVZVirtioSoundDeviceStreamConfiguration => new(Handle);
@@ -2879,6 +3026,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioSoundDeviceOutputStreamConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioSoundDeviceOutputStreamConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioSoundDeviceOutputStreamConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZVirtioSoundDeviceStreamConfiguration AsVZVirtioSoundDeviceStreamConfiguration => new(Handle);
@@ -2905,6 +3054,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioTraditionalMemoryBalloonDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioTraditionalMemoryBalloonDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioTraditionalMemoryBalloonDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZMemoryBalloonDevice AsVZMemoryBalloonDevice => new(Handle);
@@ -2928,6 +3079,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioTraditionalMemoryBalloonDeviceConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioTraditionalMemoryBalloonDeviceConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtioTraditionalMemoryBalloonDeviceConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZMemoryBalloonDeviceConfiguration AsVZMemoryBalloonDeviceConfiguration => new(Handle);
@@ -2948,6 +3101,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVmnetNetworkDeviceAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVmnetNetworkDeviceAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVmnetNetworkDeviceAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZNetworkDeviceAttachment AsVZNetworkDeviceAttachment => new(Handle);
@@ -2971,6 +3126,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZXHCIController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZXHCIController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZXHCIController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZUSBController AsVZUSBController => new(Handle);
@@ -2988,6 +3145,8 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZXHCIControllerConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZXHCIControllerConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZXHCIControllerConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Virtualization.VZUSBControllerConfiguration AsVZUSBControllerConfiguration => new(Handle);
@@ -3008,13 +3167,14 @@ public static unsafe partial class Virtualization
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtualMachineView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtualMachineView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static VZVirtualMachineView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public VZVirtualMachineView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static VZVirtualMachineView New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static VZVirtualMachineView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_VirtualMachine { internal static nint Value; }
         public Virtualization.VZVirtualMachine VirtualMachine() =>

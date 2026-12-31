@@ -21,9 +21,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKShareMetadata value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKShareMetadata"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKShareMetadata Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ContainerIdentifier { internal static nint Value; }
@@ -67,6 +68,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKShare value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKShare"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKShare Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKRecord AsCKRecord => new(Handle);
@@ -146,9 +149,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKRecord value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKRecord"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKRecord Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public CloudKit.CKRecordKeyValueSettingProtocol AsCKRecordKeyValueSettingProtocol => new(Handle);
@@ -238,9 +242,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKRecordID value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKRecordID"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKRecordID Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithRecordName { internal static nint Value; }
@@ -269,9 +274,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKRecordZoneID value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKRecordZoneID"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKRecordZoneID Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithZoneNameOwnerName { internal static nint Value; }
@@ -312,9 +318,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKReference value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKReference"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKReference Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public CloudKit.CKRecordValueProtocol AsCKRecordValueProtocol => new(Handle);
@@ -344,9 +351,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKShareParticipant value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKShareParticipant"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKShareParticipant Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_OneTimeURLParticipant { internal static nint Value; }
@@ -393,9 +401,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKUserIdentity value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKUserIdentity"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKUserIdentity Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_UserRecordID { internal static nint Value; }
@@ -427,9 +436,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKUserIdentityLookupInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKUserIdentityLookupInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKUserIdentityLookupInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithEmailAddress { internal static nint Value; }
@@ -473,9 +483,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKShareAccessRequester value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKShareAccessRequester"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKShareAccessRequester Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_UserIdentity { internal static nint Value; }
@@ -501,9 +512,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKShareBlockedIdentity value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKShareBlockedIdentity"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKShareBlockedIdentity Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_UserIdentity { internal static nint Value; }
@@ -526,9 +538,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKContainer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKContainer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKContainer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DefaultContainer { internal static nint Value; }
         public static CloudKit.CKContainer DefaultContainer() =>
             new CloudKit.CKContainer(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultContainer.Value, Native.Library, "defaultContainer"u8)));
@@ -612,11 +625,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSOperation AsNSOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKOperation Init() =>
@@ -686,14 +700,14 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKOperationConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKOperationConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKOperationConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CKOperationConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKOperationConfiguration New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static CKOperationConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Container { internal static nint Value; }
         public CloudKit.CKContainer Container() =>
             new CloudKit.CKContainer(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Container.Value, Native.Library, "container"u8)));
@@ -744,12 +758,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKOperationGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKOperationGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKOperationGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKOperationGroup New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static CKOperationGroup New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
@@ -805,9 +819,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKAsset value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKAsset"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKAsset Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public CloudKit.CKRecordValueProtocol AsCKRecordValueProtocol => new(Handle);
         private static class Cache_InitWithFileURL { internal static nint Value; }
         public CKAsset InitWithFileURL(Foundation.NSURL fileURL) =>
@@ -862,9 +877,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSubscription value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSubscription"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSubscription Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_SubscriptionID { internal static nint Value; }
@@ -893,14 +909,14 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKNotificationInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKNotificationInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKNotificationInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CKNotificationInfo Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKNotificationInfo New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static CKNotificationInfo New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_AlertBody { internal static nint Value; }
@@ -1025,6 +1041,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKQuerySubscription value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKQuerySubscription"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKQuerySubscription Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSubscription AsCKSubscription => new(Handle);
@@ -1068,6 +1086,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKRecordZoneSubscription value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKRecordZoneSubscription"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKRecordZoneSubscription Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSubscription AsCKSubscription => new(Handle);
@@ -1105,6 +1125,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKDatabaseSubscription value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKDatabaseSubscription"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKDatabaseSubscription Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSubscription AsCKSubscription => new(Handle);
@@ -1142,9 +1164,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKDatabase value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKDatabase"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKDatabase Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AddOperation { internal static nint Value; }
         public void AddOperation(CloudKit.CKDatabaseOperation operation) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddOperation.Value, Native.Library, "addOperation:"u8), operation.Handle);
@@ -1201,13 +1224,14 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKDatabaseOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKDatabaseOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKDatabaseOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CKDatabaseOperation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKDatabaseOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKDatabaseOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKOperation AsCKOperation => new(Handle);
         private static class Cache_Database { internal static nint Value; }
         public CloudKit.CKDatabase Database() =>
@@ -1229,9 +1253,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKQuery value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKQuery"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKQuery Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithCoder { internal static nint Value; }
@@ -1266,9 +1291,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKRecordZone value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKRecordZone"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKRecordZone Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DefaultRecordZone { internal static nint Value; }
@@ -1309,6 +1335,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKLocationSortDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKLocationSortDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKLocationSortDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Foundation.NSSortDescriptor AsNSSortDescriptor => new(Handle);
@@ -1336,14 +1364,14 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKNotificationID value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKNotificationID"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKNotificationID Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CKNotificationID Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKNotificationID New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static CKNotificationID New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
     }
@@ -1360,9 +1388,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKNotification value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKNotification"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKNotification Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_NotificationFromRemoteNotificationDictionary { internal static nint Value; }
         public static CKNotification NotificationFromRemoteNotificationDictionary(Foundation.NSDictionary notificationDictionary) =>
             new CKNotification(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NotificationFromRemoteNotificationDictionary.Value, Native.Library, "notificationFromRemoteNotificationDictionary:"u8), notificationDictionary.Handle));
@@ -1440,6 +1469,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKQueryNotification value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKQueryNotification"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKQueryNotification Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKNotification AsCKNotification => new(Handle);
@@ -1469,6 +1500,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKRecordZoneNotification value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKRecordZoneNotification"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKRecordZoneNotification Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKNotification AsCKNotification => new(Handle);
@@ -1492,6 +1525,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKDatabaseNotification value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKDatabaseNotification"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKDatabaseNotification Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKNotification AsCKNotification => new(Handle);
@@ -1512,9 +1547,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKServerChangeToken value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKServerChangeToken"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKServerChangeToken Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
     }
@@ -1531,11 +1567,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKAcceptSharesOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKAcceptSharesOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKAcceptSharesOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKAcceptSharesOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKAcceptSharesOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKOperation AsCKOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKAcceptSharesOperation Init() =>
@@ -1575,11 +1612,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKDiscoverAllUserIdentitiesOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKDiscoverAllUserIdentitiesOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKDiscoverAllUserIdentitiesOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKDiscoverAllUserIdentitiesOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKDiscoverAllUserIdentitiesOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKOperation AsCKOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKDiscoverAllUserIdentitiesOperation Init() =>
@@ -1610,11 +1648,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKDiscoverUserIdentitiesOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKDiscoverUserIdentitiesOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKDiscoverUserIdentitiesOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKDiscoverUserIdentitiesOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKDiscoverUserIdentitiesOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKOperation AsCKOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKDiscoverUserIdentitiesOperation Init() =>
@@ -1654,11 +1693,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKFetchDatabaseChangesOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKFetchDatabaseChangesOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKFetchDatabaseChangesOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKFetchDatabaseChangesOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKFetchDatabaseChangesOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKDatabaseOperation AsCKDatabaseOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKFetchDatabaseChangesOperation Init() =>
@@ -1749,11 +1789,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKFetchRecordChangesOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKFetchRecordChangesOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKFetchRecordChangesOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKFetchRecordChangesOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKFetchRecordChangesOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKDatabaseOperation AsCKDatabaseOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKFetchRecordChangesOperation Init() =>
@@ -1820,11 +1861,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKFetchRecordsOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKFetchRecordsOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKFetchRecordsOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKFetchRecordsOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKFetchRecordsOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKDatabaseOperation AsCKDatabaseOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKFetchRecordsOperation Init() =>
@@ -1879,11 +1921,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKFetchRecordZoneChangesOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKFetchRecordZoneChangesOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKFetchRecordZoneChangesOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKFetchRecordZoneChangesOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKFetchRecordZoneChangesOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKDatabaseOperation AsCKDatabaseOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKFetchRecordZoneChangesOperation Init() =>
@@ -1968,14 +2011,14 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKFetchRecordZoneChangesConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKFetchRecordZoneChangesConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKFetchRecordZoneChangesConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CKFetchRecordZoneChangesConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKFetchRecordZoneChangesConfiguration New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static CKFetchRecordZoneChangesConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_PreviousServerChangeToken { internal static nint Value; }
@@ -2010,14 +2053,14 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKFetchRecordZoneChangesOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKFetchRecordZoneChangesOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKFetchRecordZoneChangesOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CKFetchRecordZoneChangesOptions Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKFetchRecordZoneChangesOptions New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static CKFetchRecordZoneChangesOptions New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_PreviousServerChangeToken { internal static nint Value; }
@@ -2052,11 +2095,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKFetchRecordZonesOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKFetchRecordZonesOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKFetchRecordZonesOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKFetchRecordZonesOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKFetchRecordZonesOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKDatabaseOperation AsCKDatabaseOperation => new(Handle);
         private static class Cache_FetchAllRecordZonesOperation { internal static nint Value; }
         public static CKFetchRecordZonesOperation FetchAllRecordZonesOperation() =>
@@ -2099,11 +2143,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKFetchShareMetadataOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKFetchShareMetadataOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKFetchShareMetadataOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKFetchShareMetadataOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKFetchShareMetadataOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKOperation AsCKOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKFetchShareMetadataOperation Init() =>
@@ -2155,11 +2200,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKFetchShareParticipantsOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKFetchShareParticipantsOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKFetchShareParticipantsOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKFetchShareParticipantsOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKFetchShareParticipantsOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKOperation AsCKOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKFetchShareParticipantsOperation Init() =>
@@ -2205,11 +2251,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKFetchSubscriptionsOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKFetchSubscriptionsOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKFetchSubscriptionsOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKFetchSubscriptionsOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKFetchSubscriptionsOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKDatabaseOperation AsCKDatabaseOperation => new(Handle);
         private static class Cache_FetchAllSubscriptionsOperation { internal static nint Value; }
         public static CKFetchSubscriptionsOperation FetchAllSubscriptionsOperation() =>
@@ -2252,11 +2299,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKFetchWebAuthTokenOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKFetchWebAuthTokenOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKFetchWebAuthTokenOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKFetchWebAuthTokenOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKFetchWebAuthTokenOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKDatabaseOperation AsCKDatabaseOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKFetchWebAuthTokenOperation Init() =>
@@ -2320,11 +2368,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKModifyRecordsOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKModifyRecordsOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKModifyRecordsOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKModifyRecordsOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKModifyRecordsOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKDatabaseOperation AsCKDatabaseOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKModifyRecordsOperation Init() =>
@@ -2406,11 +2455,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKModifyRecordZonesOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKModifyRecordZonesOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKModifyRecordZonesOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKModifyRecordZonesOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKModifyRecordZonesOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKDatabaseOperation AsCKDatabaseOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKModifyRecordZonesOperation Init() =>
@@ -2462,11 +2512,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKModifySubscriptionsOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKModifySubscriptionsOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKModifySubscriptionsOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKModifySubscriptionsOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKModifySubscriptionsOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKDatabaseOperation AsCKDatabaseOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKModifySubscriptionsOperation Init() =>
@@ -2518,9 +2569,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKQueryCursor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKQueryCursor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKQueryCursor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
     }
@@ -2537,11 +2589,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKQueryOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKQueryOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKQueryOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKQueryOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKQueryOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKDatabaseOperation AsCKDatabaseOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKQueryOperation Init() =>
@@ -2614,11 +2667,12 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKShareRequestAccessOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKShareRequestAccessOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKShareRequestAccessOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKShareRequestAccessOperation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CKShareRequestAccessOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CloudKit.CKOperation AsCKOperation => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public CKShareRequestAccessOperation Init() =>
@@ -2658,14 +2712,14 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKAllowedSharingOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKAllowedSharingOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKAllowedSharingOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CKAllowedSharingOptions Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKAllowedSharingOptions New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static CKAllowedSharingOptions New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithAllowedParticipantPermissionOptionsAllowedParticipantAccessOptions { internal static nint Value; }
@@ -2712,9 +2766,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSystemSharingUIObserver value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSystemSharingUIObserver"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSystemSharingUIObserver Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithContainer { internal static nint Value; }
         public CKSystemSharingUIObserver InitWithContainer(CloudKit.CKContainer container) =>
             new CKSystemSharingUIObserver(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContainer.Value, Native.Library, "initWithContainer:"u8), container.Handle));
@@ -2744,9 +2799,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AddPendingRecordZoneChanges { internal static nint Value; }
         public void AddPendingRecordZoneChanges(Foundation.NSArray changes) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddPendingRecordZoneChanges.Value, Native.Library, "addPendingRecordZoneChanges:"u8), changes.Handle);
@@ -2788,9 +2844,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEnginePendingRecordZoneChange value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEnginePendingRecordZoneChange"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEnginePendingRecordZoneChange Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithRecordIDType { internal static nint Value; }
         public CKSyncEnginePendingRecordZoneChange InitWithRecordIDType(CloudKit.CKRecordID recordID, CloudKit.CKSyncEnginePendingRecordZoneChangeType type) =>
             new CKSyncEnginePendingRecordZoneChange(PommeAppKitDispatch.msg_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRecordIDType.Value, Native.Library, "initWithRecordID:type:"u8), recordID.Handle, (long)type));
@@ -2814,9 +2871,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEnginePendingDatabaseChange value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEnginePendingDatabaseChange"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEnginePendingDatabaseChange Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ZoneID { internal static nint Value; }
         public CloudKit.CKRecordZoneID ZoneID() =>
             new CloudKit.CKRecordZoneID(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ZoneID.Value, Native.Library, "zoneID"u8)));
@@ -2837,9 +2895,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineStateSerialization value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineStateSerialization"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineStateSerialization Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
     }
     public readonly partial struct CKSyncEnginePendingZoneSave(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CKSyncEnginePendingZoneSave>
@@ -2855,6 +2914,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEnginePendingZoneSave value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEnginePendingZoneSave"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEnginePendingZoneSave Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSyncEnginePendingDatabaseChange AsCKSyncEnginePendingDatabaseChange => new(Handle);
@@ -2878,6 +2939,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEnginePendingZoneDelete value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEnginePendingZoneDelete"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEnginePendingZoneDelete Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSyncEnginePendingDatabaseChange AsCKSyncEnginePendingDatabaseChange => new(Handle);
@@ -2898,9 +2961,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineRecordZoneChangeBatch value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineRecordZoneChangeBatch"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineRecordZoneChangeBatch Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithPendingChangesRecordProvider { internal static nint Value; }
         public CKSyncEngineRecordZoneChangeBatch InitWithPendingChangesRecordProvider(Foundation.NSArray pendingChanges, nint recordProvider) =>
             new CKSyncEngineRecordZoneChangeBatch(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPendingChangesRecordProvider.Value, Native.Library, "initWithPendingChanges:recordProvider:"u8), pendingChanges.Handle, recordProvider));
@@ -2933,9 +2997,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngine value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngine"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngine Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithConfiguration { internal static nint Value; }
         public CKSyncEngine InitWithConfiguration(CloudKit.CKSyncEngineConfiguration configuration) =>
             new CKSyncEngine(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), configuration.Handle));
@@ -2974,9 +3039,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithDatabaseStateSerializationDelegate { internal static nint Value; }
         public CKSyncEngineConfiguration InitWithDatabaseStateSerializationDelegate(CloudKit.CKDatabase database, CloudKit.CKSyncEngineStateSerialization stateSerialization, CloudKit.CKSyncEngineDelegateProtocol @delegate) =>
             new CKSyncEngineConfiguration(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDatabaseStateSerializationDelegate.Value, Native.Library, "initWithDatabase:stateSerialization:delegate:"u8), database.Handle, stateSerialization.Handle, @delegate.Handle));
@@ -3050,9 +3116,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Type { internal static nint Value; }
         public CloudKit.CKSyncEngineEventType Type() =>
             (CloudKit.CKSyncEngineEventType)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
@@ -3106,6 +3173,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineStateUpdateEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineStateUpdateEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineStateUpdateEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSyncEngineEvent AsCKSyncEngineEvent => new(Handle);
@@ -3126,6 +3195,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineAccountChangeEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineAccountChangeEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineAccountChangeEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSyncEngineEvent AsCKSyncEngineEvent => new(Handle);
@@ -3152,6 +3223,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineWillFetchChangesEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineWillFetchChangesEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineWillFetchChangesEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSyncEngineEvent AsCKSyncEngineEvent => new(Handle);
@@ -3172,9 +3245,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineFetchChangesContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineFetchChangesContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineFetchChangesContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Reason { internal static nint Value; }
         public CloudKit.CKSyncEngineSyncReason Reason() =>
             (CloudKit.CKSyncEngineSyncReason)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Reason.Value, Native.Library, "reason"u8));
@@ -3195,14 +3269,14 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineFetchChangesOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineFetchChangesOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineFetchChangesOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CKSyncEngineFetchChangesOptions Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKSyncEngineFetchChangesOptions New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static CKSyncEngineFetchChangesOptions New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithScope { internal static nint Value; }
         public CKSyncEngineFetchChangesOptions InitWithScope(CloudKit.CKSyncEngineFetchChangesScope scope) =>
@@ -3239,14 +3313,14 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineFetchChangesScope value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineFetchChangesScope"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineFetchChangesScope Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CKSyncEngineFetchChangesScope Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKSyncEngineFetchChangesScope New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static CKSyncEngineFetchChangesScope New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithZoneIDs { internal static nint Value; }
         public CKSyncEngineFetchChangesScope InitWithZoneIDs(Foundation.NSSet zoneIDs) =>
@@ -3277,6 +3351,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineFetchedDatabaseChangesEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineFetchedDatabaseChangesEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineFetchedDatabaseChangesEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSyncEngineEvent AsCKSyncEngineEvent => new(Handle);
@@ -3300,9 +3376,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineFetchedZoneDeletion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineFetchedZoneDeletion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineFetchedZoneDeletion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ZoneID { internal static nint Value; }
         public CloudKit.CKRecordZoneID ZoneID() =>
             new CloudKit.CKRecordZoneID(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ZoneID.Value, Native.Library, "zoneID"u8)));
@@ -3323,6 +3400,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineDidFetchChangesEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineDidFetchChangesEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineDidFetchChangesEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSyncEngineEvent AsCKSyncEngineEvent => new(Handle);
@@ -3343,6 +3422,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineWillFetchRecordZoneChangesEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineWillFetchRecordZoneChangesEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineWillFetchRecordZoneChangesEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSyncEngineEvent AsCKSyncEngineEvent => new(Handle);
@@ -3363,6 +3444,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineFetchedRecordZoneChangesEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineFetchedRecordZoneChangesEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineFetchedRecordZoneChangesEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSyncEngineEvent AsCKSyncEngineEvent => new(Handle);
@@ -3386,9 +3469,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineFetchedRecordDeletion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineFetchedRecordDeletion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineFetchedRecordDeletion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RecordID { internal static nint Value; }
         public CloudKit.CKRecordID RecordID() =>
             new CloudKit.CKRecordID(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RecordID.Value, Native.Library, "recordID"u8)));
@@ -3409,6 +3493,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineDidFetchRecordZoneChangesEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineDidFetchRecordZoneChangesEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineDidFetchRecordZoneChangesEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSyncEngineEvent AsCKSyncEngineEvent => new(Handle);
@@ -3432,6 +3518,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineWillSendChangesEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineWillSendChangesEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineWillSendChangesEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSyncEngineEvent AsCKSyncEngineEvent => new(Handle);
@@ -3452,9 +3540,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineSendChangesContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineSendChangesContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineSendChangesContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Reason { internal static nint Value; }
         public CloudKit.CKSyncEngineSyncReason Reason() =>
             (CloudKit.CKSyncEngineSyncReason)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Reason.Value, Native.Library, "reason"u8));
@@ -3475,14 +3564,14 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineSendChangesOptions value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineSendChangesOptions"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineSendChangesOptions Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CKSyncEngineSendChangesOptions Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKSyncEngineSendChangesOptions New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static CKSyncEngineSendChangesOptions New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithScope { internal static nint Value; }
         public CKSyncEngineSendChangesOptions InitWithScope(CloudKit.CKSyncEngineSendChangesScope scope) =>
@@ -3513,14 +3602,14 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineSendChangesScope value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineSendChangesScope"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineSendChangesScope Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CKSyncEngineSendChangesScope Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CKSyncEngineSendChangesScope New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static CKSyncEngineSendChangesScope New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithZoneIDs { internal static nint Value; }
         public CKSyncEngineSendChangesScope InitWithZoneIDs(Foundation.NSSet zoneIDs) =>
@@ -3560,6 +3649,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineSentDatabaseChangesEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineSentDatabaseChangesEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineSentDatabaseChangesEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSyncEngineEvent AsCKSyncEngineEvent => new(Handle);
@@ -3589,9 +3680,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineFailedZoneSave value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineFailedZoneSave"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineFailedZoneSave Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RecordZone { internal static nint Value; }
         public CloudKit.CKRecordZone RecordZone() =>
             new CloudKit.CKRecordZone(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RecordZone.Value, Native.Library, "recordZone"u8)));
@@ -3612,6 +3704,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineSentRecordZoneChangesEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineSentRecordZoneChangesEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineSentRecordZoneChangesEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSyncEngineEvent AsCKSyncEngineEvent => new(Handle);
@@ -3641,9 +3735,10 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineFailedRecordSave value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineFailedRecordSave"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineFailedRecordSave Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Record { internal static nint Value; }
         public CloudKit.CKRecord Record() =>
             new CloudKit.CKRecord(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Record.Value, Native.Library, "record"u8)));
@@ -3664,6 +3759,8 @@ public static unsafe partial class CloudKit
         public static implicit operator ObjCRuntime.ObjCObject(CKSyncEngineDidSendChangesEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineDidSendChangesEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CKSyncEngineDidSendChangesEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CloudKit.CKSyncEngineEvent AsCKSyncEngineEvent => new(Handle);

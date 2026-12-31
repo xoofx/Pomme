@@ -21,14 +21,14 @@ public static unsafe partial class ExceptionHandling
         public static implicit operator ObjCRuntime.ObjCObject(NSExceptionHandler value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSExceptionHandler"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSExceptionHandler Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSExceptionHandler Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSExceptionHandler New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSExceptionHandler New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DefaultExceptionHandler { internal static nint Value; }
         public static ExceptionHandling.NSExceptionHandler DefaultExceptionHandler() =>
             new ExceptionHandling.NSExceptionHandler(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultExceptionHandler.Value, Native.Library, "defaultExceptionHandler"u8)));

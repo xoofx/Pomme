@@ -21,9 +21,10 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNAssetInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNAssetInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNAssetInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CheckIfCinematicCompletionHandler { internal static nint Value; }
         public static void CheckIfCinematicCompletionHandler(AVFoundation.AVAsset asset, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CheckIfCinematicCompletionHandler.Value, Native.Library, "checkIfCinematic:completionHandler:"u8), asset.Handle, completionHandler);
@@ -83,6 +84,8 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNCompositionInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNCompositionInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNCompositionInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Cinematic.CNAssetInfo AsCNAssetInfo => new(Handle);
@@ -103,9 +106,10 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNAssetSpatialAudioInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNAssetSpatialAudioInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNAssetSpatialAudioInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CheckIfContainsSpatialAudioCompletionHandler { internal static nint Value; }
         public static void CheckIfContainsSpatialAudioCompletionHandler(AVFoundation.AVAsset asset, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CheckIfContainsSpatialAudioCompletionHandler.Value, Native.Library, "checkIfContainsSpatialAudio:completionHandler:"u8), asset.Handle, completionHandler);
@@ -150,9 +154,10 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNRenderingSessionAttributes value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNRenderingSessionAttributes"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNRenderingSessionAttributes Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LoadFromAssetCompletionHandler { internal static nint Value; }
         public static void LoadFromAssetCompletionHandler(AVFoundation.AVAsset asset, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadFromAssetCompletionHandler.Value, Native.Library, "loadFromAsset:completionHandler:"u8), asset.Handle, completionHandler);
@@ -173,9 +178,10 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNRenderingSessionFrameAttributes value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNRenderingSessionFrameAttributes"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNRenderingSessionFrameAttributes Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         private static class Cache_InitWithSampleBufferSessionAttributes { internal static nint Value; }
@@ -210,9 +216,10 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNRenderingSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNRenderingSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNRenderingSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithCommandQueueSessionAttributesPreferredTransformQuality { internal static nint Value; }
         public CNRenderingSession InitWithCommandQueueSessionAttributesPreferredTransformQuality(Metal.MTLCommandQueueProtocol commandQueue, Cinematic.CNRenderingSessionAttributes sessionAttributes, CoreFoundation.CGAffineTransform preferredTransform, Cinematic.CNRenderingQuality quality) =>
             new CNRenderingSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint_CoreFoundation_CGAffineTransform_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCommandQueueSessionAttributesPreferredTransformQuality.Value, Native.Library, "initWithCommandQueue:sessionAttributes:preferredTransform:quality:"u8), commandQueue.Handle, sessionAttributes.Handle, preferredTransform, (long)quality));
@@ -257,9 +264,10 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNDetection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNDetection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNDetection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithTimeDetectionTypeNormalizedRectFocusDisparity { internal static nint Value; }
         public CNDetection InitWithTimeDetectionTypeNormalizedRectFocusDisparity(CoreMedia.CMTime time, Cinematic.CNDetectionType detectionType, CoreFoundation.CGRect normalizedRect, float focusDisparity) =>
@@ -308,9 +316,10 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNDecision value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNDecision"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNDecision Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithTimeDetectionIDStrong { internal static nint Value; }
         public CNDecision InitWithTimeDetectionIDStrong(CoreMedia.CMTime time, long detectionID, bool isStrong) =>
@@ -350,9 +359,10 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNDetectionTrack value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNDetectionTrack"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNDetectionTrack Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_DetectionAtOrBeforeTime { internal static nint Value; }
         public Cinematic.CNDetection DetectionAtOrBeforeTime(CoreMedia.CMTime time) =>
@@ -392,6 +402,8 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNFixedDetectionTrack value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNFixedDetectionTrack"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNFixedDetectionTrack Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Cinematic.CNDetectionTrack AsCNDetectionTrack => new(Handle);
@@ -421,6 +433,8 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNCustomDetectionTrack value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNCustomDetectionTrack"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNCustomDetectionTrack Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Cinematic.CNDetectionTrack AsCNDetectionTrack => new(Handle);
@@ -444,9 +458,10 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNScript value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNScript"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNScript Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LoadFromAssetChangesProgressCompletionHandler { internal static nint Value; }
         public static void LoadFromAssetChangesProgressCompletionHandler(AVFoundation.AVAsset asset, Cinematic.CNScriptChanges changes, Foundation.NSProgress progress, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadFromAssetChangesProgressCompletionHandler.Value, Native.Library, "loadFromAsset:changes:progress:completionHandler:"u8), asset.Handle, changes.Handle, progress.Handle, completionHandler);
@@ -542,9 +557,10 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNScriptChanges value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNScriptChanges"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNScriptChanges Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithDataRepresentation { internal static nint Value; }
         public CNScriptChanges InitWithDataRepresentation(Foundation.NSData dataRepresentation) =>
             new CNScriptChanges(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataRepresentation.Value, Native.Library, "initWithDataRepresentation:"u8), dataRepresentation.Handle));
@@ -574,9 +590,10 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNScriptFrame value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNScriptFrame"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNScriptFrame Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Time { internal static nint Value; }
         public CoreMedia.CMTime Time() =>
@@ -610,14 +627,14 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNBoundsPrediction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNBoundsPrediction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNBoundsPrediction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CNBoundsPrediction Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CNBoundsPrediction New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static CNBoundsPrediction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         private static class Cache_NormalizedBounds { internal static nint Value; }
@@ -646,9 +663,10 @@ public static unsafe partial class Cinematic
         public static implicit operator ObjCRuntime.ObjCObject(CNObjectTracker value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNObjectTracker"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNObjectTracker Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithCommandQueue { internal static nint Value; }
         public CNObjectTracker InitWithCommandQueue(Metal.MTLCommandQueueProtocol commandQueue) =>
             new CNObjectTracker(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCommandQueue.Value, Native.Library, "initWithCommandQueue:"u8), commandQueue.Handle));

@@ -21,14 +21,14 @@ public static unsafe partial class JavaRuntimeSupport
         public static implicit operator ObjCRuntime.ObjCObject(JRSDrag value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "JRSDrag"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static JRSDrag Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public JRSDrag Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static JRSDrag New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static JRSDrag New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_CurrentAllowableActions { internal static nint Value; }
         public static AppKit.NSDragOperation CurrentAllowableActions() =>
             (AppKit.NSDragOperation)PommeFrameworksDispatch.msg_nint_nint_ulong(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentAllowableActions.Value, Native.Library, "currentAllowableActions"u8));
@@ -49,14 +49,14 @@ public static unsafe partial class JavaRuntimeSupport
         public static implicit operator ObjCRuntime.ObjCObject(JRSInputMethodController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "JRSInputMethodController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static JRSInputMethodController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public JRSInputMethodController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static JRSInputMethodController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static JRSInputMethodController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Controller { internal static nint Value; }
         public static JavaRuntimeSupport.JRSInputMethodController Controller() =>
             new JavaRuntimeSupport.JRSInputMethodController(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Controller.Value, Native.Library, "controller"u8)));
@@ -111,14 +111,14 @@ public static unsafe partial class JavaRuntimeSupport
         public static implicit operator ObjCRuntime.ObjCObject(JRSAppKitAWT value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "JRSAppKitAWT"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static JRSAppKitAWT Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public JRSAppKitAWT Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static JRSAppKitAWT New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static JRSAppKitAWT New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AwtAppDelegate { internal static nint Value; }
         public static AppKit.NSApplicationDelegateProtocol AwtAppDelegate() =>
             new AppKit.NSApplicationDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AwtAppDelegate.Value, Native.Library, "awtAppDelegate"u8)));
@@ -142,14 +142,14 @@ public static unsafe partial class JavaRuntimeSupport
         public static implicit operator ObjCRuntime.ObjCObject(JRSSymbolicator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "JRSSymbolicator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static JRSSymbolicator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public JRSSymbolicator Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static JRSSymbolicator New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static JRSSymbolicator New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SymbolicatorForPid { internal static nint Value; }
         public static JavaRuntimeSupport.JRSSymbolicator SymbolicatorForPid(int pid) =>
             new JavaRuntimeSupport.JRSSymbolicator(PommeFrameworksDispatch.msg_nint_nint_int_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SymbolicatorForPid.Value, Native.Library, "symbolicatorForPid:"u8), pid));
@@ -187,14 +187,14 @@ public static unsafe partial class JavaRuntimeSupport
         public static implicit operator ObjCRuntime.ObjCObject(JRSRenderServer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "JRSRenderServer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static JRSRenderServer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public JRSRenderServer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static JRSRenderServer New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static JRSRenderServer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_StartRenderServer { internal static nint Value; }
         public static uint StartRenderServer() =>
             PommeFrameworksDispatch.msg_nint_nint_uint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StartRenderServer.Value, Native.Library, "startRenderServer"u8));

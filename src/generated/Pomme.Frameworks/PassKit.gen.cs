@@ -21,14 +21,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKObject Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKObject New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKObject New() => new(ObjCRuntime.NewInstance(ClassStatic));
     }
     public readonly partial struct PKPass(nint handle) : ObjCRuntime.IObjCObject, IEquatable<PKPass>
     {
@@ -43,13 +43,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPass value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPass"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPass Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPass Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPass New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKPass New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PassKit.PKObject AsPKObject => new(Handle);
         private static class Cache_InitWithDataError { internal static nint Value; }
         public PKPass InitWithDataError(Foundation.NSData data, Foundation.NSError* error) =>
@@ -119,13 +120,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentPass value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentPass"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentPass Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentPass Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentPass New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKPaymentPass New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PassKit.PKSecureElementPass AsPKSecureElementPass => new(Handle);
         private static class Cache_ActivationState { internal static nint Value; }
         public PassKit.PKPaymentPassActivationState ActivationState() =>
@@ -144,13 +146,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKSecureElementPass value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKSecureElementPass"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKSecureElementPass Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKSecureElementPass Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKSecureElementPass New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKSecureElementPass New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PassKit.PKPass AsPKPass => new(Handle);
         private static class Cache_PrimaryAccountIdentifier { internal static nint Value; }
         public Foundation.NSString PrimaryAccountIdentifier() =>
@@ -187,9 +190,10 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPassRelevantDate value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPassRelevantDate"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPassRelevantDate Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Interval { internal static nint Value; }
         public Foundation.NSDateInterval Interval() =>
             new Foundation.NSDateInterval(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Interval.Value, Native.Library, "interval"u8)));
@@ -210,14 +214,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPassLibrary value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPassLibrary"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPassLibrary Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPassLibrary Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPassLibrary New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKPassLibrary New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_IsPassLibraryAvailable { internal static nint Value; }
         public static bool IsPassLibraryAvailable() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsPassLibraryAvailable.Value, Native.Library, "isPassLibraryAvailable"u8));
@@ -328,14 +332,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKLabeledValue value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKLabeledValue"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKLabeledValue Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKLabeledValue Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKLabeledValue New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKLabeledValue New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithLabelValue { internal static nint Value; }
         public PKLabeledValue InitWithLabelValue(Foundation.NSString label, Foundation.NSString value) =>
             new PKLabeledValue(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLabelValue.Value, Native.Library, "initWithLabel:value:"u8), label.Handle, value.Handle));
@@ -359,14 +363,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKContact value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKContact"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKContact Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKContact Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKContact New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKContact New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSPersonNameComponents Name() =>
             new Foundation.NSPersonNameComponents(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
@@ -411,14 +415,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKStoredValuePassProperties value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKStoredValuePassProperties"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKStoredValuePassProperties Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKStoredValuePassProperties Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKStoredValuePassProperties New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKStoredValuePassProperties New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_PassPropertiesForPass { internal static nint Value; }
         public static PKStoredValuePassProperties PassPropertiesForPass(PassKit.PKPass pass) =>
             new PKStoredValuePassProperties(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PassPropertiesForPass.Value, Native.Library, "passPropertiesForPass:"u8), pass.Handle));
@@ -448,9 +452,10 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKStoredValuePassBalance value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKStoredValuePassBalance"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKStoredValuePassBalance Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsEqualToBalance { internal static nint Value; }
         public bool IsEqualToBalance(PassKit.PKStoredValuePassBalance balance) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToBalance.Value, Native.Library, "isEqualToBalance:"u8), balance.Handle);
@@ -480,13 +485,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKTransitPassProperties value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKTransitPassProperties"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKTransitPassProperties Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKTransitPassProperties Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKTransitPassProperties New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKTransitPassProperties New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PassKit.PKStoredValuePassProperties AsPKStoredValuePassProperties => new(Handle);
         private static class Cache_TransitBalance { internal static nint Value; }
         public Foundation.NSDecimalNumber TransitBalance() =>
@@ -520,13 +526,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKSuicaPassProperties value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKSuicaPassProperties"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKSuicaPassProperties Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKSuicaPassProperties Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKSuicaPassProperties New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKSuicaPassProperties New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PassKit.PKTransitPassProperties AsPKTransitPassProperties => new(Handle);
         private static class Cache_PassPropertiesForPass { internal static nint Value; }
         public static PKSuicaPassProperties PassPropertiesForPass(PassKit.PKPass pass) =>
@@ -569,14 +576,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentSummaryItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentSummaryItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentSummaryItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentSummaryItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentSummaryItem New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKPaymentSummaryItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SummaryItemWithLabelAmount { internal static nint Value; }
         public static PKPaymentSummaryItem SummaryItemWithLabelAmount(Foundation.NSString label, Foundation.NSDecimalNumber amount) =>
             new PKPaymentSummaryItem(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SummaryItemWithLabelAmount.Value, Native.Library, "summaryItemWithLabel:amount:"u8), label.Handle, amount.Handle));
@@ -615,13 +622,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKDeferredPaymentSummaryItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKDeferredPaymentSummaryItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKDeferredPaymentSummaryItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKDeferredPaymentSummaryItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKDeferredPaymentSummaryItem New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKDeferredPaymentSummaryItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PassKit.PKPaymentSummaryItem AsPKPaymentSummaryItem => new(Handle);
         private static class Cache_DeferredDate { internal static nint Value; }
         public Foundation.NSDate DeferredDate() =>
@@ -643,13 +651,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKRecurringPaymentSummaryItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKRecurringPaymentSummaryItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKRecurringPaymentSummaryItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKRecurringPaymentSummaryItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKRecurringPaymentSummaryItem New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKRecurringPaymentSummaryItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PassKit.PKPaymentSummaryItem AsPKPaymentSummaryItem => new(Handle);
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
@@ -689,9 +698,10 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKDateComponentsRange value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKDateComponentsRange"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKDateComponentsRange Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithStartDateComponentsEndDateComponents { internal static nint Value; }
@@ -717,13 +727,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKShippingMethod value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKShippingMethod"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKShippingMethod Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKShippingMethod Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKShippingMethod New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKShippingMethod New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PassKit.PKPaymentSummaryItem AsPKPaymentSummaryItem => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
@@ -757,9 +768,10 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKAutomaticReloadPaymentRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKAutomaticReloadPaymentRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKAutomaticReloadPaymentRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithPaymentDescriptionAutomaticReloadBillingManagementURL { internal static nint Value; }
         public PKAutomaticReloadPaymentRequest InitWithPaymentDescriptionAutomaticReloadBillingManagementURL(Foundation.NSString paymentDescription, PassKit.PKAutomaticReloadPaymentSummaryItem automaticReloadBilling, Foundation.NSURL managementURL) =>
             new PKAutomaticReloadPaymentRequest(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPaymentDescriptionAutomaticReloadBillingManagementURL.Value, Native.Library, "initWithPaymentDescription:automaticReloadBilling:managementURL:"u8), paymentDescription.Handle, automaticReloadBilling.Handle, managementURL.Handle));
@@ -807,13 +819,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKAutomaticReloadPaymentSummaryItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKAutomaticReloadPaymentSummaryItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKAutomaticReloadPaymentSummaryItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKAutomaticReloadPaymentSummaryItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKAutomaticReloadPaymentSummaryItem New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKAutomaticReloadPaymentSummaryItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PassKit.PKPaymentSummaryItem AsPKPaymentSummaryItem => new(Handle);
         private static class Cache_ThresholdAmount { internal static nint Value; }
         public Foundation.NSDecimalNumber ThresholdAmount() =>
@@ -835,9 +848,10 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKRecurringPaymentRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKRecurringPaymentRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKRecurringPaymentRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithPaymentDescriptionRegularBillingManagementURL { internal static nint Value; }
         public PKRecurringPaymentRequest InitWithPaymentDescriptionRegularBillingManagementURL(Foundation.NSString paymentDescription, PassKit.PKRecurringPaymentSummaryItem regularBilling, Foundation.NSURL managementURL) =>
             new PKRecurringPaymentRequest(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPaymentDescriptionRegularBillingManagementURL.Value, Native.Library, "initWithPaymentDescription:regularBilling:managementURL:"u8), paymentDescription.Handle, regularBilling.Handle, managementURL.Handle));
@@ -891,9 +905,10 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKDeferredPaymentRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKDeferredPaymentRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKDeferredPaymentRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithPaymentDescriptionDeferredBillingManagementURL { internal static nint Value; }
         public PKDeferredPaymentRequest InitWithPaymentDescriptionDeferredBillingManagementURL(Foundation.NSString paymentDescription, PassKit.PKDeferredPaymentSummaryItem deferredBilling, Foundation.NSURL managementURL) =>
             new PKDeferredPaymentRequest(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPaymentDescriptionDeferredBillingManagementURL.Value, Native.Library, "initWithPaymentDescription:deferredBilling:managementURL:"u8), paymentDescription.Handle, deferredBilling.Handle, managementURL.Handle));
@@ -953,14 +968,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKPaymentRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AvailableNetworks { internal static nint Value; }
         public static Foundation.NSArray AvailableNetworks() =>
             new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AvailableNetworks.Value, Native.Library, "availableNetworks"u8)));
@@ -1158,9 +1173,10 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentTokenContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentTokenContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentTokenContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithMerchantIdentifierExternalIdentifierMerchantNameMerchantDomainAmount { internal static nint Value; }
         public PKPaymentTokenContext InitWithMerchantIdentifierExternalIdentifierMerchantNameMerchantDomainAmount(Foundation.NSString merchantIdentifier, Foundation.NSString externalIdentifier, Foundation.NSString merchantName, Foundation.NSString merchantDomain, Foundation.NSDecimalNumber amount) =>
             new PKPaymentTokenContext(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMerchantIdentifierExternalIdentifierMerchantNameMerchantDomainAmount.Value, Native.Library, "initWithMerchantIdentifier:externalIdentifier:merchantName:merchantDomain:amount:"u8), merchantIdentifier.Handle, externalIdentifier.Handle, merchantName.Handle, merchantDomain.Handle, amount.Handle));
@@ -1208,14 +1224,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentAuthorizationResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentAuthorizationResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentAuthorizationResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentAuthorizationResult Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentAuthorizationResult New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKPaymentAuthorizationResult New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithStatusErrors { internal static nint Value; }
         public PKPaymentAuthorizationResult InitWithStatusErrors(PassKit.PKPaymentAuthorizationStatus status, Foundation.NSArray errors) =>
             new PKPaymentAuthorizationResult(PommeFrameworksDispatch.msg_nint_nint_long_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithStatusErrors.Value, Native.Library, "initWithStatus:errors:"u8), (long)status, errors.Handle));
@@ -1251,9 +1267,10 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentOrderDetails value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentOrderDetails"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentOrderDetails Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithOrderTypeIdentifierOrderIdentifierWebServiceURLAuthenticationToken { internal static nint Value; }
         public PKPaymentOrderDetails InitWithOrderTypeIdentifierOrderIdentifierWebServiceURLAuthenticationToken(Foundation.NSString orderTypeIdentifier, Foundation.NSString orderIdentifier, Foundation.NSURL webServiceURL, Foundation.NSString authenticationToken) =>
             new PKPaymentOrderDetails(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithOrderTypeIdentifierOrderIdentifierWebServiceURLAuthenticationToken.Value, Native.Library, "initWithOrderTypeIdentifier:orderIdentifier:webServiceURL:authenticationToken:"u8), orderTypeIdentifier.Handle, orderIdentifier.Handle, webServiceURL.Handle, authenticationToken.Handle));
@@ -1295,14 +1312,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentRequestUpdate value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentRequestUpdate"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentRequestUpdate Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentRequestUpdate Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentRequestUpdate New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKPaymentRequestUpdate New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithPaymentSummaryItems { internal static nint Value; }
         public PKPaymentRequestUpdate InitWithPaymentSummaryItems(Foundation.NSArray paymentSummaryItems) =>
             new PKPaymentRequestUpdate(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPaymentSummaryItems.Value, Native.Library, "initWithPaymentSummaryItems:"u8), paymentSummaryItems.Handle));
@@ -1362,13 +1379,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentRequestShippingContactUpdate value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentRequestShippingContactUpdate"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentRequestShippingContactUpdate Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentRequestShippingContactUpdate Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentRequestShippingContactUpdate New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKPaymentRequestShippingContactUpdate New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PassKit.PKPaymentRequestUpdate AsPKPaymentRequestUpdate => new(Handle);
         private static class Cache_InitWithErrorsPaymentSummaryItemsShippingMethods { internal static nint Value; }
         public PKPaymentRequestShippingContactUpdate InitWithErrorsPaymentSummaryItemsShippingMethods(Foundation.NSArray errors, Foundation.NSArray paymentSummaryItems, Foundation.NSArray shippingMethods) =>
@@ -1399,13 +1417,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentRequestShippingMethodUpdate value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentRequestShippingMethodUpdate"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentRequestShippingMethodUpdate Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentRequestShippingMethodUpdate Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentRequestShippingMethodUpdate New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKPaymentRequestShippingMethodUpdate New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PassKit.PKPaymentRequestUpdate AsPKPaymentRequestUpdate => new(Handle);
     }
     public readonly partial struct PKPaymentRequestPaymentMethodUpdate(nint handle) : ObjCRuntime.IObjCObject, IEquatable<PKPaymentRequestPaymentMethodUpdate>
@@ -1421,13 +1440,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentRequestPaymentMethodUpdate value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentRequestPaymentMethodUpdate"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentRequestPaymentMethodUpdate Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentRequestPaymentMethodUpdate Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentRequestPaymentMethodUpdate New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKPaymentRequestPaymentMethodUpdate New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PassKit.PKPaymentRequestUpdate AsPKPaymentRequestUpdate => new(Handle);
         private static class Cache_InitWithErrorsPaymentSummaryItems { internal static nint Value; }
         public PKPaymentRequestPaymentMethodUpdate InitWithErrorsPaymentSummaryItems(Foundation.NSArray errors, Foundation.NSArray paymentSummaryItems) =>
@@ -1452,14 +1472,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentRequestMerchantSessionUpdate value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentRequestMerchantSessionUpdate"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentRequestMerchantSessionUpdate Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentRequestMerchantSessionUpdate Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentRequestMerchantSessionUpdate New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKPaymentRequestMerchantSessionUpdate New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithStatusMerchantSession { internal static nint Value; }
         public PKPaymentRequestMerchantSessionUpdate InitWithStatusMerchantSession(PassKit.PKPaymentAuthorizationStatus status, PassKit.PKPaymentMerchantSession session) =>
             new PKPaymentRequestMerchantSessionUpdate(PommeFrameworksDispatch.msg_nint_nint_long_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithStatusMerchantSession.Value, Native.Library, "initWithStatus:merchantSession:"u8), (long)status, session.Handle));
@@ -1489,14 +1509,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentMerchantSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentMerchantSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentMerchantSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentMerchantSession Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentMerchantSession New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKPaymentMerchantSession New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithDictionary { internal static nint Value; }
         public PKPaymentMerchantSession InitWithDictionary(Foundation.NSDictionary dictionary) =>
             new PKPaymentMerchantSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDictionary.Value, Native.Library, "initWithDictionary:"u8), dictionary.Handle));
@@ -1514,13 +1534,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentRequestCouponCodeUpdate value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentRequestCouponCodeUpdate"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentRequestCouponCodeUpdate Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentRequestCouponCodeUpdate Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentRequestCouponCodeUpdate New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKPaymentRequestCouponCodeUpdate New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PassKit.PKPaymentRequestUpdate AsPKPaymentRequestUpdate => new(Handle);
         private static class Cache_InitWithErrorsPaymentSummaryItemsShippingMethods { internal static nint Value; }
         public PKPaymentRequestCouponCodeUpdate InitWithErrorsPaymentSummaryItemsShippingMethods(Foundation.NSArray errors, Foundation.NSArray paymentSummaryItems, Foundation.NSArray shippingMethods) =>
@@ -1545,14 +1566,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentToken value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentToken"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentToken Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentToken Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentToken New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKPaymentToken New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_PaymentMethod { internal static nint Value; }
         public PassKit.PKPaymentMethod PaymentMethod() =>
             new PassKit.PKPaymentMethod(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PaymentMethod.Value, Native.Library, "paymentMethod"u8)));
@@ -1582,14 +1603,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentMethod value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentMethod"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentMethod Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentMethod Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentMethod New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKPaymentMethod New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DisplayName { internal static nint Value; }
         public Foundation.NSString DisplayName() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8)));
@@ -1622,14 +1643,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPayment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPayment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPayment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPayment Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPayment New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKPayment New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Token { internal static nint Value; }
         public PassKit.PKPaymentToken Token() =>
             new PassKit.PKPaymentToken(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Token.Value, Native.Library, "token"u8)));
@@ -1729,13 +1750,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentAuthorizationViewController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentAuthorizationViewController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentAuthorizationViewController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentAuthorizationViewController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentAuthorizationViewController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKPaymentAuthorizationViewController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSViewController AsNSViewController => new(Handle);
         private static class Cache_CanMakePayments { internal static nint Value; }
         public static bool CanMakePayments() =>
@@ -1781,14 +1803,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKDisbursementRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKDisbursementRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKDisbursementRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKDisbursementRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKDisbursementRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKDisbursementRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithMerchantIdentifierCurrencyCodeRegionCodeSupportedNetworksMerchantCapabilitiesSummaryItems { internal static nint Value; }
         public PKDisbursementRequest InitWithMerchantIdentifierCurrencyCodeRegionCodeSupportedNetworksMerchantCapabilitiesSummaryItems(Foundation.NSString merchantIdentifier, Foundation.NSString currencyCode, Foundation.NSString regionCode, Foundation.NSArray supportedNetworks, PassKit.PKMerchantCapability merchantCapabilities, Foundation.NSArray summaryItems) =>
             new PKDisbursementRequest(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_ulong_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMerchantIdentifierCurrencyCodeRegionCodeSupportedNetworksMerchantCapabilitiesSummaryItems.Value, Native.Library, "initWithMerchantIdentifier:currencyCode:regionCode:supportedNetworks:merchantCapabilities:summaryItems:"u8), merchantIdentifier.Handle, currencyCode.Handle, regionCode.Handle, supportedNetworks.Handle, (ulong)merchantCapabilities, summaryItems.Handle));
@@ -1954,14 +1976,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentAuthorizationController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentAuthorizationController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentAuthorizationController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentAuthorizationController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentAuthorizationController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKPaymentAuthorizationController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_CanMakePayments { internal static nint Value; }
         public static bool CanMakePayments() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CanMakePayments.Value, Native.Library, "canMakePayments"u8));
@@ -2012,13 +2034,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentButton value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentButton"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentButton Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentButton Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentButton New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKPaymentButton New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSButton AsNSButton => new(Handle);
         private static class Cache_ButtonWithTypeStyle { internal static nint Value; }
         public static PKPaymentButton ButtonWithTypeStyle(PassKit.PKPaymentButtonType buttonType, PassKit.PKPaymentButtonStyle buttonStyle) =>
@@ -2046,14 +2069,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKAddPaymentPassRequestConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKAddPaymentPassRequestConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKAddPaymentPassRequestConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKAddPaymentPassRequestConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKAddPaymentPassRequestConfiguration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKAddPaymentPassRequestConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithEncryptionScheme { internal static nint Value; }
         public PKAddPaymentPassRequestConfiguration InitWithEncryptionScheme(Foundation.NSString encryptionScheme) =>
             new PKAddPaymentPassRequestConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEncryptionScheme.Value, Native.Library, "initWithEncryptionScheme:"u8), encryptionScheme.Handle));
@@ -2128,12 +2151,12 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKAddPaymentPassRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKAddPaymentPassRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKAddPaymentPassRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKAddPaymentPassRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKAddPaymentPassRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public PKAddPaymentPassRequest Init() =>
             new PKAddPaymentPassRequest(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -2175,13 +2198,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKInstantFundsOutFeeSummaryItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKInstantFundsOutFeeSummaryItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKInstantFundsOutFeeSummaryItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKInstantFundsOutFeeSummaryItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKInstantFundsOutFeeSummaryItem New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKInstantFundsOutFeeSummaryItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PassKit.PKPaymentSummaryItem AsPKPaymentSummaryItem => new(Handle);
     }
     public readonly partial struct PKDisbursementSummaryItem(nint handle) : ObjCRuntime.IObjCObject, IEquatable<PKDisbursementSummaryItem>
@@ -2197,13 +2221,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKDisbursementSummaryItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKDisbursementSummaryItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKDisbursementSummaryItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKDisbursementSummaryItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKDisbursementSummaryItem New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static PKDisbursementSummaryItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public PassKit.PKPaymentSummaryItem AsPKPaymentSummaryItem => new(Handle);
     }
     public readonly partial struct PKBarcodeEventMetadataRequest(nint handle) : ObjCRuntime.IObjCObject, IEquatable<PKBarcodeEventMetadataRequest>
@@ -2219,14 +2244,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKBarcodeEventMetadataRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKBarcodeEventMetadataRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKBarcodeEventMetadataRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKBarcodeEventMetadataRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKBarcodeEventMetadataRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKBarcodeEventMetadataRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DeviceAccountIdentifier { internal static nint Value; }
         public Foundation.NSString DeviceAccountIdentifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceAccountIdentifier.Value, Native.Library, "deviceAccountIdentifier"u8)));
@@ -2247,14 +2272,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKBarcodeEventMetadataResponse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKBarcodeEventMetadataResponse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKBarcodeEventMetadataResponse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKBarcodeEventMetadataResponse Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKBarcodeEventMetadataResponse New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKBarcodeEventMetadataResponse New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithPaymentInformation { internal static nint Value; }
         public PKBarcodeEventMetadataResponse InitWithPaymentInformation(Foundation.NSData paymentInformation) =>
             new PKBarcodeEventMetadataResponse(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPaymentInformation.Value, Native.Library, "initWithPaymentInformation:"u8), paymentInformation.Handle));
@@ -2278,14 +2303,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKBarcodeEventSignatureRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKBarcodeEventSignatureRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKBarcodeEventSignatureRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKBarcodeEventSignatureRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKBarcodeEventSignatureRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKBarcodeEventSignatureRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DeviceAccountIdentifier { internal static nint Value; }
         public Foundation.NSString DeviceAccountIdentifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceAccountIdentifier.Value, Native.Library, "deviceAccountIdentifier"u8)));
@@ -2330,14 +2355,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKBarcodeEventSignatureResponse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKBarcodeEventSignatureResponse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKBarcodeEventSignatureResponse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKBarcodeEventSignatureResponse Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKBarcodeEventSignatureResponse New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKBarcodeEventSignatureResponse New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithSignedData { internal static nint Value; }
         public PKBarcodeEventSignatureResponse InitWithSignedData(Foundation.NSData signedData) =>
             new PKBarcodeEventSignatureResponse(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSignedData.Value, Native.Library, "initWithSignedData:"u8), signedData.Handle));
@@ -2361,14 +2386,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKBarcodeEventConfigurationRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKBarcodeEventConfigurationRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKBarcodeEventConfigurationRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKBarcodeEventConfigurationRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKBarcodeEventConfigurationRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKBarcodeEventConfigurationRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DeviceAccountIdentifier { internal static nint Value; }
         public Foundation.NSString DeviceAccountIdentifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceAccountIdentifier.Value, Native.Library, "deviceAccountIdentifier"u8)));
@@ -2392,14 +2417,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentInformationEventExtension value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentInformationEventExtension"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKPaymentInformationEventExtension Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKPaymentInformationEventExtension Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKPaymentInformationEventExtension New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKPaymentInformationEventExtension New() => new(ObjCRuntime.NewInstance(ClassStatic));
     }
     public readonly partial struct PKPaymentInformationRequestHandlingProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<PKPaymentInformationRequestHandlingProtocol>
     {
@@ -2437,9 +2462,10 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKAddPassMetadataPreview value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKAddPassMetadataPreview"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKAddPassMetadataPreview Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithPassThumbnailLocalizedDescription { internal static nint Value; }
         public PKAddPassMetadataPreview InitWithPassThumbnailLocalizedDescription(CoreGraphics.CGImageRef passThumbnail, Foundation.NSString description) =>
             new PKAddPassMetadataPreview(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPassThumbnailLocalizedDescription.Value, Native.Library, "initWithPassThumbnail:localizedDescription:"u8), passThumbnail, description.Handle));
@@ -2466,9 +2492,10 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKAddSecureElementPassConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKAddSecureElementPassConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKAddSecureElementPassConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IssuerIdentifier { internal static nint Value; }
         public Foundation.NSString IssuerIdentifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_IssuerIdentifier.Value, Native.Library, "issuerIdentifier"u8)));
@@ -2495,6 +2522,8 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKAddCarKeyPassConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKAddCarKeyPassConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKAddCarKeyPassConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PassKit.PKAddSecureElementPassConfiguration AsPKAddSecureElementPassConfiguration => new(Handle);
@@ -2545,6 +2574,8 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKShareablePassMetadataPreview value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKShareablePassMetadataPreview"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKShareablePassMetadataPreview Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PassKit.PKAddPassMetadataPreview AsPKAddPassMetadataPreview => new(Handle);
@@ -2577,14 +2608,14 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKShareablePassMetadata value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKShareablePassMetadata"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKShareablePassMetadata Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PKShareablePassMetadata Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKShareablePassMetadata New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKShareablePassMetadata New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithProvisioningCredentialIdentifierCardConfigurationIdentifierSharingInstanceIdentifierPassThumbnailImageOwnerDisplayNameLocalizedDescription { internal static nint Value; }
         public PKShareablePassMetadata InitWithProvisioningCredentialIdentifierCardConfigurationIdentifierSharingInstanceIdentifierPassThumbnailImageOwnerDisplayNameLocalizedDescription(Foundation.NSString credentialIdentifier, Foundation.NSString cardConfigurationIdentifier, Foundation.NSString sharingInstanceIdentifier, CoreGraphics.CGImageRef passThumbnailImage, Foundation.NSString ownerDisplayName, Foundation.NSString localizedDescription) =>
             new PKShareablePassMetadata(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithProvisioningCredentialIdentifierCardConfigurationIdentifierSharingInstanceIdentifierPassThumbnailImageOwnerDisplayNameLocalizedDescription.Value, Native.Library, "initWithProvisioningCredentialIdentifier:cardConfigurationIdentifier:sharingInstanceIdentifier:passThumbnailImage:ownerDisplayName:localizedDescription:"u8), credentialIdentifier.Handle, cardConfigurationIdentifier.Handle, sharingInstanceIdentifier.Handle, passThumbnailImage, ownerDisplayName.Handle, localizedDescription.Handle));
@@ -2662,6 +2693,8 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKAddShareablePassConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKAddShareablePassConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKAddShareablePassConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PassKit.PKAddSecureElementPassConfiguration AsPKAddSecureElementPassConfiguration => new(Handle);
@@ -2694,9 +2727,10 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKIdentityDocumentMetadata value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKIdentityDocumentMetadata"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKIdentityDocumentMetadata Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CredentialIdentifier { internal static nint Value; }
         public Foundation.NSString CredentialIdentifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CredentialIdentifier.Value, Native.Library, "credentialIdentifier"u8)));
@@ -2735,6 +2769,8 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKAddIdentityDocumentMetadata value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKAddIdentityDocumentMetadata"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKAddIdentityDocumentMetadata Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PassKit.PKIdentityDocumentMetadata AsPKIdentityDocumentMetadata => new(Handle);
@@ -2758,6 +2794,8 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKJapanIndividualNumberCardMetadata value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKJapanIndividualNumberCardMetadata"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKJapanIndividualNumberCardMetadata Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PassKit.PKIdentityDocumentMetadata AsPKIdentityDocumentMetadata => new(Handle);
@@ -2799,6 +2837,8 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKAddIdentityDocumentConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKAddIdentityDocumentConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKAddIdentityDocumentConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PassKit.PKAddSecureElementPassConfiguration AsPKAddSecureElementPassConfiguration => new(Handle);
@@ -2870,12 +2910,12 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKIssuerProvisioningExtensionStatus value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKIssuerProvisioningExtensionStatus"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKIssuerProvisioningExtensionStatus Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PKIssuerProvisioningExtensionStatus New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PKIssuerProvisioningExtensionStatus New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public PKIssuerProvisioningExtensionStatus Init() =>
             new PKIssuerProvisioningExtensionStatus(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -2911,9 +2951,10 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKIssuerProvisioningExtensionPassEntry value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKIssuerProvisioningExtensionPassEntry"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKIssuerProvisioningExtensionPassEntry Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
@@ -2937,6 +2978,8 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKIssuerProvisioningExtensionPaymentPassEntry value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKIssuerProvisioningExtensionPaymentPassEntry"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKIssuerProvisioningExtensionPaymentPassEntry Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PassKit.PKIssuerProvisioningExtensionPassEntry AsPKIssuerProvisioningExtensionPassEntry => new(Handle);
@@ -2981,9 +3024,10 @@ public static unsafe partial class PassKit
         public static implicit operator ObjCRuntime.ObjCObject(PKVehicleConnectionSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKVehicleConnectionSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PKVehicleConnectionSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SessionForPassDelegateCompletion { internal static nint Value; }
         public static void SessionForPassDelegateCompletion(PassKit.PKSecureElementPass pass, PassKit.PKVehicleConnectionDelegateProtocol @delegate, nint completion) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SessionForPassDelegateCompletion.Value, Native.Library, "sessionForPass:delegate:completion:"u8), pass.Handle, @delegate.Handle, completion);

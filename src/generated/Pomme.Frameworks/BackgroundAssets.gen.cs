@@ -21,9 +21,10 @@ public static unsafe partial class BackgroundAssets
         public static implicit operator ObjCRuntime.ObjCObject(BADownload value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BADownload"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BADownload Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
@@ -59,9 +60,10 @@ public static unsafe partial class BackgroundAssets
         public static implicit operator ObjCRuntime.ObjCObject(BAAppExtensionInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BAAppExtensionInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BAAppExtensionInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_RestrictedDownloadSizeRemaining { internal static nint Value; }
         public Foundation.NSNumber RestrictedDownloadSizeRemaining() =>
@@ -168,9 +170,10 @@ public static unsafe partial class BackgroundAssets
         public static implicit operator ObjCRuntime.ObjCObject(BADownloadManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BADownloadManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BADownloadManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_FetchCurrentDownloads { internal static nint Value; }
         public Foundation.NSArray FetchCurrentDownloads(Foundation.NSError* error) =>
             new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_FetchCurrentDownloads.Value, Native.Library, "fetchCurrentDownloads:"u8), error));
@@ -215,6 +218,8 @@ public static unsafe partial class BackgroundAssets
         public static implicit operator ObjCRuntime.ObjCObject(BAURLDownload value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BAURLDownload"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BAURLDownload Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public BackgroundAssets.BADownload AsBADownload => new(Handle);
@@ -245,9 +250,10 @@ public static unsafe partial class BackgroundAssets
         public static implicit operator ObjCRuntime.ObjCObject(BAAssetPack value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BAAssetPack"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BAAssetPack Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Download { internal static nint Value; }
         public BackgroundAssets.BADownload Download() =>
             new BackgroundAssets.BADownload(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Download.Value, Native.Library, "download"u8)));
@@ -320,9 +326,10 @@ public static unsafe partial class BackgroundAssets
         public static implicit operator ObjCRuntime.ObjCObject(BAAssetPackManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BAAssetPackManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BAAssetPackManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GetAllAssetPacksWithCompletionHandler { internal static nint Value; }
         public void GetAllAssetPacksWithCompletionHandler(nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetAllAssetPacksWithCompletionHandler.Value, Native.Library, "getAllAssetPacksWithCompletionHandler:"u8), completionHandler);
@@ -385,9 +392,10 @@ public static unsafe partial class BackgroundAssets
         public static implicit operator ObjCRuntime.ObjCObject(BAAssetPackManifest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BAAssetPackManifest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BAAssetPackManifest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithContentsOfURLApplicationGroupIdentifierError { internal static nint Value; }
         public BAAssetPackManifest InitWithContentsOfURLApplicationGroupIdentifierError(Foundation.NSURL URL, Foundation.NSString applicationGroupIdentifier, Foundation.NSError* error) =>
             new BAAssetPackManifest(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLApplicationGroupIdentifierError.Value, Native.Library, "initWithContentsOfURL:applicationGroupIdentifier:error:"u8), URL.Handle, applicationGroupIdentifier.Handle, error));

@@ -21,14 +21,14 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LAContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LAContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public LAContext Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static LAContext New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static LAContext New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_CanEvaluatePolicyError { internal static nint Value; }
         public bool CanEvaluatePolicyError(LocalAuthentication.LAPolicy policy, Foundation.NSError* error) =>
             PommeFrameworksDispatch.msg_nint_nint_long_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanEvaluatePolicyError.Value, Native.Library, "canEvaluatePolicy:error:"u8), (long)policy, error);
@@ -106,9 +106,10 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LADomainState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LADomainState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LADomainState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Biometry { internal static nint Value; }
         public LocalAuthentication.LADomainStateBiometry Biometry() =>
             new LocalAuthentication.LADomainStateBiometry(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Biometry.Value, Native.Library, "biometry"u8)));
@@ -132,9 +133,10 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LADomainStateBiometry value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LADomainStateBiometry"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LADomainStateBiometry Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_BiometryType { internal static nint Value; }
         public LocalAuthentication.LABiometryType BiometryType() =>
             (LocalAuthentication.LABiometryType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_BiometryType.Value, Native.Library, "biometryType"u8));
@@ -155,9 +157,10 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LADomainStateCompanion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LADomainStateCompanion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LADomainStateCompanion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_StateHashForCompanionType { internal static nint Value; }
         public Foundation.NSData StateHashForCompanionType(LocalAuthentication.LACompanionType companionType) =>
             new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_StateHashForCompanionType.Value, Native.Library, "stateHashForCompanionType:"u8), (long)companionType));
@@ -181,9 +184,10 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LAEnvironmentMechanism value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAEnvironmentMechanism"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LAEnvironmentMechanism Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsUsable { internal static nint Value; }
         public bool IsUsable() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsUsable.Value, Native.Library, "isUsable"u8));
@@ -207,6 +211,8 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LAEnvironmentMechanismBiometry value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAEnvironmentMechanismBiometry"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LAEnvironmentMechanismBiometry Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public LocalAuthentication.LAEnvironmentMechanism AsLAEnvironmentMechanism => new(Handle);
@@ -239,6 +245,8 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LAEnvironmentMechanismCompanion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAEnvironmentMechanismCompanion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LAEnvironmentMechanismCompanion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public LocalAuthentication.LAEnvironmentMechanism AsLAEnvironmentMechanism => new(Handle);
@@ -262,6 +270,8 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LAEnvironmentMechanismUserPassword value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAEnvironmentMechanismUserPassword"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LAEnvironmentMechanismUserPassword Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public LocalAuthentication.LAEnvironmentMechanism AsLAEnvironmentMechanism => new(Handle);
@@ -282,9 +292,10 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LAEnvironmentState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAEnvironmentState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LAEnvironmentState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Biometry { internal static nint Value; }
         public LocalAuthentication.LAEnvironmentMechanismBiometry Biometry() =>
@@ -312,9 +323,10 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LAEnvironment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAEnvironment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LAEnvironment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AddObserver { internal static nint Value; }
         public void AddObserver(LocalAuthentication.LAEnvironmentObserverProtocol observer) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddObserver.Value, Native.Library, "addObserver:"u8), observer.Handle);
@@ -361,12 +373,12 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LARight value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LARight"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LARight Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static LARight New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static LARight New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public LARight Init() =>
             new LARight(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -405,14 +417,14 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LAAuthenticationRequirement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAAuthenticationRequirement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LAAuthenticationRequirement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public LAAuthenticationRequirement Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static LAAuthenticationRequirement New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static LAAuthenticationRequirement New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_BiometryRequirementWithFallback { internal static nint Value; }
         public static LAAuthenticationRequirement BiometryRequirementWithFallback(LocalAuthentication.LABiometryFallbackRequirement fallback) =>
             new LAAuthenticationRequirement(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BiometryRequirementWithFallback.Value, Native.Library, "biometryRequirementWithFallback:"u8), fallback.Handle));
@@ -439,14 +451,14 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LABiometryFallbackRequirement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LABiometryFallbackRequirement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LABiometryFallbackRequirement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public LABiometryFallbackRequirement Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static LABiometryFallbackRequirement New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static LABiometryFallbackRequirement New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DefaultRequirement { internal static nint Value; }
         public static LocalAuthentication.LABiometryFallbackRequirement DefaultRequirement() =>
             new LocalAuthentication.LABiometryFallbackRequirement(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRequirement.Value, Native.Library, "defaultRequirement"u8)));
@@ -467,6 +479,8 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LAPersistedRight value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAPersistedRight"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LAPersistedRight Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public LocalAuthentication.LARight AsLARight => new(Handle);
@@ -490,9 +504,10 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LAPrivateKey value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAPrivateKey"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LAPrivateKey Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SignDataSecKeyAlgorithmCompletion { internal static nint Value; }
         public void SignDataSecKeyAlgorithmCompletion(Foundation.NSData data, CoreFoundation.CFStringRef algorithm, nint handler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SignDataSecKeyAlgorithmCompletion.Value, Native.Library, "signData:secKeyAlgorithm:completion:"u8), data.Handle, algorithm, handler);
@@ -528,9 +543,10 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LAPublicKey value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAPublicKey"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LAPublicKey Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ExportBytesWithCompletion { internal static nint Value; }
         public void ExportBytesWithCompletion(nint handler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ExportBytesWithCompletion.Value, Native.Library, "exportBytesWithCompletion:"u8), handler);
@@ -560,9 +576,10 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LASecret value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LASecret"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LASecret Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_LoadDataWithCompletion { internal static nint Value; }
         public void LoadDataWithCompletion(nint handler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LoadDataWithCompletion.Value, Native.Library, "loadDataWithCompletion:"u8), handler);
@@ -580,9 +597,10 @@ public static unsafe partial class LocalAuthentication
         public static implicit operator ObjCRuntime.ObjCObject(LARightStore value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LARightStore"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static LARightStore Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RightForIdentifierCompletion { internal static nint Value; }
         public void RightForIdentifierCompletion(Foundation.NSString identifier, nint handler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RightForIdentifierCompletion.Value, Native.Library, "rightForIdentifier:completion:"u8), identifier.Handle, handler);

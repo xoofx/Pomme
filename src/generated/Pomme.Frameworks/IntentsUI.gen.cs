@@ -42,6 +42,8 @@ public static unsafe partial class IntentsUI
         public static implicit operator ObjCRuntime.ObjCObject(INUIAddVoiceShortcutViewController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INUIAddVoiceShortcutViewController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INUIAddVoiceShortcutViewController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSViewController AsNSViewController => new(Handle);
@@ -89,6 +91,8 @@ public static unsafe partial class IntentsUI
         public static implicit operator ObjCRuntime.ObjCObject(INUIAddVoiceShortcutButton value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INUIAddVoiceShortcutButton"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INUIAddVoiceShortcutButton Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSButton AsNSButton => new(Handle);
@@ -133,6 +137,8 @@ public static unsafe partial class IntentsUI
         public static implicit operator ObjCRuntime.ObjCObject(INUIEditVoiceShortcutViewController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INUIEditVoiceShortcutViewController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INUIEditVoiceShortcutViewController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AppKit.NSViewController AsNSViewController => new(Handle);

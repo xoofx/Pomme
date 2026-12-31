@@ -113,9 +113,10 @@ public static unsafe partial class BrowserEngineKit
         public static implicit operator ObjCRuntime.ObjCObject(BEWebContentProcess value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BEWebContentProcess"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BEWebContentProcess Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public BrowserEngineKit.BEExtensionProcessProtocol AsBEExtensionProcessProtocol => new(Handle);
         private static class Cache_WebContentProcessWithInterruptionHandlerCompletion { internal static nint Value; }
         public static void WebContentProcessWithInterruptionHandlerCompletion(nint interruptionHandler, nint completion) =>
@@ -149,9 +150,10 @@ public static unsafe partial class BrowserEngineKit
         public static implicit operator ObjCRuntime.ObjCObject(BENetworkingProcess value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BENetworkingProcess"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BENetworkingProcess Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public BrowserEngineKit.BEExtensionProcessProtocol AsBEExtensionProcessProtocol => new(Handle);
         private static class Cache_NetworkProcessWithInterruptionHandlerCompletion { internal static nint Value; }
         public static void NetworkProcessWithInterruptionHandlerCompletion(nint interruptionHandler, nint completion) =>
@@ -185,9 +187,10 @@ public static unsafe partial class BrowserEngineKit
         public static implicit operator ObjCRuntime.ObjCObject(BERenderingProcess value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BERenderingProcess"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BERenderingProcess Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public BrowserEngineKit.BEExtensionProcessProtocol AsBEExtensionProcessProtocol => new(Handle);
         private static class Cache_RenderingProcessWithInterruptionHandlerCompletion { internal static nint Value; }
         public static void RenderingProcessWithInterruptionHandlerCompletion(nint interruptionHandler, nint completion) =>
@@ -281,9 +284,10 @@ public static unsafe partial class BrowserEngineKit
         public static implicit operator ObjCRuntime.ObjCObject(BETextSuggestion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BETextSuggestion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BETextSuggestion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithInputText { internal static nint Value; }
         public BETextSuggestion InitWithInputText(Foundation.NSString inputText) =>
             new BETextSuggestion(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInputText.Value, Native.Library, "initWithInputText:"u8), inputText.Handle));
@@ -304,9 +308,10 @@ public static unsafe partial class BrowserEngineKit
         public static implicit operator ObjCRuntime.ObjCObject(BETextAlternatives value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BETextAlternatives"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BETextAlternatives Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_PrimaryString { internal static nint Value; }
         public Foundation.NSString PrimaryString() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PrimaryString.Value, Native.Library, "primaryString"u8)));
@@ -409,14 +414,14 @@ public static unsafe partial class BrowserEngineKit
         public static implicit operator ObjCRuntime.ObjCObject(BEProcessCapability value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BEProcessCapability"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BEProcessCapability Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public BEProcessCapability Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static BEProcessCapability New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static BEProcessCapability New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Background { internal static nint Value; }
         public static BEProcessCapability Background() =>
             new BEProcessCapability(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Background.Value, Native.Library, "background"u8)));
@@ -443,9 +448,10 @@ public static unsafe partial class BrowserEngineKit
         public static implicit operator ObjCRuntime.ObjCObject(BEWebAppManifest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BEWebAppManifest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BEWebAppManifest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithJSONDataManifestURL { internal static nint Value; }
         public BrowserEngineKit.BEWebAppManifest InitWithJSONDataManifestURL(Foundation.NSData jsonData, Foundation.NSURL manifestURL) =>
             new BrowserEngineKit.BEWebAppManifest(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithJSONDataManifestURL.Value, Native.Library, "initWithJSONData:manifestURL:"u8), jsonData.Handle, manifestURL.Handle));
@@ -493,14 +499,14 @@ public static unsafe partial class BrowserEngineKit
         public static implicit operator ObjCRuntime.ObjCObject(BEAccessibilityTextMarker value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BEAccessibilityTextMarker"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BEAccessibilityTextMarker Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public BEAccessibilityTextMarker Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static BEAccessibilityTextMarker New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static BEAccessibilityTextMarker New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
     }
@@ -517,14 +523,14 @@ public static unsafe partial class BrowserEngineKit
         public static implicit operator ObjCRuntime.ObjCObject(BEAccessibilityTextMarkerRange value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BEAccessibilityTextMarkerRange"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static BEAccessibilityTextMarkerRange Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public BEAccessibilityTextMarkerRange Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static BEAccessibilityTextMarkerRange New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static BEAccessibilityTextMarkerRange New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_StartMarker { internal static nint Value; }

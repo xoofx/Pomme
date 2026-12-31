@@ -21,9 +21,10 @@ public static unsafe partial class DataDetection
         public static implicit operator ObjCRuntime.ObjCObject(DDMatch value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DDMatch"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DDMatch Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_MatchedString { internal static nint Value; }
         public Foundation.NSString MatchedString() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MatchedString.Value, Native.Library, "matchedString"u8)));
@@ -41,6 +42,8 @@ public static unsafe partial class DataDetection
         public static implicit operator ObjCRuntime.ObjCObject(DDMatchLink value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DDMatchLink"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DDMatchLink Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public DataDetection.DDMatch AsDDMatch => new(Handle);
@@ -61,6 +64,8 @@ public static unsafe partial class DataDetection
         public static implicit operator ObjCRuntime.ObjCObject(DDMatchPhoneNumber value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DDMatchPhoneNumber"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DDMatchPhoneNumber Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public DataDetection.DDMatch AsDDMatch => new(Handle);
@@ -84,6 +89,8 @@ public static unsafe partial class DataDetection
         public static implicit operator ObjCRuntime.ObjCObject(DDMatchEmailAddress value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DDMatchEmailAddress"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DDMatchEmailAddress Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public DataDetection.DDMatch AsDDMatch => new(Handle);
@@ -107,6 +114,8 @@ public static unsafe partial class DataDetection
         public static implicit operator ObjCRuntime.ObjCObject(DDMatchPostalAddress value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DDMatchPostalAddress"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DDMatchPostalAddress Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public DataDetection.DDMatch AsDDMatch => new(Handle);
@@ -139,6 +148,8 @@ public static unsafe partial class DataDetection
         public static implicit operator ObjCRuntime.ObjCObject(DDMatchCalendarEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DDMatchCalendarEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DDMatchCalendarEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public DataDetection.DDMatch AsDDMatch => new(Handle);
@@ -171,6 +182,8 @@ public static unsafe partial class DataDetection
         public static implicit operator ObjCRuntime.ObjCObject(DDMatchShipmentTrackingNumber value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DDMatchShipmentTrackingNumber"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DDMatchShipmentTrackingNumber Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public DataDetection.DDMatch AsDDMatch => new(Handle);
@@ -194,6 +207,8 @@ public static unsafe partial class DataDetection
         public static implicit operator ObjCRuntime.ObjCObject(DDMatchFlightNumber value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DDMatchFlightNumber"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DDMatchFlightNumber Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public DataDetection.DDMatch AsDDMatch => new(Handle);
@@ -217,6 +232,8 @@ public static unsafe partial class DataDetection
         public static implicit operator ObjCRuntime.ObjCObject(DDMatchMoneyAmount value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DDMatchMoneyAmount"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static DDMatchMoneyAmount Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public DataDetection.DDMatch AsDDMatch => new(Handle);

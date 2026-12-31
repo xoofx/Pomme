@@ -21,9 +21,10 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTLVRecord value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTLVRecord"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTLVRecord Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RecordFromData { internal static nint Value; }
         public static TKTLVRecord RecordFromData(Foundation.NSData data) =>
             new TKTLVRecord(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RecordFromData.Value, Native.Library, "recordFromData:"u8), data.Handle));
@@ -53,6 +54,8 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKBERTLVRecord value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKBERTLVRecord"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKBERTLVRecord Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CryptoTokenKit.TKTLVRecord AsTKTLVRecord => new(Handle);
@@ -79,6 +82,8 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKSimpleTLVRecord value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSimpleTLVRecord"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKSimpleTLVRecord Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CryptoTokenKit.TKTLVRecord AsTKTLVRecord => new(Handle);
@@ -99,6 +104,8 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKCompactTLVRecord value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKCompactTLVRecord"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKCompactTLVRecord Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CryptoTokenKit.TKTLVRecord AsTKTLVRecord => new(Handle);
@@ -119,14 +126,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCardATRInterfaceGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSmartCardATRInterfaceGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKSmartCardATRInterfaceGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKSmartCardATRInterfaceGroup Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKSmartCardATRInterfaceGroup New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static TKSmartCardATRInterfaceGroup New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_TA { internal static nint Value; }
         public Foundation.NSNumber TA() =>
             new Foundation.NSNumber(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TA.Value, Native.Library, "TA"u8)));
@@ -153,14 +160,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCardATR value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSmartCardATR"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKSmartCardATR Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKSmartCardATR Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKSmartCardATR New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static TKSmartCardATR New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithBytes { internal static nint Value; }
         public TKSmartCardATR InitWithBytes(Foundation.NSData bytes) =>
             new TKSmartCardATR(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBytes.Value, Native.Library, "initWithBytes:"u8), bytes.Handle));
@@ -223,14 +230,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCardSlotManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSmartCardSlotManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKSmartCardSlotManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKSmartCardSlotManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKSmartCardSlotManager New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static TKSmartCardSlotManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_GetSlotWithNameReply { internal static nint Value; }
         public void GetSlotWithNameReply(Foundation.NSString name, nint reply) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetSlotWithNameReply.Value, Native.Library, "getSlotWithName:reply:"u8), name.Handle, reply);
@@ -257,14 +264,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCardSlot value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSmartCardSlot"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKSmartCardSlot Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKSmartCardSlot Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKSmartCardSlot New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static TKSmartCardSlot New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_MakeSmartCard { internal static nint Value; }
         public CryptoTokenKit.TKSmartCard MakeSmartCard() =>
             new CryptoTokenKit.TKSmartCard(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MakeSmartCard.Value, Native.Library, "makeSmartCard"u8)));
@@ -297,14 +304,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCard value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSmartCard"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKSmartCard Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKSmartCard Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKSmartCard New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static TKSmartCard New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_BeginSessionWithReply { internal static nint Value; }
         public void BeginSessionWithReply(nint reply) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginSessionWithReply.Value, Native.Library, "beginSessionWithReply:"u8), reply);
@@ -388,13 +395,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCardUserInteractionForSecurePINVerification value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSmartCardUserInteractionForSecurePINVerification"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKSmartCardUserInteractionForSecurePINVerification Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKSmartCardUserInteractionForSecurePINVerification Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKSmartCardUserInteractionForSecurePINVerification New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static TKSmartCardUserInteractionForSecurePINVerification New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CryptoTokenKit.TKSmartCardUserInteractionForPINOperation AsTKSmartCardUserInteractionForPINOperation => new(Handle);
     }
     public readonly partial struct TKSmartCardUserInteractionForPINOperation(nint handle) : ObjCRuntime.IObjCObject, IEquatable<TKSmartCardUserInteractionForPINOperation>
@@ -410,13 +418,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCardUserInteractionForPINOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSmartCardUserInteractionForPINOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKSmartCardUserInteractionForPINOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKSmartCardUserInteractionForPINOperation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKSmartCardUserInteractionForPINOperation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static TKSmartCardUserInteractionForPINOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CryptoTokenKit.TKSmartCardUserInteraction AsTKSmartCardUserInteraction => new(Handle);
         private static class Cache_PINCompletion { internal static nint Value; }
         public CryptoTokenKit.TKSmartCardPINCompletion PINCompletion() =>
@@ -462,14 +471,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCardUserInteraction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSmartCardUserInteraction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKSmartCardUserInteraction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKSmartCardUserInteraction Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKSmartCardUserInteraction New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static TKSmartCardUserInteraction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_RunWithReply { internal static nint Value; }
         public void RunWithReply(nint reply) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RunWithReply.Value, Native.Library, "runWithReply:"u8), reply);
@@ -557,14 +566,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCardPINFormat value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSmartCardPINFormat"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKSmartCardPINFormat Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKSmartCardPINFormat Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKSmartCardPINFormat New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static TKSmartCardPINFormat New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Charset { internal static nint Value; }
         public CryptoTokenKit.TKSmartCardPINCharset Charset() =>
             (CryptoTokenKit.TKSmartCardPINCharset)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Charset.Value, Native.Library, "charset"u8));
@@ -633,13 +642,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCardUserInteractionForSecurePINChange value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSmartCardUserInteractionForSecurePINChange"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKSmartCardUserInteractionForSecurePINChange Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKSmartCardUserInteractionForSecurePINChange Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKSmartCardUserInteractionForSecurePINChange New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static TKSmartCardUserInteractionForSecurePINChange New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CryptoTokenKit.TKSmartCardUserInteractionForPINOperation AsTKSmartCardUserInteractionForPINOperation => new(Handle);
         private static class Cache_PINConfirmation { internal static nint Value; }
         public CryptoTokenKit.TKSmartCardPINConfirmation PINConfirmation() =>
@@ -661,9 +671,10 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenKeyAlgorithm value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenKeyAlgorithm"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTokenKeyAlgorithm Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsAlgorithm { internal static nint Value; }
         public bool IsAlgorithm(CoreFoundation.CFStringRef algorithm) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAlgorithm.Value, Native.Library, "isAlgorithm:"u8), algorithm);
@@ -684,14 +695,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenKeyExchangeParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenKeyExchangeParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTokenKeyExchangeParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKTokenKeyExchangeParameters Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKTokenKeyExchangeParameters New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static TKTokenKeyExchangeParameters New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_RequestedSize { internal static nint Value; }
         public nint RequestedSize() =>
             PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RequestedSize.Value, Native.Library, "requestedSize"u8));
@@ -712,9 +723,10 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTokenSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithToken { internal static nint Value; }
         public TKTokenSession InitWithToken(CryptoTokenKit.TKToken token) =>
             new TKTokenSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithToken.Value, Native.Library, "initWithToken:"u8), token.Handle));
@@ -741,9 +753,10 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKToken value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKToken"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKToken Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithTokenDriverInstanceID { internal static nint Value; }
         public TKToken InitWithTokenDriverInstanceID(CryptoTokenKit.TKTokenDriver tokenDriver, Foundation.NSString instanceID) =>
             new TKToken(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTokenDriverInstanceID.Value, Native.Library, "initWithTokenDriver:instanceID:"u8), tokenDriver.Handle, instanceID.Handle));
@@ -776,14 +789,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenDriver value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenDriver"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTokenDriver Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKTokenDriver Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKTokenDriver New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static TKTokenDriver New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Delegate { internal static nint Value; }
         public CryptoTokenKit.TKTokenDriverDelegateProtocol Delegate() =>
             new CryptoTokenKit.TKTokenDriverDelegateProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
@@ -852,9 +865,10 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTokenConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_KeyForObjectIDError { internal static nint Value; }
         public CryptoTokenKit.TKTokenKeychainKey KeyForObjectIDError(ObjCRuntime.ObjCObject objectID, Foundation.NSError* error) =>
             new CryptoTokenKit.TKTokenKeychainKey(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_KeyForObjectIDError.Value, Native.Library, "keyForObjectID:error:"u8), objectID.Handle, error));
@@ -890,9 +904,10 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenKeychainItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenKeychainItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTokenKeychainItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithObjectID { internal static nint Value; }
         public TKTokenKeychainItem InitWithObjectID(ObjCRuntime.ObjCObject objectID) =>
             new TKTokenKeychainItem(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithObjectID.Value, Native.Library, "initWithObjectID:"u8), objectID.Handle));
@@ -925,6 +940,8 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenKeychainKey value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenKeychainKey"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTokenKeychainKey Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CryptoTokenKit.TKTokenKeychainItem AsTKTokenKeychainItem => new(Handle);
@@ -999,6 +1016,8 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenKeychainCertificate value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenKeychainCertificate"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTokenKeychainCertificate Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CryptoTokenKit.TKTokenKeychainItem AsTKTokenKeychainItem => new(Handle);
@@ -1022,9 +1041,10 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenKeychainContents value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenKeychainContents"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTokenKeychainContents Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_FillWithItems { internal static nint Value; }
         public void FillWithItems(Foundation.NSArray items) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_FillWithItems.Value, Native.Library, "fillWithItems:"u8), items.Handle);
@@ -1091,14 +1111,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenAuthOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenAuthOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTokenAuthOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKTokenAuthOperation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKTokenAuthOperation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static TKTokenAuthOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_FinishWithError { internal static nint Value; }
         public bool FinishWithError(Foundation.NSError* error) =>
@@ -1117,13 +1137,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenPasswordAuthOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenPasswordAuthOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTokenPasswordAuthOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKTokenPasswordAuthOperation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKTokenPasswordAuthOperation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static TKTokenPasswordAuthOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CryptoTokenKit.TKTokenAuthOperation AsTKTokenAuthOperation => new(Handle);
         private static class Cache_Password { internal static nint Value; }
         public Foundation.NSString Password() =>
@@ -1145,9 +1166,10 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenDriverConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenDriverConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTokenDriverConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AddTokenConfigurationForTokenInstanceID { internal static nint Value; }
         public CryptoTokenKit.TKTokenConfiguration AddTokenConfigurationForTokenInstanceID(Foundation.NSString instanceID) =>
             new CryptoTokenKit.TKTokenConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AddTokenConfigurationForTokenInstanceID.Value, Native.Library, "addTokenConfigurationForTokenInstanceID:"u8), instanceID.Handle));
@@ -1177,13 +1199,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenSmartCardPINAuthOperation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenSmartCardPINAuthOperation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTokenSmartCardPINAuthOperation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKTokenSmartCardPINAuthOperation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKTokenSmartCardPINAuthOperation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static TKTokenSmartCardPINAuthOperation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CryptoTokenKit.TKTokenAuthOperation AsTKTokenAuthOperation => new(Handle);
         private static class Cache_PINFormat { internal static nint Value; }
         public CryptoTokenKit.TKSmartCardPINFormat PINFormat() =>
@@ -1229,6 +1252,8 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCardTokenSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSmartCardTokenSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKSmartCardTokenSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CryptoTokenKit.TKTokenSession AsTKTokenSession => new(Handle);
@@ -1252,6 +1277,8 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCardToken value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSmartCardToken"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKSmartCardToken Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CryptoTokenKit.TKToken AsTKToken => new(Handle);
@@ -1275,13 +1302,14 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCardTokenDriver value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSmartCardTokenDriver"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKSmartCardTokenDriver Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public TKSmartCardTokenDriver Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKSmartCardTokenDriver New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static TKSmartCardTokenDriver New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public CryptoTokenKit.TKTokenDriver AsTKTokenDriver => new(Handle);
     }
     public readonly partial struct TKSmartCardTokenDriverDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<TKSmartCardTokenDriverDelegateProtocol>
@@ -1315,9 +1343,10 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenWatcherTokenInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenWatcherTokenInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTokenWatcherTokenInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_TokenID { internal static nint Value; }
         public Foundation.NSString TokenID() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TokenID.Value, Native.Library, "tokenID"u8)));
@@ -1341,12 +1370,12 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenWatcher value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenWatcher"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static TKTokenWatcher Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static TKTokenWatcher New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static TKTokenWatcher New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public TKTokenWatcher Init() =>
             new TKTokenWatcher(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));

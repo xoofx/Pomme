@@ -21,14 +21,14 @@ public static unsafe partial class MultipeerConnectivity
         public static implicit operator ObjCRuntime.ObjCObject(MCPeerID value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MCPeerID"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MCPeerID Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MCPeerID Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MCPeerID New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MCPeerID New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithDisplayName { internal static nint Value; }
@@ -51,14 +51,14 @@ public static unsafe partial class MultipeerConnectivity
         public static implicit operator ObjCRuntime.ObjCObject(MCSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MCSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MCSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MCSession Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MCSession New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MCSession New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithPeer { internal static nint Value; }
         public MCSession InitWithPeer(MultipeerConnectivity.MCPeerID myPeerID) =>
             new MCSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPeer.Value, Native.Library, "initWithPeer:"u8), myPeerID.Handle));
@@ -153,14 +153,14 @@ public static unsafe partial class MultipeerConnectivity
         public static implicit operator ObjCRuntime.ObjCObject(MCNearbyServiceAdvertiser value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MCNearbyServiceAdvertiser"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MCNearbyServiceAdvertiser Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MCNearbyServiceAdvertiser Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MCNearbyServiceAdvertiser New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MCNearbyServiceAdvertiser New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithPeerDiscoveryInfoServiceType { internal static nint Value; }
         public MCNearbyServiceAdvertiser InitWithPeerDiscoveryInfoServiceType(MultipeerConnectivity.MCPeerID myPeerID, Foundation.NSDictionary info, Foundation.NSString serviceType) =>
             new MCNearbyServiceAdvertiser(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPeerDiscoveryInfoServiceType.Value, Native.Library, "initWithPeer:discoveryInfo:serviceType:"u8), myPeerID.Handle, info.Handle, serviceType.Handle));
@@ -222,14 +222,14 @@ public static unsafe partial class MultipeerConnectivity
         public static implicit operator ObjCRuntime.ObjCObject(MCNearbyServiceBrowser value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MCNearbyServiceBrowser"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MCNearbyServiceBrowser Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MCNearbyServiceBrowser Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MCNearbyServiceBrowser New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MCNearbyServiceBrowser New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithPeerServiceType { internal static nint Value; }
         public MCNearbyServiceBrowser InitWithPeerServiceType(MultipeerConnectivity.MCPeerID myPeerID, Foundation.NSString serviceType) =>
             new MCNearbyServiceBrowser(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPeerServiceType.Value, Native.Library, "initWithPeer:serviceType:"u8), myPeerID.Handle, serviceType.Handle));
@@ -294,14 +294,14 @@ public static unsafe partial class MultipeerConnectivity
         public static implicit operator ObjCRuntime.ObjCObject(MCAdvertiserAssistant value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MCAdvertiserAssistant"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MCAdvertiserAssistant Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MCAdvertiserAssistant Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MCAdvertiserAssistant New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MCAdvertiserAssistant New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithServiceTypeDiscoveryInfoSession { internal static nint Value; }
         public MCAdvertiserAssistant InitWithServiceTypeDiscoveryInfoSession(Foundation.NSString serviceType, Foundation.NSDictionary info, MultipeerConnectivity.MCSession session) =>
             new MCAdvertiserAssistant(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithServiceTypeDiscoveryInfoSession.Value, Native.Library, "initWithServiceType:discoveryInfo:session:"u8), serviceType.Handle, info.Handle, session.Handle));
@@ -365,13 +365,14 @@ public static unsafe partial class MultipeerConnectivity
         public static implicit operator ObjCRuntime.ObjCObject(MCBrowserViewController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MCBrowserViewController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MCBrowserViewController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MCBrowserViewController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MCBrowserViewController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static MCBrowserViewController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSViewController AsNSViewController => new(Handle);
         public MultipeerConnectivity.MCNearbyServiceBrowserDelegateProtocol AsMCNearbyServiceBrowserDelegateProtocol => new(Handle);
         private static class Cache_InitWithServiceTypeSession { internal static nint Value; }

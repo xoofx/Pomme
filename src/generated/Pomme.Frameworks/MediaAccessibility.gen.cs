@@ -21,14 +21,14 @@ public static unsafe partial class MediaAccessibility
         public static implicit operator ObjCRuntime.ObjCObject(MAFlashingLightsProcessorResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MAFlashingLightsProcessorResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MAFlashingLightsProcessorResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MAFlashingLightsProcessorResult Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MAFlashingLightsProcessorResult New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MAFlashingLightsProcessorResult New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SurfaceProcessed { internal static nint Value; }
         public bool SurfaceProcessed() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_SurfaceProcessed.Value, Native.Library, "surfaceProcessed"u8));
@@ -52,14 +52,14 @@ public static unsafe partial class MediaAccessibility
         public static implicit operator ObjCRuntime.ObjCObject(MAFlashingLightsProcessor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MAFlashingLightsProcessor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MAFlashingLightsProcessor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MAFlashingLightsProcessor Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MAFlashingLightsProcessor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MAFlashingLightsProcessor New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_CanProcessSurface { internal static nint Value; }
         public bool CanProcessSurface(CoreGraphics.IOSurfaceRef surface) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanProcessSurface.Value, Native.Library, "canProcessSurface:"u8), surface);
@@ -80,9 +80,10 @@ public static unsafe partial class MediaAccessibility
         public static implicit operator ObjCRuntime.ObjCObject(MAMusicHapticsManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MAMusicHapticsManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MAMusicHapticsManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CheckHapticTrackAvailabilityForMediaMatchingCodeCompletionHandler { internal static nint Value; }
         public void CheckHapticTrackAvailabilityForMediaMatchingCodeCompletionHandler(Foundation.NSString internationalStandardRecordingCode, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CheckHapticTrackAvailabilityForMediaMatchingCodeCompletionHandler.Value, Native.Library, "checkHapticTrackAvailabilityForMediaMatchingCode:completionHandler:"u8), internationalStandardRecordingCode.Handle, completionHandler);

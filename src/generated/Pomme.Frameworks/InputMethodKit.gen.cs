@@ -21,14 +21,14 @@ public static unsafe partial class InputMethodKit
         public static implicit operator ObjCRuntime.ObjCObject(IMKServer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IMKServer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static IMKServer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public IMKServer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static IMKServer New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static IMKServer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithNameBundleIdentifier { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithNameBundleIdentifier(Foundation.NSString name, Foundation.NSString bundleIdentifier) =>
             new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameBundleIdentifier.Value, Native.Library, "initWithName:bundleIdentifier:"u8), name.Handle, bundleIdentifier.Handle));
@@ -116,14 +116,14 @@ public static unsafe partial class InputMethodKit
         public static implicit operator ObjCRuntime.ObjCObject(IMKInputController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IMKInputController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static IMKInputController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public IMKInputController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static IMKInputController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static IMKInputController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public InputMethodKit.IMKStateSettingProtocol AsIMKStateSettingProtocol => new(Handle);
         public InputMethodKit.IMKMouseHandlingProtocol AsIMKMouseHandlingProtocol => new(Handle);
         private static class Cache_InitWithServerDelegateClient { internal static nint Value; }
@@ -194,13 +194,14 @@ public static unsafe partial class InputMethodKit
         public static implicit operator ObjCRuntime.ObjCObject(IMKCandidates value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IMKCandidates"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static IMKCandidates Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public IMKCandidates Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static IMKCandidates New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static IMKCandidates New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSResponder AsNSResponder => new(Handle);
         private static class Cache_InitWithServerPanelType { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithServerPanelType(InputMethodKit.IMKServer server, nuint panelType) =>

@@ -70,8 +70,22 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
             _writer.WriteLine("namespace Pomme;");
             _writer.WriteLine($"public static unsafe partial class {framework}");
             _writer.OpenBraceBlock();
-            _writer.WriteLine($"internal const string {framework}LibraryName = \"{path}\";");
-            _writer.WriteLine($"internal static class Native {{ internal static readonly nint Library = ObjCRuntime.LoadLibrary({framework}LibraryName); }}");
+            // Header-only frameworks such as CoreAudioTypes have layouts but no image to load.
+            var exportPrefix = framework + "\t";
+            if (group.Any(d => d is CppClass { IsObjCType: true }) ||
+                _exports.Any(entry => entry.StartsWith(exportPrefix, StringComparison.Ordinal)))
+            {
+                _writer.WriteLine($"internal const string {framework}LibraryName = \"{path}\";");
+                _writer.WriteLine($"internal static class Native {{ internal static readonly nint Library = ObjCRuntime.LoadLibrary({framework}LibraryName); }}");
+            }
+            if (framework == "ObjCRuntime")
+            {
+                // All NSObject subclasses share this selector, but dispatch to their own class.
+                WriteCache("NewInstance");
+                var factory = Dispatch(Partition(framework), "new", null, ["nint", "nint", "nint"],
+                    ["type.Handle", "Selector(ref Cache_NewInstance.Value, Native.Library, \"new\"u8)"], false);
+                _writer.WriteLine($"internal static nint NewInstance(ObjCClass type) => {factory};");
+            }
             var names = new HashSet<string>();
             foreach (var declaration in group)
             {
@@ -240,14 +254,17 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
             _writer.WriteLine($"public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, \"{c.Name}\"u8);");
         }
 
-        if (!category && !protocol) WriteInheritedFactories(c, sources, name);
+        var names = new HashSet<string> { name, "Handle", "ClassStatic", "Protocol", "ToString", "GetType", "Equals", "GetHashCode", "IsNull", "Finalize", "Receiver", "Native" };
+        if (!category && !protocol) WriteInheritedMembers(c, sources, name, names);
         var views = c.BaseTypes.Where(_ => !category).Select(b => b.Type is CppObjCGenericType g ? g.BaseType : b.Type)
             .Concat(sources.SelectMany(s => s.ObjCImplementedProtocols));
-        foreach (var view in views.Select(v => _types.GetValueOrDefault(v)).OfType<string>().Distinct())
-            _writer.WriteLine($"public {view} As{view.Split('.')[1]} => new(Handle);");
+        foreach (var view in views.Select(v => _types.GetValueOrDefault(v)).OfType<string>())
+        {
+            var property = "As" + view.Split('.')[1];
+            if (names.Add(property)) _writer.WriteLine($"public {view} {property} => new(Handle);");
+        }
 
         var seen = new HashSet<(string, bool)>();
-        var names = new HashSet<string> { name, "Handle", "ClassStatic", "Protocol", "ToString", "GetType", "Equals", "GetHashCode", "IsNull", "Finalize", "Receiver", "Native" };
         foreach (var method in sources.SelectMany(s => s.Functions))
         {
             var isClass = method.Flags.HasFlag(CppFunctionFlags.ClassMethod);
@@ -271,44 +288,55 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
         _writer.CloseBraceBlock();
     }
 
-    private void WriteInheritedFactories(CppClass type, CppClass[] sources, string name)
+    private void WriteInheritedMembers(CppClass type, CppClass[] sources, string name, HashSet<string> names)
     {
-        // Only inherit documented NSObject methods. NSProxy and other roots need
-        // their own rules; an NS_UNAVAILABLE redeclaration must block inheritance.
+        // Only inherit documented NSObject methods. Match +alloc, +new and -init
+        // separately; a subclass can explicitly re-enable its superclass's -init.
         if (type.Name == "NSObject" || !type.IsDefinition || Unavailable(type)) return;
         var current = type;
-        var unavailable = new HashSet<string>();
+        var unavailable = new Dictionary<string, bool>();
         while (current.Name != "NSObject")
         {
-            foreach (var declaration in new[] { current }.Concat(_categories.GetValueOrDefault(current) ?? []))
-            {
-                foreach (var method in declaration.Functions)
-                    if (method.Name is "alloc" or "new" or "init" && Unavailable(method))
-                        unavailable.Add(method.Name);
-            }
+            var methods = new[] { current }.Concat(_categories.GetValueOrDefault(current) ?? [])
+                .SelectMany(d => d.Functions).Where(IsFactory);
+            foreach (var group in methods.GroupBy(m => m.Name))
+                unavailable.TryAdd(group.Key, group.Any(m => Unavailable(m)));
             var parent = current.BaseTypes.FirstOrDefault()?.Type;
             if (parent is CppObjCGenericType generic) parent = generic.BaseType;
             if (parent is not CppClass superclass) return;
             current = superclass;
         }
 
-        bool Declared(string selector) => sources.Any(s => s.Functions.Any(f => f.Name == selector));
-        if (!unavailable.Contains("alloc") && !Declared("alloc"))
+        names.Add("AsNSObject");
+        names.Add("AsNSObjectProtocol");
+        _writer.WriteLine("public ObjCRuntime.NSObject AsNSObject => new(Handle);");
+        _writer.WriteLine("public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);");
+
+        static bool IsFactory(CppFunction method) => method.Name switch
         {
+            "alloc" or "new" => method.Flags.HasFlag(CppFunctionFlags.ClassMethod),
+            "init" => !method.Flags.HasFlag(CppFunctionFlags.ClassMethod),
+            _ => false
+        };
+        bool Declared(string selector) => sources.Any(s => s.Functions.Any(f => f.Name == selector && IsFactory(f)));
+        if (!unavailable.GetValueOrDefault("alloc") && !Declared("alloc"))
+        {
+            names.Add("Alloc");
             _writer.WriteLine("/// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>");
             _writer.WriteLine($"public static {name} Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);");
         }
-        if (unavailable.Contains("init")) return;
+        if (unavailable.GetValueOrDefault("init")) return;
         if (!Declared("init"))
         {
+            names.Add("Init");
             _writer.WriteLine("/// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>");
             _writer.WriteLine($"public {name} Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);");
         }
-        if (!unavailable.Contains("new") && !unavailable.Contains("alloc") && !Declared("new"))
+        if (!unavailable.GetValueOrDefault("new") && !unavailable.GetValueOrDefault("alloc") && !Declared("new"))
         {
-            WriteCache("New");
+            names.Add("New");
             _writer.WriteLine("/// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>");
-            _writer.WriteLine($"public static {name} New() => new({CallContainer(Partition(Framework(type)!))}.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, \"new\"u8)));");
+            _writer.WriteLine($"public static {name} New() => new(ObjCRuntime.NewInstance(ClassStatic));");
         }
     }
 

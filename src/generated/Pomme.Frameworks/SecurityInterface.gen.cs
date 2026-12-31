@@ -21,14 +21,14 @@ public static unsafe partial class SecurityInterface
         public static implicit operator ObjCRuntime.ObjCObject(SFAuthorizationPluginView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SFAuthorizationPluginView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SFAuthorizationPluginView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SFAuthorizationPluginView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SFAuthorizationPluginView New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static SFAuthorizationPluginView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithCallbacksAndEngineRef { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithCallbacksAndEngineRef(Security.AuthorizationCallbacks* callbacks, Security.AuthorizationEngineRef engineRef) =>
             new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallbacksAndEngineRef.Value, Native.Library, "initWithCallbacks:andEngineRef:"u8), callbacks, engineRef));
@@ -91,13 +91,14 @@ public static unsafe partial class SecurityInterface
         public static implicit operator ObjCRuntime.ObjCObject(SFAuthorizationView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SFAuthorizationView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SFAuthorizationView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SFAuthorizationView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SFAuthorizationView New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static SFAuthorizationView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_SetString { internal static nint Value; }
         public void SetString(sbyte* authorizationString) =>
@@ -158,13 +159,14 @@ public static unsafe partial class SecurityInterface
         public static implicit operator ObjCRuntime.ObjCObject(SFCertificatePanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SFCertificatePanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SFCertificatePanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SFCertificatePanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SFCertificatePanel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static SFCertificatePanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_SharedCertificatePanel { internal static nint Value; }
         public static SecurityInterface.SFCertificatePanel SharedCertificatePanel() =>
@@ -222,13 +224,14 @@ public static unsafe partial class SecurityInterface
         public static implicit operator ObjCRuntime.ObjCObject(SFCertificateView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SFCertificateView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SFCertificateView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SFCertificateView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SFCertificateView New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static SFCertificateView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSVisualEffectView AsNSVisualEffectView => new(Handle);
         private static class Cache_SetCertificate { internal static nint Value; }
         public void SetCertificate(Security.SecCertificateRef certificate) =>
@@ -289,13 +292,14 @@ public static unsafe partial class SecurityInterface
         public static implicit operator ObjCRuntime.ObjCObject(SFCertificateTrustPanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SFCertificateTrustPanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SFCertificateTrustPanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SFCertificateTrustPanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SFCertificateTrustPanel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static SFCertificateTrustPanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public SecurityInterface.SFCertificatePanel AsSFCertificatePanel => new(Handle);
         private static class Cache_SharedCertificateTrustPanel { internal static nint Value; }
         public static SecurityInterface.SFCertificateTrustPanel SharedCertificateTrustPanel() =>
@@ -326,13 +330,14 @@ public static unsafe partial class SecurityInterface
         public static implicit operator ObjCRuntime.ObjCObject(SFChooseIdentityPanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SFChooseIdentityPanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SFChooseIdentityPanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SFChooseIdentityPanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SFChooseIdentityPanel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static SFChooseIdentityPanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_SharedChooseIdentityPanel { internal static nint Value; }
         public static SecurityInterface.SFChooseIdentityPanel SharedChooseIdentityPanel() =>
@@ -396,13 +401,14 @@ public static unsafe partial class SecurityInterface
         public static implicit operator ObjCRuntime.ObjCObject(SFChooseIdentityTableCellView value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SFChooseIdentityTableCellView"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SFChooseIdentityTableCellView Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SFChooseIdentityTableCellView Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SFChooseIdentityTableCellView New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static SFChooseIdentityTableCellView New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSTableCellView AsNSTableCellView => new(Handle);
         private static class Cache_IssuerTextField { internal static nint Value; }
         public AppKit.NSTextField IssuerTextField() =>
@@ -424,13 +430,14 @@ public static unsafe partial class SecurityInterface
         public static implicit operator ObjCRuntime.ObjCObject(SFKeychainSavePanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SFKeychainSavePanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SFKeychainSavePanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SFKeychainSavePanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SFKeychainSavePanel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static SFKeychainSavePanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSSavePanel AsNSSavePanel => new(Handle);
         private static class Cache_SharedKeychainSavePanel { internal static nint Value; }
         public static SecurityInterface.SFKeychainSavePanel SharedKeychainSavePanel() =>
@@ -464,13 +471,14 @@ public static unsafe partial class SecurityInterface
         public static implicit operator ObjCRuntime.ObjCObject(SFKeychainSettingsPanel value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SFKeychainSettingsPanel"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SFKeychainSettingsPanel Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SFKeychainSettingsPanel Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SFKeychainSettingsPanel New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static SFKeychainSettingsPanel New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSPanel AsNSPanel => new(Handle);
         private static class Cache_SharedKeychainSettingsPanel { internal static nint Value; }
         public static SecurityInterface.SFKeychainSettingsPanel SharedKeychainSettingsPanel() =>

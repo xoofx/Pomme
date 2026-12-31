@@ -21,14 +21,14 @@ public static unsafe partial class FileProvider
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderItemVersion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFileProviderItemVersion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFileProviderItemVersion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSFileProviderItemVersion Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSFileProviderItemVersion New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSFileProviderItemVersion New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithContentVersionMetadataVersion { internal static nint Value; }
         public NSFileProviderItemVersion InitWithContentVersionMetadataVersion(Foundation.NSData contentVersion, Foundation.NSData metadataVersion) =>
             new NSFileProviderItemVersion(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentVersionMetadataVersion.Value, Native.Library, "initWithContentVersion:metadataVersion:"u8), contentVersion.Handle, metadataVersion.Handle));
@@ -284,14 +284,14 @@ public static unsafe partial class FileProvider
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderDomainVersion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFileProviderDomainVersion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFileProviderDomainVersion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSFileProviderDomainVersion Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSFileProviderDomainVersion New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSFileProviderDomainVersion New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Next { internal static nint Value; }
         public FileProvider.NSFileProviderDomainVersion Next() =>
@@ -313,14 +313,14 @@ public static unsafe partial class FileProvider
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderDomain value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFileProviderDomain"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFileProviderDomain Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSFileProviderDomain Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSFileProviderDomain New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSFileProviderDomain New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithIdentifierDisplayName { internal static nint Value; }
         public NSFileProviderDomain InitWithIdentifierDisplayName(Foundation.NSString identifier, Foundation.NSString displayName) =>
             new NSFileProviderDomain(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierDisplayName.Value, Native.Library, "initWithIdentifier:displayName:"u8), identifier.Handle, displayName.Handle));
@@ -493,9 +493,10 @@ public static unsafe partial class FileProvider
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFileProviderManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFileProviderManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ManagerForDomain { internal static nint Value; }
         public static NSFileProviderManager ManagerForDomain(FileProvider.NSFileProviderDomain domain) =>
             new NSFileProviderManager(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ManagerForDomain.Value, Native.Library, "managerForDomain:"u8), domain.Handle));
@@ -673,14 +674,14 @@ public static unsafe partial class FileProvider
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFileProviderRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFileProviderRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSFileProviderRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSFileProviderRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSFileProviderRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_IsSystemRequest { internal static nint Value; }
         public bool IsSystemRequest() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSystemRequest.Value, Native.Library, "isSystemRequest"u8));
@@ -1010,14 +1011,14 @@ public static unsafe partial class FileProvider
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderStringSearchRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFileProviderStringSearchRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFileProviderStringSearchRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSFileProviderStringSearchRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSFileProviderStringSearchRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSFileProviderStringSearchRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Query { internal static nint Value; }
         public Foundation.NSString Query() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Query.Value, Native.Library, "query"u8)));
@@ -1293,14 +1294,14 @@ public static unsafe partial class FileProvider
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderKnownFolderLocation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFileProviderKnownFolderLocation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFileProviderKnownFolderLocation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public NSFileProviderKnownFolderLocation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSFileProviderKnownFolderLocation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSFileProviderKnownFolderLocation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithParentItemIdentifierFilename { internal static nint Value; }
         public NSFileProviderKnownFolderLocation InitWithParentItemIdentifierFilename(Foundation.NSString parentItemIdentifier, Foundation.NSString filename) =>
             new NSFileProviderKnownFolderLocation(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithParentItemIdentifierFilename.Value, Native.Library, "initWithParentItemIdentifier:filename:"u8), parentItemIdentifier.Handle, filename.Handle));
@@ -1321,12 +1322,12 @@ public static unsafe partial class FileProvider
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderKnownFolderLocations value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFileProviderKnownFolderLocations"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static NSFileProviderKnownFolderLocations Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static NSFileProviderKnownFolderLocations New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static NSFileProviderKnownFolderLocations New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public NSFileProviderKnownFolderLocations Init() =>
             new NSFileProviderKnownFolderLocations(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));

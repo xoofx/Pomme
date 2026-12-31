@@ -21,14 +21,14 @@ public static unsafe partial class ContactsUI
         public static implicit operator ObjCRuntime.ObjCObject(CNContactPicker value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNContactPicker"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNContactPicker Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CNContactPicker Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CNContactPicker New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static CNContactPicker New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ShowRelativeToRectOfViewPreferredEdge { internal static nint Value; }
         public void ShowRelativeToRectOfViewPreferredEdge(CoreFoundation.CGRect positioningRect, AppKit.NSView positioningView, Foundation.NSRectEdge preferredEdge) =>
             PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_ShowRelativeToRectOfViewPreferredEdge.Value, Native.Library, "showRelativeToRect:ofView:preferredEdge:"u8), positioningRect, positioningView.Handle, (ulong)preferredEdge);
@@ -96,13 +96,14 @@ public static unsafe partial class ContactsUI
         public static implicit operator ObjCRuntime.ObjCObject(CNContactViewController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNContactViewController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static CNContactViewController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public CNContactViewController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static CNContactViewController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static CNContactViewController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSViewController AsNSViewController => new(Handle);
         private static class Cache_DescriptorForRequiredKeys { internal static nint Value; }
         public static Contacts.CNKeyDescriptorProtocol DescriptorForRequiredKeys() =>

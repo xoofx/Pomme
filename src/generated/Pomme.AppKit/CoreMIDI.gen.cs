@@ -30,9 +30,10 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDICIProfileState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICIProfileState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDICIProfileState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithChannelEnabledProfilesDisabledProfiles { internal static nint Value; }
         public MIDICIProfileState InitWithChannelEnabledProfilesDisabledProfiles(byte midiChannelNum, Foundation.NSArray enabled, Foundation.NSArray disabled) =>
@@ -63,9 +64,10 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDICIProfile value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICIProfile"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDICIProfile Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithData { internal static nint Value; }
         public MIDICIProfile InitWithData(Foundation.NSData data) =>
@@ -313,14 +315,14 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDINetworkHost value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDINetworkHost"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDINetworkHost Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MIDINetworkHost Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MIDINetworkHost New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MIDINetworkHost New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_HostWithNameAddressPort { internal static nint Value; }
         public static MIDINetworkHost HostWithNameAddressPort(Foundation.NSString name, Foundation.NSString address, nuint port) =>
             new MIDINetworkHost(PommeAppKitDispatch.msg_nint_nint_nint_nint_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HostWithNameAddressPort.Value, Native.Library, "hostWithName:address:port:"u8), name.Handle, address.Handle, port));
@@ -362,14 +364,14 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDINetworkConnection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDINetworkConnection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDINetworkConnection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MIDINetworkConnection Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MIDINetworkConnection New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MIDINetworkConnection New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_ConnectionWithHost { internal static nint Value; }
         public static MIDINetworkConnection ConnectionWithHost(CoreMIDI.MIDINetworkHost host) =>
             new MIDINetworkConnection(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConnectionWithHost.Value, Native.Library, "connectionWithHost:"u8), host.Handle));
@@ -390,14 +392,14 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDINetworkSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDINetworkSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDINetworkSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MIDINetworkSession Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MIDINetworkSession New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MIDINetworkSession New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DefaultSession { internal static nint Value; }
         public static CoreMIDI.MIDINetworkSession DefaultSession() =>
             new CoreMIDI.MIDINetworkSession(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultSession.Value, Native.Library, "defaultSession"u8)));
@@ -460,9 +462,10 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDI2DeviceInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDI2DeviceInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDI2DeviceInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithManufacturerIDFamilyModelNumberRevisionLevel { internal static nint Value; }
         public MIDI2DeviceInfo InitWithManufacturerIDFamilyModelNumberRevisionLevel(CoreMIDI.MIDI2DeviceManufacturer manufacturerID, ushort family, ushort modelNumber, CoreMIDI.MIDI2DeviceRevisionLevel revisionLevel) =>
             new MIDI2DeviceInfo(PommeAppKitDispatch.msg_nint_nint_CoreMIDI_MIDI2DeviceManufacturer_ushort_ushort_CoreMIDI_MIDI2DeviceRevisionLevel_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithManufacturerIDFamilyModelNumberRevisionLevel.Value, Native.Library, "initWithManufacturerID:family:modelNumber:revisionLevel:"u8), manufacturerID, family, modelNumber, revisionLevel));
@@ -492,9 +495,10 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDIUMPEndpoint value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDIUMPEndpoint"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDIUMPEndpoint Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
@@ -548,9 +552,10 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDIUMPFunctionBlock value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDIUMPFunctionBlock"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDIUMPFunctionBlock Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
@@ -598,9 +603,10 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDICIDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICIDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDICIDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DeviceInfo { internal static nint Value; }
         public CoreMIDI.MIDI2DeviceInfo DeviceInfo() =>
             new CoreMIDI.MIDI2DeviceInfo(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeviceInfo.Value, Native.Library, "deviceInfo"u8)));
@@ -645,9 +651,10 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDIUMPCIProfile value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDIUMPCIProfile"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDIUMPCIProfile Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SetProfileStateEnabledChannelCountError { internal static nint Value; }
         public bool SetProfileStateEnabledChannelCountError(bool isEnabled, ushort enabledChannelCount, Foundation.NSError* error) =>
             PommeAppKitDispatch.msg_nint_nint_bool_ushort_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SetProfileStateEnabledChannelCountError.Value, Native.Library, "setProfileState:enabledChannelCount:error:"u8), isEnabled, enabledChannelCount, error);
@@ -686,14 +693,14 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDIUMPEndpointManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDIUMPEndpointManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDIUMPEndpointManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MIDIUMPEndpointManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MIDIUMPEndpointManager New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MIDIUMPEndpointManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SharedInstance { internal static nint Value; }
         public static CoreMIDI.MIDIUMPEndpointManager SharedInstance() =>
             new CoreMIDI.MIDIUMPEndpointManager(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedInstance.Value, Native.Library, "sharedInstance"u8)));
@@ -714,6 +721,8 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDIUMPMutableEndpoint value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDIUMPMutableEndpoint"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDIUMPMutableEndpoint Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CoreMIDI.MIDIUMPEndpoint AsMIDIUMPEndpoint => new(Handle);
@@ -752,6 +761,8 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDIUMPMutableFunctionBlock value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDIUMPMutableFunctionBlock"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDIUMPMutableFunctionBlock Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CoreMIDI.MIDIUMPFunctionBlock AsMIDIUMPFunctionBlock => new(Handle);
@@ -784,14 +795,14 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDICIDeviceManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICIDeviceManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDICIDeviceManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MIDICIDeviceManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MIDICIDeviceManager New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MIDICIDeviceManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SharedInstance { internal static nint Value; }
         public static CoreMIDI.MIDICIDeviceManager SharedInstance() =>
             new CoreMIDI.MIDICIDeviceManager(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedInstance.Value, Native.Library, "sharedInstance"u8)));
@@ -831,9 +842,10 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDICIDeviceInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICIDeviceInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDICIDeviceInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithDestinationManufacturerFamilyModelRevision { internal static nint Value; }
         public MIDICIDeviceInfo InitWithDestinationManufacturerFamilyModelRevision(uint midiDestination, Foundation.NSData manufacturer, Foundation.NSData family, Foundation.NSData modelNumber, Foundation.NSData revisionLevel) =>
@@ -867,9 +879,10 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDICIDiscoveredNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICIDiscoveredNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDICIDiscoveredNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Destination { internal static nint Value; }
         public uint Destination() =>
@@ -900,9 +913,10 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDICISession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICISession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDICISession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithDiscoveredNodeDataReadyHandlerDisconnectHandler { internal static nint Value; }
         public MIDICISession InitWithDiscoveredNodeDataReadyHandlerDisconnectHandler(CoreMIDI.MIDICIDiscoveredNode discoveredNode, nint handler, nint disconnectHandler) =>
             new MIDICISession(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDiscoveredNodeDataReadyHandlerDisconnectHandler.Value, Native.Library, "initWithDiscoveredNode:dataReadyHandler:disconnectHandler:"u8), discoveredNode.Handle, handler, disconnectHandler));
@@ -962,14 +976,14 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDICIDiscoveryManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICIDiscoveryManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDICIDiscoveryManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public MIDICIDiscoveryManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static MIDICIDiscoveryManager New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static MIDICIDiscoveryManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SharedInstance { internal static nint Value; }
         public static CoreMIDI.MIDICIDiscoveryManager SharedInstance() =>
             new CoreMIDI.MIDICIDiscoveryManager(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedInstance.Value, Native.Library, "sharedInstance"u8)));
@@ -1021,9 +1035,10 @@ public static unsafe partial class CoreMIDI
         public static implicit operator ObjCRuntime.ObjCObject(MIDICIResponder value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICIResponder"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MIDICIResponder Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithDeviceInfoProfileDelegateProfileStatesSupportProperties { internal static nint Value; }
         public MIDICIResponder InitWithDeviceInfoProfileDelegateProfileStatesSupportProperties(CoreMIDI.MIDICIDeviceInfo deviceInfo, CoreMIDI.MIDICIProfileResponderDelegateProtocol @delegate, Foundation.NSArray profileList, bool propertiesSupported) =>
             new MIDICIResponder(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceInfoProfileDelegateProfileStatesSupportProperties.Value, Native.Library, "initWithDeviceInfo:profileDelegate:profileStates:supportProperties:"u8), deviceInfo.Handle, @delegate.Handle, profileList.Handle, propertiesSupported));

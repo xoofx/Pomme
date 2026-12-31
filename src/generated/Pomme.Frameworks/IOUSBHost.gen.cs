@@ -40,9 +40,10 @@ public static unsafe partial class IOUSBHost
         public static implicit operator ObjCRuntime.ObjCObject(IOUSBHostObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static IOUSBHostObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithIOServiceOptionsQueueErrorInterestHandler { internal static nint Value; }
         public IOUSBHostObject InitWithIOServiceOptionsQueueErrorInterestHandler(uint ioService, IOUSBHost.IOUSBHostObjectInitOptions options, ObjCRuntime.NSObject queue, Foundation.NSError* error, nint interestHandler) =>
             new IOUSBHostObject(PommeFrameworksDispatch.msg_nint_nint_uint_ulong_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIOServiceOptionsQueueErrorInterestHandler.Value, Native.Library, "initWithIOService:options:queue:error:interestHandler:"u8), ioService, (ulong)options, queue.Handle, error, interestHandler));
@@ -141,6 +142,8 @@ public static unsafe partial class IOUSBHost
         public static implicit operator ObjCRuntime.ObjCObject(IOUSBHostDevice value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostDevice"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static IOUSBHostDevice Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public IOUSBHost.IOUSBHostObject AsIOUSBHostObject => new(Handle);
@@ -173,6 +176,8 @@ public static unsafe partial class IOUSBHost
         public static implicit operator ObjCRuntime.ObjCObject(IOUSBHostInterface value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostInterface"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static IOUSBHostInterface Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public IOUSBHost.IOUSBHostObject AsIOUSBHostObject => new(Handle);
@@ -214,6 +219,8 @@ public static unsafe partial class IOUSBHost
         public static implicit operator ObjCRuntime.ObjCObject(IOUSBHostPipe value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostPipe"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static IOUSBHostPipe Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public IOUSBHost.IOUSBHostIOSource AsIOUSBHostIOSource => new(Handle);
@@ -300,9 +307,10 @@ public static unsafe partial class IOUSBHost
         public static implicit operator ObjCRuntime.ObjCObject(IOUSBHostIOSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostIOSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static IOUSBHostIOSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_HostInterface { internal static nint Value; }
         public IOUSBHost.IOUSBHostInterface HostInterface() =>
             new IOUSBHost.IOUSBHostInterface(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HostInterface.Value, Native.Library, "hostInterface"u8)));
@@ -334,6 +342,8 @@ public static unsafe partial class IOUSBHost
         public static implicit operator ObjCRuntime.ObjCObject(IOUSBHostStream value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostStream"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static IOUSBHostStream Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public IOUSBHost.IOUSBHostIOSource AsIOUSBHostIOSource => new(Handle);
@@ -376,9 +386,10 @@ public static unsafe partial class IOUSBHost
         public static implicit operator ObjCRuntime.ObjCObject(IOUSBHostCIControllerStateMachine value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostCIControllerStateMachine"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static IOUSBHostCIControllerStateMachine Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithInterfaceError { internal static nint Value; }
         public IOUSBHostCIControllerStateMachine InitWithInterfaceError(IOUSBHost.IOUSBHostControllerInterface @interface, Foundation.NSError* error) =>
             new IOUSBHostCIControllerStateMachine(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceError.Value, Native.Library, "initWithInterface:error:"u8), @interface.Handle, error));
@@ -414,9 +425,10 @@ public static unsafe partial class IOUSBHost
         public static implicit operator ObjCRuntime.ObjCObject(IOUSBHostControllerInterface value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostControllerInterface"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static IOUSBHostControllerInterface Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithCapabilitiesQueueInterruptRateHzErrorCommandHandlerDoorbellHandlerInterestHandler { internal static nint Value; }
         public IOUSBHostControllerInterface InitWithCapabilitiesQueueInterruptRateHzErrorCommandHandlerDoorbellHandlerInterestHandler(Foundation.NSData capabilities, ObjCRuntime.NSObject queue, nuint interruptRateHz, Foundation.NSError* error, nint commandHandler, nint doorbellHandler, void* interestHandler) =>
             new IOUSBHostControllerInterface(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nuint_ptr_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCapabilitiesQueueInterruptRateHzErrorCommandHandlerDoorbellHandlerInterestHandler.Value, Native.Library, "initWithCapabilities:queue:interruptRateHz:error:commandHandler:doorbellHandler:interestHandler:"u8), capabilities.Handle, queue.Handle, interruptRateHz, error, commandHandler, doorbellHandler, interestHandler));
@@ -479,9 +491,10 @@ public static unsafe partial class IOUSBHost
         public static implicit operator ObjCRuntime.ObjCObject(IOUSBHostCIPortStateMachine value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostCIPortStateMachine"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static IOUSBHostCIPortStateMachine Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithInterfacePortNumberError { internal static nint Value; }
         public IOUSBHostCIPortStateMachine InitWithInterfacePortNumberError(IOUSBHost.IOUSBHostControllerInterface @interface, nuint portNumber, Foundation.NSError* error) =>
             new IOUSBHostCIPortStateMachine(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfacePortNumberError.Value, Native.Library, "initWithInterface:portNumber:error:"u8), @interface.Handle, portNumber, error));
@@ -544,9 +557,10 @@ public static unsafe partial class IOUSBHost
         public static implicit operator ObjCRuntime.ObjCObject(IOUSBHostCIDeviceStateMachine value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostCIDeviceStateMachine"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static IOUSBHostCIDeviceStateMachine Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithInterfaceCommandError { internal static nint Value; }
         public IOUSBHostCIDeviceStateMachine InitWithInterfaceCommandError(IOUSBHost.IOUSBHostControllerInterface @interface, IOUSBHost.IOUSBHostCIMessage* command, Foundation.NSError* error) =>
             new IOUSBHostCIDeviceStateMachine(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceCommandError.Value, Native.Library, "initWithInterface:command:error:"u8), @interface.Handle, command, error));
@@ -585,9 +599,10 @@ public static unsafe partial class IOUSBHost
         public static implicit operator ObjCRuntime.ObjCObject(IOUSBHostCIEndpointStateMachine value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostCIEndpointStateMachine"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static IOUSBHostCIEndpointStateMachine Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithInterfaceCommandError { internal static nint Value; }
         public IOUSBHostCIEndpointStateMachine InitWithInterfaceCommandError(IOUSBHost.IOUSBHostControllerInterface @interface, IOUSBHost.IOUSBHostCIMessage* command, Foundation.NSError* error) =>
             new IOUSBHostCIEndpointStateMachine(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceCommandError.Value, Native.Library, "initWithInterface:command:error:"u8), @interface.Handle, command, error));

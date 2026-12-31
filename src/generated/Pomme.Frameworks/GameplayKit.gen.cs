@@ -21,14 +21,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKComponent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKComponent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKComponent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKComponent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKComponent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKComponent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_UpdateWithDeltaTime { internal static nint Value; }
@@ -57,12 +57,12 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKEntity value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKEntity"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKEntity Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKEntity New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKEntity New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Entity { internal static nint Value; }
@@ -100,14 +100,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKComponentSystem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKComponentSystem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKComponentSystem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKComponentSystem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKComponentSystem New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKComponentSystem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSFastEnumerationProtocol AsNSFastEnumerationProtocol => new(Handle);
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public ObjCRuntime.ObjCObject ObjectAtIndexedSubscript(nuint idx) =>
@@ -153,14 +153,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKObstacle value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKObstacle"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKObstacle Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKObstacle Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKObstacle New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKObstacle New() => new(ObjCRuntime.NewInstance(ClassStatic));
     }
     public readonly partial struct GKCircleObstacle(nint handle) : ObjCRuntime.IObjCObject, IEquatable<GKCircleObstacle>
     {
@@ -175,13 +175,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKCircleObstacle value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKCircleObstacle"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKCircleObstacle Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKCircleObstacle Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKCircleObstacle New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKCircleObstacle New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKObstacle AsGKObstacle => new(Handle);
         private static class Cache_ObstacleWithRadius { internal static nint Value; }
         public static GKCircleObstacle ObstacleWithRadius(float radius) =>
@@ -209,13 +210,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKPolygonObstacle value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKPolygonObstacle"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKPolygonObstacle Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKPolygonObstacle Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKPolygonObstacle New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKPolygonObstacle New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKObstacle AsGKObstacle => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ObstacleWithPointsCount { internal static nint Value; }
@@ -241,13 +243,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKSphereObstacle value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKSphereObstacle"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKSphereObstacle Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKSphereObstacle Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKSphereObstacle New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKSphereObstacle New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKObstacle AsGKObstacle => new(Handle);
         private static class Cache_ObstacleWithRadius { internal static nint Value; }
         public static GKSphereObstacle ObstacleWithRadius(float radius) =>
@@ -275,14 +278,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKBehavior value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKBehavior"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKBehavior Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKBehavior Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKBehavior New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKBehavior New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSFastEnumerationProtocol AsNSFastEnumerationProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_BehaviorWithGoalWeight { internal static nint Value; }
@@ -335,14 +338,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKGoal value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKGoal"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKGoal Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKGoal Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKGoal New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKGoal New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_GoalToSeekAgent { internal static nint Value; }
         public static GKGoal GoalToSeekAgent(GameplayKit.GKAgent agent) =>
@@ -394,13 +397,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKAgent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKAgent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKAgent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKAgent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKAgent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKAgent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKComponent AsGKComponent => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Delegate { internal static nint Value; }
@@ -484,14 +488,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKPath value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKPath"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKPath Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKPath Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKPath New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKPath New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_PathWithPointsCountRadiusCyclical { internal static nint Value; }
         public static GKPath PathWithPointsCountRadiusCyclical(void* points, nuint count, float radius, bool cyclical) =>
             new GKPath(PommeFrameworksDispatch.msg_nint_nint_ptr_nuint_float_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PathWithPointsCountRadiusCyclical.Value, Native.Library, "pathWithPoints:count:radius:cyclical:"u8), points, count, radius, cyclical));
@@ -539,14 +543,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKGraphNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKGraphNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKGraphNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKGraphNode Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKGraphNode New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKGraphNode New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_AddConnectionsToNodesBidirectional { internal static nint Value; }
         public void AddConnectionsToNodesBidirectional(Foundation.NSArray nodes, bool bidirectional) =>
@@ -583,13 +587,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKAgent2D value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKAgent2D"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKAgent2D Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKAgent2D Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKAgent2D New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKAgent2D New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKAgent AsGKAgent => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_UpdateWithDeltaTime { internal static nint Value; }
@@ -615,13 +620,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKAgent3D value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKAgent3D"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKAgent3D Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKAgent3D Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKAgent3D New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKAgent3D New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKAgent AsGKAgent => new(Handle);
         private static class Cache_UpdateWithDeltaTime { internal static nint Value; }
         public void UpdateWithDeltaTime(double seconds) =>
@@ -646,13 +652,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKCompositeBehavior value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKCompositeBehavior"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKCompositeBehavior Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKCompositeBehavior Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKCompositeBehavior New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKCompositeBehavior New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKBehavior AsGKBehavior => new(Handle);
         private static class Cache_BehaviorWithBehaviors { internal static nint Value; }
         public static GKCompositeBehavior BehaviorWithBehaviors(Foundation.NSArray behaviors) =>
@@ -788,14 +795,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKGraph value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKGraph"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKGraph Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKGraph Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKGraph New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKGraph New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_GraphWithNodes { internal static nint Value; }
@@ -833,13 +840,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKGridGraph value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKGridGraph"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKGridGraph Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKGridGraph Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKGridGraph New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKGridGraph New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKGraph AsGKGraph => new(Handle);
         private static class Cache_ConnectNodeToAdjacentNodes { internal static nint Value; }
         public void ConnectNodeToAdjacentNodes(GameplayKit.GKGridGraphNode node) =>
@@ -870,13 +878,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKGridGraphNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKGridGraphNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKGridGraphNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKGridGraphNode Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKGridGraphNode New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKGridGraphNode New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKGraphNode AsGKGraphNode => new(Handle);
     }
     public readonly partial struct GKObstacleGraph(nint handle) : ObjCRuntime.IObjCObject, IEquatable<GKObstacleGraph>
@@ -892,13 +901,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKObstacleGraph value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKObstacleGraph"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKObstacleGraph Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKObstacleGraph Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKObstacleGraph New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKObstacleGraph New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKGraph AsGKGraph => new(Handle);
         private static class Cache_GraphWithObstaclesBufferRadius { internal static nint Value; }
         public static GKObstacleGraph GraphWithObstaclesBufferRadius(Foundation.NSArray obstacles, float bufferRadius) =>
@@ -965,13 +975,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKGraphNode2D value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKGraphNode2D"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKGraphNode2D Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKGraphNode2D Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKGraphNode2D New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKGraphNode2D New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKGraphNode AsGKGraphNode => new(Handle);
     }
     public readonly partial struct GKGraphNode3D(nint handle) : ObjCRuntime.IObjCObject, IEquatable<GKGraphNode3D>
@@ -987,13 +998,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKGraphNode3D value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKGraphNode3D"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKGraphNode3D Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKGraphNode3D Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKGraphNode3D New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKGraphNode3D New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKGraphNode AsGKGraphNode => new(Handle);
     }
     public readonly partial struct GKRandomProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<GKRandomProtocol>
@@ -1035,12 +1047,12 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKRandomSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKRandomSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKRandomSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKRandomSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKRandomSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKRandomProtocol AsGKRandomProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
@@ -1070,11 +1082,12 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKARC4RandomSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKARC4RandomSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKARC4RandomSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKARC4RandomSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKARC4RandomSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKRandomSource AsGKRandomSource => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public GKARC4RandomSource Init() =>
@@ -1105,11 +1118,12 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKLinearCongruentialRandomSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKLinearCongruentialRandomSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKLinearCongruentialRandomSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKLinearCongruentialRandomSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKLinearCongruentialRandomSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKRandomSource AsGKRandomSource => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public GKLinearCongruentialRandomSource Init() =>
@@ -1137,11 +1151,12 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKMersenneTwisterRandomSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKMersenneTwisterRandomSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKMersenneTwisterRandomSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKMersenneTwisterRandomSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKMersenneTwisterRandomSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKRandomSource AsGKRandomSource => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public GKMersenneTwisterRandomSource Init() =>
@@ -1199,13 +1214,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKMeshGraph value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKMeshGraph"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKMeshGraph Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKMeshGraph Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKMeshGraph New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKMeshGraph New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKGraph AsGKGraph => new(Handle);
         private static class Cache_AddObstacles { internal static nint Value; }
         public void AddObstacles(Foundation.NSArray obstacles) =>
@@ -1251,14 +1267,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKMinmaxStrategist value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKMinmaxStrategist"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKMinmaxStrategist Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKMinmaxStrategist Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKMinmaxStrategist New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKMinmaxStrategist New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKStrategistProtocol AsGKStrategistProtocol => new(Handle);
         private static class Cache_BestMoveForPlayer { internal static nint Value; }
         public GameplayKit.GKGameModelUpdateProtocol BestMoveForPlayer(GameplayKit.GKGameModelPlayerProtocol player) =>
@@ -1286,14 +1302,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKMonteCarloStrategist value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKMonteCarloStrategist"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKMonteCarloStrategist Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKMonteCarloStrategist Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKMonteCarloStrategist New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKMonteCarloStrategist New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKStrategistProtocol AsGKStrategistProtocol => new(Handle);
         private static class Cache_Budget { internal static nint Value; }
         public nuint Budget() =>
@@ -1321,14 +1337,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKDecisionNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKDecisionNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKDecisionNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKDecisionNode Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKDecisionNode New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKDecisionNode New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_CreateBranchWithValueAttribute { internal static nint Value; }
         public GKDecisionNode CreateBranchWithValueAttribute(Foundation.NSNumber value, ObjCRuntime.NSObjectProtocol attribute) =>
             new GKDecisionNode(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreateBranchWithValueAttribute.Value, Native.Library, "createBranchWithValue:attribute:"u8), value.Handle, attribute.Handle));
@@ -1352,14 +1368,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKDecisionTree value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKDecisionTree"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKDecisionTree Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKDecisionTree Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKDecisionTree New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKDecisionTree New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithAttribute { internal static nint Value; }
         public GKDecisionTree InitWithAttribute(ObjCRuntime.NSObjectProtocol attribute) =>
@@ -1399,14 +1415,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKNoiseSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKNoiseSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKNoiseSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKNoiseSource Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKNoiseSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKNoiseSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
     }
     public readonly partial struct GKCoherentNoiseSource(nint handle) : ObjCRuntime.IObjCObject, IEquatable<GKCoherentNoiseSource>
     {
@@ -1421,13 +1437,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKCoherentNoiseSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKCoherentNoiseSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKCoherentNoiseSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKCoherentNoiseSource Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKCoherentNoiseSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKCoherentNoiseSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKNoiseSource AsGKNoiseSource => new(Handle);
         private static class Cache_Frequency { internal static nint Value; }
         public double Frequency() =>
@@ -1467,13 +1484,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKPerlinNoiseSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKPerlinNoiseSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKPerlinNoiseSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKPerlinNoiseSource Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKPerlinNoiseSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKPerlinNoiseSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKCoherentNoiseSource AsGKCoherentNoiseSource => new(Handle);
         private static class Cache_PerlinNoiseSourceWithFrequencyOctaveCountPersistenceLacunaritySeed { internal static nint Value; }
         public static GKPerlinNoiseSource PerlinNoiseSourceWithFrequencyOctaveCountPersistenceLacunaritySeed(double frequency, nint octaveCount, double persistence, double lacunarity, int seed) =>
@@ -1501,13 +1519,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKBillowNoiseSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKBillowNoiseSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKBillowNoiseSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKBillowNoiseSource Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKBillowNoiseSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKBillowNoiseSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKCoherentNoiseSource AsGKCoherentNoiseSource => new(Handle);
         private static class Cache_BillowNoiseSourceWithFrequencyOctaveCountPersistenceLacunaritySeed { internal static nint Value; }
         public static GKBillowNoiseSource BillowNoiseSourceWithFrequencyOctaveCountPersistenceLacunaritySeed(double frequency, nint octaveCount, double persistence, double lacunarity, int seed) =>
@@ -1535,13 +1554,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKRidgedNoiseSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKRidgedNoiseSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKRidgedNoiseSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKRidgedNoiseSource Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKRidgedNoiseSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKRidgedNoiseSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKCoherentNoiseSource AsGKCoherentNoiseSource => new(Handle);
         private static class Cache_RidgedNoiseSourceWithFrequencyOctaveCountLacunaritySeed { internal static nint Value; }
         public static GKRidgedNoiseSource RidgedNoiseSourceWithFrequencyOctaveCountLacunaritySeed(double frequency, nint octaveCount, double lacunarity, int seed) =>
@@ -1563,13 +1583,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKVoronoiNoiseSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKVoronoiNoiseSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKVoronoiNoiseSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKVoronoiNoiseSource Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKVoronoiNoiseSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKVoronoiNoiseSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKNoiseSource AsGKNoiseSource => new(Handle);
         private static class Cache_VoronoiNoiseWithFrequencyDisplacementDistanceEnabledSeed { internal static nint Value; }
         public static GKVoronoiNoiseSource VoronoiNoiseWithFrequencyDisplacementDistanceEnabledSeed(double frequency, double displacement, bool distanceEnabled, int seed) =>
@@ -1615,13 +1636,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKConstantNoiseSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKConstantNoiseSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKConstantNoiseSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKConstantNoiseSource Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKConstantNoiseSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKConstantNoiseSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKNoiseSource AsGKNoiseSource => new(Handle);
         private static class Cache_ConstantNoiseWithValue { internal static nint Value; }
         public static GKConstantNoiseSource ConstantNoiseWithValue(double value) =>
@@ -1649,13 +1671,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKCylindersNoiseSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKCylindersNoiseSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKCylindersNoiseSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKCylindersNoiseSource Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKCylindersNoiseSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKCylindersNoiseSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKNoiseSource AsGKNoiseSource => new(Handle);
         private static class Cache_CylindersNoiseWithFrequency { internal static nint Value; }
         public static GKCylindersNoiseSource CylindersNoiseWithFrequency(double frequency) =>
@@ -1683,13 +1706,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKSpheresNoiseSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKSpheresNoiseSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKSpheresNoiseSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKSpheresNoiseSource Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKSpheresNoiseSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKSpheresNoiseSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKNoiseSource AsGKNoiseSource => new(Handle);
         private static class Cache_SpheresNoiseWithFrequency { internal static nint Value; }
         public static GKSpheresNoiseSource SpheresNoiseWithFrequency(double frequency) =>
@@ -1717,13 +1741,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKCheckerboardNoiseSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKCheckerboardNoiseSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKCheckerboardNoiseSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKCheckerboardNoiseSource Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKCheckerboardNoiseSource New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKCheckerboardNoiseSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKNoiseSource AsGKNoiseSource => new(Handle);
         private static class Cache_CheckerboardNoiseWithSquareSize { internal static nint Value; }
         public static GKCheckerboardNoiseSource CheckerboardNoiseWithSquareSize(double squareSize) =>
@@ -1751,12 +1776,12 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKNoise value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKNoise"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKNoise Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKNoise New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKNoise New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public GKNoise Init() =>
             new GKNoise(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -1837,12 +1862,12 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKNoiseMap value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKNoiseMap"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKNoiseMap Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKNoiseMap New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKNoiseMap New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public GKNoiseMap Init() =>
             new GKNoiseMap(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -1869,14 +1894,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKOctreeNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKOctreeNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKOctreeNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKOctreeNode Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKOctreeNode New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKOctreeNode New() => new(ObjCRuntime.NewInstance(ClassStatic));
     }
     public readonly partial struct GKOctree(nint handle) : ObjCRuntime.IObjCObject, IEquatable<GKOctree>
     {
@@ -1891,14 +1916,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKOctree value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKOctree"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKOctree Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKOctree Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKOctree New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKOctree New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_RemoveElement { internal static nint Value; }
         public bool RemoveElement(ObjCRuntime.ObjCObject element) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RemoveElement.Value, Native.Library, "removeElement:"u8), element.Handle);
@@ -1919,14 +1944,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKQuadtreeNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKQuadtreeNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKQuadtreeNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKQuadtreeNode Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKQuadtreeNode New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKQuadtreeNode New() => new(ObjCRuntime.NewInstance(ClassStatic));
     }
     public readonly partial struct GKQuadtree(nint handle) : ObjCRuntime.IObjCObject, IEquatable<GKQuadtree>
     {
@@ -1941,14 +1966,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKQuadtree value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKQuadtree"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKQuadtree Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKQuadtree Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKQuadtree New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKQuadtree New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_RemoveElement { internal static nint Value; }
         public bool RemoveElement(ObjCRuntime.ObjCObject element) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_RemoveElement.Value, Native.Library, "removeElement:"u8), element.Handle);
@@ -1969,14 +1994,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKRandomDistribution value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKRandomDistribution"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKRandomDistribution Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKRandomDistribution Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKRandomDistribution New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKRandomDistribution New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKRandomProtocol AsGKRandomProtocol => new(Handle);
         private static class Cache_InitWithRandomSourceLowestValueHighestValue { internal static nint Value; }
         public GKRandomDistribution InitWithRandomSourceLowestValueHighestValue(GameplayKit.GKRandomProtocol source, nint lowestInclusive, nint highestInclusive) =>
@@ -2028,13 +2053,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKGaussianDistribution value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKGaussianDistribution"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKGaussianDistribution Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKGaussianDistribution Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKGaussianDistribution New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKGaussianDistribution New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKRandomDistribution AsGKRandomDistribution => new(Handle);
         private static class Cache_InitWithRandomSourceLowestValueHighestValue { internal static nint Value; }
         public GKGaussianDistribution InitWithRandomSourceLowestValueHighestValue(GameplayKit.GKRandomProtocol source, nint lowestInclusive, nint highestInclusive) =>
@@ -2062,13 +2088,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKShuffledDistribution value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKShuffledDistribution"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKShuffledDistribution Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKShuffledDistribution Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKShuffledDistribution New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKShuffledDistribution New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKRandomDistribution AsGKRandomDistribution => new(Handle);
     }
     public readonly partial struct GKRTree(nint handle) : ObjCRuntime.IObjCObject, IEquatable<GKRTree>
@@ -2084,14 +2111,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKRTree value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKRTree"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKRTree Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKRTree Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKRTree New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKRTree New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_TreeWithMaxNumberOfChildren { internal static nint Value; }
         public static GKRTree TreeWithMaxNumberOfChildren(nuint maxNumberOfChildren) =>
             new GKRTree(PommeFrameworksDispatch.msg_nint_nint_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TreeWithMaxNumberOfChildren.Value, Native.Library, "treeWithMaxNumberOfChildren:"u8), maxNumberOfChildren));
@@ -2118,12 +2145,12 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKRuleSystem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKRuleSystem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKRuleSystem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKRuleSystem New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKRuleSystem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public GKRuleSystem Init() =>
             new GKRuleSystem(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -2192,14 +2219,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKRule value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKRule"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKRule Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKRule Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKRule New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKRule New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_EvaluatePredicateWithSystem { internal static nint Value; }
         public bool EvaluatePredicateWithSystem(GameplayKit.GKRuleSystem system) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EvaluatePredicateWithSystem.Value, Native.Library, "evaluatePredicateWithSystem:"u8), system.Handle);
@@ -2235,13 +2262,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKNSPredicateRule value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKNSPredicateRule"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKNSPredicateRule Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKNSPredicateRule Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKNSPredicateRule New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKNSPredicateRule New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKRule AsGKRule => new(Handle);
         private static class Cache_InitWithPredicate { internal static nint Value; }
         public GKNSPredicateRule InitWithPredicate(Foundation.NSPredicate predicate) =>
@@ -2266,12 +2294,12 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKState New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKState New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_State { internal static nint Value; }
         public static GKState State() =>
             new GKState(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8)));
@@ -2307,14 +2335,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKStateMachine value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKStateMachine"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKStateMachine Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKStateMachine Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKStateMachine New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKStateMachine New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_StateMachineWithStates { internal static nint Value; }
         public static GKStateMachine StateMachineWithStates(Foundation.NSArray states) =>
             new GKStateMachine(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StateMachineWithStates.Value, Native.Library, "stateMachineWithStates:"u8), states.Handle));
@@ -2365,14 +2393,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKScene value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKScene"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKScene Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKScene Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKScene New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GKScene New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SceneWithFileNamed { internal static nint Value; }
@@ -2419,13 +2447,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKSKNodeComponent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKSKNodeComponent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKSKNodeComponent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKSKNodeComponent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKSKNodeComponent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKSKNodeComponent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKComponent AsGKComponent => new(Handle);
         public GameplayKit.GKAgentDelegateProtocol AsGKAgentDelegateProtocol => new(Handle);
         private static class Cache_ComponentWithNode { internal static nint Value; }
@@ -2454,13 +2483,14 @@ public static unsafe partial class GameplayKit
         public static implicit operator ObjCRuntime.ObjCObject(GKSCNNodeComponent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKSCNNodeComponent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GKSCNNodeComponent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GKSCNNodeComponent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GKSCNNodeComponent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GKSCNNodeComponent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GameplayKit.GKComponent AsGKComponent => new(Handle);
         public GameplayKit.GKAgentDelegateProtocol AsGKAgentDelegateProtocol => new(Handle);
         private static class Cache_ComponentWithNode { internal static nint Value; }

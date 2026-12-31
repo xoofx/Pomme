@@ -21,14 +21,14 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public EKObject Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static EKObject New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static EKObject New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Reset { internal static nint Value; }
         public void Reset() =>
             PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset"u8));
@@ -58,13 +58,14 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKAlarm value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKAlarm"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKAlarm Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public EKAlarm Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static EKAlarm New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static EKAlarm New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public EventKit.EKObject AsEKObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_AlarmWithAbsoluteDate { internal static nint Value; }
@@ -132,13 +133,14 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKStructuredLocation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKStructuredLocation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKStructuredLocation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public EKStructuredLocation Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static EKStructuredLocation New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static EKStructuredLocation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public EventKit.EKObject AsEKObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_LocationWithTitle { internal static nint Value; }
@@ -179,13 +181,14 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public EKEvent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static EKEvent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static EKEvent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public EventKit.EKCalendarItem AsEKCalendarItem => new(Handle);
         private static class Cache_EventWithEventStore { internal static nint Value; }
         public static EventKit.EKEvent EventWithEventStore(EventKit.EKEventStore eventStore) =>
@@ -261,13 +264,14 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKCalendarItem value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKCalendarItem"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKCalendarItem Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public EKCalendarItem Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static EKCalendarItem New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static EKCalendarItem New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public EventKit.EKObject AsEKObject => new(Handle);
         private static class Cache_AddAlarm { internal static nint Value; }
         public void AddAlarm(EventKit.EKAlarm alarm) =>
@@ -370,13 +374,14 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKCalendar value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKCalendar"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKCalendar Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public EKCalendar Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static EKCalendar New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static EKCalendar New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public EventKit.EKObject AsEKObject => new(Handle);
         private static class Cache_CalendarForEntityTypeEventStore { internal static nint Value; }
         public static EventKit.EKCalendar CalendarForEntityTypeEventStore(EventKit.EKEntityType entityType, EventKit.EKEventStore eventStore) =>
@@ -440,12 +445,12 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKEventStore value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKEventStore"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKEventStore Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static EKEventStore New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static EKEventStore New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AuthorizationStatusForEntityType { internal static nint Value; }
         public static EventKit.EKAuthorizationStatus AuthorizationStatusForEntityType(EventKit.EKEntityType entityType) =>
             (EventKit.EKAuthorizationStatus)PommeAppKitDispatch.msg_nint_nint_ulong_long(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationStatusForEntityType.Value, Native.Library, "authorizationStatusForEntityType:"u8), (ulong)entityType);
@@ -574,13 +579,14 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKSource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKSource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKSource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public EKSource Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static EKSource New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static EKSource New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public EventKit.EKObject AsEKObject => new(Handle);
         private static class Cache_CalendarsForEntityType { internal static nint Value; }
         public Foundation.NSSet CalendarsForEntityType(EventKit.EKEntityType entityType) =>
@@ -611,13 +617,14 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKReminder value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKReminder"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKReminder Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public EKReminder Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static EKReminder New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static EKReminder New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public EventKit.EKCalendarItem AsEKCalendarItem => new(Handle);
         private static class Cache_ReminderWithEventStore { internal static nint Value; }
         public static EventKit.EKReminder ReminderWithEventStore(EventKit.EKEventStore eventStore) =>
@@ -666,13 +673,14 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKParticipant value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKParticipant"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKParticipant Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public EKParticipant Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static EKParticipant New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static EKParticipant New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public EventKit.EKObject AsEKObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ABPersonInAddressBook { internal static nint Value; }
@@ -713,13 +721,14 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKRecurrenceRule value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKRecurrenceRule"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKRecurrenceRule Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public EKRecurrenceRule Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static EKRecurrenceRule New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static EKRecurrenceRule New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public EventKit.EKObject AsEKObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitRecurrenceWithFrequencyIntervalEnd { internal static nint Value; }
@@ -778,14 +787,14 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKRecurrenceEnd value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKRecurrenceEnd"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKRecurrenceEnd Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public EKRecurrenceEnd Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static EKRecurrenceEnd New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static EKRecurrenceEnd New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_RecurrenceEndWithEndDate { internal static nint Value; }
@@ -814,14 +823,14 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKRecurrenceDayOfWeek value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKRecurrenceDayOfWeek"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKRecurrenceDayOfWeek Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public EKRecurrenceDayOfWeek Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static EKRecurrenceDayOfWeek New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static EKRecurrenceDayOfWeek New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_DayOfWeek { internal static nint Value; }
@@ -853,9 +862,10 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKVirtualConferenceRoomTypeDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKVirtualConferenceRoomTypeDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKVirtualConferenceRoomTypeDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithTitleIdentifier { internal static nint Value; }
         public EKVirtualConferenceRoomTypeDescriptor InitWithTitleIdentifier(Foundation.NSString title, Foundation.NSString identifier) =>
             new EKVirtualConferenceRoomTypeDescriptor(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleIdentifier.Value, Native.Library, "initWithTitle:identifier:"u8), title.Handle, identifier.Handle));
@@ -879,9 +889,10 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKVirtualConferenceURLDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKVirtualConferenceURLDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKVirtualConferenceURLDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithTitleURL { internal static nint Value; }
         public EKVirtualConferenceURLDescriptor InitWithTitleURL(Foundation.NSString title, Foundation.NSURL URL) =>
             new EKVirtualConferenceURLDescriptor(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleURL.Value, Native.Library, "initWithTitle:URL:"u8), title.Handle, URL.Handle));
@@ -905,9 +916,10 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKVirtualConferenceDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKVirtualConferenceDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKVirtualConferenceDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithTitleURLDescriptorsConferenceDetails { internal static nint Value; }
         public EKVirtualConferenceDescriptor InitWithTitleURLDescriptorsConferenceDetails(Foundation.NSString title, Foundation.NSArray URLDescriptors, Foundation.NSString conferenceDetails) =>
             new EKVirtualConferenceDescriptor(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleURLDescriptorsConferenceDetails.Value, Native.Library, "initWithTitle:URLDescriptors:conferenceDetails:"u8), title.Handle, URLDescriptors.Handle, conferenceDetails.Handle));
@@ -934,14 +946,14 @@ public static unsafe partial class EventKit
         public static implicit operator ObjCRuntime.ObjCObject(EKVirtualConferenceProvider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKVirtualConferenceProvider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static EKVirtualConferenceProvider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public EKVirtualConferenceProvider Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static EKVirtualConferenceProvider New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static EKVirtualConferenceProvider New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSExtensionRequestHandlingProtocol AsNSExtensionRequestHandlingProtocol => new(Handle);
         private static class Cache_FetchAvailableRoomTypesWithCompletionHandler { internal static nint Value; }
         public void FetchAvailableRoomTypesWithCompletionHandler(nint completionHandler) =>

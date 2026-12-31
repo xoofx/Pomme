@@ -21,14 +21,14 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASENumericPair value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASENumericPair"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASENumericPair Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PHASENumericPair Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PHASENumericPair New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PHASENumericPair New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithFirstValueSecondValue { internal static nint Value; }
         public PHASENumericPair InitWithFirstValueSecondValue(double first, double second) =>
             new PHASENumericPair(PommeFrameworksDispatch.msg_nint_nint_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFirstValueSecondValue.Value, Native.Library, "initWithFirstValue:secondValue:"u8), first, second));
@@ -58,14 +58,14 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEEnvelopeSegment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEEnvelopeSegment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEEnvelopeSegment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PHASEEnvelopeSegment Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PHASEEnvelopeSegment New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PHASEEnvelopeSegment New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_CurveType { internal static nint Value; }
         public PHASE.PHASECurveType CurveType() =>
             (PHASE.PHASECurveType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_CurveType.Value, Native.Library, "curveType"u8));
@@ -86,9 +86,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEEnvelope value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEEnvelope"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEEnvelope Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_EvaluateForValue { internal static nint Value; }
         public double EvaluateForValue(double x) =>
             PommeFrameworksDispatch.msg_nint_nint_double_double(Handle, ObjCRuntime.Selector(ref Cache_EvaluateForValue.Value, Native.Library, "evaluateForValue:"u8), x);
@@ -115,9 +116,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
@@ -135,6 +137,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEMetaParameterDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEMetaParameterDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEMetaParameterDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEDefinition AsPHASEDefinition => new(Handle);
@@ -155,6 +159,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASENumberMetaParameterDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASENumberMetaParameterDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASENumberMetaParameterDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEMetaParameterDefinition AsPHASEMetaParameterDefinition => new(Handle);
@@ -190,6 +196,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEStringMetaParameterDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEStringMetaParameterDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEStringMetaParameterDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEMetaParameterDefinition AsPHASEMetaParameterDefinition => new(Handle);
@@ -213,6 +221,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEMappedMetaParameterDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEMappedMetaParameterDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEMappedMetaParameterDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASENumberMetaParameterDefinition AsPHASENumberMetaParameterDefinition => new(Handle);
@@ -242,9 +252,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEMetaParameter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEMetaParameter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEMetaParameter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
@@ -268,6 +279,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASENumberMetaParameter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASENumberMetaParameter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASENumberMetaParameter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEMetaParameter AsPHASEMetaParameter => new(Handle);
@@ -294,6 +307,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEStringMetaParameter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEStringMetaParameter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEStringMetaParameter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEMetaParameter AsPHASEMetaParameter => new(Handle);
@@ -311,6 +326,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEMixerDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEMixerDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEMixerDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEDefinition AsPHASEDefinition => new(Handle);
@@ -340,6 +357,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASESpatialMixerDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASESpatialMixerDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASESpatialMixerDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEMixerDefinition AsPHASEMixerDefinition => new(Handle);
@@ -384,9 +403,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASESpatialPipeline value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASESpatialPipeline"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASESpatialPipeline Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithFlags { internal static nint Value; }
         public PHASESpatialPipeline InitWithFlags(PHASE.PHASESpatialPipelineFlags flags) =>
             new PHASESpatialPipeline(PommeFrameworksDispatch.msg_nint_nint_ulong_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFlags.Value, Native.Library, "initWithFlags:"u8), (ulong)flags));
@@ -410,14 +430,14 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASESpatialPipelineEntry value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASESpatialPipelineEntry"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASESpatialPipelineEntry Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PHASESpatialPipelineEntry Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PHASESpatialPipelineEntry New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PHASESpatialPipelineEntry New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SendLevel { internal static nint Value; }
         public double SendLevel() =>
             PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SendLevel.Value, Native.Library, "sendLevel"u8));
@@ -444,9 +464,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEDistanceModelParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEDistanceModelParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEDistanceModelParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_FadeOutParameters { internal static nint Value; }
         public PHASE.PHASEDistanceModelFadeOutParameters FadeOutParameters() =>
             new PHASE.PHASEDistanceModelFadeOutParameters(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FadeOutParameters.Value, Native.Library, "fadeOutParameters"u8)));
@@ -467,9 +488,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEDistanceModelFadeOutParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEDistanceModelFadeOutParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEDistanceModelFadeOutParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithCullDistance { internal static nint Value; }
         public PHASEDistanceModelFadeOutParameters InitWithCullDistance(double cullDistance) =>
             new PHASEDistanceModelFadeOutParameters(PommeFrameworksDispatch.msg_nint_nint_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCullDistance.Value, Native.Library, "initWithCullDistance:"u8), cullDistance));
@@ -490,9 +512,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEDirectivityModelParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEDirectivityModelParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEDirectivityModelParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct PHASEAmbientMixerDefinition(nint handle) : ObjCRuntime.IObjCObject, IEquatable<PHASEAmbientMixerDefinition>
     {
@@ -507,6 +530,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEAmbientMixerDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEAmbientMixerDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEAmbientMixerDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEMixerDefinition AsPHASEMixerDefinition => new(Handle);
@@ -527,6 +552,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEChannelMixerDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEChannelMixerDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEChannelMixerDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEMixerDefinition AsPHASEMixerDefinition => new(Handle);
@@ -553,9 +580,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEMixer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEMixer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEMixer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
@@ -579,14 +607,14 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEMixerParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEMixerParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEMixerParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public PHASEMixerParameters Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PHASEMixerParameters New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PHASEMixerParameters New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AddSpatialMixerParametersWithIdentifierSourceListener { internal static nint Value; }
         public void AddSpatialMixerParametersWithIdentifierSourceListener(Foundation.NSString identifier, PHASE.PHASESource source, PHASE.PHASEListener listener) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddSpatialMixerParametersWithIdentifierSourceListener.Value, Native.Library, "addSpatialMixerParametersWithIdentifier:source:listener:"u8), identifier.Handle, source.Handle, listener.Handle);
@@ -607,6 +635,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASESource value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASESource"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASESource Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEObject AsPHASEObject => new(Handle);
@@ -639,9 +669,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithEngine { internal static nint Value; }
         public PHASEObject InitWithEngine(PHASE.PHASEEngine engine) =>
@@ -675,9 +706,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEEngine value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEEngine"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEEngine Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithUpdateMode { internal static nint Value; }
         public PHASEEngine InitWithUpdateMode(PHASE.PHASEUpdateMode updateMode) =>
             new PHASEEngine(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithUpdateMode.Value, Native.Library, "initWithUpdateMode:"u8), (long)updateMode));
@@ -761,9 +793,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEMedium value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEMedium"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEMedium Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithEnginePreset { internal static nint Value; }
         public PHASEMedium InitWithEnginePreset(PHASE.PHASEEngine engine, PHASE.PHASEMediumPreset preset) =>
             new PHASEMedium(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEnginePreset.Value, Native.Library, "initWithEngine:preset:"u8), engine.Handle, (long)preset));
@@ -781,9 +814,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEAssetRegistry value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEAssetRegistry"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEAssetRegistry Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_RegisterGlobalMetaParameterError { internal static nint Value; }
         public PHASE.PHASEGlobalMetaParameterAsset RegisterGlobalMetaParameterError(PHASE.PHASEMetaParameterDefinition metaParameterDefinition, Foundation.NSError* error) =>
             new PHASE.PHASEGlobalMetaParameterAsset(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_RegisterGlobalMetaParameterError.Value, Native.Library, "registerGlobalMetaParameter:error:"u8), metaParameterDefinition.Handle, error));
@@ -819,6 +853,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEGlobalMetaParameterAsset value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEGlobalMetaParameterAsset"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEGlobalMetaParameterAsset Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEAsset AsPHASEAsset => new(Handle);
@@ -836,9 +872,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEAsset value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEAsset"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEAsset Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
@@ -856,6 +893,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASESoundEventNodeAsset value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASESoundEventNodeAsset"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASESoundEventNodeAsset Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEAsset AsPHASEAsset => new(Handle);
@@ -873,6 +912,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASESoundEventNodeDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASESoundEventNodeDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASESoundEventNodeDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEDefinition AsPHASEDefinition => new(Handle);
@@ -893,6 +934,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASESoundAsset value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASESoundAsset"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASESoundAsset Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEAsset AsPHASEAsset => new(Handle);
@@ -919,9 +962,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASESoundEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASESoundEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASESoundEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithEngineAssetIdentifierMixerParametersError { internal static nint Value; }
         public PHASESoundEvent InitWithEngineAssetIdentifierMixerParametersError(PHASE.PHASEEngine engine, Foundation.NSString assetIdentifier, PHASE.PHASEMixerParameters mixerParameters, Foundation.NSError* error) =>
             new PHASESoundEvent(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineAssetIdentifierMixerParametersError.Value, Native.Library, "initWithEngine:assetIdentifier:mixerParameters:error:"u8), engine.Handle, assetIdentifier.Handle, mixerParameters.Handle, error));
@@ -990,6 +1034,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEPushStreamNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEPushStreamNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEPushStreamNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEStreamNode AsPHASEStreamNode => new(Handle);
@@ -1031,9 +1077,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEStreamNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEStreamNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEStreamNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GainMetaParameter { internal static nint Value; }
         public PHASE.PHASENumberMetaParameter GainMetaParameter() =>
             new PHASE.PHASENumberMetaParameter(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GainMetaParameter.Value, Native.Library, "gainMetaParameter"u8)));
@@ -1060,6 +1107,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEPullStreamNode value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEPullStreamNode"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEPullStreamNode Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEStreamNode AsPHASEStreamNode => new(Handle);
@@ -1083,9 +1132,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithIdentifier { internal static nint Value; }
         public PHASEGroup InitWithIdentifier(Foundation.NSString identifier) =>
             new PHASEGroup(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), identifier.Handle));
@@ -1148,9 +1198,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEDucker value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEDucker"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEDucker Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithEngineSourceGroupsTargetGroupsGainAttackTimeReleaseTimeAttackCurveReleaseCurve { internal static nint Value; }
         public PHASEDucker InitWithEngineSourceGroupsTargetGroupsGainAttackTimeReleaseTimeAttackCurveReleaseCurve(PHASE.PHASEEngine engine, Foundation.NSSet sourceGroups, Foundation.NSSet targetGroups, double gain, double attackTime, double releaseTime, PHASE.PHASECurveType attackCurve, PHASE.PHASECurveType releaseCurve) =>
             new PHASEDucker(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_double_double_double_long_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineSourceGroupsTargetGroupsGainAttackTimeReleaseTimeAttackCurveReleaseCurve.Value, Native.Library, "initWithEngine:sourceGroups:targetGroups:gain:attackTime:releaseTime:attackCurve:releaseCurve:"u8), engine.Handle, sourceGroups.Handle, targetGroups.Handle, gain, attackTime, releaseTime, (long)attackCurve, (long)releaseCurve));
@@ -1201,9 +1252,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEGroupPreset value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEGroupPreset"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEGroupPreset Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithEngineSettingsTimeToTargetTimeToReset { internal static nint Value; }
         public PHASEGroupPreset InitWithEngineSettingsTimeToTargetTimeToReset(PHASE.PHASEEngine engine, Foundation.NSDictionary settings, double timeToTarget, double timeToReset) =>
             new PHASEGroupPreset(PommeFrameworksDispatch.msg_nint_nint_nint_nint_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEngineSettingsTimeToTargetTimeToReset.Value, Native.Library, "initWithEngine:settings:timeToTarget:timeToReset:"u8), engine.Handle, settings.Handle, timeToTarget, timeToReset));
@@ -1242,9 +1294,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEGroupPresetSetting value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEGroupPresetSetting"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEGroupPresetSetting Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithGainRateGainCurveTypeRateCurveType { internal static nint Value; }
         public PHASEGroupPresetSetting InitWithGainRateGainCurveTypeRateCurveType(double gain, double rate, PHASE.PHASECurveType gainCurveType, PHASE.PHASECurveType rateCurveType) =>
             new PHASEGroupPresetSetting(PommeFrameworksDispatch.msg_nint_nint_double_double_long_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithGainRateGainCurveTypeRateCurveType.Value, Native.Library, "initWithGain:rate:gainCurveType:rateCurveType:"u8), gain, rate, (long)gainCurveType, (long)rateCurveType));
@@ -1274,9 +1327,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEShape value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEShape"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEShape Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithEngineMesh { internal static nint Value; }
         public PHASEShape InitWithEngineMesh(PHASE.PHASEEngine engine, ModelIO.MDLMesh mesh) =>
@@ -1301,9 +1355,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEMaterial value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEMaterial"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEMaterial Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithEnginePreset { internal static nint Value; }
         public PHASEMaterial InitWithEnginePreset(PHASE.PHASEEngine engine, PHASE.PHASEMaterialPreset preset) =>
             new PHASEMaterial(PommeFrameworksDispatch.msg_nint_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithEnginePreset.Value, Native.Library, "initWithEngine:preset:"u8), engine.Handle, (long)preset));
@@ -1321,9 +1376,10 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEShapeElement value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEShapeElement"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEShapeElement Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Material { internal static nint Value; }
         public PHASE.PHASEMaterial Material() =>
             new PHASE.PHASEMaterial(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Material.Value, Native.Library, "material"u8)));
@@ -1344,6 +1400,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEListener value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEListener"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEListener Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEObject AsPHASEObject => new(Handle);
@@ -1376,6 +1434,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEGeneratorNodeDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEGeneratorNodeDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEGeneratorNodeDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASESoundEventNodeDefinition AsPHASESoundEventNodeDefinition => new(Handle);
@@ -1429,6 +1489,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASESamplerNodeDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASESamplerNodeDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASESamplerNodeDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEGeneratorNodeDefinition AsPHASEGeneratorNodeDefinition => new(Handle);
@@ -1467,6 +1529,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEContainerNodeDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEContainerNodeDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEContainerNodeDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASESoundEventNodeDefinition AsPHASESoundEventNodeDefinition => new(Handle);
@@ -1496,6 +1560,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEBlendNodeDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEBlendNodeDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEBlendNodeDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASESoundEventNodeDefinition AsPHASESoundEventNodeDefinition => new(Handle);
@@ -1543,6 +1609,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASESwitchNodeDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASESwitchNodeDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASESwitchNodeDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASESoundEventNodeDefinition AsPHASESoundEventNodeDefinition => new(Handle);
@@ -1572,6 +1640,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASERandomNodeDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASERandomNodeDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASERandomNodeDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASESoundEventNodeDefinition AsPHASESoundEventNodeDefinition => new(Handle);
@@ -1604,6 +1674,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEPushStreamNodeDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEPushStreamNodeDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEPushStreamNodeDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEGeneratorNodeDefinition AsPHASEGeneratorNodeDefinition => new(Handle);
@@ -1636,6 +1708,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEPullStreamNodeDefinition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEPullStreamNodeDefinition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEPullStreamNodeDefinition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEGeneratorNodeDefinition AsPHASEGeneratorNodeDefinition => new(Handle);
@@ -1668,12 +1742,12 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASECardioidDirectivityModelSubbandParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASECardioidDirectivityModelSubbandParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASECardioidDirectivityModelSubbandParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PHASECardioidDirectivityModelSubbandParameters New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PHASECardioidDirectivityModelSubbandParameters New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public PHASECardioidDirectivityModelSubbandParameters Init() =>
             new PHASECardioidDirectivityModelSubbandParameters(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -1709,12 +1783,12 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEConeDirectivityModelSubbandParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEConeDirectivityModelSubbandParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEConeDirectivityModelSubbandParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static PHASEConeDirectivityModelSubbandParameters New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static PHASEConeDirectivityModelSubbandParameters New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public PHASEConeDirectivityModelSubbandParameters Init() =>
             new PHASEConeDirectivityModelSubbandParameters(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -1753,6 +1827,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASECardioidDirectivityModelParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASECardioidDirectivityModelParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASECardioidDirectivityModelParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEDirectivityModelParameters AsPHASEDirectivityModelParameters => new(Handle);
@@ -1776,6 +1852,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEConeDirectivityModelParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEConeDirectivityModelParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEConeDirectivityModelParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEDirectivityModelParameters AsPHASEDirectivityModelParameters => new(Handle);
@@ -1799,6 +1877,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEGeometricSpreadingDistanceModelParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEGeometricSpreadingDistanceModelParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEGeometricSpreadingDistanceModelParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEDistanceModelParameters AsPHASEDistanceModelParameters => new(Handle);
@@ -1825,6 +1905,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEEnvelopeDistanceModelParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEEnvelopeDistanceModelParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEEnvelopeDistanceModelParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEDistanceModelParameters AsPHASEDistanceModelParameters => new(Handle);
@@ -1848,6 +1930,8 @@ public static unsafe partial class PHASE
         public static implicit operator ObjCRuntime.ObjCObject(PHASEOccluder value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHASEOccluder"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static PHASEOccluder Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public PHASE.PHASEObject AsPHASEObject => new(Handle);

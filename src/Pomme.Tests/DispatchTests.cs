@@ -13,6 +13,13 @@ namespace Pomme.Tests;
 public sealed class DispatchTests
 {
     [TestMethod]
+    public void HeaderOnlyFrameworkHasLayoutsWithoutAnImageDependency()
+    {
+        Assert.AreEqual(40, Marshal.SizeOf<CoreAudioTypes.AudioStreamBasicDescription>());
+        Assert.IsNull(typeof(CoreAudioTypes).GetNestedType("Native", BindingFlags.NonPublic));
+    }
+
+    [TestMethod]
     public void EveryImportedTrampolineExistsInTheNativeBridge()
     {
         // Inspect metadata without loading all the framework classes or invoking their initializers.

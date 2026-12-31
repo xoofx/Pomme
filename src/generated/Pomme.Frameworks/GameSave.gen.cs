@@ -21,9 +21,10 @@ public static unsafe partial class GameSave
         public static implicit operator ObjCRuntime.ObjCObject(GSSyncedDirectoryVersion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GSSyncedDirectoryVersion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GSSyncedDirectoryVersion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsLocal { internal static nint Value; }
         public bool IsLocal() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsLocal.Value, Native.Library, "isLocal"u8));
@@ -53,9 +54,10 @@ public static unsafe partial class GameSave
         public static implicit operator ObjCRuntime.ObjCObject(GSSyncedDirectoryState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GSSyncedDirectoryState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GSSyncedDirectoryState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_State { internal static nint Value; }
         public GameSave.GSSyncState State() =>
             (GameSave.GSSyncState)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
@@ -82,9 +84,10 @@ public static unsafe partial class GameSave
         public static implicit operator ObjCRuntime.ObjCObject(GSSyncedDirectory value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GSSyncedDirectory"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GSSyncedDirectory Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_OpenDirectoryForContainerIdentifier { internal static nint Value; }
         public static GameSave.GSSyncedDirectory OpenDirectoryForContainerIdentifier(Foundation.NSString containerIdentifier) =>
             new GameSave.GSSyncedDirectory(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OpenDirectoryForContainerIdentifier.Value, Native.Library, "openDirectoryForContainerIdentifier:"u8), containerIdentifier.Handle));

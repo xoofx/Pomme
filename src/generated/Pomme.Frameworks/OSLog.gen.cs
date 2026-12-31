@@ -21,14 +21,14 @@ public static unsafe partial class OSLog
         public static implicit operator ObjCRuntime.ObjCObject(OSLogEntry value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "OSLogEntry"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static OSLogEntry Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public OSLogEntry Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static OSLogEntry New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static OSLogEntry New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ComposedMessage { internal static nint Value; }
         public Foundation.NSString ComposedMessage() =>
@@ -108,14 +108,14 @@ public static unsafe partial class OSLog
         public static implicit operator ObjCRuntime.ObjCObject(OSLogMessageComponent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "OSLogMessageComponent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static OSLogMessageComponent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public OSLogMessageComponent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static OSLogMessageComponent New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static OSLogMessageComponent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_FormatSubstring { internal static nint Value; }
         public Foundation.NSString FormatSubstring() =>
@@ -158,13 +158,14 @@ public static unsafe partial class OSLog
         public static implicit operator ObjCRuntime.ObjCObject(OSLogEntryActivity value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "OSLogEntryActivity"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static OSLogEntryActivity Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public OSLogEntryActivity Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static OSLogEntryActivity New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static OSLogEntryActivity New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public OSLog.OSLogEntry AsOSLogEntry => new(Handle);
         public OSLog.OSLogEntryFromProcessProtocol AsOSLogEntryFromProcessProtocol => new(Handle);
         private static class Cache_ParentActivityIdentifier { internal static nint Value; }
@@ -184,13 +185,14 @@ public static unsafe partial class OSLog
         public static implicit operator ObjCRuntime.ObjCObject(OSLogEntryBoundary value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "OSLogEntryBoundary"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static OSLogEntryBoundary Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public OSLogEntryBoundary Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static OSLogEntryBoundary New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static OSLogEntryBoundary New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public OSLog.OSLogEntry AsOSLogEntry => new(Handle);
     }
     public readonly partial struct OSLogEntryLog(nint handle) : ObjCRuntime.IObjCObject, IEquatable<OSLogEntryLog>
@@ -206,13 +208,14 @@ public static unsafe partial class OSLog
         public static implicit operator ObjCRuntime.ObjCObject(OSLogEntryLog value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "OSLogEntryLog"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static OSLogEntryLog Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public OSLogEntryLog Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static OSLogEntryLog New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static OSLogEntryLog New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public OSLog.OSLogEntry AsOSLogEntry => new(Handle);
         public OSLog.OSLogEntryFromProcessProtocol AsOSLogEntryFromProcessProtocol => new(Handle);
         public OSLog.OSLogEntryWithPayloadProtocol AsOSLogEntryWithPayloadProtocol => new(Handle);
@@ -233,13 +236,14 @@ public static unsafe partial class OSLog
         public static implicit operator ObjCRuntime.ObjCObject(OSLogEntrySignpost value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "OSLogEntrySignpost"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static OSLogEntrySignpost Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public OSLogEntrySignpost Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static OSLogEntrySignpost New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static OSLogEntrySignpost New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public OSLog.OSLogEntry AsOSLogEntry => new(Handle);
         public OSLog.OSLogEntryFromProcessProtocol AsOSLogEntryFromProcessProtocol => new(Handle);
         public OSLog.OSLogEntryWithPayloadProtocol AsOSLogEntryWithPayloadProtocol => new(Handle);
@@ -266,13 +270,14 @@ public static unsafe partial class OSLog
         public static implicit operator ObjCRuntime.ObjCObject(OSLogEnumerator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "OSLogEnumerator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static OSLogEnumerator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public OSLogEnumerator Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static OSLogEnumerator New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static OSLogEnumerator New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSEnumerator AsNSEnumerator => new(Handle);
     }
     public readonly partial struct OSLogPosition(nint handle) : ObjCRuntime.IObjCObject, IEquatable<OSLogPosition>
@@ -288,9 +293,10 @@ public static unsafe partial class OSLog
         public static implicit operator ObjCRuntime.ObjCObject(OSLogPosition value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "OSLogPosition"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static OSLogPosition Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
     }
     public readonly partial struct OSLogStore(nint handle) : ObjCRuntime.IObjCObject, IEquatable<OSLogStore>
     {
@@ -305,12 +311,12 @@ public static unsafe partial class OSLog
         public static implicit operator ObjCRuntime.ObjCObject(OSLogStore value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "OSLogStore"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static OSLogStore Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static OSLogStore New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static OSLogStore New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_LocalStoreAndReturnError { internal static nint Value; }
         public static OSLogStore LocalStoreAndReturnError(Foundation.NSError* error) =>
             new OSLogStore(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LocalStoreAndReturnError.Value, Native.Library, "localStoreAndReturnError:"u8), error));

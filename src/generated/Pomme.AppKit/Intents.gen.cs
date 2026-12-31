@@ -21,14 +21,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INIntent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INIntent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INIntent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INIntent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INIntent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static INIntent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_SetImageForParameterNamed { internal static nint Value; }
@@ -72,9 +72,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INIntentDonationMetadata value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INIntentDonationMetadata"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INIntentDonationMetadata Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
     }
@@ -91,14 +92,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INImage value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INImage"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INImage Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INImage Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INImage New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static INImage New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ImageNamed { internal static nint Value; }
@@ -145,14 +146,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INIntentResponse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INIntentResponse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INIntentResponse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INIntentResponse Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INIntentResponse New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static INIntentResponse New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_UserActivity { internal static nint Value; }
@@ -175,9 +176,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INIntentResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INIntentResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INIntentResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_NeedsValue { internal static nint Value; }
         public static INIntentResolutionResult NeedsValue() =>
             new INIntentResolutionResult(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NeedsValue.Value, Native.Library, "needsValue"u8)));
@@ -207,13 +209,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INAnswerCallIntent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INAnswerCallIntent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INAnswerCallIntent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INAnswerCallIntent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INAnswerCallIntent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static INAnswerCallIntent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Intents.INIntent AsINIntent => new(Handle);
         private static class Cache_InitWithAudioRouteCallIdentifier { internal static nint Value; }
         public INAnswerCallIntent InitWithAudioRouteCallIdentifier(Intents.INCallAudioRoute audioRoute, Foundation.NSString callIdentifier) =>
@@ -261,6 +264,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INAnswerCallIntentResponse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INAnswerCallIntentResponse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INAnswerCallIntentResponse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
@@ -290,9 +295,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INCallRecord value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INCallRecord"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INCallRecord Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithIdentifierDateCreatedCallRecordTypeCallCapabilityCallDurationUnseenParticipantsNumberOfCallsIsCallerIdBlocked { internal static nint Value; }
@@ -354,9 +360,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INPerson value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INPerson"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INPerson Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Intents.INSpeakableProtocol AsINSpeakableProtocol => new(Handle);
@@ -437,9 +444,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INPersonHandle value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INPersonHandle"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INPersonHandle Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithValueTypeLabel { internal static nint Value; }
@@ -471,13 +479,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INHangUpCallIntent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INHangUpCallIntent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INHangUpCallIntent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INHangUpCallIntent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INHangUpCallIntent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static INHangUpCallIntent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Intents.INIntent AsINIntent => new(Handle);
         private static class Cache_InitWithCallIdentifier { internal static nint Value; }
         public INHangUpCallIntent InitWithCallIdentifier(Foundation.NSString callIdentifier) =>
@@ -522,6 +531,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INHangUpCallIntentResponse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INHangUpCallIntentResponse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INHangUpCallIntentResponse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
@@ -578,9 +589,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INDateComponentsRange value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INDateComponentsRange"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INDateComponentsRange Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithStartDateComponentsEndDateComponents { internal static nint Value; }
@@ -703,6 +715,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INCallRecordTypeResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INCallRecordTypeResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INCallRecordTypeResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -750,6 +764,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INPersonResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INPersonResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INPersonResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -776,6 +792,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INCallRecordTypeOptionsResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INCallRecordTypeOptionsResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INCallRecordTypeOptionsResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -799,6 +817,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INBooleanResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INBooleanResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INBooleanResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -895,6 +915,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INCallDestinationTypeResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INCallDestinationTypeResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INCallDestinationTypeResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -918,13 +940,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INStartCallIntent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INStartCallIntent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INStartCallIntent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INStartCallIntent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INStartCallIntent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static INStartCallIntent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Intents.INIntent AsINIntent => new(Handle);
         public UserNotifications.UNNotificationContentProvidingProtocol AsUNNotificationContentProvidingProtocol => new(Handle);
         private static class Cache_InitWithCallRecordFilterCallRecordToCallBackAudioRouteDestinationTypeContactsCallCapability { internal static nint Value; }
@@ -962,9 +985,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INCallRecordFilter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INCallRecordFilter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INCallRecordFilter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithParticipantsCallTypesCallCapability { internal static nint Value; }
@@ -1057,6 +1081,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INCallRecordResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INCallRecordResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INCallRecordResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -1125,6 +1151,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INCallCapabilityResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INCallCapabilityResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INCallCapabilityResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -1242,9 +1270,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INSpeakableString value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSpeakableString"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INSpeakableString Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Intents.INSpeakableProtocol AsINSpeakableProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
@@ -1911,6 +1940,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INIntegerResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INIntegerResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INIntegerResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -1934,6 +1965,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INStringResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INStringResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INStringResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -2340,6 +2373,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INDoubleResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INDoubleResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INDoubleResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -2384,6 +2419,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INTemperatureResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INTemperatureResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INTemperatureResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -3189,13 +3226,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INShareFocusStatusIntent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INShareFocusStatusIntent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INShareFocusStatusIntent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INShareFocusStatusIntent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INShareFocusStatusIntent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static INShareFocusStatusIntent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Intents.INIntent AsINIntent => new(Handle);
         private static class Cache_InitWithFocusStatus { internal static nint Value; }
         public INShareFocusStatusIntent InitWithFocusStatus(Intents.INFocusStatus focusStatus) =>
@@ -3217,9 +3255,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INFocusStatus value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INFocusStatus"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INFocusStatus Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithIsFocused { internal static nint Value; }
@@ -3265,6 +3304,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INShareFocusStatusIntentResponse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INShareFocusStatusIntentResponse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INShareFocusStatusIntentResponse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
@@ -4149,13 +4190,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INEditMessageIntent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INEditMessageIntent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INEditMessageIntent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INEditMessageIntent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INEditMessageIntent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static INEditMessageIntent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Intents.INIntent AsINIntent => new(Handle);
         private static class Cache_InitWithMessageIdentifierEditedContent { internal static nint Value; }
         public INEditMessageIntent InitWithMessageIdentifierEditedContent(Foundation.NSString messageIdentifier, Foundation.NSString editedContent) =>
@@ -4208,6 +4250,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INEditMessageIntentResponse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INEditMessageIntentResponse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INEditMessageIntentResponse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
@@ -4420,14 +4464,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INFile value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INFile"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INFile Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INFile Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INFile New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static INFile New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_FileWithDataFilenameTypeIdentifier { internal static nint Value; }
         public static Intents.INFile FileWithDataFilenameTypeIdentifier(Foundation.NSData data, Foundation.NSString filename, Foundation.NSString typeIdentifier) =>
@@ -4470,14 +4514,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INMessageLinkMetadata value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INMessageLinkMetadata"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INMessageLinkMetadata Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INMessageLinkMetadata Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INMessageLinkMetadata New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static INMessageLinkMetadata New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithSiteNameSummaryTitleOpenGraphTypeLinkURL { internal static nint Value; }
@@ -4527,14 +4571,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INMessageReaction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INMessageReaction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INMessageReaction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INMessageReaction Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INMessageReaction New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static INMessageReaction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithReactionTypeReactionDescriptionEmoji { internal static nint Value; }
@@ -4563,14 +4607,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INSticker value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSticker"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INSticker Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INSticker Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INSticker New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static INSticker New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithTypeEmoji { internal static nint Value; }
@@ -4623,13 +4667,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INSendMessageIntent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSendMessageIntent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INSendMessageIntent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INSendMessageIntent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INSendMessageIntent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static INSendMessageIntent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Intents.INIntent AsINIntent => new(Handle);
         public UserNotifications.UNNotificationContentProvidingProtocol AsUNNotificationContentProvidingProtocol => new(Handle);
         private static class Cache_InitWithRecipientsOutgoingMessageTypeContentSpeakableGroupNameConversationIdentifierServiceNameSenderAttachments { internal static nint Value; }
@@ -4685,14 +4730,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INSendMessageAttachment value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSendMessageAttachment"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INSendMessageAttachment Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INSendMessageAttachment Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INSendMessageAttachment New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static INSendMessageAttachment New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AttachmentWithAudioMessageFile { internal static nint Value; }
         public static Intents.INSendMessageAttachment AttachmentWithAudioMessageFile(Intents.INFile audioMessageFile) =>
             new Intents.INSendMessageAttachment(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AttachmentWithAudioMessageFile.Value, Native.Library, "attachmentWithAudioMessageFile:"u8), audioMessageFile.Handle));
@@ -4766,6 +4811,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INSendMessageIntentResponse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSendMessageIntentResponse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INSendMessageIntentResponse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
@@ -4795,6 +4842,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INSendMessageRecipientResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSendMessageRecipientResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INSendMessageRecipientResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INPersonResolutionResult AsINPersonResolutionResult => new(Handle);
@@ -4818,6 +4867,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INOutgoingMessageTypeResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INOutgoingMessageTypeResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INOutgoingMessageTypeResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -4935,13 +4986,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INUnsendMessagesIntent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INUnsendMessagesIntent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INUnsendMessagesIntent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INUnsendMessagesIntent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INUnsendMessagesIntent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static INUnsendMessagesIntent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Intents.INIntent AsINIntent => new(Handle);
         private static class Cache_InitWithMessageIdentifiers { internal static nint Value; }
         public INUnsendMessagesIntent InitWithMessageIdentifiers(Foundation.NSArray messageIdentifiers) =>
@@ -4986,6 +5038,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INUnsendMessagesIntentResponse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INUnsendMessagesIntentResponse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INUnsendMessagesIntentResponse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
@@ -6152,6 +6206,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INPlacemarkResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INPlacemarkResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INPlacemarkResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -6661,9 +6717,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INCurrencyAmount value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INCurrencyAmount"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INCurrencyAmount Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithAmountCurrencyCode { internal static nint Value; }
@@ -7105,9 +7162,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INPaymentMethod value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INPaymentMethod"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INPaymentMethod Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithTypeNameIdentificationHintIcon { internal static nint Value; }
@@ -7163,6 +7221,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INCurrencyAmountResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INCurrencyAmountResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INCurrencyAmountResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -7993,13 +8053,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INGetReservationDetailsIntent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INGetReservationDetailsIntent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INGetReservationDetailsIntent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INGetReservationDetailsIntent Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INGetReservationDetailsIntent New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static INGetReservationDetailsIntent New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Intents.INIntent AsINIntent => new(Handle);
         private static class Cache_InitWithReservationContainerReferenceReservationItemReferences { internal static nint Value; }
         public INGetReservationDetailsIntent InitWithReservationContainerReferenceReservationItemReferences(Intents.INSpeakableString reservationContainerReference, Foundation.NSArray reservationItemReferences) =>
@@ -9221,9 +9282,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INInteraction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INInteraction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INInteraction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithIntentResponse { internal static nint Value; }
@@ -9323,9 +9385,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INObjectSection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INObjectSection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INObjectSection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithTitleItems { internal static nint Value; }
@@ -9351,9 +9414,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INObjectCollection value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INObjectCollection"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INObjectCollection Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithSections { internal static nint Value; }
@@ -9388,6 +9452,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INGetReservationDetailsIntentResponse value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INGetReservationDetailsIntentResponse"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INGetReservationDetailsIntentResponse Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
@@ -9417,9 +9483,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INReservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INReservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INReservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ItemReference { internal static nint Value; }
@@ -9457,9 +9524,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INReservationAction value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INReservationAction"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INReservationAction Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithTypeValidDurationUserActivity { internal static nint Value; }
@@ -9488,9 +9556,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INAirline value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INAirline"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INAirline Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithNameIataCodeIcaoCode { internal static nint Value; }
@@ -9519,9 +9588,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INAirport value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INAirport"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INAirport Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithNameIataCodeIcaoCode { internal static nint Value; }
@@ -9550,9 +9620,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INAirportGate value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INAirportGate"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INAirportGate Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithAirportTerminalGate { internal static nint Value; }
@@ -9581,9 +9652,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INBoatTrip value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INBoatTrip"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INBoatTrip Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithProviderBoatNameBoatNumberTripDurationDepartureBoatTerminalLocationArrivalBoatTerminalLocation { internal static nint Value; }
@@ -9621,9 +9693,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INBusTrip value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INBusTrip"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INBusTrip Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithProviderBusNameBusNumberTripDurationDepartureBusStopLocationDeparturePlatformArrivalBusStopLocationArrivalPlatform { internal static nint Value; }
@@ -9667,9 +9740,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INCallGroup value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INCallGroup"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INCallGroup Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithGroupNameGroupId { internal static nint Value; }
@@ -9695,6 +9769,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INFileResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INFileResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INFileResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -9721,9 +9797,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INFlight value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INFlight"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INFlight Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithAirlineFlightNumberBoardingTimeFlightDurationDepartureAirportGateArrivalAirportGate { internal static nint Value; }
@@ -9782,6 +9859,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INPaymentMethodResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INPaymentMethodResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INPaymentMethodResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -9808,9 +9887,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INRentalCar value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INRentalCar"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INRentalCar Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithRentalCompanyNameTypeMakeModelRentalCarDescription { internal static nint Value; }
@@ -9845,9 +9925,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INSeat value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSeat"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INSeat Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithSeatSectionSeatRowSeatNumberSeatingType { internal static nint Value; }
@@ -9879,6 +9960,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INStartCallCallRecordToCallBackResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INStartCallCallRecordToCallBackResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INStartCallCallRecordToCallBackResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INCallRecordResolutionResult AsINCallRecordResolutionResult => new(Handle);
@@ -9902,9 +9985,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INTicketedEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INTicketedEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INTicketedEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithCategoryNameEventDurationLocation { internal static nint Value; }
@@ -9936,9 +10020,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INTrainTrip value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INTrainTrip"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INTrainTrip Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithProviderTrainNameTrainNumberTripDurationDepartureStationLocationDeparturePlatformArrivalStationLocationArrivalPlatform { internal static nint Value; }
@@ -9982,8 +10067,12 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INSendMessageIntentDonationMetadata value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSendMessageIntentDonationMetadata"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INSendMessageIntentDonationMetadata Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
+        /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
+        public static INSendMessageIntentDonationMetadata New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Intents.INIntentDonationMetadata AsINIntentDonationMetadata => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public INSendMessageIntentDonationMetadata Init() =>
@@ -10026,14 +10115,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INExtension value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INExtension"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INExtension Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INExtension Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INExtension New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static INExtension New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Intents.INIntentHandlerProvidingProtocol AsINIntentHandlerProvidingProtocol => new(Handle);
     }
     public readonly partial struct INObject(nint handle) : ObjCRuntime.IObjCObject, IEquatable<INObject>
@@ -10049,9 +10138,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INObject value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INObject"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INObject Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Intents.INSpeakableProtocol AsINSpeakableProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
@@ -10108,6 +10198,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INDateComponentsResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INDateComponentsResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INDateComponentsResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -10256,6 +10348,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INURLResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INURLResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INURLResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -10282,6 +10376,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INLengthResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INLengthResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INLengthResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -10308,6 +10404,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INMassResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INMassResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INMassResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -10334,6 +10432,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INVolumeResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INVolumeResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INVolumeResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -10360,6 +10460,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INSpeedResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSpeedResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INSpeedResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -10386,6 +10488,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INEnergyResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INEnergyResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INEnergyResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -10412,6 +10516,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INEnumResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INEnumResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INEnumResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -10435,6 +10541,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INObjectResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INObjectResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INObjectResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -10461,6 +10569,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INTimeIntervalResolutionResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INTimeIntervalResolutionResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INTimeIntervalResolutionResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INIntentResolutionResult AsINIntentResolutionResult => new(Handle);
@@ -10484,6 +10594,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INFlightReservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INFlightReservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INFlightReservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INReservation AsINReservation => new(Handle);
@@ -10515,6 +10627,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INLodgingReservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INLodgingReservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INLodgingReservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INReservation AsINReservation => new(Handle);
@@ -10552,6 +10666,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INRentalCarReservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INRentalCarReservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INRentalCarReservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INReservation AsINReservation => new(Handle);
@@ -10589,6 +10705,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INRestaurantReservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INRestaurantReservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INRestaurantReservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INReservation AsINReservation => new(Handle);
@@ -10623,6 +10741,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INTicketedEventReservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INTicketedEventReservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INTicketedEventReservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INReservation AsINReservation => new(Handle);
@@ -10654,6 +10774,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INTrainReservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INTrainReservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INTrainReservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INReservation AsINReservation => new(Handle);
@@ -10685,6 +10807,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INBusReservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INBusReservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INBusReservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INReservation AsINReservation => new(Handle);
@@ -10713,6 +10837,8 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INBoatReservation value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INBoatReservation"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INBoatReservation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Intents.INReservation AsINReservation => new(Handle);
@@ -11623,14 +11749,14 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INFocusStatusCenter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INFocusStatusCenter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INFocusStatusCenter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public INFocusStatusCenter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static INFocusStatusCenter New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static INFocusStatusCenter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_RequestAuthorizationWithCompletionHandler { internal static nint Value; }
         public void RequestAuthorizationWithCompletionHandler(nint completionHandler) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestAuthorizationWithCompletionHandler.Value, Native.Library, "requestAuthorizationWithCompletionHandler:"u8), completionHandler);
@@ -11873,9 +11999,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INShortcut value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INShortcut"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INShortcut Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithIntent { internal static nint Value; }
@@ -11972,9 +12099,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INVoiceShortcut value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INVoiceShortcut"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INVoiceShortcut Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Identifier { internal static nint Value; }
@@ -12000,9 +12128,10 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(INVoiceShortcutCenter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INVoiceShortcutCenter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static INVoiceShortcutCenter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GetAllVoiceShortcutsWithCompletion { internal static nint Value; }
         public void GetAllVoiceShortcutsWithCompletion(nint completionHandler) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetAllVoiceShortcutsWithCompletion.Value, Native.Library, "getAllVoiceShortcutsWithCompletion:"u8), completionHandler);

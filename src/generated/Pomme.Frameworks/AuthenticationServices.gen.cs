@@ -21,9 +21,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASWebAuthenticationSession value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASWebAuthenticationSession"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASWebAuthenticationSession Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithURLCallbackURLSchemeCompletionHandler { internal static nint Value; }
         public ASWebAuthenticationSession InitWithURLCallbackURLSchemeCompletionHandler(Foundation.NSURL URL, Foundation.NSString callbackURLScheme, nint completionHandler) =>
             new ASWebAuthenticationSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLCallbackURLSchemeCompletionHandler.Value, Native.Library, "initWithURL:callbackURLScheme:completionHandler:"u8), URL.Handle, callbackURLScheme.Handle, completionHandler));
@@ -71,9 +72,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASWebAuthenticationSessionCallback value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASWebAuthenticationSessionCallback"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASWebAuthenticationSessionCallback Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CallbackWithCustomScheme { internal static nint Value; }
         public static ASWebAuthenticationSessionCallback CallbackWithCustomScheme(Foundation.NSString customScheme) =>
             new ASWebAuthenticationSessionCallback(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CallbackWithCustomScheme.Value, Native.Library, "callbackWithCustomScheme:"u8), customScheme.Handle));
@@ -140,9 +142,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASWebAuthenticationSessionRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASWebAuthenticationSessionRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASWebAuthenticationSessionRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_CancelWithError { internal static nint Value; }
@@ -209,14 +212,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASWebAuthenticationSessionWebBrowserSessionManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASWebAuthenticationSessionWebBrowserSessionManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASWebAuthenticationSessionWebBrowserSessionManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASWebAuthenticationSessionWebBrowserSessionManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASWebAuthenticationSessionWebBrowserSessionManager New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASWebAuthenticationSessionWebBrowserSessionManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SharedManager { internal static nint Value; }
         public static AuthenticationServices.ASWebAuthenticationSessionWebBrowserSessionManager SharedManager() =>
             new AuthenticationServices.ASWebAuthenticationSessionWebBrowserSessionManager(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8)));
@@ -243,9 +246,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASCredentialIdentityStore value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASCredentialIdentityStore"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASCredentialIdentityStore Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GetCredentialIdentityStoreStateWithCompletion { internal static nint Value; }
         public void GetCredentialIdentityStoreStateWithCompletion(nint completion) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GetCredentialIdentityStoreStateWithCompletion.Value, Native.Library, "getCredentialIdentityStoreStateWithCompletion:"u8), completion);
@@ -290,14 +294,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASCredentialIdentityStoreState value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASCredentialIdentityStoreState"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASCredentialIdentityStoreState Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASCredentialIdentityStoreState Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASCredentialIdentityStoreState New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASCredentialIdentityStoreState New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
@@ -318,14 +322,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASCredentialServiceIdentifier value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASCredentialServiceIdentifier"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASCredentialServiceIdentifier Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASCredentialServiceIdentifier Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASCredentialServiceIdentifier New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASCredentialServiceIdentifier New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithIdentifierType { internal static nint Value; }
@@ -387,9 +391,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASPasswordCredentialIdentity value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPasswordCredentialIdentity"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASPasswordCredentialIdentity Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public AuthenticationServices.ASCredentialIdentityProtocol AsASCredentialIdentityProtocol => new(Handle);
@@ -428,13 +433,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASCredentialProviderExtensionContext value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASCredentialProviderExtensionContext"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASCredentialProviderExtensionContext Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASCredentialProviderExtensionContext Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASCredentialProviderExtensionContext New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static ASCredentialProviderExtensionContext New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSExtensionContext AsNSExtensionContext => new(Handle);
         private static class Cache_CompleteRequestWithSelectedCredentialCompletionHandler { internal static nint Value; }
         public void CompleteRequestWithSelectedCredentialCompletionHandler(AuthenticationServices.ASPasswordCredential credential, nint completionHandler) =>
@@ -468,14 +474,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASPasswordCredential value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPasswordCredential"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASPasswordCredential Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASPasswordCredential Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASPasswordCredential New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASPasswordCredential New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AuthenticationServices.ASAuthorizationCredentialProtocol AsASAuthorizationCredentialProtocol => new(Handle);
         private static class Cache_InitWithUserPassword { internal static nint Value; }
         public ASPasswordCredential InitWithUserPassword(Foundation.NSString user, Foundation.NSString password) =>
@@ -520,14 +526,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASPasskeyAssertionCredential value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPasskeyAssertionCredential"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASPasskeyAssertionCredential Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASPasskeyAssertionCredential Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASPasskeyAssertionCredential New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASPasskeyAssertionCredential New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AuthenticationServices.ASAuthorizationCredentialProtocol AsASAuthorizationCredentialProtocol => new(Handle);
         private static class Cache_InitWithUserHandleRelyingPartySignatureClientDataHashAuthenticatorDataCredentialID { internal static nint Value; }
         public ASPasskeyAssertionCredential InitWithUserHandleRelyingPartySignatureClientDataHashAuthenticatorDataCredentialID(Foundation.NSData userHandle, Foundation.NSString relyingParty, Foundation.NSData signature, Foundation.NSData clientDataHash, Foundation.NSData authenticatorData, Foundation.NSData credentialID) =>
@@ -576,14 +582,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASPasskeyAssertionCredentialExtensionOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPasskeyAssertionCredentialExtensionOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASPasskeyAssertionCredentialExtensionOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASPasskeyAssertionCredentialExtensionOutput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASPasskeyAssertionCredentialExtensionOutput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASPasskeyAssertionCredentialExtensionOutput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithLargeBlobOutput { internal static nint Value; }
@@ -606,9 +612,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPublicKeyCredentialLargeBlobAssertionOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPublicKeyCredentialLargeBlobAssertionOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPublicKeyCredentialLargeBlobAssertionOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ReadData { internal static nint Value; }
         public Foundation.NSData ReadData() =>
             new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ReadData.Value, Native.Library, "readData"u8)));
@@ -629,14 +636,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASPasskeyRegistrationCredential value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPasskeyRegistrationCredential"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASPasskeyRegistrationCredential Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASPasskeyRegistrationCredential Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASPasskeyRegistrationCredential New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASPasskeyRegistrationCredential New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AuthenticationServices.ASAuthorizationCredentialProtocol AsASAuthorizationCredentialProtocol => new(Handle);
         private static class Cache_InitWithRelyingPartyClientDataHashCredentialIDAttestationObject { internal static nint Value; }
         public ASPasskeyRegistrationCredential InitWithRelyingPartyClientDataHashCredentialIDAttestationObject(Foundation.NSString relyingParty, Foundation.NSData clientDataHash, Foundation.NSData credentialID, Foundation.NSData attestationObject) =>
@@ -679,14 +686,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASPasskeyRegistrationCredentialExtensionOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPasskeyRegistrationCredentialExtensionOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASPasskeyRegistrationCredentialExtensionOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASPasskeyRegistrationCredentialExtensionOutput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASPasskeyRegistrationCredentialExtensionOutput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASPasskeyRegistrationCredentialExtensionOutput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithLargeBlobOutput { internal static nint Value; }
@@ -709,14 +716,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPublicKeyCredentialLargeBlobRegistrationOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPublicKeyCredentialLargeBlobRegistrationOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPublicKeyCredentialLargeBlobRegistrationOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASAuthorizationPublicKeyCredentialLargeBlobRegistrationOutput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASAuthorizationPublicKeyCredentialLargeBlobRegistrationOutput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASAuthorizationPublicKeyCredentialLargeBlobRegistrationOutput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_IsSupported { internal static nint Value; }
@@ -736,9 +743,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASOneTimeCodeCredential value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASOneTimeCodeCredential"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASOneTimeCodeCredential Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationCredentialProtocol AsASAuthorizationCredentialProtocol => new(Handle);
         private static class Cache_CredentialWithCode { internal static nint Value; }
         public static ASOneTimeCodeCredential CredentialWithCode(Foundation.NSString code) =>
@@ -792,9 +800,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorization value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorization"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorization Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Provider { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationProviderProtocol Provider() =>
             new AuthenticationServices.ASAuthorizationProviderProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Provider.Value, Native.Library, "provider"u8)));
@@ -830,9 +839,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationAppleIDCredential value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationAppleIDCredential"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationAppleIDCredential Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationCredentialProtocol AsASAuthorizationCredentialProtocol => new(Handle);
         private static class Cache_User { internal static nint Value; }
         public Foundation.NSString User() =>
@@ -875,9 +885,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Provider { internal static nint Value; }
@@ -897,6 +908,8 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationOpenIDRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationOpenIDRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationOpenIDRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AuthenticationServices.ASAuthorizationRequest AsASAuthorizationRequest => new(Handle);
@@ -938,6 +951,8 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationAppleIDRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationAppleIDRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationAppleIDRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AuthenticationServices.ASAuthorizationOpenIDRequest AsASAuthorizationOpenIDRequest => new(Handle);
@@ -961,14 +976,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationAppleIDProvider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationAppleIDProvider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationAppleIDProvider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASAuthorizationAppleIDProvider Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASAuthorizationAppleIDProvider New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASAuthorizationAppleIDProvider New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AuthenticationServices.ASAuthorizationProviderProtocol AsASAuthorizationProviderProtocol => new(Handle);
         private static class Cache_CreateRequest { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationAppleIDRequest CreateRequest() =>
@@ -1015,9 +1030,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithAuthorizationRequests { internal static nint Value; }
         public ASAuthorizationController InitWithAuthorizationRequests(Foundation.NSArray authorizationRequests) =>
             new ASAuthorizationController(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAuthorizationRequests.Value, Native.Library, "initWithAuthorizationRequests:"u8), authorizationRequests.Handle));
@@ -1077,6 +1093,8 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPasswordRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPasswordRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPasswordRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AuthenticationServices.ASAuthorizationRequest AsASAuthorizationRequest => new(Handle);
@@ -1094,14 +1112,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPasswordProvider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPasswordProvider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPasswordProvider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASAuthorizationPasswordProvider Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASAuthorizationPasswordProvider New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASAuthorizationPasswordProvider New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AuthenticationServices.ASAuthorizationProviderProtocol AsASAuthorizationProviderProtocol => new(Handle);
         private static class Cache_CreateRequest { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationPasswordRequest CreateRequest() =>
@@ -1120,9 +1138,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationSingleSignOnCredential value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationSingleSignOnCredential"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationSingleSignOnCredential Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationCredentialProtocol AsASAuthorizationCredentialProtocol => new(Handle);
         private static class Cache_State { internal static nint Value; }
         public Foundation.NSString State() =>
@@ -1156,6 +1175,8 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationSingleSignOnRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationSingleSignOnRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationSingleSignOnRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AuthenticationServices.ASAuthorizationOpenIDRequest AsASAuthorizationOpenIDRequest => new(Handle);
@@ -1185,9 +1206,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationSingleSignOnProvider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationSingleSignOnProvider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationSingleSignOnProvider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationProviderProtocol AsASAuthorizationProviderProtocol => new(Handle);
         private static class Cache_AuthorizationProviderWithIdentityProviderURL { internal static nint Value; }
         public static ASAuthorizationSingleSignOnProvider AuthorizationProviderWithIdentityProviderURL(Foundation.NSURL url) =>
@@ -1238,14 +1260,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationProviderExtensionAuthorizationRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationProviderExtensionAuthorizationRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationProviderExtensionAuthorizationRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASAuthorizationProviderExtensionAuthorizationRequest Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASAuthorizationProviderExtensionAuthorizationRequest New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASAuthorizationProviderExtensionAuthorizationRequest New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DoNotHandle { internal static nint Value; }
         public void DoNotHandle() =>
             PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DoNotHandle.Value, Native.Library, "doNotHandle"u8));
@@ -1326,14 +1348,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationProviderExtensionAuthorizationResult value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationProviderExtensionAuthorizationResult"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationProviderExtensionAuthorizationResult Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASAuthorizationProviderExtensionAuthorizationResult Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASAuthorizationProviderExtensionAuthorizationResult New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASAuthorizationProviderExtensionAuthorizationResult New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithHTTPAuthorizationHeaders { internal static nint Value; }
         public ASAuthorizationProviderExtensionAuthorizationResult InitWithHTTPAuthorizationHeaders(Foundation.NSDictionary httpAuthorizationHeaders) =>
             new ASAuthorizationProviderExtensionAuthorizationResult(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithHTTPAuthorizationHeaders.Value, Native.Library, "initWithHTTPAuthorizationHeaders:"u8), httpAuthorizationHeaders.Handle));
@@ -1378,9 +1400,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationProviderExtensionLoginManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationProviderExtensionLoginManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationProviderExtensionLoginManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SaveUserLoginConfigurationError { internal static nint Value; }
         public bool SaveUserLoginConfigurationError(AuthenticationServices.ASAuthorizationProviderExtensionUserLoginConfiguration userLoginConfiguration, Foundation.NSError* error) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SaveUserLoginConfigurationError.Value, Native.Library, "saveUserLoginConfiguration:error:"u8), userLoginConfiguration.Handle, error);
@@ -1479,9 +1502,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationProviderExtensionUserLoginConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationProviderExtensionUserLoginConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationProviderExtensionUserLoginConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithLoginUserName { internal static nint Value; }
         public ASAuthorizationProviderExtensionUserLoginConfiguration InitWithLoginUserName(Foundation.NSString loginUserName) =>
             new ASAuthorizationProviderExtensionUserLoginConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLoginUserName.Value, Native.Library, "initWithLoginUserName:"u8), loginUserName.Handle));
@@ -1517,9 +1541,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationProviderExtensionLoginConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationProviderExtensionLoginConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationProviderExtensionLoginConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithClientIDIssuerTokenEndpointURLJwksEndpointURLAudience { internal static nint Value; }
         public ASAuthorizationProviderExtensionLoginConfiguration InitWithClientIDIssuerTokenEndpointURLJwksEndpointURLAudience(Foundation.NSString clientID, Foundation.NSString issuer, Foundation.NSURL tokenEndpointURL, Foundation.NSURL jwksEndpointURL, Foundation.NSString audience) =>
             new ASAuthorizationProviderExtensionLoginConfiguration(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithClientIDIssuerTokenEndpointURLJwksEndpointURLAudience.Value, Native.Library, "initWithClientID:issuer:tokenEndpointURL:jwksEndpointURL:audience:"u8), clientID.Handle, issuer.Handle, tokenEndpointURL.Handle, jwksEndpointURL.Handle, audience.Handle));
@@ -1828,14 +1853,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationProviderExtensionKerberosMapping value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationProviderExtensionKerberosMapping"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationProviderExtensionKerberosMapping Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASAuthorizationProviderExtensionKerberosMapping Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASAuthorizationProviderExtensionKerberosMapping New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASAuthorizationProviderExtensionKerberosMapping New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_TicketKeyPath { internal static nint Value; }
         public Foundation.NSString TicketKeyPath() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TicketKeyPath.Value, Native.Library, "ticketKeyPath"u8)));
@@ -1892,9 +1917,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASOneTimeCodeCredentialIdentity value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASOneTimeCodeCredentialIdentity"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASOneTimeCodeCredentialIdentity Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public AuthenticationServices.ASCredentialIdentityProtocol AsASCredentialIdentityProtocol => new(Handle);
@@ -1997,9 +2023,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASPasskeyCredentialRequestParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPasskeyCredentialRequestParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASPasskeyCredentialRequestParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_RelyingPartyIdentifier { internal static nint Value; }
@@ -2031,9 +2058,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASPasskeyAssertionCredentialExtensionInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPasskeyAssertionCredentialExtensionInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASPasskeyAssertionCredentialExtensionInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_LargeBlob { internal static nint Value; }
@@ -2053,9 +2081,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithOperation { internal static nint Value; }
         public ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput InitWithOperation(AuthenticationServices.ASAuthorizationPublicKeyCredentialLargeBlobAssertionOperation operation) =>
             new ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithOperation.Value, Native.Library, "initWithOperation:"u8), (long)operation));
@@ -2161,13 +2190,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASCredentialProviderViewController value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASCredentialProviderViewController"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASCredentialProviderViewController Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASCredentialProviderViewController Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASCredentialProviderViewController New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static ASCredentialProviderViewController New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSViewController AsNSViewController => new(Handle);
         private static class Cache_PrepareCredentialListForServiceIdentifiers { internal static nint Value; }
         public void PrepareCredentialListForServiceIdentifiers(Foundation.NSArray serviceIdentifiers) =>
@@ -2228,9 +2258,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASPasskeyCredentialRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPasskeyCredentialRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASPasskeyCredentialRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASCredentialRequestProtocol AsASCredentialRequestProtocol => new(Handle);
         private static class Cache_InitWithCredentialIdentityClientDataHashUserVerificationPreferenceSupportedAlgorithms { internal static nint Value; }
         public ASPasskeyCredentialRequest InitWithCredentialIdentityClientDataHashUserVerificationPreferenceSupportedAlgorithms(AuthenticationServices.ASPasskeyCredentialIdentity credentialIdentity, Foundation.NSData clientDataHash, Foundation.NSString userVerificationPreference, Foundation.NSArray supportedAlgorithms) =>
@@ -2279,9 +2310,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASPasskeyCredentialIdentity value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPasskeyCredentialIdentity"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASPasskeyCredentialIdentity Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public AuthenticationServices.ASCredentialIdentityProtocol AsASCredentialIdentityProtocol => new(Handle);
@@ -2326,9 +2358,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASPasskeyRegistrationCredentialExtensionInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPasskeyRegistrationCredentialExtensionInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASPasskeyRegistrationCredentialExtensionInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_LargeBlob { internal static nint Value; }
@@ -2348,9 +2381,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithSupportRequirement { internal static nint Value; }
         public ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput InitWithSupportRequirement(AuthenticationServices.ASAuthorizationPublicKeyCredentialLargeBlobSupportRequirement requirement) =>
             new ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput(PommeFrameworksDispatch.msg_nint_nint_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSupportRequirement.Value, Native.Library, "initWithSupportRequirement:"u8), (long)requirement));
@@ -2374,9 +2408,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPlatformPublicKeyCredentialDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPlatformPublicKeyCredentialDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPlatformPublicKeyCredentialDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialDescriptorProtocol AsASAuthorizationPublicKeyCredentialDescriptorProtocol => new(Handle);
         private static class Cache_InitWithCredentialID { internal static nint Value; }
         public ASAuthorizationPlatformPublicKeyCredentialDescriptor InitWithCredentialID(Foundation.NSData credentialID) =>
@@ -2620,13 +2655,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationAppleIDButton value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationAppleIDButton"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationAppleIDButton Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASAuthorizationAppleIDButton Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASAuthorizationAppleIDButton New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static ASAuthorizationAppleIDButton New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AppKit.NSControl AsNSControl => new(Handle);
         public AppKit.NSAccessibilityButtonProtocol AsNSAccessibilityButtonProtocol => new(Handle);
         private static class Cache_ButtonWithTypeStyle { internal static nint Value; }
@@ -2700,9 +2736,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPlatformPublicKeyCredentialAssertion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPlatformPublicKeyCredentialAssertion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPlatformPublicKeyCredentialAssertion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialAssertionProtocol AsASAuthorizationPublicKeyCredentialAssertionProtocol => new(Handle);
         private static class Cache_Attachment { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialAttachment Attachment() =>
@@ -2727,14 +2764,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPublicKeyCredentialPRFAssertionOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPublicKeyCredentialPRFAssertionOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPublicKeyCredentialPRFAssertionOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASAuthorizationPublicKeyCredentialPRFAssertionOutput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASAuthorizationPublicKeyCredentialPRFAssertionOutput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASAuthorizationPublicKeyCredentialPRFAssertionOutput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_First { internal static nint Value; }
         public Foundation.NSData First() =>
             new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_First.Value, Native.Library, "first"u8)));
@@ -2840,9 +2877,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASPublicKeyCredentialClientData value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPublicKeyCredentialClientData"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASPublicKeyCredentialClientData Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithChallengeOrigin { internal static nint Value; }
         public ASPublicKeyCredentialClientData InitWithChallengeOrigin(Foundation.NSData challenge, Foundation.NSString origin) =>
             new ASPublicKeyCredentialClientData(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithChallengeOrigin.Value, Native.Library, "initWithChallenge:origin:"u8), challenge.Handle, origin.Handle));
@@ -2884,6 +2922,8 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPlatformPublicKeyCredentialAssertionRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPlatformPublicKeyCredentialAssertionRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPlatformPublicKeyCredentialAssertionRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AuthenticationServices.ASAuthorizationRequest AsASAuthorizationRequest => new(Handle);
@@ -2922,14 +2962,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPublicKeyCredentialPRFAssertionInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPublicKeyCredentialPRFAssertionInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPublicKeyCredentialPRFAssertionInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASAuthorizationPublicKeyCredentialPRFAssertionInput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASAuthorizationPublicKeyCredentialPRFAssertionInput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASAuthorizationPublicKeyCredentialPRFAssertionInput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithInputValuesPerCredentialInputValues { internal static nint Value; }
         public ASAuthorizationPublicKeyCredentialPRFAssertionInput InitWithInputValuesPerCredentialInputValues(AuthenticationServices.ASAuthorizationPublicKeyCredentialPRFAssertionInputValues inputValues, Foundation.NSDictionary perCredentialInputValues) =>
             new ASAuthorizationPublicKeyCredentialPRFAssertionInput(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithInputValuesPerCredentialInputValues.Value, Native.Library, "initWithInputValues:perCredentialInputValues:"u8), inputValues.Handle, perCredentialInputValues.Handle));
@@ -2953,14 +2993,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPublicKeyCredentialPRFAssertionInputValues value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPublicKeyCredentialPRFAssertionInputValues"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPublicKeyCredentialPRFAssertionInputValues Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASAuthorizationPublicKeyCredentialPRFAssertionInputValues Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASAuthorizationPublicKeyCredentialPRFAssertionInputValues New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASAuthorizationPublicKeyCredentialPRFAssertionInputValues New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithSaltInput1SaltInput2 { internal static nint Value; }
         public ASAuthorizationPublicKeyCredentialPRFAssertionInputValues InitWithSaltInput1SaltInput2(Foundation.NSData saltInput1, Foundation.NSData saltInput2) =>
             new ASAuthorizationPublicKeyCredentialPRFAssertionInputValues(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSaltInput1SaltInput2.Value, Native.Library, "initWithSaltInput1:saltInput2:"u8), saltInput1.Handle, saltInput2.Handle));
@@ -3013,6 +3053,8 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPlatformPublicKeyCredentialRegistrationRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPlatformPublicKeyCredentialRegistrationRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPlatformPublicKeyCredentialRegistrationRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AuthenticationServices.ASAuthorizationRequest AsASAuthorizationRequest => new(Handle);
@@ -3050,14 +3092,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPublicKeyCredentialPRFRegistrationInput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPublicKeyCredentialPRFRegistrationInput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPublicKeyCredentialPRFRegistrationInput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASAuthorizationPublicKeyCredentialPRFRegistrationInput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASAuthorizationPublicKeyCredentialPRFRegistrationInput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASAuthorizationPublicKeyCredentialPRFRegistrationInput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_CheckForSupport { internal static nint Value; }
         public static ASAuthorizationPublicKeyCredentialPRFRegistrationInput CheckForSupport() =>
             new ASAuthorizationPublicKeyCredentialPRFRegistrationInput(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CheckForSupport.Value, Native.Library, "checkForSupport"u8)));
@@ -3107,9 +3149,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPlatformPublicKeyCredentialProvider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPlatformPublicKeyCredentialProvider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPlatformPublicKeyCredentialProvider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationProviderProtocol AsASAuthorizationProviderProtocol => new(Handle);
         public AuthenticationServices.ASAuthorizationWebBrowserPlatformPublicKeyCredentialProviderProtocol AsASAuthorizationWebBrowserPlatformPublicKeyCredentialProviderProtocol => new(Handle);
         private static class Cache_InitWithRelyingPartyIdentifier { internal static nint Value; }
@@ -3159,9 +3202,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPlatformPublicKeyCredentialRegistration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPlatformPublicKeyCredentialRegistration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPlatformPublicKeyCredentialRegistration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialRegistrationProtocol AsASAuthorizationPublicKeyCredentialRegistrationProtocol => new(Handle);
         private static class Cache_Attachment { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialAttachment Attachment() =>
@@ -3186,14 +3230,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPublicKeyCredentialPRFRegistrationOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPublicKeyCredentialPRFRegistrationOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPublicKeyCredentialPRFRegistrationOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASAuthorizationPublicKeyCredentialPRFRegistrationOutput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASAuthorizationPublicKeyCredentialPRFRegistrationOutput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASAuthorizationPublicKeyCredentialPRFRegistrationOutput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_IsSupported { internal static nint Value; }
         public bool IsSupported() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsSupported.Value, Native.Library, "isSupported"u8));
@@ -3217,9 +3261,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPublicKeyCredentialParameters value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPublicKeyCredentialParameters"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationPublicKeyCredentialParameters Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithAlgorithm { internal static nint Value; }
@@ -3242,9 +3287,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationSecurityKeyPublicKeyCredentialAssertion value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationSecurityKeyPublicKeyCredentialAssertion"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationSecurityKeyPublicKeyCredentialAssertion Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialAssertionProtocol AsASAuthorizationPublicKeyCredentialAssertionProtocol => new(Handle);
         private static class Cache_AppID { internal static nint Value; }
         public bool AppID() =>
@@ -3266,9 +3312,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationSecurityKeyPublicKeyCredentialDescriptor value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationSecurityKeyPublicKeyCredentialDescriptor"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationSecurityKeyPublicKeyCredentialDescriptor Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialDescriptorProtocol AsASAuthorizationPublicKeyCredentialDescriptorProtocol => new(Handle);
         private static class Cache_InitWithCredentialIDTransports { internal static nint Value; }
         public ASAuthorizationSecurityKeyPublicKeyCredentialDescriptor InitWithCredentialIDTransports(Foundation.NSData credentialID, Foundation.NSArray allowedTransports) =>
@@ -3310,6 +3357,8 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationSecurityKeyPublicKeyCredentialAssertionRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationSecurityKeyPublicKeyCredentialAssertionRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationSecurityKeyPublicKeyCredentialAssertionRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AuthenticationServices.ASAuthorizationRequest AsASAuthorizationRequest => new(Handle);
@@ -3367,6 +3416,8 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationSecurityKeyPublicKeyCredentialRegistrationRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationSecurityKeyPublicKeyCredentialRegistrationRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationSecurityKeyPublicKeyCredentialRegistrationRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public AuthenticationServices.ASAuthorizationRequest AsASAuthorizationRequest => new(Handle);
@@ -3410,9 +3461,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationSecurityKeyPublicKeyCredentialProvider value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationSecurityKeyPublicKeyCredentialProvider"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationSecurityKeyPublicKeyCredentialProvider Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationProviderProtocol AsASAuthorizationProviderProtocol => new(Handle);
         public AuthenticationServices.ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProviderProtocol AsASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProviderProtocol => new(Handle);
         private static class Cache_InitWithRelyingPartyIdentifier { internal static nint Value; }
@@ -3441,14 +3493,14 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationSecurityKeyPublicKeyCredentialRegistration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationSecurityKeyPublicKeyCredentialRegistration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationSecurityKeyPublicKeyCredentialRegistration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public ASAuthorizationSecurityKeyPublicKeyCredentialRegistration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASAuthorizationSecurityKeyPublicKeyCredentialRegistration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASAuthorizationSecurityKeyPublicKeyCredentialRegistration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialRegistrationProtocol AsASAuthorizationPublicKeyCredentialRegistrationProtocol => new(Handle);
         private static class Cache_Transports { internal static nint Value; }
         public Foundation.NSArray Transports() =>
@@ -3487,9 +3539,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationWebBrowserPlatformPublicKeyCredential value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationWebBrowserPlatformPublicKeyCredential"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationWebBrowserPlatformPublicKeyCredential Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
@@ -3522,12 +3575,12 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationWebBrowserPublicKeyCredentialManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationWebBrowserPublicKeyCredentialManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASAuthorizationWebBrowserPublicKeyCredentialManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static ASAuthorizationWebBrowserPublicKeyCredentialManager New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static ASAuthorizationWebBrowserPublicKeyCredentialManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Init { internal static nint Value; }
         public ASAuthorizationWebBrowserPublicKeyCredentialManager Init() =>
             new ASAuthorizationWebBrowserPublicKeyCredentialManager(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
@@ -3557,9 +3610,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASOneTimeCodeCredentialRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASOneTimeCodeCredentialRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASOneTimeCodeCredentialRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASCredentialRequestProtocol AsASCredentialRequestProtocol => new(Handle);
         private static class Cache_InitWithCredentialIdentity { internal static nint Value; }
         public ASOneTimeCodeCredentialRequest InitWithCredentialIdentity(AuthenticationServices.ASOneTimeCodeCredentialIdentity credentialIdentity) =>
@@ -3649,9 +3703,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASPasswordCredentialRequest value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPasswordCredentialRequest"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASPasswordCredentialRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASCredentialRequestProtocol AsASCredentialRequestProtocol => new(Handle);
         private static class Cache_InitWithCredentialIdentity { internal static nint Value; }
         public ASPasswordCredentialRequest InitWithCredentialIdentity(AuthenticationServices.ASPasswordCredentialIdentity credentialIdentity) =>
@@ -3673,9 +3728,10 @@ public static unsafe partial class AuthenticationServices
         public static implicit operator ObjCRuntime.ObjCObject(ASSettingsHelper value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASSettingsHelper"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static ASSettingsHelper Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_OpenCredentialProviderAppSettingsWithCompletionHandler { internal static nint Value; }
         public static void OpenCredentialProviderAppSettingsWithCompletionHandler(nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OpenCredentialProviderAppSettingsWithCompletionHandler.Value, Native.Library, "openCredentialProviderAppSettingsWithCompletionHandler:"u8), completionHandler);

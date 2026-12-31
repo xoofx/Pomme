@@ -21,9 +21,10 @@ public static unsafe partial class ScreenCaptureKit
         public static implicit operator ObjCRuntime.ObjCObject(SCRunningApplication value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCRunningApplication"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SCRunningApplication Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_BundleIdentifier { internal static nint Value; }
         public Foundation.NSString BundleIdentifier() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BundleIdentifier.Value, Native.Library, "bundleIdentifier"u8)));
@@ -47,9 +48,10 @@ public static unsafe partial class ScreenCaptureKit
         public static implicit operator ObjCRuntime.ObjCObject(SCWindow value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCWindow"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SCWindow Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_WindowID { internal static nint Value; }
         public uint WindowID() =>
             PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_WindowID.Value, Native.Library, "windowID"u8));
@@ -85,9 +87,10 @@ public static unsafe partial class ScreenCaptureKit
         public static implicit operator ObjCRuntime.ObjCObject(SCDisplay value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCDisplay"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SCDisplay Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_DisplayID { internal static nint Value; }
         public uint DisplayID() =>
             PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_DisplayID.Value, Native.Library, "displayID"u8));
@@ -114,14 +117,14 @@ public static unsafe partial class ScreenCaptureKit
         public static implicit operator ObjCRuntime.ObjCObject(SCShareableContentInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCShareableContentInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SCShareableContentInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SCShareableContentInfo Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SCShareableContentInfo New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static SCShareableContentInfo New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Style { internal static nint Value; }
         public ScreenCaptureKit.SCShareableContentStyle Style() =>
             (ScreenCaptureKit.SCShareableContentStyle)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Style.Value, Native.Library, "style"u8));
@@ -145,9 +148,10 @@ public static unsafe partial class ScreenCaptureKit
         public static implicit operator ObjCRuntime.ObjCObject(SCShareableContent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCShareableContent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SCShareableContent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GetShareableContentWithCompletionHandler { internal static nint Value; }
         public static void GetShareableContentWithCompletionHandler(nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetShareableContentWithCompletionHandler.Value, Native.Library, "getShareableContentWithCompletionHandler:"u8), completionHandler);
@@ -189,14 +193,14 @@ public static unsafe partial class ScreenCaptureKit
         public static implicit operator ObjCRuntime.ObjCObject(SCContentFilter value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCContentFilter"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SCContentFilter Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SCContentFilter Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SCContentFilter New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static SCContentFilter New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithDesktopIndependentWindow { internal static nint Value; }
         public SCContentFilter InitWithDesktopIndependentWindow(ScreenCaptureKit.SCWindow window) =>
             new SCContentFilter(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDesktopIndependentWindow.Value, Native.Library, "initWithDesktopIndependentWindow:"u8), window.Handle));
@@ -253,14 +257,14 @@ public static unsafe partial class ScreenCaptureKit
         public static implicit operator ObjCRuntime.ObjCObject(SCRecordingOutputConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCRecordingOutputConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SCRecordingOutputConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SCRecordingOutputConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SCRecordingOutputConfiguration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static SCRecordingOutputConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_OutputURL { internal static nint Value; }
         public Foundation.NSURL OutputURL() =>
             new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputURL.Value, Native.Library, "outputURL"u8)));
@@ -329,14 +333,14 @@ public static unsafe partial class ScreenCaptureKit
         public static implicit operator ObjCRuntime.ObjCObject(SCRecordingOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCRecordingOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SCRecordingOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SCRecordingOutput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SCRecordingOutput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static SCRecordingOutput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithConfigurationDelegate { internal static nint Value; }
         public SCRecordingOutput InitWithConfigurationDelegate(ScreenCaptureKit.SCRecordingOutputConfiguration recordingOutputConfiguration, ScreenCaptureKit.SCRecordingOutputDelegateProtocol @delegate) =>
             new SCRecordingOutput(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfigurationDelegate.Value, Native.Library, "initWithConfiguration:delegate:"u8), recordingOutputConfiguration.Handle, @delegate.Handle));
@@ -360,14 +364,14 @@ public static unsafe partial class ScreenCaptureKit
         public static implicit operator ObjCRuntime.ObjCObject(SCStreamConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCStreamConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SCStreamConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SCStreamConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SCStreamConfiguration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static SCStreamConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_StreamConfigurationWithPreset { internal static nint Value; }
         public static SCStreamConfiguration StreamConfigurationWithPreset(ScreenCaptureKit.SCStreamConfigurationPreset preset) =>
             new SCStreamConfiguration(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StreamConfigurationWithPreset.Value, Native.Library, "streamConfigurationWithPreset:"u8), (long)preset));
@@ -571,9 +575,10 @@ public static unsafe partial class ScreenCaptureKit
         public static implicit operator ObjCRuntime.ObjCObject(SCStream value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCStream"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SCStream Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithFilterConfigurationDelegate { internal static nint Value; }
         public SCStream InitWithFilterConfigurationDelegate(ScreenCaptureKit.SCContentFilter contentFilter, ScreenCaptureKit.SCStreamConfiguration streamConfig, ScreenCaptureKit.SCStreamDelegateProtocol @delegate) =>
             new SCStream(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFilterConfigurationDelegate.Value, Native.Library, "initWithFilter:configuration:delegate:"u8), contentFilter.Handle, streamConfig.Handle, @delegate.Handle));
@@ -678,14 +683,14 @@ public static unsafe partial class ScreenCaptureKit
         public static implicit operator ObjCRuntime.ObjCObject(SCContentSharingPickerConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCContentSharingPickerConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SCContentSharingPickerConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SCContentSharingPickerConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SCContentSharingPickerConfiguration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static SCContentSharingPickerConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AllowedPickerModes { internal static nint Value; }
         public ScreenCaptureKit.SCContentSharingPickerMode AllowedPickerModes() =>
             (ScreenCaptureKit.SCContentSharingPickerMode)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_AllowedPickerModes.Value, Native.Library, "allowedPickerModes"u8));
@@ -724,9 +729,10 @@ public static unsafe partial class ScreenCaptureKit
         public static implicit operator ObjCRuntime.ObjCObject(SCContentSharingPicker value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCContentSharingPicker"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SCContentSharingPicker Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_AddObserver { internal static nint Value; }
         public void AddObserver(ScreenCaptureKit.SCContentSharingPickerObserverProtocol observer) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddObserver.Value, Native.Library, "addObserver:"u8), observer.Handle);
@@ -807,14 +813,14 @@ public static unsafe partial class ScreenCaptureKit
         public static implicit operator ObjCRuntime.ObjCObject(SCScreenshotConfiguration value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCScreenshotConfiguration"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SCScreenshotConfiguration Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SCScreenshotConfiguration Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SCScreenshotConfiguration New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static SCScreenshotConfiguration New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Width { internal static nint Value; }
         public nint Width() =>
             PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Width.Value, Native.Library, "width"u8));
@@ -904,14 +910,14 @@ public static unsafe partial class ScreenCaptureKit
         public static implicit operator ObjCRuntime.ObjCObject(SCScreenshotOutput value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCScreenshotOutput"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SCScreenshotOutput Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SCScreenshotOutput Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SCScreenshotOutput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static SCScreenshotOutput New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SdrImage { internal static nint Value; }
         public CoreGraphics.CGImageRef SdrImage() =>
             (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_SdrImage.Value, Native.Library, "sdrImage"u8));
@@ -944,9 +950,10 @@ public static unsafe partial class ScreenCaptureKit
         public static implicit operator ObjCRuntime.ObjCObject(SCScreenshotManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCScreenshotManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SCScreenshotManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CaptureSampleBufferWithFilterConfigurationCompletionHandler { internal static nint Value; }
         public static void CaptureSampleBufferWithFilterConfigurationCompletionHandler(ScreenCaptureKit.SCContentFilter contentFilter, ScreenCaptureKit.SCStreamConfiguration config, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CaptureSampleBufferWithFilterConfigurationCompletionHandler.Value, Native.Library, "captureSampleBufferWithFilter:configuration:completionHandler:"u8), contentFilter.Handle, config.Handle, completionHandler);

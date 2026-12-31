@@ -21,9 +21,10 @@ public static unsafe partial class SafetyKit
         public static implicit operator ObjCRuntime.ObjCObject(SACrashDetectionEvent value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SACrashDetectionEvent"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SACrashDetectionEvent Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Date { internal static nint Value; }
@@ -49,14 +50,14 @@ public static unsafe partial class SafetyKit
         public static implicit operator ObjCRuntime.ObjCObject(SACrashDetectionManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SACrashDetectionManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SACrashDetectionManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SACrashDetectionManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SACrashDetectionManager New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static SACrashDetectionManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_RequestAuthorizationWithCompletionHandler { internal static nint Value; }
         public void RequestAuthorizationWithCompletionHandler(nint handler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RequestAuthorizationWithCompletionHandler.Value, Native.Library, "requestAuthorizationWithCompletionHandler:"u8), handler);
@@ -106,14 +107,14 @@ public static unsafe partial class SafetyKit
         public static implicit operator ObjCRuntime.ObjCObject(SAEmergencyResponseManager value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SAEmergencyResponseManager"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SAEmergencyResponseManager Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public SAEmergencyResponseManager Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static SAEmergencyResponseManager New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static SAEmergencyResponseManager New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_DialVoiceCallToPhoneNumberCompletionHandler { internal static nint Value; }
         public void DialVoiceCallToPhoneNumberCompletionHandler(Foundation.NSString phoneNumber, nint handler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DialVoiceCallToPhoneNumberCompletionHandler.Value, Native.Library, "dialVoiceCallToPhoneNumber:completionHandler:"u8), phoneNumber.Handle, handler);

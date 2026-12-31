@@ -6,8 +6,6 @@ using System.Runtime.InteropServices;
 namespace Pomme;
 public static unsafe partial class CoreAudioTypes
 {
-    internal const string CoreAudioTypesLibraryName = "/System/Library/Frameworks/CoreAudioTypes.framework/CoreAudioTypes";
-    internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(CoreAudioTypesLibraryName); }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
     public partial struct AudioValueRange
     {

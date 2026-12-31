@@ -21,14 +21,14 @@ public static unsafe partial class GLKit
         public static implicit operator ObjCRuntime.ObjCObject(GLKMeshBufferAllocator value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKMeshBufferAllocator"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GLKMeshBufferAllocator Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GLKMeshBufferAllocator Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GLKMeshBufferAllocator New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GLKMeshBufferAllocator New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLMeshBufferAllocatorProtocol AsMDLMeshBufferAllocatorProtocol => new(Handle);
     }
     public readonly partial struct GLKMeshBuffer(nint handle) : ObjCRuntime.IObjCObject, IEquatable<GLKMeshBuffer>
@@ -44,14 +44,14 @@ public static unsafe partial class GLKit
         public static implicit operator ObjCRuntime.ObjCObject(GLKMeshBuffer value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKMeshBuffer"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GLKMeshBuffer Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GLKMeshBuffer Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GLKMeshBuffer New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GLKMeshBuffer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public ModelIO.MDLMeshBufferProtocol AsMDLMeshBufferProtocol => new(Handle);
         private static class Cache_Length { internal static nint Value; }
         public nuint Length() =>
@@ -85,9 +85,10 @@ public static unsafe partial class GLKit
         public static implicit operator ObjCRuntime.ObjCObject(GLKSubmesh value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKSubmesh"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GLKSubmesh Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Type { internal static nint Value; }
         public uint Type() =>
             PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
@@ -120,9 +121,10 @@ public static unsafe partial class GLKit
         public static implicit operator ObjCRuntime.ObjCObject(GLKMesh value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKMesh"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GLKMesh Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithMeshError { internal static nint Value; }
         public GLKMesh InitWithMeshError(ModelIO.MDLMesh mesh, Foundation.NSError* error) =>
             new GLKMesh(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMeshError.Value, Native.Library, "initWithMesh:error:"u8), mesh.Handle, error));
@@ -182,14 +184,14 @@ public static unsafe partial class GLKit
         public static implicit operator ObjCRuntime.ObjCObject(GLKEffectProperty value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKEffectProperty"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GLKEffectProperty Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GLKEffectProperty Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GLKEffectProperty New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GLKEffectProperty New() => new(ObjCRuntime.NewInstance(ClassStatic));
     }
     public readonly partial struct GLKEffectPropertyTransform(nint handle) : ObjCRuntime.IObjCObject, IEquatable<GLKEffectPropertyTransform>
     {
@@ -204,13 +206,14 @@ public static unsafe partial class GLKit
         public static implicit operator ObjCRuntime.ObjCObject(GLKEffectPropertyTransform value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKEffectPropertyTransform"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GLKEffectPropertyTransform Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GLKEffectPropertyTransform Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GLKEffectPropertyTransform New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GLKEffectPropertyTransform New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GLKit.GLKEffectProperty AsGLKEffectProperty => new(Handle);
     }
     public readonly partial struct GLKEffectPropertyLight(nint handle) : ObjCRuntime.IObjCObject, IEquatable<GLKEffectPropertyLight>
@@ -226,13 +229,14 @@ public static unsafe partial class GLKit
         public static implicit operator ObjCRuntime.ObjCObject(GLKEffectPropertyLight value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKEffectPropertyLight"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GLKEffectPropertyLight Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GLKEffectPropertyLight Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GLKEffectPropertyLight New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GLKEffectPropertyLight New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GLKit.GLKEffectProperty AsGLKEffectProperty => new(Handle);
         private static class Cache_Enabled { internal static nint Value; }
         public byte Enabled() =>
@@ -290,13 +294,14 @@ public static unsafe partial class GLKit
         public static implicit operator ObjCRuntime.ObjCObject(GLKEffectPropertyMaterial value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKEffectPropertyMaterial"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GLKEffectPropertyMaterial Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GLKEffectPropertyMaterial Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GLKEffectPropertyMaterial New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GLKEffectPropertyMaterial New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GLKit.GLKEffectProperty AsGLKEffectProperty => new(Handle);
         private static class Cache_Shininess { internal static nint Value; }
         public float Shininess() =>
@@ -318,13 +323,14 @@ public static unsafe partial class GLKit
         public static implicit operator ObjCRuntime.ObjCObject(GLKEffectPropertyTexture value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKEffectPropertyTexture"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GLKEffectPropertyTexture Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GLKEffectPropertyTexture Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GLKEffectPropertyTexture New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GLKEffectPropertyTexture New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GLKit.GLKEffectProperty AsGLKEffectProperty => new(Handle);
         private static class Cache_Enabled { internal static nint Value; }
         public byte Enabled() =>
@@ -364,13 +370,14 @@ public static unsafe partial class GLKit
         public static implicit operator ObjCRuntime.ObjCObject(GLKEffectPropertyFog value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKEffectPropertyFog"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GLKEffectPropertyFog Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GLKEffectPropertyFog Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GLKEffectPropertyFog New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GLKEffectPropertyFog New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GLKit.GLKEffectProperty AsGLKEffectProperty => new(Handle);
         private static class Cache_Enabled { internal static nint Value; }
         public byte Enabled() =>
@@ -416,14 +423,14 @@ public static unsafe partial class GLKit
         public static implicit operator ObjCRuntime.ObjCObject(GLKBaseEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKBaseEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GLKBaseEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GLKBaseEffect Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GLKBaseEffect New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GLKBaseEffect New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GLKit.GLKNamedEffectProtocol AsGLKNamedEffectProtocol => new(Handle);
         private static class Cache_PrepareToDraw { internal static nint Value; }
         public void PrepareToDraw() =>
@@ -502,13 +509,14 @@ public static unsafe partial class GLKit
         public static implicit operator ObjCRuntime.ObjCObject(GLKReflectionMapEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKReflectionMapEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GLKReflectionMapEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GLKReflectionMapEffect Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GLKReflectionMapEffect New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
+        public static GLKReflectionMapEffect New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GLKit.GLKBaseEffect AsGLKBaseEffect => new(Handle);
         public GLKit.GLKNamedEffectProtocol AsGLKNamedEffectProtocol => new(Handle);
         private static class Cache_PrepareToDraw { internal static nint Value; }
@@ -531,14 +539,14 @@ public static unsafe partial class GLKit
         public static implicit operator ObjCRuntime.ObjCObject(GLKSkyboxEffect value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKSkyboxEffect"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GLKSkyboxEffect Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GLKSkyboxEffect Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GLKSkyboxEffect New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GLKSkyboxEffect New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public GLKit.GLKNamedEffectProtocol AsGLKNamedEffectProtocol => new(Handle);
         private static class Cache_PrepareToDraw { internal static nint Value; }
         public void PrepareToDraw() =>
@@ -590,14 +598,14 @@ public static unsafe partial class GLKit
         public static implicit operator ObjCRuntime.ObjCObject(GLKTextureInfo value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKTextureInfo"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GLKTextureInfo Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GLKTextureInfo Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GLKTextureInfo New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GLKTextureInfo New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public uint Name() =>
@@ -643,14 +651,14 @@ public static unsafe partial class GLKit
         public static implicit operator ObjCRuntime.ObjCObject(GLKTextureLoader value) => new(value.Handle);
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKTextureLoader"u8);
+        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static GLKTextureLoader Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         /// <summary>Send init to a fresh allocation. Use and release the returned instance, not the original allocation.</summary>
         public GLKTextureLoader Init() => new(new ObjCRuntime.NSObject(Handle).Init().Handle);
-        private static class Cache_New { internal static nint Value; }
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
-        public static GLKTextureLoader New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
-        public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        public static GLKTextureLoader New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_TextureWithContentsOfFileOptionsError { internal static nint Value; }
         public static GLKit.GLKTextureInfo TextureWithContentsOfFileOptionsError(Foundation.NSString path, Foundation.NSDictionary options, Foundation.NSError* outError) =>
             new GLKit.GLKTextureInfo(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithContentsOfFileOptionsError.Value, Native.Library, "textureWithContentsOfFile:options:error:"u8), path.Handle, options.Handle, outError));
