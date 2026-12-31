@@ -2,27 +2,47 @@
 // Licensed under the BSD-Clause 2 license.
 // See license.txt file in the project root for full license information.
 
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-
-#pragma warning disable CS8909 // Unmanaged function pointer comparison
 
 namespace Pomme;
 
-
 public static unsafe partial class ObjCRuntime
 {
-    [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "objc_retain")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial ObjCRuntime.ObjCObject objc_retain(ObjCRuntime.ObjCObject anObject);
-    
-    [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "objc_autorelease")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial ObjCRuntime.ObjCObject objc_autorelease(ObjCRuntime.ObjCObject anObject);
-    
-    [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "objc_release")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial void objc_release(ObjCRuntime.ObjCClass arg0);
+    /// <summary>Acquire an ownership reference. Balance it with one release.</summary>
+    [LibraryImport(ObjCRuntimeLibraryName)]
+    public static partial ObjCObject objc_retain(ObjCObject value);
 
-    public static ObjCRuntime.ObjCClass objc_lookUpClass(ReadOnlySpanUtf8 name) => objc_lookUpClass((byte*)name);
+    /// <summary>Schedule one release on the current thread's autorelease pool.</summary>
+    [LibraryImport(ObjCRuntimeLibraryName)]
+    public static partial ObjCObject objc_autorelease(ObjCObject value);
+
+    /// <summary>Relinquish an ownership reference. The pointer may become invalid immediately.</summary>
+    [LibraryImport(ObjCRuntimeLibraryName)]
+    public static partial void objc_release(ObjCObject value);
+
+    [LibraryImport(ObjCRuntimeLibraryName)]
+    internal static partial nint objc_autoreleasePoolPush();
+
+    [LibraryImport(ObjCRuntimeLibraryName)]
+    internal static partial void objc_autoreleasePoolPop(nint token);
+
+    [LibraryImport(ObjCRuntimeLibraryName)]
+    internal static partial ObjCObject objc_alloc(ObjCClass type);
+}
+
+/// <summary>A thread-local pool. Use with <c>using var</c>; never copy or dispose out of stack order.</summary>
+public ref struct AutoreleasePool
+{
+    private nint _token;
+
+    /// <summary>Push a pool on the current thread.</summary>
+    public AutoreleasePool() => _token = ObjCRuntime.objc_autoreleasePoolPush();
+
+    /// <summary>Drain the pool on its creating thread, releasing autoreleased objects.</summary>
+    public void Dispose()
+    {
+        var token = _token;
+        _token = 0;
+        if (token != 0) ObjCRuntime.objc_autoreleasePoolPop(token);
+    }
 }

@@ -2,33 +2,54 @@
 // Licensed under the BSD-Clause 2 license.
 // See license.txt file in the project root for full license information.
 
+using System.Diagnostics;
+using CppAst;
+using Pomme.CodeGen;
 
-namespace Pomme.CodeGen;
-
-internal class Program
+if (args.Length != 1)
 {
-    static void Main(string[] args)
+    Console.Error.WriteLine("Usage: Pomme.CodeGen <output directory> (SDKROOT overrides xcrun)");
+    return 2;
+}
+
+var sdk = Environment.GetEnvironmentVariable("SDKROOT") ?? Xcrun("--sdk", "macosx", "--show-sdk-path");
+var clang = Xcrun("clang", "-print-resource-dir");
+var options = new CppParserOptions
+{
+    ParserKind = CppParserKind.ObjC,
+    ParseMacros = false,
+    ParseSystemIncludes = true,
+    ParseComments = false,
+    AdditionalArguments =
     {
-        var generator = new GeneratorApp();
-        generator.Run();
-    }
-}
+        "--target=arm64-apple-macos26.0", "-fblocks", "-isysroot", sdk,
+        "-resource-dir", clang,
+    },
+};
 
-/*
-public interface IHelloWorld;
-
-public class HelloWorld : IHelloWorld;
-
-public static class Playground
+var compilation = CppParser.Parse("""
+    #import <objc/runtime.h>
+    #import <AppKit/AppKit.h>
+    #import <Metal/Metal.h>
+    """, options);
+if (compilation.HasErrors)
 {
-    public static int Test(HelloWorld helloWorld) => helloWorld.ExtensionValue;
+    foreach (var error in compilation.Diagnostics.Messages.Where(m => m.Type == CppLogMessageType.Error))
+        Console.Error.WriteLine(error);
+    return 1;
 }
 
-internal static class HelloWorldExtensions
+new GeneratorApp(compilation.System).Run(args[0]);
+return 0;
+
+static string Xcrun(params string[] args)
 {
-    extension<THelloWorld>(THelloWorld source) where THelloWorld: IHelloWorld
-    {
-        public int ExtensionValue => 33;
-    }
+    var start = new ProcessStartInfo("xcrun") { RedirectStandardOutput = true };
+    foreach (var arg in args) start.ArgumentList.Add(arg);
+    using var process = Process.Start(start)!;
+    var output = process.StandardOutput.ReadToEnd().Trim();
+    process.WaitForExit();
+    if (process.ExitCode != 0 || !Directory.Exists(output))
+        throw new InvalidOperationException($"xcrun {string.Join(' ', args)} failed to locate a directory.");
+    return output;
 }
-*/

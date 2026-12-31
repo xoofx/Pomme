@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/Solution Items/">
+    <File Path="../AGENTS.md" />
     <File Path="../.editorconfig" />
     <File Path="../.gitattributes" />
     <File Path="../.github/workflows/ci.yml" />
@@ -11,8 +12,6 @@
     <File Path="dotnet-releaser.toml" />
     <File Path="global.json" />
   </Folder>
-  <Project Path="../../../CppAst.CodeGen/src/CppAst.CodeGen/CppAst.CodeGen.csproj" />
-  <Project Path="../../../CppAst/src/CppAst/CppAst.csproj" />
   <Project Path="Pomme.CodeGen/Pomme.CodeGen.csproj" Id="2c9d2936-4ff9-4715-acae-40ee2d2f8707" />
   <Project Path="Pomme.Tests/Pomme.Tests.csproj" />
   <Project Path="Pomme/Pomme.csproj" />

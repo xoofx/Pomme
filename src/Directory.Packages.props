@@ -4,8 +4,8 @@
     <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="MinVer" Version="6.0.0" />
-    <PackageVersion Include="MSTest" Version="3.8.3" />
-    <PackageVersion Include="XenoAtom.Interop" Version="1.6.0" />
+    <PackageVersion Include="CppAst.CodeGen" Version="0.29.0" />
+    <PackageVersion Include="MinVer" Version="8.0.0" />
+    <PackageVersion Include="MSTest" Version="4.5.3" />
   </ItemGroup>
 </Project>

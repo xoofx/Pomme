@@ -1,0 +1,938 @@
+AppKit	NSAlert.h	NSAlert.alertWithMessageText:defaultButton:alternateButton:otherButton:informativeTextWithFormat:	variadic or unsupported name
+AppKit	NSApplication.h	_NSModalSession	unsupported record layout
+AppKit	NSCollectionViewCompositionalLayout.h	NSDirectionalEdgeInsetsMake	no external entry point
+AppKit	NSEvent.h	NSEventMaskFromType	no external entry point
+AppKit	NSGradient.h	NSGradient.initWithColorsAndLocations:	variadic or unsupported name
+AppKit	NSPanel.h	NSBeginAlertSheet	variadic or unsupported name
+AppKit	NSPanel.h	NSBeginCriticalAlertSheet	variadic or unsupported name
+AppKit	NSPanel.h	NSBeginInformationalAlertSheet	variadic or unsupported name
+AppKit	NSPanel.h	NSGetAlertPanel	variadic or unsupported name
+AppKit	NSPanel.h	NSGetCriticalAlertPanel	variadic or unsupported name
+AppKit	NSPanel.h	NSGetInformationalAlertPanel	variadic or unsupported name
+AppKit	NSPanel.h	NSRunAlertPanel	variadic or unsupported name
+AppKit	NSPanel.h	NSRunAlertPanelRelativeToWindow	variadic or unsupported name
+AppKit	NSPanel.h	NSRunCriticalAlertPanel	variadic or unsupported name
+AppKit	NSPanel.h	NSRunCriticalAlertPanelRelativeToWindow	variadic or unsupported name
+AppKit	NSPanel.h	NSRunInformationalAlertPanel	variadic or unsupported name
+AppKit	NSPanel.h	NSRunInformationalAlertPanelRelativeToWindow	variadic or unsupported name
+AppKit	NSTouch.h	NSTouchTypeMaskFromType	no external entry point
+ApplicationServices	ATSFont.h	ATSFontFamilyIterator_	unsupported record layout
+ApplicationServices	ATSFont.h	ATSFontFilter	unsupported record layout
+ApplicationServices	ATSFont.h	ATSFontIterator_	unsupported record layout
+ApplicationServices	ATSFont.h	ATSFontNotificationInfoRef_	unsupported record layout
+ApplicationServices	ATSFont.h	ATSFontNotificationRef_	unsupported record layout
+ApplicationServices	ATSLayoutTypes.h	ATSTrapezoid	unsupported record layout
+ApplicationServices	ATSTypes.h	ATSUCurvePath	unsupported record layout
+ApplicationServices	ATSTypes.h	ATSUCurvePaths	unsupported record layout
+ApplicationServices	ATSTypes.h	FMFontFamilyInstanceIterator	unsupported record layout
+ApplicationServices	ATSTypes.h	FMFontFamilyIterator	unsupported record layout
+ApplicationServices	ATSTypes.h	FMFontIterator	unsupported record layout
+ApplicationServices	ATSUnicodeDirectAccess.h	LLCStyleInfo	unsupported record layout
+ApplicationServices	ATSUnicodeFlattening.h	ATSFlatDataFontSpecRawNameDataHeader	unsupported record layout
+ApplicationServices	ATSUnicodeFlattening.h	ATSFlatDataLayoutControlsDataHeader	unsupported record layout
+ApplicationServices	ATSUnicodeFlattening.h	ATSFlatDataLineInfoHeader	unsupported record layout
+ApplicationServices	ATSUnicodeFlattening.h	ATSFlatDataStyleListHeader	unsupported record layout
+ApplicationServices	ATSUnicodeFlattening.h	ATSFlatDataStyleRunDataHeader	unsupported record layout
+ApplicationServices	ATSUnicodeFlattening.h	ATSFlatDataTextLayoutHeader	unsupported record layout
+ApplicationServices	ATSUnicodeTypes.h	ATSUBackgroundData	unsupported record layout
+ApplicationServices	ATSUnicodeTypes.h	ATSUGlyphInfoArray	unsupported record layout
+ApplicationServices	ATSUnicodeTypes.h	ATSUUnhighlightData	unsupported record layout
+ApplicationServices	ATSUnicodeTypes.h	OpaqueATSUFontFallbacks	unsupported record layout
+ApplicationServices	ATSUnicodeTypes.h	OpaqueATSUStyle	unsupported record layout
+ApplicationServices	ATSUnicodeTypes.h	OpaqueATSUTextLayout	unsupported record layout
+ApplicationServices	AXUIElement.h	__AXObserver	unsupported record layout
+ApplicationServices	AXUIElement.h	__AXTextMarker	unsupported record layout
+ApplicationServices	AXUIElement.h	__AXTextMarkerRange	unsupported record layout
+ApplicationServices	AXUIElement.h	__AXUIElement	unsupported record layout
+ApplicationServices	AXValue.h	__AXValue	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CM2Header	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CM2Profile	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CM4Header	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMAdaptationMatrixType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMAppleProfileHeader	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMColor	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMConcatProfileSet	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMCurveType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMDataType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMDeviceProfileArray	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMDeviceProfileInfo	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMFloatBitmap	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMLut16Type	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMLut8Type	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMMInfo	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMMultiFunctCLUTType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMMultiFunctLutType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMMultiLocalizedUniCodeEntryRec	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMMultichannel5Color	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMMultichannel6Color	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMMultichannel7Color	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMMultichannel8Color	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMNamedColor2EntryType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMNamedColor2Type	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMNamedColorType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMNativeDisplayInfo	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMNativeDisplayInfoType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMPS2CRDVMSizeType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMParametricCurveType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMPathLocation	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMProfLoc	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMProfileIterateData	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMProfileLocation	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMProfileSequenceDescType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMS15Fixed16ArrayType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMScreeningType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMTagElemTable	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMTextDescriptionType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMTextType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMU16Fixed16ArrayType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMUInt16ArrayType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMUInt32ArrayType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMUInt64ArrayType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMUInt8ArrayType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMUcrBgType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMUnicodeTextType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMVideoCardGamma	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMVideoCardGammaTable	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMVideoCardGammaType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	CMXYZType	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	NCMConcatProfileSet	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	NCMDeviceProfileInfo	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	OpaqueCMProfileRef	unsupported record layout
+ApplicationServices	ColorSyncDeprecated.h	OpaqueCMWorldRef	unsupported record layout
+ApplicationServices	Fonts.h	FMInput	unsupported record layout
+ApplicationServices	Fonts.h	FamRec	unsupported record layout
+ApplicationServices	Fonts.h	NameTable	unsupported record layout
+ApplicationServices	Fonts.h	StyleTable	unsupported record layout
+ApplicationServices	HIShape.h	__HIShape	unsupported record layout
+ApplicationServices	InternetConfig.h	ICAppSpec	unsupported record layout
+ApplicationServices	InternetConfig.h	ICAppSpecList	unsupported record layout
+ApplicationServices	InternetConfig.h	ICCharTable	unsupported record layout
+ApplicationServices	InternetConfig.h	ICFileSpec	unsupported record layout
+ApplicationServices	InternetConfig.h	ICFontRecord	unsupported record layout
+ApplicationServices	InternetConfig.h	ICMapEntry	unsupported record layout
+ApplicationServices	InternetConfig.h	ICServiceEntry	unsupported record layout
+ApplicationServices	InternetConfig.h	ICServices	unsupported record layout
+ApplicationServices	InternetConfig.h	OpaqueICInstance	unsupported record layout
+ApplicationServices	PMDefinitions.h	OpaquePMPageFormat	unsupported record layout
+ApplicationServices	PMDefinitions.h	OpaquePMPaper	unsupported record layout
+ApplicationServices	PMDefinitions.h	OpaquePMPreset	unsupported record layout
+ApplicationServices	PMDefinitions.h	OpaquePMPrintSession	unsupported record layout
+ApplicationServices	PMDefinitions.h	OpaquePMPrintSettings	unsupported record layout
+ApplicationServices	PMDefinitions.h	OpaquePMPrinter	unsupported record layout
+ApplicationServices	PMDefinitions.h	OpaquePMServer	unsupported record layout
+ApplicationServices	PMDefinitions.h	PMLanguageInfo	unsupported record layout
+ApplicationServices	Pasteboard.h	OpaquePasteboardRef	unsupported record layout
+ApplicationServices	Processes.h	AppParameters	unsupported record layout
+ApplicationServices	Processes.h	LaunchParamBlockRec	unsupported record layout
+ApplicationServices	Processes.h	ProcessInfoExtendedRec	unsupported record layout
+ApplicationServices	Processes.h	ProcessInfoRec	unsupported record layout
+ApplicationServices	Quickdraw.h	BitMap	unsupported record layout
+ApplicationServices	Quickdraw.h	ColorTable	unsupported record layout
+ApplicationServices	Quickdraw.h	GDevice	unsupported record layout
+ApplicationServices	Quickdraw.h	GrafPort	unsupported record layout
+ApplicationServices	Quickdraw.h	MacPolygon	unsupported record layout
+ApplicationServices	Quickdraw.h	OpaqueDialogPtr	unsupported record layout
+ApplicationServices	Quickdraw.h	OpaqueGrafPtr	unsupported record layout
+ApplicationServices	Quickdraw.h	OpaqueRgnHandle	unsupported record layout
+ApplicationServices	Quickdraw.h	OpaqueWindowPtr	unsupported record layout
+ApplicationServices	Quickdraw.h	OpenCPicParams	unsupported record layout
+ApplicationServices	Quickdraw.h	Pattern	unsupported record layout
+ApplicationServices	Quickdraw.h	Picture	unsupported record layout
+ApplicationServices	Quickdraw.h	PixMap	unsupported record layout
+ApplicationServices	Quickdraw.h	PixPat	unsupported record layout
+ApplicationServices	SpeechSynthesis.h	DelimiterInfo	unsupported record layout
+ApplicationServices	SpeechSynthesis.h	PhonemeDescriptor	unsupported record layout
+ApplicationServices	SpeechSynthesis.h	PhonemeInfo	unsupported record layout
+ApplicationServices	SpeechSynthesis.h	SpeechChannelRecord	unsupported record layout
+ApplicationServices	SpeechSynthesis.h	SpeechManagerVersion	unsupported signature
+ApplicationServices	SpeechSynthesis.h	SpeechVersionInfo	unsupported record layout
+ApplicationServices	SpeechSynthesis.h	SpeechXtndData	unsupported record layout
+ApplicationServices	SpeechSynthesis.h	VoiceDescription	unsupported record layout
+ApplicationServices	SpeechSynthesis.h	VoiceFileInfo	unsupported record layout
+ApplicationServices	TranslationServices.h	OpaqueTranslationRef	unsupported record layout
+CFNetwork	CFHTTPAuthentication.h	_CFHTTPAuthentication	unsupported record layout
+CFNetwork	CFHTTPMessage.h	__CFHTTPMessage	unsupported record layout
+CFNetwork	CFHost.h	__CFHost	unsupported record layout
+CFNetwork	CFNetDiagnostics.h	__CFNetDiagnostic	unsupported record layout
+CFNetwork	CFNetServices.h	__CFNetService	unsupported record layout
+CFNetwork	CFNetServices.h	__CFNetServiceBrowser	unsupported record layout
+CFNetwork	CFNetServices.h	__CFNetServiceMonitor	unsupported record layout
+CFNetwork	CFSocketStream.h	CFSocketStreamSOCKSGetError	no external entry point
+CFNetwork	CFSocketStream.h	CFSocketStreamSOCKSGetErrorSubdomain	no external entry point
+ColorSync	ColorSyncCMM.h	ColorSyncCMM	unsupported record layout
+ColorSync	ColorSyncProfile.h	ColorSyncMD5	unsupported record layout
+ColorSync	ColorSyncProfile.h	ColorSyncProfileGetMD5	unsupported signature
+ColorSync	ColorSyncTransform.h	ColorSyncTransform	unsupported record layout
+CoreFoundation	CFArray.h	__CFArray	unsupported record layout
+CoreFoundation	CFAttributedString.h	__CFAttributedString	unsupported record layout
+CoreFoundation	CFBag.h	__CFBag	unsupported record layout
+CoreFoundation	CFBase.h	CFRangeMake	no external entry point
+CoreFoundation	CFBase.h	__CFAllocator	unsupported record layout
+CoreFoundation	CFBase.h	__CFNull	unsupported record layout
+CoreFoundation	CFBase.h	__CFString	unsupported record layout
+CoreFoundation	CFBinaryHeap.h	__CFBinaryHeap	unsupported record layout
+CoreFoundation	CFBitVector.h	__CFBitVector	unsupported record layout
+CoreFoundation	CFBundle.h	__CFBundle	unsupported record layout
+CoreFoundation	CFByteOrder.h	CFByteOrderGetCurrent	no external entry point
+CoreFoundation	CFByteOrder.h	CFConvertDoubleHostToSwapped	no external entry point
+CoreFoundation	CFByteOrder.h	CFConvertDoubleSwappedToHost	no external entry point
+CoreFoundation	CFByteOrder.h	CFConvertFloat32HostToSwapped	no external entry point
+CoreFoundation	CFByteOrder.h	CFConvertFloat32SwappedToHost	no external entry point
+CoreFoundation	CFByteOrder.h	CFConvertFloat64HostToSwapped	no external entry point
+CoreFoundation	CFByteOrder.h	CFConvertFloat64SwappedToHost	no external entry point
+CoreFoundation	CFByteOrder.h	CFConvertFloatHostToSwapped	no external entry point
+CoreFoundation	CFByteOrder.h	CFConvertFloatSwappedToHost	no external entry point
+CoreFoundation	CFByteOrder.h	CFSwapInt16	no external entry point
+CoreFoundation	CFByteOrder.h	CFSwapInt16BigToHost	no external entry point
+CoreFoundation	CFByteOrder.h	CFSwapInt16HostToBig	no external entry point
+CoreFoundation	CFByteOrder.h	CFSwapInt16HostToLittle	no external entry point
+CoreFoundation	CFByteOrder.h	CFSwapInt16LittleToHost	no external entry point
+CoreFoundation	CFByteOrder.h	CFSwapInt32	no external entry point
+CoreFoundation	CFByteOrder.h	CFSwapInt32BigToHost	no external entry point
+CoreFoundation	CFByteOrder.h	CFSwapInt32HostToBig	no external entry point
+CoreFoundation	CFByteOrder.h	CFSwapInt32HostToLittle	no external entry point
+CoreFoundation	CFByteOrder.h	CFSwapInt32LittleToHost	no external entry point
+CoreFoundation	CFByteOrder.h	CFSwapInt64	no external entry point
+CoreFoundation	CFByteOrder.h	CFSwapInt64BigToHost	no external entry point
+CoreFoundation	CFByteOrder.h	CFSwapInt64HostToBig	no external entry point
+CoreFoundation	CFByteOrder.h	CFSwapInt64HostToLittle	no external entry point
+CoreFoundation	CFByteOrder.h	CFSwapInt64LittleToHost	no external entry point
+CoreFoundation	CFCalendar.h	CFCalendarAddComponents	variadic or unsupported name
+CoreFoundation	CFCalendar.h	CFCalendarComposeAbsoluteTime	variadic or unsupported name
+CoreFoundation	CFCalendar.h	CFCalendarDecomposeAbsoluteTime	variadic or unsupported name
+CoreFoundation	CFCalendar.h	CFCalendarGetComponentDifference	variadic or unsupported name
+CoreFoundation	CFCalendar.h	__CFCalendar	unsupported record layout
+CoreFoundation	CFCharacterSet.h	__CFCharacterSet	unsupported record layout
+CoreFoundation	CFData.h	__CFData	unsupported record layout
+CoreFoundation	CFDate.h	__CFDate	unsupported record layout
+CoreFoundation	CFDate.h	__CFTimeZone	unsupported record layout
+CoreFoundation	CFDateFormatter.h	__CFDateFormatter	unsupported record layout
+CoreFoundation	CFDictionary.h	__CFDictionary	unsupported record layout
+CoreFoundation	CFError.h	__CFError	unsupported record layout
+CoreFoundation	CFFileDescriptor.h	__CFFileDescriptor	unsupported record layout
+CoreFoundation	CFFileSecurity.h	__CFFileSecurity	unsupported record layout
+CoreFoundation	CFLocale.h	__CFLocale	unsupported record layout
+CoreFoundation	CFMachPort.h	__CFMachPort	unsupported record layout
+CoreFoundation	CFMessagePort.h	__CFMessagePort	unsupported record layout
+CoreFoundation	CFNotificationCenter.h	__CFNotificationCenter	unsupported record layout
+CoreFoundation	CFNumber.h	__CFBoolean	unsupported record layout
+CoreFoundation	CFNumber.h	__CFNumber	unsupported record layout
+CoreFoundation	CFNumberFormatter.h	__CFNumberFormatter	unsupported record layout
+CoreFoundation	CFPlugIn.h	__CFPlugInInstance	unsupported record layout
+CoreFoundation	CFRunLoop.h	__CFRunLoop	unsupported record layout
+CoreFoundation	CFRunLoop.h	__CFRunLoopObserver	unsupported record layout
+CoreFoundation	CFRunLoop.h	__CFRunLoopSource	unsupported record layout
+CoreFoundation	CFRunLoop.h	__CFRunLoopTimer	unsupported record layout
+CoreFoundation	CFSet.h	__CFSet	unsupported record layout
+CoreFoundation	CFSocket.h	__CFSocket	unsupported record layout
+CoreFoundation	CFStream.h	__CFReadStream	unsupported record layout
+CoreFoundation	CFStream.h	__CFWriteStream	unsupported record layout
+CoreFoundation	CFString.h	CFStringAppendFormat	variadic or unsupported name
+CoreFoundation	CFString.h	CFStringCreateStringWithValidatedFormat	variadic or unsupported name
+CoreFoundation	CFString.h	CFStringCreateWithFormat	variadic or unsupported name
+CoreFoundation	CFString.h	CFStringGetCharacterFromInlineBuffer	no external entry point
+CoreFoundation	CFString.h	CFStringGetLongCharacterForSurrogatePair	no external entry point
+CoreFoundation	CFString.h	CFStringGetSurrogatePairForLongCharacter	no external entry point
+CoreFoundation	CFString.h	CFStringInitInlineBuffer	no external entry point
+CoreFoundation	CFString.h	CFStringInlineBuffer	unsupported record layout
+CoreFoundation	CFString.h	CFStringIsSurrogateHighCharacter	no external entry point
+CoreFoundation	CFString.h	CFStringIsSurrogateLowCharacter	no external entry point
+CoreFoundation	CFStringTokenizer.h	__CFStringTokenizer	unsupported record layout
+CoreFoundation	CFTree.h	__CFTree	unsupported record layout
+CoreFoundation	CFURL.h	__CFURL	unsupported record layout
+CoreFoundation	CFURLEnumerator.h	__CFURLEnumerator	unsupported record layout
+CoreFoundation	CFUUID.h	__CFUUID	unsupported record layout
+CoreFoundation	CFUserNotification.h	CFUserNotificationCheckBoxChecked	no external entry point
+CoreFoundation	CFUserNotification.h	CFUserNotificationPopUpSelection	no external entry point
+CoreFoundation	CFUserNotification.h	CFUserNotificationSecureTextField	no external entry point
+CoreFoundation	CFUserNotification.h	__CFUserNotification	unsupported record layout
+CoreFoundation	CFXMLNode.h	CFXMLElementInfo	unsupported record layout
+CoreFoundation	CFXMLNode.h	__CFXMLNode	unsupported record layout
+CoreFoundation	CFXMLParser.h	__CFXMLParser	unsupported record layout
+CoreGraphics	CGAffineTransform.h	__CGAffineTransformMake	no external entry point
+CoreGraphics	CGAffineTransform.h	__CGPointApplyAffineTransform	no external entry point
+CoreGraphics	CGAffineTransform.h	__CGSizeApplyAffineTransform	no external entry point
+CoreGraphics	CGBase.h	__IOSurface	unsupported record layout
+CoreGraphics	CGColor.h	CGColor	unsupported record layout
+CoreGraphics	CGColorConversionInfo.h	CGColorConversionInfo	unsupported record layout
+CoreGraphics	CGColorConversionInfo.h	CGColorConversionInfoCreateFromList	variadic or unsupported name
+CoreGraphics	CGColorSpace.h	CGColorSpace	unsupported record layout
+CoreGraphics	CGColorSpace.h	ColorSyncProfile	unsupported record layout
+CoreGraphics	CGContext.h	CGContext	unsupported record layout
+CoreGraphics	CGDataConsumer.h	CGDataConsumer	unsupported record layout
+CoreGraphics	CGDataProvider.h	CGDataProvider	unsupported record layout
+CoreGraphics	CGDirectDisplay.h	CGDisplayMode	unsupported record layout
+CoreGraphics	CGDisplayConfiguration.h	_CGDisplayConfigRef	unsupported record layout
+CoreGraphics	CGDisplayStream.h	CGDisplayStream	unsupported record layout
+CoreGraphics	CGDisplayStream.h	CGDisplayStreamUpdate	unsupported record layout
+CoreGraphics	CGEvent.h	CGEventCreateScrollWheelEvent	variadic or unsupported name
+CoreGraphics	CGEventTypes.h	__CGEvent	unsupported record layout
+CoreGraphics	CGEventTypes.h	__CGEventSource	unsupported record layout
+CoreGraphics	CGEventTypes.h	__CGEventTapProxy	unsupported record layout
+CoreGraphics	CGFont.h	CGFont	unsupported record layout
+CoreGraphics	CGFunction.h	CGFunction	unsupported record layout
+CoreGraphics	CGGeometry.h	CGPointMake	no external entry point
+CoreGraphics	CGGeometry.h	CGPointMake	no external entry point
+CoreGraphics	CGGeometry.h	CGRectMake	no external entry point
+CoreGraphics	CGGeometry.h	CGRectMake	no external entry point
+CoreGraphics	CGGeometry.h	CGSizeMake	no external entry point
+CoreGraphics	CGGeometry.h	CGSizeMake	no external entry point
+CoreGraphics	CGGeometry.h	CGVectorMake	no external entry point
+CoreGraphics	CGGeometry.h	CGVectorMake	no external entry point
+CoreGraphics	CGGeometry.h	__CGPointEqualToPoint	no external entry point
+CoreGraphics	CGGeometry.h	__CGSizeEqualToSize	no external entry point
+CoreGraphics	CGGradient.h	CGGradient	unsupported record layout
+CoreGraphics	CGImage.h	CGBitmapInfoMake	no external entry point
+CoreGraphics	CGImage.h	CGImage	unsupported record layout
+CoreGraphics	CGLayer.h	CGLayer	unsupported record layout
+CoreGraphics	CGPDFArray.h	CGPDFArray	unsupported record layout
+CoreGraphics	CGPDFContentStream.h	CGPDFContentStream	unsupported record layout
+CoreGraphics	CGPDFDictionary.h	CGPDFDictionary	unsupported record layout
+CoreGraphics	CGPDFDocument.h	CGPDFDocument	unsupported record layout
+CoreGraphics	CGPDFObject.h	CGPDFObject	unsupported record layout
+CoreGraphics	CGPDFOperatorTable.h	CGPDFOperatorTable	unsupported record layout
+CoreGraphics	CGPDFPage.h	CGPDFPage	unsupported record layout
+CoreGraphics	CGPDFScanner.h	CGPDFScanner	unsupported record layout
+CoreGraphics	CGPDFStream.h	CGPDFStream	unsupported record layout
+CoreGraphics	CGPDFString.h	CGPDFString	unsupported record layout
+CoreGraphics	CGPSConverter.h	CGPSConverter	unsupported record layout
+CoreGraphics	CGPath.h	CGPath	unsupported record layout
+CoreGraphics	CGPattern.h	CGPattern	unsupported record layout
+CoreGraphics	CGRemoteOperation.h	CGPostMouseEvent	variadic or unsupported name
+CoreGraphics	CGRemoteOperation.h	CGPostScrollWheelEvent	variadic or unsupported name
+CoreGraphics	CGRenderingBufferProvider.h	CGRenderingBufferProvider	unsupported record layout
+CoreGraphics	CGShading.h	CGShading	unsupported record layout
+CoreServices	AEDataModel.h	AEArrayData	unsupported record layout
+CoreServices	AEDataModel.h	OpaqueAEDataStorageType	unsupported record layout
+CoreServices	AEHelpers.h	AEBuildAppleEvent	variadic or unsupported name
+CoreServices	AEHelpers.h	AEBuildDesc	variadic or unsupported name
+CoreServices	AEHelpers.h	AEBuildParameters	variadic or unsupported name
+CoreServices	AEHelpers.h	OpaqueAEStreamRef	unsupported record layout
+CoreServices	AERegistry.h	IntlText	unsupported record layout
+CoreServices	AERegistry.h	OffsetArray	unsupported record layout
+CoreServices	AERegistry.h	TextRangeArray	unsupported record layout
+CoreServices	AIFF.h	ApplicationSpecificChunk	unsupported record layout
+CoreServices	AIFF.h	AudioRecordingChunk	unsupported record layout
+CoreServices	AIFF.h	Comment	unsupported record layout
+CoreServices	AIFF.h	CommentsChunk	unsupported record layout
+CoreServices	AIFF.h	CommonChunk	unsupported record layout
+CoreServices	AIFF.h	ExtCommonChunk	unsupported record layout
+CoreServices	AIFF.h	MIDIDataChunk	unsupported record layout
+CoreServices	AIFF.h	Marker	unsupported record layout
+CoreServices	AIFF.h	MarkerChunk	unsupported record layout
+CoreServices	AIFF.h	TextChunk	unsupported record layout
+CoreServices	Aliases.h	AliasRecord	unsupported record layout
+CoreServices	AppleEvents.h	AERemoteProcessResolver	unsupported record layout
+CoreServices	CSIdentity.h	__CSIdentity	unsupported record layout
+CoreServices	CSIdentity.h	__CSIdentityQuery	unsupported record layout
+CoreServices	CSIdentityAuthority.h	__CSIdentityAuthority	unsupported record layout
+CoreServices	Collections.h	OpaqueCollection	unsupported record layout
+CoreServices	Components.h	ComponentInstanceRecord	unsupported record layout
+CoreServices	Components.h	ComponentParameters	unsupported record layout
+CoreServices	Components.h	ComponentPlatformInfoArray	unsupported record layout
+CoreServices	Components.h	ComponentRecord	unsupported record layout
+CoreServices	Components.h	ExtComponentResource	unsupported record layout
+CoreServices	Components.h	RegisteredComponentInstanceRecord	unsupported record layout
+CoreServices	Components.h	RegisteredComponentRecord	unsupported record layout
+CoreServices	DateTimeUtils.h	DateCacheRecord	unsupported record layout
+CoreServices	DateTimeUtils.h	LongDateCvt	unsupported record layout
+CoreServices	DateTimeUtils.h	LongDateRec	unsupported record layout
+CoreServices	DateTimeUtils.h	TogglePB	unsupported record layout
+CoreServices	DictionaryServices.h	__DCSDictionary	unsupported record layout
+CoreServices	DriverServices.h	AbsoluteDeltaToDuration	unsupported signature
+CoreServices	DriverServices.h	AbsoluteDeltaToNanoseconds	unsupported signature
+CoreServices	DriverServices.h	AbsoluteToDuration	unsupported signature
+CoreServices	DriverServices.h	AbsoluteToNanoseconds	unsupported signature
+CoreServices	DriverServices.h	AddAbsoluteToAbsolute	unsupported signature
+CoreServices	DriverServices.h	AddDurationToAbsolute	unsupported signature
+CoreServices	DriverServices.h	AddNanosecondsToAbsolute	unsupported signature
+CoreServices	DriverServices.h	DurationToAbsolute	unsupported signature
+CoreServices	DriverServices.h	DurationToNanoseconds	unsupported signature
+CoreServices	DriverServices.h	NanosecondsToAbsolute	unsupported signature
+CoreServices	DriverServices.h	NanosecondsToDuration	unsupported signature
+CoreServices	DriverServices.h	SubAbsoluteFromAbsolute	unsupported signature
+CoreServices	DriverServices.h	SubDurationFromAbsolute	unsupported signature
+CoreServices	DriverServices.h	SubNanosecondsFromAbsolute	unsupported signature
+CoreServices	DriverServices.h	UpTime	unsupported signature
+CoreServices	FSEvents.h	__FSEventStream	unsupported record layout
+CoreServices	Files.h	AFPAlternateAddress	unsupported record layout
+CoreServices	Files.h	AFPTagData	unsupported record layout
+CoreServices	Files.h	AFPVolMountInfo	unsupported record layout
+CoreServices	Files.h	AFPXVolMountInfo	unsupported record layout
+CoreServices	Files.h	CatPositionRec	unsupported record layout
+CoreServices	Files.h	FSCatalogInfo	unsupported record layout
+CoreServices	Files.h	FSForkIOParam	unsupported record layout
+CoreServices	Files.h	FSRef	unsupported record layout
+CoreServices	Files.h	FSSpec	unsupported record layout
+CoreServices	Files.h	FSVolumeInfo	unsupported record layout
+CoreServices	Files.h	OpaqueFNSubscriptionRef	unsupported record layout
+CoreServices	Files.h	OpaqueFSIterator	unsupported record layout
+CoreServices	Files.h	OpaqueFSVolumeOperation	unsupported record layout
+CoreServices	Files.h	ParamBlockRec	unsupported record layout
+CoreServices	Files.h	__FSFileOperation	unsupported record layout
+CoreServices	Files.h	__FSFileSecurity	unsupported record layout
+CoreServices	Finder.h	DInfo	unsupported record layout
+CoreServices	Finder.h	DXInfo	unsupported record layout
+CoreServices	Finder.h	ExtendedFileInfo	unsupported record layout
+CoreServices	Finder.h	ExtendedFolderInfo	unsupported record layout
+CoreServices	Finder.h	FInfo	unsupported record layout
+CoreServices	Finder.h	FXInfo	unsupported record layout
+CoreServices	Finder.h	FileInfo	unsupported record layout
+CoreServices	Finder.h	FolderInfo	unsupported record layout
+CoreServices	Folders.h	FolderDesc	unsupported record layout
+CoreServices	IconStorage.h	IconFamilyElement	unsupported record layout
+CoreServices	IconStorage.h	IconFamilyResource	unsupported record layout
+CoreServices	IconsCore.h	OpaqueIconRef	unsupported record layout
+CoreServices	IntlResources.h	Intl0Rec	unsupported record layout
+CoreServices	IntlResources.h	Intl1Rec	unsupported record layout
+CoreServices	IntlResources.h	Itl1ExtRec	unsupported record layout
+CoreServices	IntlResources.h	Itl5Record	unsupported record layout
+CoreServices	IntlResources.h	ItlcRecord	unsupported record layout
+CoreServices	IntlResources.h	NumberParts	unsupported record layout
+CoreServices	IntlResources.h	UntokenTable	unsupported record layout
+CoreServices	IntlResources.h	WideChar	unsupported record layout
+CoreServices	IntlResources.h	WideCharArr	unsupported record layout
+CoreServices	KeychainCore.h	KCCallbackInfo	unsupported record layout
+CoreServices	LSSharedFileList.h	OpaqueLSSharedFileListItemRef	unsupported record layout
+CoreServices	LSSharedFileList.h	OpaqueLSSharedFileListRef	unsupported record layout
+CoreServices	MDItem.h	MDItemCopyAttributeList	variadic or unsupported name
+CoreServices	MDItem.h	__MDItem	unsupported record layout
+CoreServices	MDLabel.h	__MDLabel	unsupported record layout
+CoreServices	MDQuery.h	__MDQuery	unsupported record layout
+CoreServices	MacLocales.h	OpaqueLocaleRef	unsupported record layout
+CoreServices	MachineExceptions.h	ExceptionInfo	unsupported record layout
+CoreServices	MachineExceptions.h	ExceptionInformation	unsupported record layout
+CoreServices	MachineExceptions.h	ExceptionInformationPowerPC	unsupported record layout
+CoreServices	MachineExceptions.h	FPUInformationPowerPC	unsupported record layout
+CoreServices	MachineExceptions.h	MachineInformationPowerPC	unsupported record layout
+CoreServices	MachineExceptions.h	OpaqueAreaID	unsupported record layout
+CoreServices	MachineExceptions.h	RegisterInformationPowerPC	unsupported record layout
+CoreServices	MachineExceptions.h	Vector128	unsupported record layout
+CoreServices	MachineExceptions.h	VectorInformationPowerPC	unsupported record layout
+CoreServices	Math64.h	LongDoubleToSInt64	no external entry point
+CoreServices	Math64.h	LongDoubleToUInt64	no external entry point
+CoreServices	Math64.h	S32Set	no external entry point
+CoreServices	Math64.h	S64Add	no external entry point
+CoreServices	Math64.h	S64And	no external entry point
+CoreServices	Math64.h	S64BitwiseAnd	no external entry point
+CoreServices	Math64.h	S64BitwiseEor	no external entry point
+CoreServices	Math64.h	S64BitwiseNot	no external entry point
+CoreServices	Math64.h	S64BitwiseOr	no external entry point
+CoreServices	Math64.h	S64Compare	no external entry point
+CoreServices	Math64.h	S64Div	no external entry point
+CoreServices	Math64.h	S64Divide	no external entry point
+CoreServices	Math64.h	S64Eor	no external entry point
+CoreServices	Math64.h	S64Max	no external entry point
+CoreServices	Math64.h	S64Min	no external entry point
+CoreServices	Math64.h	S64Mod	no external entry point
+CoreServices	Math64.h	S64Multiply	no external entry point
+CoreServices	Math64.h	S64Negate	no external entry point
+CoreServices	Math64.h	S64Not	no external entry point
+CoreServices	Math64.h	S64Or	no external entry point
+CoreServices	Math64.h	S64Set	no external entry point
+CoreServices	Math64.h	S64SetU	no external entry point
+CoreServices	Math64.h	S64ShiftLeft	no external entry point
+CoreServices	Math64.h	S64ShiftRight	no external entry point
+CoreServices	Math64.h	S64Subtract	no external entry point
+CoreServices	Math64.h	SInt64ToLongDouble	no external entry point
+CoreServices	Math64.h	SInt64ToUInt64	no external entry point
+CoreServices	Math64.h	SInt64ToWide	no external entry point
+CoreServices	Math64.h	U32SetU	no external entry point
+CoreServices	Math64.h	U64Add	no external entry point
+CoreServices	Math64.h	U64And	no external entry point
+CoreServices	Math64.h	U64BitwiseAnd	no external entry point
+CoreServices	Math64.h	U64BitwiseEor	no external entry point
+CoreServices	Math64.h	U64BitwiseNot	no external entry point
+CoreServices	Math64.h	U64BitwiseOr	no external entry point
+CoreServices	Math64.h	U64Div	no external entry point
+CoreServices	Math64.h	U64Divide	no external entry point
+CoreServices	Math64.h	U64Eor	no external entry point
+CoreServices	Math64.h	U64Max	no external entry point
+CoreServices	Math64.h	U64Mod	no external entry point
+CoreServices	Math64.h	U64Multiply	no external entry point
+CoreServices	Math64.h	U64Not	no external entry point
+CoreServices	Math64.h	U64Or	no external entry point
+CoreServices	Math64.h	U64Set	no external entry point
+CoreServices	Math64.h	U64SetU	no external entry point
+CoreServices	Math64.h	U64ShiftLeft	no external entry point
+CoreServices	Math64.h	U64ShiftRight	no external entry point
+CoreServices	Math64.h	U64Subtract	no external entry point
+CoreServices	Math64.h	UInt64ToLongDouble	no external entry point
+CoreServices	Math64.h	UInt64ToSInt64	no external entry point
+CoreServices	Math64.h	UInt64ToUnsignedWide	no external entry point
+CoreServices	Math64.h	UnsignedWideToUInt64	no external entry point
+CoreServices	Math64.h	WideToSInt64	no external entry point
+CoreServices	MixedMode.h	RoutineDescriptor	unsupported record layout
+CoreServices	Multiprocessing.h	MPTaskInfo	unsupported record layout
+CoreServices	Multiprocessing.h	MPTaskInfoVersion2	unsupported record layout
+CoreServices	Multiprocessing.h	OpaqueMPAddressSpaceID	unsupported record layout
+CoreServices	Multiprocessing.h	OpaqueMPAreaID	unsupported record layout
+CoreServices	Multiprocessing.h	OpaqueMPCoherenceID	unsupported record layout
+CoreServices	Multiprocessing.h	OpaqueMPConsoleID	unsupported record layout
+CoreServices	Multiprocessing.h	OpaqueMPCpuID	unsupported record layout
+CoreServices	Multiprocessing.h	OpaqueMPCriticalRegionID	unsupported record layout
+CoreServices	Multiprocessing.h	OpaqueMPEventID	unsupported record layout
+CoreServices	Multiprocessing.h	OpaqueMPNotificationID	unsupported record layout
+CoreServices	Multiprocessing.h	OpaqueMPOpaqueID	unsupported record layout
+CoreServices	Multiprocessing.h	OpaqueMPProcessID	unsupported record layout
+CoreServices	Multiprocessing.h	OpaqueMPQueueID	unsupported record layout
+CoreServices	Multiprocessing.h	OpaqueMPSemaphoreID	unsupported record layout
+CoreServices	Multiprocessing.h	OpaqueMPTaskID	unsupported record layout
+CoreServices	Multiprocessing.h	OpaqueMPTimerID	unsupported record layout
+CoreServices	MultiprocessingInfo.h	MPAddressSpaceInfo	unsupported record layout
+CoreServices	NumberFormatting.h	NumFormatString	unsupported record layout
+CoreServices	OSUtils.h	MachineLocation	unsupported record layout
+CoreServices	OSUtils.h	QElem	unsupported record layout
+CoreServices	PEFBinaryFormat.h	PEFExportedSymbolKey	unsupported record layout
+CoreServices	SKIndex.h	__SKIndex	unsupported record layout
+CoreServices	SKIndex.h	__SKIndexDocumentIterator	unsupported record layout
+CoreServices	SKSearch.h	__SKSearch	unsupported record layout
+CoreServices	SKSearch.h	__SKSearchGroup	unsupported record layout
+CoreServices	SKSearch.h	__SKSearchResults	unsupported record layout
+CoreServices	SKSummary.h	__SKSummary	unsupported record layout
+CoreServices	Script.h	TokenBlock	unsupported record layout
+CoreServices	TextCommon.h	TECInfo	unsupported record layout
+CoreServices	TextCommon.h	UCGetUnicodeScalarValueForSurrogatePair	no external entry point
+CoreServices	TextCommon.h	UCIsSurrogateHighCharacter	no external entry point
+CoreServices	TextCommon.h	UCIsSurrogateLowCharacter	no external entry point
+CoreServices	TextEncodingConverter.h	OpaqueTECObjectRef	unsupported record layout
+CoreServices	TextEncodingConverter.h	OpaqueTECSnifferObjectRef	unsupported record layout
+CoreServices	TextEncodingPlugin.h	TECInternetNameRec	unsupported record layout
+CoreServices	TextEncodingPlugin.h	TECInternetNamesRec	unsupported record layout
+CoreServices	UnicodeConverter.h	OpaqueTextToUnicodeInfo	unsupported record layout
+CoreServices	UnicodeConverter.h	OpaqueUnicodeToTextInfo	unsupported record layout
+CoreServices	UnicodeConverter.h	OpaqueUnicodeToTextRunInfo	unsupported record layout
+CoreServices	UnicodeUtilities.h	OpaqueCollatorRef	unsupported record layout
+CoreServices	UnicodeUtilities.h	OpaqueTextBreakLocatorRef	unsupported record layout
+CoreServices	UnicodeUtilities.h	OpaqueUCTypeSelectRef	unsupported record layout
+CoreServices	UnicodeUtilities.h	UCKeyModifiersToTableNum	unsupported record layout
+CoreServices	UnicodeUtilities.h	UCKeySequenceDataIndex	unsupported record layout
+CoreServices	UnicodeUtilities.h	UCKeyStateRecord	unsupported record layout
+CoreServices	UnicodeUtilities.h	UCKeyStateRecordsIndex	unsupported record layout
+CoreServices	UnicodeUtilities.h	UCKeyStateTerminators	unsupported record layout
+CoreServices	UnicodeUtilities.h	UCKeyToCharTableIndex	unsupported record layout
+CoreServices	UnicodeUtilities.h	UCKeyboardLayout	unsupported record layout
+CoreServices	WSMethodInvocation.h	OpaqueWSMethodInvocationRef	unsupported record layout
+CoreServices	WSProtocolHandler.h	OpaqueWSProtocolHandlerRef	unsupported record layout
+CoreServices	fp.h	dec2numl	unsupported signature
+CoreServices	fp.h	decimal	unsupported record layout
+CoreServices	fp.h	num2decl	unsupported signature
+CoreServices	fp.h	relationl	unsupported signature
+CoreText	CTFont.h	__CTFont	unsupported record layout
+CoreText	CTFontCollection.h	__CTFontCollection	unsupported record layout
+CoreText	CTFontDescriptor.h	__CTFontDescriptor	unsupported record layout
+CoreText	CTFrame.h	__CTFrame	unsupported record layout
+CoreText	CTFramesetter.h	__CTFramesetter	unsupported record layout
+CoreText	CTGlyphInfo.h	__CTGlyphInfo	unsupported record layout
+CoreText	CTLine.h	__CTLine	unsupported record layout
+CoreText	CTParagraphStyle.h	__CTParagraphStyle	unsupported record layout
+CoreText	CTRubyAnnotation.h	__CTRubyAnnotation	unsupported record layout
+CoreText	CTRun.h	__CTRun	unsupported record layout
+CoreText	CTRunDelegate.h	__CTRunDelegate	unsupported record layout
+CoreText	CTTextTab.h	__CTTextTab	unsupported record layout
+CoreText	CTTypesetter.h	__CTTypesetter	unsupported record layout
+CoreText	SFNTLayoutTypes.h	ALMXHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	AnchorPointTable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	BslnFormat0Part	unsupported record layout
+CoreText	SFNTLayoutTypes.h	BslnFormat1Part	unsupported record layout
+CoreText	SFNTLayoutTypes.h	BslnFormat2Part	unsupported record layout
+CoreText	SFNTLayoutTypes.h	BslnFormat3Part	unsupported record layout
+CoreText	SFNTLayoutTypes.h	BslnFormatUnion	unsupported record layout
+CoreText	SFNTLayoutTypes.h	BslnTable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	JustDirectionTable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	JustPCAction	unsupported record layout
+CoreText	SFNTLayoutTypes.h	JustPCDecompositionAction	unsupported record layout
+CoreText	SFNTLayoutTypes.h	JustPostcompTable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	JustWidthDeltaGroup	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KernFormatSpecificHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KernIndexArrayHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KernOffsetTable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KernOrderedListHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KernSimpleArrayHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KernStateHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KernSubtableHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KernTableHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KernVersion0Header	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KernVersion0SubtableHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KerxControlPointHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KerxFormatSpecificHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KerxOrderedListHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KerxSimpleArrayHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KerxStateHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KerxSubtableHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	KerxTableHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	LcarCaretClassEntry	unsupported record layout
+CoreText	SFNTLayoutTypes.h	LcarCaretTable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	LtagTable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	MortChain	unsupported record layout
+CoreText	SFNTLayoutTypes.h	MortSpecificSubtable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	MortSubtable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	MortSwashSubtable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	MortTable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	MorxChain	unsupported record layout
+CoreText	SFNTLayoutTypes.h	MorxSpecificSubtable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	MorxSubtable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	MorxTable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	OpbdTable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	PropTable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	ROTAHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	SFNTLookupArrayHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	SFNTLookupFormatSpecificHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	SFNTLookupSegment	unsupported record layout
+CoreText	SFNTLayoutTypes.h	SFNTLookupSegmentHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	SFNTLookupSingle	unsupported record layout
+CoreText	SFNTLayoutTypes.h	SFNTLookupSingleHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	SFNTLookupTable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	SFNTLookupTrimmedArrayHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	SFNTLookupVectorHeader	unsupported record layout
+CoreText	SFNTLayoutTypes.h	STClassTable	unsupported record layout
+CoreText	SFNTLayoutTypes.h	TrakTableData	unsupported record layout
+CoreText	SFNTTypes.h	sfntCMapHeader	unsupported record layout
+CoreText	SFNTTypes.h	sfntDescriptorHeader	unsupported record layout
+CoreText	SFNTTypes.h	sfntDirectory	unsupported record layout
+CoreText	SFNTTypes.h	sfntFeatureHeader	unsupported record layout
+CoreText	SFNTTypes.h	sfntInstance	unsupported record layout
+CoreText	SFNTTypes.h	sfntNameHeader	unsupported record layout
+CoreText	SFNTTypes.h	sfntVariationHeader	unsupported record layout
+CoreVideo	CVBuffer.h	__CVBuffer	unsupported record layout
+CoreVideo	CVDisplayLink.h	__CVDisplayLink	unsupported record layout
+CoreVideo	CVMetalBufferCache.h	__CVMetalBufferCache	unsupported record layout
+CoreVideo	CVMetalTextureCache.h	__CVMetalTextureCache	unsupported record layout
+CoreVideo	CVOpenGLBufferPool.h	__CVOpenGLBufferPool	unsupported record layout
+CoreVideo	CVOpenGLTextureCache.h	__CVOpenGLTextureCache	unsupported record layout
+CoreVideo	CVPixelBuffer.h	CVPlanarPixelBufferInfo	unsupported record layout
+CoreVideo	CVPixelBufferPool.h	__CVPixelBufferPool	unsupported record layout
+DiskArbitration	DADisk.h	__DADisk	unsupported record layout
+DiskArbitration	DASession.h	__DASession	unsupported record layout
+Foundation	NSAppleEventManager.h	__NSAppleEventManagerSuspension	unsupported record layout
+Foundation	NSArray.h	NSArray.arrayWithObjects:	variadic or unsupported name
+Foundation	NSArray.h	NSArray.initWithObjects:	variadic or unsupported name
+Foundation	NSAttributedString.h	NSAttributedString.initWithFormat:options:locale:	variadic or unsupported name
+Foundation	NSAttributedString.h	NSAttributedString.initWithFormat:options:locale:context:	variadic or unsupported name
+Foundation	NSAttributedString.h	NSAttributedString.localizedAttributedStringWithFormat:	variadic or unsupported name
+Foundation	NSAttributedString.h	NSAttributedString.localizedAttributedStringWithFormat:context:	variadic or unsupported name
+Foundation	NSAttributedString.h	NSAttributedString.localizedAttributedStringWithFormat:options:	variadic or unsupported name
+Foundation	NSAttributedString.h	NSAttributedString.localizedAttributedStringWithFormat:options:context:	variadic or unsupported name
+Foundation	NSAttributedString.h	NSMutableAttributedString.appendLocalizedFormat:	variadic or unsupported name
+Foundation	NSByteOrder.h	NSConvertHostDoubleToSwapped	no external entry point
+Foundation	NSByteOrder.h	NSConvertHostFloatToSwapped	no external entry point
+Foundation	NSByteOrder.h	NSConvertSwappedDoubleToHost	no external entry point
+Foundation	NSByteOrder.h	NSConvertSwappedFloatToHost	no external entry point
+Foundation	NSByteOrder.h	NSHostByteOrder	no external entry point
+Foundation	NSByteOrder.h	NSSwapBigDoubleToHost	no external entry point
+Foundation	NSByteOrder.h	NSSwapBigFloatToHost	no external entry point
+Foundation	NSByteOrder.h	NSSwapBigIntToHost	no external entry point
+Foundation	NSByteOrder.h	NSSwapBigLongLongToHost	no external entry point
+Foundation	NSByteOrder.h	NSSwapBigLongToHost	no external entry point
+Foundation	NSByteOrder.h	NSSwapBigShortToHost	no external entry point
+Foundation	NSByteOrder.h	NSSwapDouble	no external entry point
+Foundation	NSByteOrder.h	NSSwapFloat	no external entry point
+Foundation	NSByteOrder.h	NSSwapHostDoubleToBig	no external entry point
+Foundation	NSByteOrder.h	NSSwapHostDoubleToLittle	no external entry point
+Foundation	NSByteOrder.h	NSSwapHostFloatToBig	no external entry point
+Foundation	NSByteOrder.h	NSSwapHostFloatToLittle	no external entry point
+Foundation	NSByteOrder.h	NSSwapHostIntToBig	no external entry point
+Foundation	NSByteOrder.h	NSSwapHostIntToLittle	no external entry point
+Foundation	NSByteOrder.h	NSSwapHostLongLongToBig	no external entry point
+Foundation	NSByteOrder.h	NSSwapHostLongLongToLittle	no external entry point
+Foundation	NSByteOrder.h	NSSwapHostLongToBig	no external entry point
+Foundation	NSByteOrder.h	NSSwapHostLongToLittle	no external entry point
+Foundation	NSByteOrder.h	NSSwapHostShortToBig	no external entry point
+Foundation	NSByteOrder.h	NSSwapHostShortToLittle	no external entry point
+Foundation	NSByteOrder.h	NSSwapInt	no external entry point
+Foundation	NSByteOrder.h	NSSwapLittleDoubleToHost	no external entry point
+Foundation	NSByteOrder.h	NSSwapLittleFloatToHost	no external entry point
+Foundation	NSByteOrder.h	NSSwapLittleIntToHost	no external entry point
+Foundation	NSByteOrder.h	NSSwapLittleLongLongToHost	no external entry point
+Foundation	NSByteOrder.h	NSSwapLittleLongToHost	no external entry point
+Foundation	NSByteOrder.h	NSSwapLittleShortToHost	no external entry point
+Foundation	NSByteOrder.h	NSSwapLong	no external entry point
+Foundation	NSByteOrder.h	NSSwapLongLong	no external entry point
+Foundation	NSByteOrder.h	NSSwapShort	no external entry point
+Foundation	NSCoder.h	NSCoder.decodeValuesOfObjCTypes:	variadic or unsupported name
+Foundation	NSCoder.h	NSCoder.encodeValuesOfObjCTypes:	variadic or unsupported name
+Foundation	NSDecimal.h	NSDecimal	unsupported record layout
+Foundation	NSDecimal.h	NSDecimalIsNotANumber	no external entry point
+Foundation	NSDecimalNumber.h	NSDecimalNumber.decimalNumberWithDecimal:	unsupported signature
+Foundation	NSDecimalNumber.h	NSDecimalNumber.decimalValue	unsupported signature
+Foundation	NSDecimalNumber.h	NSDecimalNumber.initWithDecimal:	unsupported signature
+Foundation	NSDecimalNumber.h	NSNumber.decimalValue	unsupported signature
+Foundation	NSDictionary.h	NSDictionary.dictionaryWithObjectsAndKeys:	variadic or unsupported name
+Foundation	NSDictionary.h	NSDictionary.initWithObjectsAndKeys:	variadic or unsupported name
+Foundation	NSEnumerator.h	NSFastEnumerationState	unsupported record layout
+Foundation	NSException.h	NSAssertionHandler.handleFailureInFunction:file:lineNumber:description:	variadic or unsupported name
+Foundation	NSException.h	NSAssertionHandler.handleFailureInMethod:object:file:lineNumber:description:	variadic or unsupported name
+Foundation	NSException.h	NSException.raise:format:	variadic or unsupported name
+Foundation	NSExpression.h	NSExpression.expressionWithFormat:	variadic or unsupported name
+Foundation	NSExpression.h	_expressionFlags	unsupported record layout
+Foundation	NSGeometry.h	NSEdgeInsetsMake	no external entry point
+Foundation	NSGeometry.h	NSHeight	no external entry point
+Foundation	NSGeometry.h	NSMakePoint	no external entry point
+Foundation	NSGeometry.h	NSMakeRect	no external entry point
+Foundation	NSGeometry.h	NSMakeSize	no external entry point
+Foundation	NSGeometry.h	NSMaxX	no external entry point
+Foundation	NSGeometry.h	NSMaxY	no external entry point
+Foundation	NSGeometry.h	NSMidX	no external entry point
+Foundation	NSGeometry.h	NSMidY	no external entry point
+Foundation	NSGeometry.h	NSMinX	no external entry point
+Foundation	NSGeometry.h	NSMinY	no external entry point
+Foundation	NSGeometry.h	NSPointFromCGPoint	no external entry point
+Foundation	NSGeometry.h	NSPointToCGPoint	no external entry point
+Foundation	NSGeometry.h	NSRectFromCGRect	no external entry point
+Foundation	NSGeometry.h	NSRectToCGRect	no external entry point
+Foundation	NSGeometry.h	NSSizeFromCGSize	no external entry point
+Foundation	NSGeometry.h	NSSizeToCGSize	no external entry point
+Foundation	NSGeometry.h	NSWidth	no external entry point
+Foundation	NSObjCRuntime.h	NSLog	variadic or unsupported name
+Foundation	NSObject.h	CFBridgingRelease	no external entry point
+Foundation	NSObject.h	CFBridgingRetain	no external entry point
+Foundation	NSOrderedSet.h	NSOrderedSet.initWithObjects:	variadic or unsupported name
+Foundation	NSOrderedSet.h	NSOrderedSet.orderedSetWithObjects:	variadic or unsupported name
+Foundation	NSPredicate.h	NSPredicate.predicateWithFormat:	variadic or unsupported name
+Foundation	NSPredicate.h	_predicateFlags	unsupported record layout
+Foundation	NSRange.h	NSEqualRanges	no external entry point
+Foundation	NSRange.h	NSLocationInRange	no external entry point
+Foundation	NSRange.h	NSMakeRange	no external entry point
+Foundation	NSRange.h	NSMaxRange	no external entry point
+Foundation	NSSet.h	NSSet.initWithObjects:	variadic or unsupported name
+Foundation	NSSet.h	NSSet.setWithObjects:	variadic or unsupported name
+Foundation	NSString.h	NSMutableString.appendFormat:	variadic or unsupported name
+Foundation	NSString.h	NSString.initWithFormat:	variadic or unsupported name
+Foundation	NSString.h	NSString.initWithFormat:locale:	variadic or unsupported name
+Foundation	NSString.h	NSString.initWithValidatedFormat:validFormatSpecifiers:error:	variadic or unsupported name
+Foundation	NSString.h	NSString.initWithValidatedFormat:validFormatSpecifiers:locale:error:	variadic or unsupported name
+Foundation	NSString.h	NSString.localizedStringWithFormat:	variadic or unsupported name
+Foundation	NSString.h	NSString.localizedStringWithValidatedFormat:validFormatSpecifiers:error:	variadic or unsupported name
+Foundation	NSString.h	NSString.stringByAppendingFormat:	variadic or unsupported name
+Foundation	NSString.h	NSString.stringWithFormat:	variadic or unsupported name
+Foundation	NSString.h	NSString.stringWithValidatedFormat:validFormatSpecifiers:error:	variadic or unsupported name
+Foundation	NSZone.h	NSMakeCollectable	no external entry point
+Foundation	NSZone.h	NSMakeCollectable	no external entry point
+IOKit	IOGraphicsTypes.h	IODetailedTimingInformationV2	unsupported record layout
+IOKit	IOGraphicsTypes.h	IODisplayModeInformation	unsupported record layout
+IOKit	IOGraphicsTypes.h	IODisplayScalerInformation	unsupported record layout
+IOKit	IOGraphicsTypes.h	IODisplayTimingRangeV1	unsupported record layout
+IOKit	IOGraphicsTypes.h	IODisplayTimingRangeV2	unsupported record layout
+IOKit	IOGraphicsTypes.h	IOFBDPLinkConfig	unsupported record layout
+IOKit	IOGraphicsTypes.h	IOFBDisplayModeDescription	unsupported record layout
+IOKit	IOGraphicsTypes.h	IOFBHDRMetaData	unsupported record layout
+IOKit	IOGraphicsTypes.h	IOFBHDRMetaDataV1	unsupported record layout
+IOKit	IOGraphicsTypes.h	IOFramebufferInformation	unsupported record layout
+IOKit	IOGraphicsTypes.h	IOHardwareCursorDescriptor	unsupported record layout
+IOKit	IOGraphicsTypes.h	IOHardwareCursorInfo	unsupported record layout
+IOKit	IOGraphicsTypes.h	IOPixelInformation	unsupported record layout
+IOKit	IOGraphicsTypes.h	IOTimingInformation	unsupported record layout
+IOKit	IOHIDTypes.h	NXEventSystemDeviceList	unsupported record layout
+IOKit	IOHIDTypes.h	evsioMouseScaling	unsupported record layout
+IOKit	IOKitLib.h	IONotificationPort	unsupported record layout
+IOKit	IOLLEvent.h	NXEventData	unsupported record layout
+IOKit	IOLLEvent.h	_NXEvent	unsupported record layout
+IOKit	IOLLEvent.h	_NXEventExt	unsupported record layout
+IOKit	IOLLEvent.h	_NXEventExtension	unsupported record layout
+IOKit	IOLLEvent.h	_NXTabletPointData	unsupported record layout
+IOKit	OSMessageNotification.h	IOAsyncCompletionContent	unsupported record layout
+IOKit	OSMessageNotification.h	IOServiceInterestContent	unsupported record layout
+IOKit	OSMessageNotification.h	IOServiceInterestContent64	unsupported record layout
+IOKit	OSMessageNotification.h	OSNotificationHeader	unsupported record layout
+IOKit	OSMessageNotification.h	OSNotificationHeader64	unsupported record layout
+ImageIO	CGImageDestination.h	CGImageDestination	unsupported record layout
+ImageIO	CGImageMetadata.h	CGImageMetadata	unsupported record layout
+ImageIO	CGImageMetadata.h	CGImageMetadataTag	unsupported record layout
+ImageIO	CGImageSource.h	CGImageSource	unsupported record layout
+Metal	MTL4BufferRange.h	MTL4BufferRangeMake	no external entry point
+Metal	MTLAccelerationStructure.h	MTLAccelerationStructureInstanceDescriptor	unsupported record layout
+Metal	MTLAccelerationStructure.h	MTLAccelerationStructureUserIDInstanceDescriptor	unsupported record layout
+Metal	MTLAccelerationStructure.h	MTLIndirectAccelerationStructureInstanceDescriptor	unsupported record layout
+Metal	MTLAccelerationStructureTypes.h	MTLComponentTransform	unsupported record layout
+Metal	MTLAccelerationStructureTypes.h	MTLPackedFloat3Make	no external entry point
+Metal	MTLAccelerationStructureTypes.h	MTLPackedFloatQuaternionMake	no external entry point
+Metal	MTLAccelerationStructureTypes.h	_MTLAxisAlignedBoundingBox	unsupported record layout
+Metal	MTLAccelerationStructureTypes.h	_MTLPackedFloat3	unsupported record layout
+Metal	MTLAccelerationStructureTypes.h	_MTLPackedFloat4x3	unsupported record layout
+Metal	MTLComputeCommandEncoder.h	MTLDispatchThreadgroupsIndirectArguments	unsupported record layout
+Metal	MTLComputeCommandEncoder.h	MTLDispatchThreadsIndirectArguments	unsupported record layout
+Metal	MTLComputeCommandEncoder.h	MTLStageInRegionIndirectArguments	unsupported record layout
+Metal	MTLEvent.h	MTLSharedEventHandlePrivate	unsupported record layout
+Metal	MTLIndirectCommandBuffer.h	MTLIndirectCommandBufferExecutionRangeMake	no external entry point
+Metal	MTLRenderCommandEncoder.h	MTLQuadTessellationFactorsHalf	unsupported record layout
+Metal	MTLRenderCommandEncoder.h	MTLTriangleTessellationFactorsHalf	unsupported record layout
+Metal	MTLRenderPass.h	MTLClearColorMake	no external entry point
+Metal	MTLRenderPass.h	MTLClearColorMake	no external entry point
+Metal	MTLTexture.h	MTLSharedTextureHandlePrivate	unsupported record layout
+Metal	MTLTexture.h	MTLTextureSwizzleChannelsMake	no external entry point
+Metal	MTLTypes.h	MTLCoordinate2DMake	no external entry point
+Metal	MTLTypes.h	MTLOriginMake	no external entry point
+Metal	MTLTypes.h	MTLRegionMake1D	no external entry point
+Metal	MTLTypes.h	MTLRegionMake2D	no external entry point
+Metal	MTLTypes.h	MTLRegionMake3D	no external entry point
+Metal	MTLTypes.h	MTLSamplePositionMake	no external entry point
+Metal	MTLTypes.h	MTLSizeMake	no external entry point
+ObjCRuntime	NSObject.h	_NSZone	unsupported record layout
+ObjCRuntime	objc.h	objc_class	unsupported record layout
+ObjCRuntime	objc.h	objc_selector	unsupported record layout
+ObjCRuntime	runtime.h	mach_header	unsupported record layout
+ObjCRuntime	runtime.h	objc_category	unsupported record layout
+ObjCRuntime	runtime.h	objc_ivar	unsupported record layout
+ObjCRuntime	runtime.h	objc_method	unsupported record layout
+ObjCRuntime	runtime.h	objc_method_description	unsupported record layout
+ObjCRuntime	runtime.h	objc_method_list	unsupported record layout
+ObjCRuntime	runtime.h	objc_property	unsupported record layout
+ObjCRuntime	runtime.h	protocol_getMethodDescription	unsupported signature
+OpenGL	CGLDevice.h	CGLShareGroupRec	unsupported record layout
+OpenGL	CGLDevice.h	_cl_device_id	unsupported record layout
+OpenGL	CGLTypes.h	_CGLContextObject	unsupported record layout
+OpenGL	CGLTypes.h	_CGLPBufferObject	unsupported record layout
+OpenGL	CGLTypes.h	_CGLPixelFormatObject	unsupported record layout
+OpenGL	CGLTypes.h	_CGLRendererInfoObject	unsupported record layout
+OpenGL	gltypes.h	__GLsync	unsupported record layout
+QuartzCore	CAOpenGLLayer.h	CAOpenGLLayerPrivate	unsupported record layout
+Security	Authorization.h	AuthorizationExternalForm	unsupported record layout
+Security	Authorization.h	AuthorizationOpaqueRef	unsupported record layout
+Security	CMSDecoder.h	_CMSDecoder	unsupported record layout
+Security	CMSEncoder.h	_CMSEncoder	unsupported record layout
+Security	CSCommon.h	__SecCode	unsupported record layout
+Security	CSCommon.h	__SecRequirement	unsupported record layout
+Security	SecBase.h	__SecACL	unsupported record layout
+Security	SecBase.h	__SecAccess	unsupported record layout
+Security	SecBase.h	__SecAccessControl	unsupported record layout
+Security	SecBase.h	__SecCertificate	unsupported record layout
+Security	SecBase.h	__SecIdentity	unsupported record layout
+Security	SecBase.h	__SecKey	unsupported record layout
+Security	SecBase.h	__SecKeychain	unsupported record layout
+Security	SecBase.h	__SecKeychainItem	unsupported record layout
+Security	SecBase.h	__SecKeychainSearch	unsupported record layout
+Security	SecBase.h	__SecPassword	unsupported record layout
+Security	SecBase.h	__SecPolicy	unsupported record layout
+Security	SecBase.h	__SecTrustedApplication	unsupported record layout
+Security	SecCustomTransform.h	OpaqueSecTransformImplementation	unsupported record layout
+Security	SecIdentitySearch.h	OpaqueSecIdentitySearchRef	unsupported record layout
+Security	SecPolicySearch.h	OpaquePolicySearchRef	unsupported record layout
+Security	SecRandom.h	__SecRandom	unsupported record layout
+Security	SecTask.h	SecTaskCreateWithAuditToken	unsupported signature
+Security	SecTask.h	__SecTask	unsupported record layout
+Security	SecTrust.h	__SecTrust	unsupported record layout
+Security	SecureTransport.h	SSLContext	unsupported record layout
+Security	certextensions.h	CE_Data	unsupported record layout
+Security	certextensions.h	__CE_DataAndType	unsupported record layout
+Security	certextensions.h	__CE_DistributionPointName	unsupported record layout
+Security	cssmapple.h	gGuidAppleCSP	unsupported global
+Security	cssmapple.h	gGuidAppleCSPDL	unsupported global
+Security	cssmapple.h	gGuidAppleDotMacDL	unsupported global
+Security	cssmapple.h	gGuidAppleDotMacTP	unsupported global
+Security	cssmapple.h	gGuidAppleFileDL	unsupported global
+Security	cssmapple.h	gGuidAppleLDAPDL	unsupported global
+Security	cssmapple.h	gGuidAppleSdCSPDL	unsupported global
+Security	cssmapple.h	gGuidAppleX509CL	unsupported global
+Security	cssmapple.h	gGuidAppleX509TP	unsupported global
+Security	cssmapple.h	gGuidCssm	unsupported global
+Security	cssmkrapi.h	cssm_kr_wrappedproductinfo	unsupported record layout
+Security	cssmkrapi.h	cssm_krsubservice	unsupported record layout
+Security	cssmkrapi.h	kr_policy_list_item	unsupported record layout
+Security	cssmtype.h	cssm_access_credentials	unsupported record layout
+Security	cssmtype.h	cssm_acl_entry_info	unsupported record layout
+Security	cssmtype.h	cssm_acl_entry_input	unsupported record layout
+Security	cssmtype.h	cssm_acl_entry_prototype	unsupported record layout
+Security	cssmtype.h	cssm_base_certs	unsupported record layout
+Security	cssmtype.h	cssm_certgroup	unsupported record layout
+Security	cssmtype.h	cssm_context_attribute	unsupported record layout
+Security	cssmtype.h	cssm_context_attribute_value	unsupported record layout
+Security	cssmtype.h	cssm_crlgroup	unsupported record layout
+Security	cssmtype.h	cssm_date	unsupported record layout
+Security	cssmtype.h	cssm_db_attribute_data	unsupported record layout
+Security	cssmtype.h	cssm_db_attribute_info	unsupported record layout
+Security	cssmtype.h	cssm_db_attribute_label	unsupported record layout
+Security	cssmtype.h	cssm_db_index_info	unsupported record layout
+Security	cssmtype.h	cssm_db_parsing_module_info	unsupported record layout
+Security	cssmtype.h	cssm_db_unique_record	unsupported record layout
+Security	cssmtype.h	cssm_func_name_addr	unsupported record layout
+Security	cssmtype.h	cssm_guid	unsupported record layout
+Security	cssmtype.h	cssm_key	unsupported record layout
+Security	cssmtype.h	cssm_keyheader	unsupported record layout
+Security	cssmtype.h	cssm_list_element	unsupported record layout
+Security	cssmtype.h	cssm_resource_control_context	unsupported record layout
+Security	cssmtype.h	cssm_selection_predicate	unsupported record layout
+Security	cssmtype.h	cssm_subservice_uid	unsupported record layout
+Security	cssmtype.h	cssm_tp_certissue_input	unsupported record layout
+Security	cssmtype.h	cssm_tp_verify_context	unsupported record layout
+Security	oids.h	oidAdCAIssuer	unsupported global
+Security	oids.h	oidAdOCSP	unsupported global
+Security	oids.h	oidAnsip384r1	unsupported global
+Security	oids.h	oidAnsip521r1	unsupported global
+Security	oids.h	oidAnyExtendedKeyUsage	unsupported global
+Security	oids.h	oidAnyPolicy	unsupported global
+Security	oids.h	oidAuthorityInfoAccess	unsupported global
+Security	oids.h	oidAuthorityKeyIdentifier	unsupported global
+Security	oids.h	oidBasicConstraints	unsupported global
+Security	oids.h	oidCertificatePolicies	unsupported global
+Security	oids.h	oidCommonName	unsupported global
+Security	oids.h	oidCountryName	unsupported global
+Security	oids.h	oidCrlDistributionPoints	unsupported global
+Security	oids.h	oidDescription	unsupported global
+Security	oids.h	oidEcPrime192v1	unsupported global
+Security	oids.h	oidEcPrime256v1	unsupported global
+Security	oids.h	oidEcPubKey	unsupported global
+Security	oids.h	oidEmailAddress	unsupported global
+Security	oids.h	oidEntrustVersInfo	unsupported global
+Security	oids.h	oidExtendedKeyUsage	unsupported global
+Security	oids.h	oidExtendedKeyUsageClientAuth	unsupported global
+Security	oids.h	oidExtendedKeyUsageCodeSigning	unsupported global
+Security	oids.h	oidExtendedKeyUsageEmailProtection	unsupported global
+Security	oids.h	oidExtendedKeyUsageIPSec	unsupported global
+Security	oids.h	oidExtendedKeyUsageMicrosoftSGC	unsupported global
+Security	oids.h	oidExtendedKeyUsageNetscapeSGC	unsupported global
+Security	oids.h	oidExtendedKeyUsageOCSPSigning	unsupported global
+Security	oids.h	oidExtendedKeyUsageServerAuth	unsupported global
+Security	oids.h	oidExtendedKeyUsageTimeStamping	unsupported global
+Security	oids.h	oidFee	unsupported global
+Security	oids.h	oidFriendlyName	unsupported global
+Security	oids.h	oidGoogleEmbeddedSignedCertificateTimestamp	unsupported global
+Security	oids.h	oidGoogleOCSPSignedCertificateTimestamp	unsupported global
+Security	oids.h	oidInhibitAnyPolicy	unsupported global
+Security	oids.h	oidIssuerAltName	unsupported global
+Security	oids.h	oidKeyUsage	unsupported global
+Security	oids.h	oidLocalKeyId	unsupported global
+Security	oids.h	oidLocalityName	unsupported global
+Security	oids.h	oidMSNTPrincipalName	unsupported global
+Security	oids.h	oidMd2	unsupported global
+Security	oids.h	oidMd2Rsa	unsupported global
+Security	oids.h	oidMd4	unsupported global
+Security	oids.h	oidMd4Rsa	unsupported global
+Security	oids.h	oidMd5	unsupported global
+Security	oids.h	oidMd5Fee	unsupported global
+Security	oids.h	oidMd5Rsa	unsupported global
+Security	oids.h	oidNameConstraints	unsupported global
+Security	oids.h	oidNetscapeCertType	unsupported global
+Security	oids.h	oidOrganizationName	unsupported global
+Security	oids.h	oidOrganizationalUnitName	unsupported global
+Security	oids.h	oidPolicyConstraints	unsupported global
+Security	oids.h	oidPolicyMappings	unsupported global
+Security	oids.h	oidPrivateKeyUsagePeriod	unsupported global
+Security	oids.h	oidQtCps	unsupported global
+Security	oids.h	oidQtUNotice	unsupported global
+Security	oids.h	oidRsa	unsupported global
+Security	oids.h	oidSha1	unsupported global
+Security	oids.h	oidSha1Dsa	unsupported global
+Security	oids.h	oidSha1DsaCommonOIW	unsupported global
+Security	oids.h	oidSha1DsaOIW	unsupported global
+Security	oids.h	oidSha1Ecdsa	unsupported global
+Security	oids.h	oidSha1Fee	unsupported global
+Security	oids.h	oidSha1Rsa	unsupported global
+Security	oids.h	oidSha1RsaOIW	unsupported global
+Security	oids.h	oidSha224	unsupported global
+Security	oids.h	oidSha224Ecdsa	unsupported global
+Security	oids.h	oidSha224Rsa	unsupported global
+Security	oids.h	oidSha256	unsupported global
+Security	oids.h	oidSha256Ecdsa	unsupported global
+Security	oids.h	oidSha256Rsa	unsupported global
+Security	oids.h	oidSha384	unsupported global
+Security	oids.h	oidSha384Ecdsa	unsupported global
+Security	oids.h	oidSha384Rsa	unsupported global
+Security	oids.h	oidSha512	unsupported global
+Security	oids.h	oidSha512Ecdsa	unsupported global
+Security	oids.h	oidSha512Rsa	unsupported global
+Security	oids.h	oidStateOrProvinceName	unsupported global
+Security	oids.h	oidSubjectAltName	unsupported global
+Security	oids.h	oidSubjectInfoAccess	unsupported global
+Security	oids.h	oidSubjectKeyIdentifier	unsupported global
+Security	x509defs.h	cssm_x509_extension	unsupported record layout
+Security	x509defs.h	cssm_x509ext_value	unsupported record layout
