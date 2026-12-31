@@ -21,6 +21,7 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
 
     public void Run(string output)
     {
+        if (sdk.Classes.Count == 0) throw new InvalidOperationException("The SDK did not produce any system declarations.");
         Directory.CreateDirectory(output);
         foreach (var group in sdk.Classes.Where(c => c.ObjCCategoryTargetClass != null).GroupBy(c => c.ObjCCategoryTargetClass))
             _categories.Add(group.Key, group.ToArray());
@@ -38,7 +39,12 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
                 _ => null
             };
             if (name != null && Identifier(name))
-                _types.Add((CppType)declaration, $"{Framework(declaration)}.{CSharpHelper.EscapeName(name)}");
+            {
+                var framework = Framework(declaration);
+                // IOSurface.framework also exports the IOSurface class.
+                if (name == framework) name += "Object";
+                _types.Add((CppType)declaration, $"{framework}.{CSharpHelper.EscapeName(name)}");
+            }
         }
 
         foreach (var group in declarations.GroupBy(Framework).OrderBy(g => g.Key, StringComparer.Ordinal))
@@ -65,7 +71,10 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
                     if (!names.Add(name)) throw new InvalidOperationException($"Conflicting declarations for {fullName}");
                     switch (type)
                     {
-                        case CppClass c when c.IsObjCType: WriteObject(c, name); break;
+                        case CppClass c when c.IsObjCType:
+                            var local = (_categories.GetValueOrDefault(c) ?? []).Where(category => Framework(category) == framework);
+                            WriteObject(c, name, [c, .. local], false);
+                            break;
                         case CppClass s: WriteStruct(s, name); break;
                         case CppEnum e: WriteEnum(e, name); break;
                     }
@@ -74,6 +83,22 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
                     Skip(record, record.Name, "unsupported record layout");
             }
 
+            // An AppKit category on NSString belongs to AppKit. Importing it into the
+            // original struct would make Foundation depend on every higher-level framework.
+            foreach (var categories in group.OfType<CppClass>()
+                         .Where(c => c.ObjCCategoryTargetClass is { } target && Framework(target) != framework)
+                         .GroupBy(c => c.ObjCCategoryTargetClass))
+            {
+                var target = categories.Key;
+                if (!_types.TryGetValue(target, out var type))
+                {
+                    Skip(target, target.Name, "unresolved category receiver");
+                    continue;
+                }
+                var view = target.Name + "Category";
+                _writer.WriteLine($"public static {view} As{framework}(this {type} value) => new(value.Handle);");
+                WriteObject(target, view, categories.ToArray(), true);
+            }
             foreach (var function in group.OfType<CppFunction>())
             {
                 if (function.LinkageKind != CppLinkageKind.External || function.Flags.HasFlag(CppFunctionFlags.Inline))
@@ -91,17 +116,26 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
                     Skip(field, field.Name, "unsupported global");
                     continue;
                 }
-                _writer.WriteLine($"private static nint s_{field.Name};");
-                _writer.WriteLine($"public static {type} {CSharpHelper.EscapeName(field.Name)} => *({type}*)ObjCRuntime.Export(ref s_{field.Name}, Native.Library, \"{field.Name}\");");
+                WriteCache(field.Name);
+                _writer.WriteLine($"public static {type} {CSharpHelper.EscapeName(field.Name)} => *({type}*)ObjCRuntime.Export(ref Cache_{field.Name}.Value, Native.Library, \"{field.Name}\");");
                 _globals++;
             }
             _writer.CloseBraceBlock();
             _writer.PopOutput();
-            File.WriteAllText(Path.Combine(output, $"{framework}.gen.cs"), file.ToString());
+            var directory = Directory.CreateDirectory(Path.Combine(output, Partition(framework)));
+            var destination = Path.Combine(directory.FullName, $"{framework}.gen.cs");
+            var content = file.ToString();
+            if (!File.Exists(destination) || File.ReadAllText(destination) != content)
+                File.WriteAllText(destination, content);
         }
         File.WriteAllLines(Path.Combine(output, "unsupported.tsv"), _skipped.Order(StringComparer.Ordinal));
         Console.WriteLine($"Emitted {_messages} messages, {_functions} functions, {_globals} globals. {_skipped.Count} entries in unsupported.tsv.");
     }
+
+    // NativeAOT keeps the entire non-GC static region of any reachable type.
+    // Separate holders let it discard even unused selectors on a reachable class.
+    private void WriteCache(string name) =>
+        _writer.WriteLine($"private static class Cache_{name} {{ internal static nint Value; }}");
 
     private void Skip(CppElement item, string name, string reason) =>
         _skipped.Add($"{Framework(item)}\t{Path.GetFileName(item.SourceFile)}\t{name}\t{reason}");
@@ -110,6 +144,21 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
         name.All(c => char.IsAsciiLetterOrDigit(c) || c == '_');
 
     private static bool PublicSymbol(string name) => Identifier(name) && name[0] != '_';
+
+    // Keep strongly connected groups together. In particular CoreGraphics exposes
+    // Metal devices and AppKit headers depend on several media frameworks.
+    private static string Partition(string framework) => framework switch
+    {
+        "ObjCRuntime" or "Foundation" or "CoreFoundation" or "CoreServices" or "Security" => "Pomme",
+        "Metal" or "CoreGraphics" => "Pomme.Metal",
+        "AppKit" or "AVFAudio" or "AVFoundation" or "AddressBook" or "AudioToolbox" or "CloudKit" or
+        "Contacts" or "CoreAudio" or "CoreAudioTypes" or "CoreData" or "CoreImage" or "CoreLocation" or
+        "CoreMIDI" or "CoreMedia" or "CoreSpotlight" or "CoreText" or "CoreVideo" or "EventKit" or
+        "IOSurface" or "ImageIO" or "Intents" or "MapKit" or "QuartzCore" or "Symbols" or
+        "UniformTypeIdentifiers" or "UserNotifications" or "_LocationEssentials" => "Pomme.AppKit",
+        "Matter" => "Pomme.Matter",
+        _ => "Pomme.Frameworks"
+    };
 
     private static string? Framework(CppElement item)
     {
@@ -124,14 +173,19 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
         return end < 0 ? null : path[start..end];
     }
 
-    private void WriteObject(CppClass c, string name)
+    private void WriteObject(CppClass c, string name, CppClass[] sources, bool category)
     {
         var protocol = c.ClassKind == CppClassKind.ObjCProtocol;
         _writer.WriteLine($"public readonly partial struct {name}(nint handle) : ObjCRuntime.IObjCObject");
         _writer.OpenBraceBlock();
         _writer.WriteLine("public nint Handle { get; } = handle;");
         _writer.WriteLine($"public static implicit operator ObjCRuntime.ObjCObject({name} value) => new(value.Handle);");
-        if (!protocol)
+        if (category)
+        {
+            _writer.WriteLine($"public static ObjCRuntime.ObjCClass ClassStatic => {_types[c]}.ClassStatic;");
+            _writer.WriteLine($"public {_types[c]} Receiver => new(Handle);");
+        }
+        else if (!protocol)
         {
             _writer.WriteLine("private static nint s_class;");
             _writer.WriteLine($"public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, \"{c.Name}\"u8);");
@@ -139,14 +193,13 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
         else
             _writer.WriteLine($"public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, \"{c.Name}\"u8);");
 
-        var sources = new[] { c }.Concat(_categories.GetValueOrDefault(c) ?? []).ToArray();
-        var views = c.BaseTypes.Select(b => b.Type is CppObjCGenericType g ? g.BaseType : b.Type)
+        var views = c.BaseTypes.Where(_ => !category).Select(b => b.Type is CppObjCGenericType g ? g.BaseType : b.Type)
             .Concat(sources.SelectMany(s => s.ObjCImplementedProtocols));
         foreach (var view in views.Select(v => _types.GetValueOrDefault(v)).OfType<string>().Distinct())
             _writer.WriteLine($"public {view} As{view.Split('.')[1]} => new(Handle);");
 
         var seen = new HashSet<(string, bool)>();
-        var names = new HashSet<string> { name, "Handle", "ClassStatic", "Protocol", "ToString", "GetType", "Equals", "GetHashCode", "Finalize" };
+        var names = new HashSet<string> { name, "Handle", "ClassStatic", "Protocol", "ToString", "GetType", "Equals", "GetHashCode", "Finalize", "Receiver", "Native" };
         foreach (var method in sources.SelectMany(s => s.Functions))
         {
             var isClass = method.Flags.HasFlag(CppFunctionFlags.ClassMethod);
@@ -159,7 +212,7 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
                 managed = (isClass ? "Class" : "Instance") + stem;
                 for (int i = 2; !names.Add(managed); i++) managed = stem + i;
             }
-            WriteCall(method, c, name, managed);
+            WriteCall(method, c, category ? _types[c] : name, managed);
         }
         _writer.CloseBraceBlock();
     }
@@ -172,8 +225,15 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
             Skip(f, symbol, "variadic or unsupported name");
             return;
         }
-        var result = f.ReturnType is CppTypedef { Name: "instancetype" } && owner != null ? name : Map(f.ReturnType);
-        var types = f.Parameters.Select(p => Map(p.Type)).ToArray();
+        // The deprecated NSUserNotification forward-declares NSImage in Foundation.
+        // Preserve the object ABI without a circular reference from Foundation to AppKit.
+        string? MapArgument(CppType type) => Map(type) switch
+        {
+            "AppKit.NSImage" when owner?.Name == "NSUserNotification" => "ObjCRuntime.ObjCObject",
+            var mapped => mapped
+        };
+        var result = f.ReturnType is CppTypedef { Name: "instancetype" } && owner != null ? name : MapArgument(f.ReturnType);
+        var types = f.Parameters.Select(p => MapArgument(p.Type)).ToArray();
         if (result == null || types.Any(t => t is null or "void"))
         {
             Skip(f, symbol, "unsupported signature");
@@ -184,7 +244,7 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
         var args = new List<string>();
         var signature = new List<string>();
         var parameters = new List<string>();
-        var field = $"s_{managed}";
+        var field = $"Cache_{managed}.Value";
         var target = "ObjCRuntime.MessageSend";
         if (owner != null)
         {
@@ -200,7 +260,7 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
             }
             signature.AddRange(["nint", "nint"]);
             args.Add(receiver);
-            args.Add($"ObjCRuntime.Selector(ref {field}, \"{f.Name}\"u8)");
+            args.Add($"ObjCRuntime.Selector(ref {field}, Native.Library, \"{f.Name}\"u8)");
             _messages++;
         }
         else
@@ -208,17 +268,19 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
             target = $"ObjCRuntime.Export(ref {field}, Native.Library, \"{f.Name}\")";
             _functions++;
         }
+        // Objective-C permits duplicate local names in a declaration (ISyncSession.h).
+        var parameterNames = new HashSet<string>();
         for (int i = 0; i < types.Length; i++)
         {
             var parameter = f.Parameters[i].Name;
-            var argument = Identifier(parameter) ? "arg_" + parameter : "arg" + i;
+            var argument = Identifier(parameter) && parameterNames.Add(parameter) ? "arg_" + parameter : "arg" + i;
             parameters.Add($"{types[i]} {argument}");
             signature.Add(types[i]!);
             args.Add(argument);
         }
         signature.Add(result);
         var modifier = isClass || owner == null ? "static " : "";
-        _writer.WriteLine($"private static nint {field};");
+        WriteCache(managed);
         _writer.WriteLine($"public {modifier}{result} {CSharpHelper.EscapeName(managed)}({string.Join(", ", parameters)}) =>");
         _writer.WriteLine($"    ((delegate* unmanaged<{string.Join(", ", signature)}>) {target})({string.Join(", ", args)});");
     }

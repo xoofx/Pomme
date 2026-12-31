@@ -53,7 +53,8 @@ public static unsafe partial class ObjCRuntime
         return address;
     }
 
-    internal static nint Selector(ref nint cache, ReadOnlySpan<byte> name)
+    // Evaluating Native.Library before lookup also loads categories from external frameworks.
+    internal static nint Selector(ref nint cache, nint library, ReadOnlySpan<byte> name)
     {
         var selector = Volatile.Read(ref cache);
         if (selector != 0) return selector;

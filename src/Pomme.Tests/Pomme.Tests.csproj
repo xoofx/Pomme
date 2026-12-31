@@ -12,7 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Pomme\Pomme.csproj" />
+    <ProjectReference Include="../Pomme.Frameworks/Pomme.Frameworks.csproj" />
+    <ProjectReference Include="../Pomme.Matter/Pomme.Matter.csproj" />
   </ItemGroup>
 
 </Project>

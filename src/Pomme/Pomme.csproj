@@ -1,43 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Library.props" />
   <PropertyGroup>
-    <OutputType>Library</OutputType>
-    <IsPackable>true</IsPackable>
-
-    <!-- Enable AOT analyzers -->
-    <IsAotCompatible>true</IsAotCompatible>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Description>Objective-C runtime and Foundation bindings for .NET on macOS.</Description>
   </PropertyGroup>
-
-  <PropertyGroup>
-    <Description>Low-level macOS and Objective-C bindings for .NET.</Description>
-    <Copyright>Alexandre Mutel</Copyright>
-    <NeutralLanguage>en-US</NeutralLanguage>
-    <Authors>Alexandre Mutel</Authors>
-    <PackageTags>macOS;Objective-C;Metal;interop</PackageTags>
-    <PackageReadmeFile>readme.md</PackageReadmeFile>
-    <PackageIcon>Pomme.png</PackageIcon>
-    <PackageProjectUrl>https://github.com/xoofx/Pomme</PackageProjectUrl>
-    <PackageLicenseExpression>BSD-2-Clause</PackageLicenseExpression>
-    <!--Add support for sourcelink-->
-    <PublishRepositoryUrl>true</PublishRepositoryUrl>
-    <IncludeSymbols>true</IncludeSymbols>
-    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-  </PropertyGroup>
-
   <ItemGroup>
-    <None Include="$(MSBuildThisFileDirectory)../../img/Pomme.png" Pack="true" PackagePath="/" />
-    <None Include="$(MSBuildThisFileDirectory)../../readme.md" Pack="true" PackagePath="/" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <!-- Disable runtime marshalling to make sure that we are controlling/using raw marshalling for char/bool -->
-    <AssemblyAttribute Include="System.Runtime.CompilerServices.DisableRuntimeMarshallingAttribute" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Include="MinVer">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
+    <InternalsVisibleTo Include="Pomme.Metal" />
+    <InternalsVisibleTo Include="Pomme.AppKit" />
+    <InternalsVisibleTo Include="Pomme.Frameworks" />
+    <InternalsVisibleTo Include="Pomme.Matter" />
   </ItemGroup>
 </Project>

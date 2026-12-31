@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Library.props" />
+  <PropertyGroup>
+    <Description>AppKit and related media frameworks bindings for .NET on macOS.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Pomme.Metal/Pomme.Metal.csproj" />
+  </ItemGroup>
+</Project>

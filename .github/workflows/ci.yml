@@ -27,7 +27,7 @@ jobs:
           global-json-file: src/global.json
       - run: dotnet build -c Release
       - run: dotnet test -c Release --no-build
-      - run: dotnet pack Pomme -c Release --no-build
+      - run: dotnet pack -c Release --no-build
       - run: sh ../eng/check-aot.sh
       - run: dotnet run --project ../eng/SdkInventory -c Release -- --self-test
 

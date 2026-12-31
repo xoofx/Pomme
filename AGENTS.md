@@ -4,8 +4,8 @@ Low-level macOS bindings for .NET 11. The first target is the public macOS 26.5 
 
 ## Orientation
 
-- `src/Pomme/`: runtime, hand-written conveniences and generated bindings. The runtime must not require Xcode or the generator.
-- `src/Pomme.CodeGen/`: command-line SDK importer using CppAst and CppAst.CodeGen. `src/Pomme/generated/` is its output, not a place to fix bugs.
+- `src/Pomme/`: runtime and Foundation. `src/Pomme.Metal/`, `src/Pomme.AppKit/`, `src/Pomme.Frameworks/` and `src/Pomme.Matter/` add separate packages. The runtime must not require Xcode or the generator.
+- `src/Pomme.CodeGen/`: command-line SDK importer using CppAst and CppAst.CodeGen. `src/generated/` is its output, not a place to fix bugs.
 - `src/Pomme.Tests/`: MSTest integration and regression tests on macOS.
 - `readme.md` goes into the package. Keep it and `doc/readme.md` in sync with what works, not what the SDK declares.
 
@@ -15,7 +15,8 @@ Low-level macOS bindings for .NET 11. The first target is the public macOS 26.5 
 cd src
 dotnet build -c Release
 dotnet test -c Release
-dotnet pack Pomme -c Release
+dotnet pack -c Release --no-build
+sh ../eng/check-aot.sh
 ```
 
 Run native tests on a Mac. Report the architecture, SDK version, skipped tests and unavailable hardware. A skipped GPU test is not a successful Metal run. Test changes to interop on CoreCLR and in a published NativeAOT consumer.
