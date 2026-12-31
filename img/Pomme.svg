@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Pomme</title>
+  <desc id="desc">A letter P whose bowl is a faceted apple with a seed-shaped counter, topped by a stem and a leaf.</desc>
+  <defs>
+    <clipPath id="body">
+      <path clip-rule="evenodd" d="M64 178 C64 140 92 116 130 116 C168 116 198 128 222 154 C250 126 286 114 322 118 C400 126 448 188 448 266 C448 360 378 430 290 430 C256 430 226 422 198 407 V430 C198 468 169 496 131 496 C93 496 64 468 64 430ZM288 194 C322 236 338 264 338 292 C338 322 316 344 288 344 C260 344 238 322 238 292 C238 264 254 236 288 194Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#body)" stroke-width="1" stroke-linejoin="round">
+    <path fill="#FF8A5C" stroke="#FF8A5C" d="M44 100L222 100L222 140L198 262Z"/>
+    <path fill="#FF6A55" stroke="#FF6A55" d="M44 100L198 262L44 330Z"/>
+    <path fill="#EF3E63" stroke="#EF3E63" d="M44 330L198 262L198 420Z"/>
+    <path fill="#CC2472" stroke="#CC2472" d="M44 330L198 420L198 510L44 510Z"/>
+    <path fill="#F9505E" stroke="#F9505E" d="M222 140L198 262L288 284Z"/>
+    <path fill="#FF7359" stroke="#FF7359" d="M222 140L222 100L336 100L288 284Z"/>
+    <path fill="#F0436A" stroke="#F0436A" d="M336 100L464 100L464 190L288 284Z"/>
+    <path fill="#C42C8C" stroke="#C42C8C" d="M464 190L464 350L288 284Z"/>
+    <path fill="#7C2FC0" stroke="#7C2FC0" d="M464 350L464 450L314 450L288 284Z"/>
+    <path fill="#A3289F" stroke="#A3289F" d="M314 450L198 450L198 420L288 284Z"/>
+    <path fill="#D92B6E" stroke="#D92B6E" d="M198 420L198 262L288 284Z"/>
+  </g>
+  <path fill="#7BD65A" d="M225 118C174 124 106 98 78 18C152 6 216 44 225 118Z"/>
+  <path fill="#35AE68" d="M225 118C174 124 106 98 78 18Z"/>
+  <path fill="none" stroke="#1E8A5F" stroke-width="28" stroke-linecap="round" d="M222 166C222 122 234 82 264 44"/>
+</svg>
