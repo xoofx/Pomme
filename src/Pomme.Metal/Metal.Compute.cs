@@ -190,6 +190,29 @@ public static unsafe partial class Metal
         public void Dispose() => Release(Handle);
     }
 
+    /// <summary>A reusable block for scheduled and completed command buffer notifications.</summary>
+    /// <remarks>
+    /// The callback receives a borrowed protocol view on a Metal thread. It must run synchronously.
+    /// Dispose once registration is complete; Metal's native copies keep the callback alive.
+    /// </remarks>
+    public sealed class MTLCommandBufferHandler : IDisposable
+    {
+        internal readonly ObjCBlock Block;
+
+        /// <summary>Create one managed callback and its native block.</summary>
+        public MTLCommandBufferHandler(Action<MTLCommandBufferProtocol> callback)
+        {
+            ArgumentNullException.ThrowIfNull(callback);
+            Block = ObjCBlock.CreateObjectHandler(handle => callback(new(handle)));
+        }
+
+        /// <summary>The first managed callback failure, if any. Inspect after completion.</summary>
+        public Exception? Exception => Block.Exception;
+
+        /// <summary>Release the caller's ownership without cancelling registered notifications.</summary>
+        public void Dispose() => Block.Dispose();
+    }
+
     /// <summary>An owned command buffer. Copies alias the same ownership; dispose only once.</summary>
     /// <remarks>End all encoders before committing, commit once, and wait before reading shared output.</remarks>
     public readonly record struct MTLCommandBuffer(nint Handle) : IDisposable
@@ -218,17 +241,38 @@ public static unsafe partial class Metal
         /// <summary>Creates an owned encoder, retaining the native autoreleased result.</summary>
         public MTLComputeCommandEncoder CreateComputeCommandEncoder()
         {
-            if (Status >= MTLCommandBufferStatus.MTLCommandBufferStatusCommitted)
-                throw new InvalidOperationException("Cannot create an encoder after the command buffer has been committed.");
+            RequireUncommitted();
             using var pool = new AutoreleasePool();
             var value = new MTLCommandBufferProtocol(Handle).ComputeCommandEncoder();
             return new(objc_retain(new ObjCObject(RequireCreated(value.Handle, "compute command encoder"))).Handle);
         }
 
-        public void Commit()
+        /// <summary>Register a scheduling notification before committing this buffer.</summary>
+        public void AddScheduledHandler(MTLCommandBufferHandler handler)
+        {
+            ArgumentNullException.ThrowIfNull(handler);
+            RequireUncommitted();
+            handler.Block.WithHandle(new MTLCommandBufferProtocol(Handle), static (pointer, command) => command.AddScheduledHandler(pointer));
+        }
+
+        /// <summary>Register a completion notification before committing this buffer.</summary>
+        public void AddCompletedHandler(MTLCommandBufferHandler handler)
+        {
+            ArgumentNullException.ThrowIfNull(handler);
+            RequireUncommitted();
+            handler.Block.WithHandle(new MTLCommandBufferProtocol(Handle), static (pointer, command) => command.AddCompletedHandler(pointer));
+        }
+
+        private void RequireUncommitted()
         {
             if (Status >= MTLCommandBufferStatus.MTLCommandBufferStatusCommitted)
                 throw new InvalidOperationException("The command buffer has already been committed.");
+        }
+
+        /// <summary>Submit this buffer for execution once all encoders have ended.</summary>
+        public void Commit()
+        {
+            RequireUncommitted();
             new MTLCommandBufferProtocol(Handle).Commit();
         }
 

@@ -213,6 +213,36 @@ public class MetalTests
     }
 
     [TestMethod]
+    public void MetalCopiesTypedHandlersAndContainsCallbackFailures()
+    {
+        RequireMacOS();
+        using var pool = new AutoreleasePool();
+        using var device = GetDevice();
+        using var queue = device.CreateCommandQueue();
+        using var command = queue.CreateCommandBuffer();
+        var reason = new InvalidOperationException("callback failure");
+        nint scheduled = 0, completed = 0;
+        using var onSchedule = new MTLCommandBufferHandler(value => Interlocked.Exchange(ref scheduled, value.Handle));
+        using var onComplete = new MTLCommandBufferHandler(value =>
+        {
+            Interlocked.Exchange(ref completed, value.Handle);
+            throw reason;
+        });
+        command.AddScheduledHandler(onSchedule);
+        command.AddCompletedHandler(onComplete);
+        onSchedule.Dispose();
+        onComplete.Dispose();
+        GC.Collect();
+        command.Commit();
+        command.WaitUntilCompleted();
+        Assert.AreEqual(command.Handle, Volatile.Read(ref scheduled));
+        Assert.AreEqual(command.Handle, Volatile.Read(ref completed));
+        Assert.IsNull(onSchedule.Exception);
+        Assert.AreSame(reason, onComplete.Exception);
+        Assert.ThrowsExactly<InvalidOperationException>(() => command.AddCompletedHandler(onComplete));
+    }
+
+    [TestMethod]
     public void WarmedComputeDispatchAllocatesNoManagedMemory()
     {
         RequireMacOS();

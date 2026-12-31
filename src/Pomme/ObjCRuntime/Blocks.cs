@@ -28,7 +28,14 @@ public sealed unsafe partial class ObjCBlock : IDisposable
     private readonly State _state;
 
     /// <summary>Creates a native-owned block. Even synchronous use has a native allocation.</summary>
-    public ObjCBlock(Action callback)
+    public ObjCBlock(Action callback) : this(callback, (delegate* unmanaged[Cdecl]<Literal*, void>)&Invoke, false) { }
+
+    // Only expose object-argument blocks to typed wrappers. Their signature is not
+    // interchangeable with the parameterless block accepted by libdispatch.
+    internal static ObjCBlock CreateObjectHandler(Action<nint> callback) =>
+        new(callback, (delegate* unmanaged[Cdecl]<Literal*, nint, void>)&InvokeObject, true);
+
+    private ObjCBlock(Delegate callback, void* invoke, bool hasObject)
     {
         ArgumentNullException.ThrowIfNull(callback);
         ObjCRuntime.RequireSupportedPlatform();
@@ -39,7 +46,7 @@ public sealed unsafe partial class ObjCBlock : IDisposable
         }
 
         // Initialize ABI metadata and allocate the owner before acquiring a native/GC root.
-        var descriptor = Abi.Descriptor;
+        var descriptor = hasObject ? Abi.ObjectDescriptor : Abi.EmptyDescriptor;
         _handle = new BlockHandle();
         _state = new State(callback);
         var context = GCHandle.ToIntPtr(GCHandle.Alloc(_state));
@@ -47,7 +54,7 @@ public sealed unsafe partial class ObjCBlock : IDisposable
         {
             Isa = Abi.StackClass,
             Flags = (1 << 25) | (1 << 30), // BLOCK_HAS_COPY_DISPOSE | BLOCK_HAS_SIGNATURE
-            Invoke = &Invoke,
+            Invoke = invoke,
             Descriptor = descriptor,
             Context = context,
         };
@@ -129,7 +136,7 @@ public sealed unsafe partial class ObjCBlock : IDisposable
         public nint Isa;
         public int Flags;
         public int Reserved;
-        public delegate* unmanaged[Cdecl]<Literal*, void> Invoke;
+        public void* Invoke;
         public Descriptor* Descriptor;
         public nint Context;
     }
@@ -147,31 +154,39 @@ public sealed unsafe partial class ObjCBlock : IDisposable
     private static class Abi
     {
         internal static readonly nint StackClass;
-        internal static readonly Descriptor* Descriptor;
+        internal static readonly Descriptor* EmptyDescriptor;
+        internal static readonly Descriptor* ObjectDescriptor;
 
         static Abi()
         {
             // Keep the system library loaded for the unmanaged entry points' lifetime.
             var library = NativeLibrary.Load(SystemLibrary);
             StackClass = NativeLibrary.GetExport(library, "_NSConcreteStackBlock");
+            // The implicit block occupies the first pointer slot, followed by any argument.
+            EmptyDescriptor = CreateDescriptor("v8@?0\0"u8);
+            ObjectDescriptor = CreateDescriptor("v16@?0@8\0"u8);
+        }
+
+        private static Descriptor* CreateDescriptor(ReadOnlySpan<byte> signature)
+        {
             // Type-lifetime storage: a native copy must never reference movable/temporary metadata.
-            Descriptor = (Descriptor*)RuntimeHelpers.AllocateTypeAssociatedMemory(
-                typeof(ObjCBlock), sizeof(Descriptor) + 6);
-            *Descriptor = new Descriptor
+            var descriptor = (Descriptor*)RuntimeHelpers.AllocateTypeAssociatedMemory(
+                typeof(ObjCBlock), sizeof(Descriptor) + signature.Length);
+            *descriptor = new Descriptor
             {
                 Size = (nuint)sizeof(Literal),
                 Copy = &Copy,
                 Dispose = &Destroy,
-                Signature = (byte*)(Descriptor + 1),
+                Signature = (byte*)(descriptor + 1),
             };
-            // void return, 8-byte argument frame, implicit block argument at offset zero.
-            "v8@?0\0"u8.CopyTo(new Span<byte>(Descriptor->Signature, 6));
+            signature.CopyTo(new Span<byte>(descriptor->Signature, signature.Length));
+            return descriptor;
         }
     }
 
-    private sealed class State(Action callback)
+    private sealed class State(Delegate callback)
     {
-        internal Action? Callback = callback;
+        internal Delegate? Callback = callback;
         internal Exception? Exception;
         // One for the temporary literal, one added by the stack-to-heap copy helper.
         // Further heap copies use the runtime's refcount, not this count.
@@ -197,7 +212,12 @@ public sealed unsafe partial class ObjCBlock : IDisposable
         (State)GCHandle.FromIntPtr(block->Context).Target!;
 
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-    private static void Invoke(Literal* block)
+    private static void Invoke(Literal* block) => InvokeCore(block, 0);
+
+    [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
+    private static void InvokeObject(Literal* block, nint argument) => InvokeCore(block, argument);
+
+    private static void InvokeCore(Literal* block, nint argument)
     {
         try
         {
@@ -206,7 +226,8 @@ public sealed unsafe partial class ObjCBlock : IDisposable
                 ?? throw new InvalidOperationException("Managed block callback was already released.");
             try
             {
-                callback();
+                if (callback is Action action) action();
+                else ((Action<nint>)callback)(argument);
             }
             catch (Exception exception)
             {
